@@ -431,6 +431,29 @@ class MediaPlayerService:
         if snapshot is not None:
             self._promises.queue = snapshot
 
+    async def silence_after_game(self) -> bool:
+        """The game reached END: silence abandoned starts and stop guarding (#3638).
+
+        The #3628 watch used to arm only from ``restore_queue`` (the explicit
+        end-game). A game that reaches the podium on its own never got it, so
+        an abandoned start landing there was "corrected" by the #3278 guard
+        into the round's song. This does the same two steps ``restore_queue``
+        does first, at the transition itself. The later ``restore_queue`` finds
+        nothing abandoned left and leaves the watch running.
+
+        Returns:
+            True when a late-start watch was armed.
+        """
+        if self._strategy is None:
+            return False
+        armed = False
+        try:
+            armed = await self._strategy.silence_late_starts()
+        except Exception:  # noqa: BLE001 - never block the podium
+            _LOGGER.exception("Silencing late starts at the podium failed")
+        self._strategy.forget_pending_starts()
+        return armed
+
     async def restore_queue(self) -> bool:
         """Hand the speaker back what it was playing before the game (#2143).
 

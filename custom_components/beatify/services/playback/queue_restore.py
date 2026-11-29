@@ -183,7 +183,19 @@ class MaQueueRestorer:
                 _LOGGER.debug(
                     "Queue restore on %s: track loaded but never confirmed", entity_id
                 )
-            elif queue.get("elapsed_time", 0) >= 1:
+            else:
+                # #3641: the speaker reads `playing` the moment the restored
+                # track loads, and everything below (seek, shuffle, repeat)
+                # used to run before the first pause — about two seconds of the
+                # pre-game track at the restored volume. Pause at once; the
+                # guarded pause at the end still holds the silence (#2605).
+                await self._hass.services.async_call(
+                    "media_player",
+                    "media_pause",
+                    {"entity_id": entity_id},
+                    blocking=False,
+                )
+            if started and queue.get("elapsed_time", 0) >= 1:
                 await self._hass.services.async_call(
                     "media_player",
                     "media_seek",

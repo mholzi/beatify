@@ -75,7 +75,8 @@ The mixin relies on attributes / methods the host class owns and that live on
   ``self.disable_party_lights`` — the party-light hooks (live on
   ``MediaControlMixin``).
 * ``self.stop_media`` — the #2605 terminal stop in ``advance_to_end`` (also
-  lives on ``MediaControlMixin``).
+  lives on ``MediaControlMixin``), and ``self.silence_late_starts`` — the
+  #3638 post-game silence watch armed right after it.
 * ``self._cancel_auto_advance`` — the #1012 REVEAL auto-advance cancel hook
   (lives on ``RevealAutoAdvanceMixin``).
 * ``self.end_round`` / ``self.play_deferred_song`` / ``self._on_round_end`` —
@@ -466,6 +467,14 @@ class RevealTransitionMixin(GameStateBase):
             await self.stop_media()
         except Exception as err:  # noqa: BLE001 — a stop must never break the podium
             _LOGGER.warning("advance_to_end: stop playback failed: %s (#2605)", err)
+
+        # #3638: the #3628 silence watch must also arm when the game reaches
+        # the podium on its own, not only from end_game(); otherwise an
+        # abandoned start landing here is re-issued by the #3278 guard.
+        try:
+            await self.silence_late_starts()
+        except Exception as err:  # noqa: BLE001 — must never break the podium
+            _LOGGER.warning("advance_to_end: late-start watch failed: %s (#3638)", err)
 
         # Issue #331: Celebrate with Party Lights, then stop (#553)
         if self._party_lights:

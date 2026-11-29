@@ -57,6 +57,11 @@ class MediaControlMixin(GameStateBase):
         if self._media_player_service:
             await self._media_player_service.stop()
 
+    async def silence_late_starts(self) -> None:
+        """Arm the post-game silence watch at END (#3638). No-op without a speaker."""
+        if self._media_player_service:
+            await self._media_player_service.silence_after_game()
+
     def _arm_sample_stop(self) -> None:
         """(Re)arm the song-sample stop for the running round (#3152).
 
