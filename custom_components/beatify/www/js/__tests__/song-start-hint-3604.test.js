@@ -239,3 +239,46 @@ describe('#3626 phone pill stays in view', () => {
         expect(admin).toMatch(/bottom: calc\(5\.5rem \+ 70px/);
     });
 });
+
+// #3626: the pill was position:fixed in source but the reveal's "lift every
+// child" rule (ID selector, higher specificity) forced position:relative, so
+// on a phone it stayed inline, 330-410 px below the fold. No browser here, so
+// check the cascade: no rule that can match the pill with higher specificity
+// than `.reveal-song-hint` may set `position`.
+describe('#3626 phone pill stays pinned', () => {
+    const CSS = readFileSync(join(WWW_DIR, 'css', 'styles.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+
+    function rules() {
+        const out = [];
+        const re = /([^{}@][^{}]*)\{([^{}]*)\}/g;
+        let m;
+        while ((m = re.exec(CSS))) out.push({ sel: m[1].trim(), body: m[2] });
+        return out;
+    }
+
+    it('.reveal-song-hint is position:fixed', () => {
+        const r = rules().find((x) => x.sel === '.reveal-song-hint');
+        expect(r.body).toMatch(/position:\s*fixed/);
+    });
+
+    it('no ID-scoped rule on reveal-view children overrides its position', () => {
+        const offenders = rules().filter(
+            (x) =>
+                /^#reveal-view\b/.test(x.sel) &&
+                /position:\s*(relative|static|absolute)/.test(x.body) &&
+                x.sel.split(',').some((s) => /> \*(?!.*\.reveal-song-hint)/.test(s) && !s.includes(':not(.reveal-song-hint)')),
+        );
+        expect(offenders.map((o) => o.sel)).toEqual([]);
+    });
+
+    it('the lift rule explicitly excludes the pill', () => {
+        const r = rules().find((x) => x.sel.startsWith('#reveal-view .reveal-container--duel > *:not('));
+        expect(r.sel).toContain(':not(.reveal-song-hint)');
+    });
+
+    it('the pill sits directly in the duel container and hidden state takes no space', () => {
+        const start = PHONE_HTML.indexOf('id="reveal-song-hint"');
+        expect(PHONE_HTML.slice(start - 60, start)).toContain('<div');
+        expect(CSS).toMatch(/\.hidden\s*\{[^}]*display:\s*none/);
+    });
+});
