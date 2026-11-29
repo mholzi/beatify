@@ -1,6 +1,6 @@
 {
   "name": "Top 100 Dutch Classics 🇳🇱",
-  "version": "1.24",
+  "version": "1.25",
   "tags": [
     "nederlandstalig",
     "dutch",
@@ -287,7 +287,6 @@
       "fun_fact_es": "Geef Mij Je Angst es una de las baladas más tiernas de Guus Meeuwis, una emotiva promesa de acompañar a alguien a través de sus miedos.",
       "uri_apple_music": "applemusic://track/1875258669",
       "uri_youtube_music": "https://music.youtube.com/watch?v=n0zMDWi4ZCs",
-      "uri_tidal": "tidal://track/4786925",
       "fun_fact_fr": "Geef Mij Je Angst est l'une des ballades les plus tendres de Guus Meeuwis, une promesse sincère d'accompagner quelqu'un à travers ses peurs.",
       "fun_fact_nl": "Geef Mij Je Angst is een van Guus Meeuwis' meest tedere ballads, een oprechte belofte om iemand bij te staan in zijn diepste angsten. Meeuwis wordt geroemd om het schrijven van liedjes die intens persoonlijk aanvoelen, maar toch universeel toepasbaar zijn. Het werd een favoriet op Nederlandse bruiloften en emotionele gelegenheden.",
       "awards_nl": [],
@@ -961,13 +960,13 @@
       "awards_nl": [],
       "isrc": "BEK012000316",
       "uri_apple_music_by_region": {
-        "us": "applemusic://track/1842496598",
-        "de": "applemusic://track/1842496598",
-        "gb": "applemusic://track/1842496598",
-        "fr": "applemusic://track/1842496598",
-        "es": "applemusic://track/1842496598",
+        "us": null,
+        "de": null,
+        "gb": null,
+        "fr": null,
+        "es": null,
         "nl": "applemusic://track/1842496598",
-        "it": "applemusic://track/1842496598"
+        "it": null
       },
       "uri_deezer": "deezer://track/2183649167"
     },
@@ -984,21 +983,19 @@
       "fun_fact": "Wat Wil Je Van Mij brought Metejoor to the top of the Dutch and Belgian charts in 2022 with infectious energy and a catchy chorus. Metejoor is one of the most exciting Flemish pop artists of his generation, beloved for his authentic and youthful style. The song became an anthem for modern love.",
       "fun_fact_de": "Wat Wil Je Van Mij brachte Metejoor 2022 mit ansteckender Energie an die Spitze der niederländischen und belgischen Charts.",
       "fun_fact_es": "Wat Wil Je Van Mij llevó a Metejoor a lo más alto de las listas holandesas y belgas en 2022 con su energía contagiosa.",
-      "uri_apple_music": "applemusic://track/1651285245",
       "uri_youtube_music": "https://music.youtube.com/watch?v=XMz_avI3jEY",
-      "uri_tidal": "tidal://track/256064009",
       "fun_fact_fr": "Wat Wil Je Van Mij a propulsé Metejoor au sommet des charts néerlandais et belges en 2022 avec son énergie contagieuse.",
       "fun_fact_nl": "Wat Wil Je Van Mij bracht Metejoor in 2022 naar de top van de Nederlandse en Belgische hitlijsten met aanstekelijke energie en een aanstekelijk refrein. Metejoor is een van de meest opwindende Vlaamse popartiesten van zijn generatie, geliefd om zijn authentieke en jeugdige stijl. Het nummer werd een hymne voor de moderne liefde.",
       "awards_nl": [],
       "isrc": "BEC432200004",
       "uri_apple_music_by_region": {
-        "us": "applemusic://track/1703024489",
-        "de": "applemusic://track/1703024489",
-        "gb": "applemusic://track/1703024489",
-        "fr": "applemusic://track/1703024489",
-        "es": "applemusic://track/1703024489",
+        "us": null,
+        "de": null,
+        "gb": null,
+        "fr": null,
+        "es": null,
         "nl": "applemusic://track/1689665217",
-        "it": "applemusic://track/1703024489"
+        "it": null
       },
       "uri_deezer": "deezer://track/1982020487"
     },
@@ -1086,7 +1083,6 @@
       "fun_fact_es": "Manuela fue una de las mayores canciones pop en holandés de 1971, capturando el romance mediterráneo en un formato claramente neerlandófono.",
       "uri_apple_music": "applemusic://track/1046535476",
       "uri_youtube_music": "https://music.youtube.com/watch?v=0aH46jKoe5s",
-      "uri_tidal": "tidal://track/96046943",
       "fun_fact_fr": "Manuela a été l'une des plus grandes chansons pop en néerlandais de 1971, capturant le romantisme méditerranéen.",
       "fun_fact_nl": "Manuela was een van de grootste Nederlandstalige popsongs van 1971, met mediterrane romantiek in een duidelijk Nederlandstalige verpakking. Jacques Herb was een populaire Nederlandse entertainer aan het begin van de jaren 1970. Het nummer werd een tijdloze klassieker waar meerdere generaties Nederlandse muziekliefhebbers mee opgroeiden.",
       "awards_nl": [],
@@ -1219,7 +1215,6 @@
       "fun_fact_es": "Waarom Heb Jij Me Laten Staan? es un clásico holandés querido de 1967 sobre el abandono y el desamor.",
       "uri_apple_music": "applemusic://track/315429273",
       "uri_youtube_music": "https://music.youtube.com/watch?v=R4v0fg2Nszc",
-      "uri_tidal": "tidal://track/26119982",
       "fun_fact_fr": "Waarom Heb Jij Me Laten Staan? est un classique néerlandais apprécié de 1967 sur l'abandon et le chagrin d'amour.",
       "fun_fact_nl": "Waarom Heb Jij Me Laten Staan? is een geliefde Nederlandse klassieker uit 1967 over verlating en liefdesverdriet, gebracht met de emotionele directheid die typerend is voor Nederlandstalig pop uit de jaren zestig. Wim van Gennip en De Heikrekels waren een van de populairste Nederlandse zanggroepen uit hun tijd.",
       "awards_nl": [],
@@ -1608,7 +1603,6 @@
       "fun_fact_es": "Smurfenlied es posiblemente la canción en holandés más famosa internacionalmente jamás grabada, llegando al número uno en toda Europa en 1977.",
       "uri_apple_music": "applemusic://track/1319843437",
       "uri_youtube_music": "https://music.youtube.com/watch?v=I9bhmB1j8-c",
-      "uri_tidal": "tidal://track/81957366",
       "fun_fact_fr": "Smurfenlied est peut-être la chanson en néerlandais la plus célèbre internationalement jamais enregistrée, arrivant numéro un dans toute l'Europe en 1977.",
       "fun_fact_nl": "Smurfenlied is misschien wel het meest internationaal bekende Nederlandstalige liedje ooit, dat in 1977 in heel Europa op nummer één kwam. Vader Abrahams novelty hit is vertaald in tientallen talen en liet generaties kinderen wereldwijd kennismaken met De Smurfen. Het blijft een van de best verkochte Nederlandse singles aller tijden.",
       "awards_nl": [],
@@ -1892,7 +1886,6 @@
       "fun_fact_es": "Sjeng aon de geng es una querida canción en dialecto regional de Limburgo, cantada en el dialecto local y lanzada en 1995.",
       "uri_apple_music": "applemusic://track/1535250660",
       "uri_youtube_music": "https://music.youtube.com/watch?v=6HGyUr6hY3Y",
-      "uri_tidal": "tidal://track/158191976",
       "fun_fact_fr": "Sjeng aon de geng est une chanson en dialecte régional bien-aimée du Limbourg, chantée dans le dialecte local et sortie en 1995.",
       "fun_fact_nl": "Sjeng aon de geng is een geliefd Limburgs dialectlied, gezongen in het Limburgs en uitgebracht in 1995. Het werd een hit tot ver buiten Limburg en vierde het unieke karakter van de Zuid-Nederlandse cultuur. Het lied bewijst hoe regionale muziek een groter publiek kan veroveren.",
       "awards_nl": [],
@@ -1958,7 +1951,6 @@
       "fun_fact_es": "Mooi Man es una animada oda al hombre trabajador, interpretada con gran calidez y humor por el coro masculino Karrespoor.",
       "uri_apple_music": "applemusic://track/167024546",
       "uri_youtube_music": "https://music.youtube.com/watch?v=5Y2gZoz1IIA",
-      "uri_tidal": "tidal://track/495855028",
       "fun_fact_fr": "Mooi Man est une ode feel-good à l'homme travailleur, interprétée avec chaleur et humour par le chœur masculin Karrespoor.",
       "fun_fact_nl": "Mooi Man is een feelgood ode aan de werkende man met veel warmte en humor uitgevoerd door het mannenkoor Karrespoor. Het werd uitgebracht in 1991 en werd een geliefde Nederlandse klassieker die regelmatig wordt gedraaid op familiebijeenkomsten en feestjes. De vrolijke, gemeenschappelijke geest van het lied maakte het tot een uniek Nederlands cultureel fenomeen.",
       "awards_nl": [],
@@ -2211,7 +2203,7 @@
       "fun_fact_fr": "Toppertje! est devenu l'hymne non officiel des concerts Toppers néerlandais avec Gordon, Gerard Joling et Jan Smit.",
       "fun_fact_nl": "Toppertje! werd het officieuze volkslied van de Nederlandse Toppers-concerten, razend populaire entertainmentspektakels met Gordon, Gerard Joling en Jan Smit. Het upbeat, campy nummer vatte perfect de over-the-top spirit van het merk Toppers. Het werd een van de meest herkenbare Nederlandse feestnummers van midden jaren 2000.",
       "awards_nl": [],
-      "uri_youtube_music": "https://music.youtube.com/watch?v=Ktk1Lj5e18Y"
+      "uri_youtube_music": "https://music.youtube.com/watch?v=x4G1lj4n_WE"
     },
     {
       "year": 1994,
@@ -2580,7 +2572,6 @@
         "nl": "applemusic://track/315688170",
         "it": "applemusic://track/315688170"
       },
-      "uri_tidal": "tidal://track/56079927",
       "uri_deezer": "deezer://track/111939438"
     },
     {
@@ -2701,7 +2692,7 @@
         "nl": "applemusic://track/1442539933",
         "it": "applemusic://track/1442539933"
       },
-      "uri_tidal": "tidal://track/299388876",
+      "uri_tidal": "tidal://track/15757325",
       "uri_deezer": "deezer://track/982834"
     },
     {
@@ -2949,7 +2940,6 @@
         "nl": "applemusic://track/1750745021",
         "it": "applemusic://track/1750745021"
       },
-      "uri_tidal": "tidal://track/82651145",
       "uri_deezer": "deezer://track/442557842"
     },
     {
@@ -3211,7 +3201,7 @@
         "nl": "applemusic://track/1807093937",
         "it": "applemusic://track/1807093937"
       },
-      "uri_deezer": "deezer://track/3402563781"
+      "uri_deezer": "deezer://track/3075857781"
     },
     {
       "year": 2011,
