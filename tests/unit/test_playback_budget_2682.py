@@ -369,3 +369,33 @@ class TestTimedOutStartIsThrottlingEvidence:
         assert records
         assert all(r.levelno == logging.WARNING for r in records)
         assert svc.last_failure_reason == "rate_limited"
+
+
+class TestFirstStartBudget3640:
+    """#3640 / #3639 — first start under Spotify throttling."""
+
+    def test_first_start_budget_covers_a_throttled_sixth_attempt(self):
+        """33.3s sat on MA's sixth attempt and abandoned a start that would land.
+
+        Sixth attempt + failed calls + cold speaker is ~46s of worst case on a
+        cold speaker, ~40s warm: the budget must clear the warm case and stay
+        short of the seventh attempt.
+        """
+        first = MA_PLAYBACK_TIMEOUT * MA_FIRST_PLAY_TIMEOUT_FACTOR
+        sixth_warm = _ma_backoff_before_attempt(6) + _FAILED_CALL_COST + _WARM_SPEAKER
+        seventh = _ma_backoff_before_attempt(7)
+        assert first == pytest.approx(45.0)
+        assert sixth_warm < first < seventh
+
+    @pytest.mark.asyncio
+    async def test_first_start_timeout_uses_throttling_wording(self, caplog):
+        svc = _service([_make_state("idle"), _make_state("idle")])
+        with caplog.at_level(logging.WARNING):
+            assert await _play_and_time_out(svc) is False
+        text = " ".join(
+            r.getMessage() for r in caplog.records if "MA playback failed" in r.message
+        )
+        assert "Rate Limiter" in text
+        assert "NOT as a provider that needs re-authenticating" in text
+        assert "If this happens for many tracks, re-authenticate" not in text
+        assert svc.last_failure_reason == "error"  # game behaviour unchanged
