@@ -28,8 +28,9 @@ PLAYBACK_TIMEOUT = 8.0
 # #3562: outer backstop for everything ``play_song`` does, whatever the
 # platform. Music Assistant's per-attempt guard (MA_ATTEMPT_GRACE) already ends
 # each start at budget + grace; this covers the walk over several URI
-# candidates and any strategy that has no deadline of its own. Three Music
-# Assistant attempts at the cold-start budget (33.3 s + 5 s grace) fit.
+# candidates and any strategy that has no deadline of its own. The first
+# attempt at the cold-start budget (45 s + 5 s grace, #3640) plus two
+# ordinary ones (25 s + 5 s each) fit.
 ROUND_START_HARD_DEADLINE = 120.0
 
 

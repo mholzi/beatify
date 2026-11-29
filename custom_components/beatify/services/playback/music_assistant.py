@@ -108,7 +108,7 @@ MA_STALE_START_MAX_CORRECTIONS = 3
 # keeps flipping cannot turn it into a media_stop loop.
 MA_ENDGAME_MAX_STOPS = 10
 
-# #1936: the FIRST play of a game gets a third more time (25.0s → 33.3s). A
+# #1936: the FIRST play of a game gets more time (25.0s → 33.3s, 45s since #3640). A
 # speaker idle for a while was measured at 10.1s to first audio (Sonos via MA,
 # Apple Music) — close enough to the deadline that a cold start regularly lost
 # the race and the game paused before a single note had played. Later rounds
@@ -124,7 +124,16 @@ MA_ENDGAME_MAX_STOPS = 10
 # patch point still governs both budgets — eight tests patch
 # MA_PLAYBACK_TIMEOUT down to keep the suite fast, and a separate absolute
 # constant would have silently made each of them wait the full budget.
-MA_FIRST_PLAY_TIMEOUT_FACTOR = 4 / 3
+#
+# #3640: 33.3s turned out to sit exactly on Music Assistant's sixth attempt
+# (33.3s of backoff, see the schedule above), so a Spotify-throttled first
+# start was abandoned right before it would have landed (35s, 24.5s and 12.6s
+# to first audio were measured across four games, two of them timed out). The
+# abandoned track then took over the speaker 9-15s later through the #3278
+# re-issue and the game lost the whole budget for nothing. The first start now
+# waits 45s (factor 1.8): past attempt 6 (~33.3 + 3 + cold speaker ~10), short
+# of attempt 7 (~67.7s). Only the FIRST start gets this; later rounds keep 25s.
+MA_FIRST_PLAY_TIMEOUT_FACTOR = 1.8
 
 # #2682: how slow a CONFIRMED start has to be before it is worth a WARNING.
 #
@@ -1643,20 +1652,45 @@ class MusicAssistantStrategy(PlaybackStrategy):
             # timeout there is ambiguous and logs at WARNING; state_lifecycle
             # escalates to the systemic error once failures repeat (#949).
             _log_idle_failure = _LOGGER.warning if first_play else _LOGGER.error
-            _log_idle_failure(
-                "MA playback failed after %.1fs for %s (state: %s). "
-                "Either the speaker is offline, MA's provider is unauthenticated, "
-                "or the track is not available in your provider's catalog. If this "
-                "happens for many tracks, re-authenticate your music provider in MA. "
-                "No start in the last %.0fs ran long, but Beatify cannot see "
-                "whether Music Assistant is throttling: if the Music Assistant "
-                "add-on log shows retries or backoff for this request, this "
-                "was throttling rather than the track. (#2682)",
-                timeout,
-                uri,
-                speaker_state,
-                MA_THROTTLE_MEMORY_SECONDS,
-            )
+            if first_play:
+                # #3639: a first-start timeout carries no throttling memory,
+                # but it is exactly what Spotify's rate limiter produces (MA
+                # logs `Spotify Rate Limiter` at the same moment). Use the
+                # throttling wording of #3627 instead of sending the reader to
+                # re-authenticate; that hint only fits a start that repeats.
+                _LOGGER.warning(
+                    "MA playback failed after %.1fs for %s (state: %s) on the "
+                    "first start of the game. Read this as possible rate "
+                    "limiting first, NOT as a provider that needs "
+                    "re-authenticating: Music Assistant's provider backs off "
+                    "on a doubling schedule (1s, 2s, 4s, 8s, ...) and a start "
+                    "that lands one step further along it outlasts any budget "
+                    "worth waiting in front of guests. Confirm it in the "
+                    "Music Assistant add-on log by searching for 'Rate "
+                    "Limiter'. Only if later songs fail too is the speaker "
+                    "offline, the provider unauthenticated, or the track "
+                    "missing from your catalog. (#3639, #3627)",
+                    timeout,
+                    uri,
+                    speaker_state,
+                )
+            else:
+                _LOGGER.error(
+                    "MA playback failed after %.1fs for %s (state: %s). "
+                    "Either the speaker is offline, MA's provider is "
+                    "unauthenticated, or the track is not available in your "
+                    "provider's catalog. If this happens for many tracks, "
+                    "re-authenticate your music provider in MA. "
+                    "No start in the last %.0fs ran long, but Beatify cannot "
+                    "see whether Music Assistant is throttling: if the Music "
+                    "Assistant add-on log shows retries or backoff for this "
+                    "request, this was throttling rather than the track. "
+                    "(#2682)",
+                    timeout,
+                    uri,
+                    speaker_state,
+                    MA_THROTTLE_MEMORY_SECONDS,
+                )
             # Conservative: speaker-idle failures could be systemic (provider
             # broken across the board) so we keep counting them toward
             # MAX_SONG_RETRIES. The recovery banner will guide the user to

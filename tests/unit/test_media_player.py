@@ -369,12 +369,13 @@ class TestMANonBlockingPlayback:
         """
         hass = _make_hass("idle", media_title="Old Song")
         svc = MediaPlayerService(hass, "media_player.test", platform="music_assistant")
+        svc._strategy._first_play_pending = False  # #3639: first play words it apart
 
         with patch(
             "custom_components.beatify.services.playback.music_assistant.MA_PLAYBACK_TIMEOUT",
             0.1,
         ):
-            with caplog.at_level("WARNING"):  # #3627: first play logs WARNING
+            with caplog.at_level("WARNING"):
                 result = await svc.play_song(_make_song(title="New Song"))
 
         assert result is False
@@ -2868,7 +2869,7 @@ class TestFirstPlayBudget:
         )
 
         assert MA_PLAYBACK_TIMEOUT * MA_FIRST_PLAY_TIMEOUT_FACTOR == pytest.approx(
-            33.33, abs=0.01
+            45.0, abs=0.01
         )
 
     def test_a_fresh_service_is_pending_its_first_play(self):
@@ -2910,5 +2911,5 @@ class TestFirstPlayBudget:
             await svc.play_song(_make_song(title="First"))
             await svc.play_song(_make_song(title="Second"))
 
-        assert seen[0] == pytest.approx(4 / 3)
+        assert seen[0] == pytest.approx(1.8)  # #3640: 45s on a 25s base
         assert seen[-1] == pytest.approx(1.0)
