@@ -16886,8 +16886,10 @@ body.theme-dark .your-result-stats .stat-value {
     background: radial-gradient(ellipse 320px 360px at 50% 24%,
         rgba(0, 245, 255, 0.13) 0%, rgba(0, 245, 255, 0) 62%);
 }
-/* Lift every real child above the backdrop/scrim. */
-#reveal-view .reveal-container--duel > *:not(.reveal-backdrop):not(.reveal-scrim) {
+/* Lift every real child above the backdrop/scrim. The song-start pill (#3626)
+   is excluded: it is position:fixed, and this ID-specific rule would turn it
+   back into an inline element below the fold. */
+#reveal-view .reveal-container--duel > *:not(.reveal-backdrop):not(.reveal-scrim):not(.reveal-song-hint) {
     position: relative;
     z-index: 1;
 }
