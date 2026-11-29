@@ -346,13 +346,14 @@ class TestTheGuardOutlivesTheSettling:
 
 class TestTheCommonCaseDoesNotPayForIt:
     @pytest.mark.asyncio
-    async def test_a_speaker_that_stays_paused_is_paused_once(self):
+    async def test_a_speaker_that_stays_paused_is_paused_twice_at_most(self):
+        """#3641: one early pause as the track loads, one held pause at the end."""
         speaker = Speaker(resume_after=99.0, obeys_from=1)
         hass = _hass_for(speaker)
         guard = _guard(hass)
 
         assert await guard.restore_on(ENTITY, QUEUE) is True
-        assert speaker.pause_count == 1
+        assert speaker.pause_count == 2
 
     @pytest.mark.asyncio
     async def test_a_vanished_entity_does_not_hold_up_the_teardown(self):
@@ -402,7 +403,8 @@ class TestOrderingStillHolds:
         assert await guard.restore_on(ENTITY, QUEUE) is True
 
         calls = _services_called(hass)
-        pause_at = calls.index(("media_player", "media_pause"))
+        # #3641: there is an early pause too; the guarded one is the LAST.
+        pause_at = len(calls) - 1 - calls[::-1].index(("media_player", "media_pause"))
         for domain, service in (
             ("media_player", "shuffle_set"),
             ("media_player", "repeat_set"),

@@ -440,6 +440,9 @@ class MusicAssistantStrategy(PlaybackStrategy):
         self._endgame_unsub: Any = None
         self._endgame_timer: asyncio.TimerHandle | None = None
         self._endgame_stops = 0
+        # #3638: set once the game is over (END / end-game); the #3278 guard
+        # neither arms nor re-issues while it is set. Cleared by the next play.
+        self._game_over = False
         # #3278: a correction made while the room was meant to be silent
         # (sample stop, pause) must be stopped again once it has loaded.
         self._stop_after_correction = False
@@ -525,7 +528,13 @@ class MusicAssistantStrategy(PlaybackStrategy):
         self._stop_after_correction = False
 
     def forget_pending_starts(self) -> None:
-        """Game over or speaker retired: watch nothing any more (#3278)."""
+        """Game over or speaker retired: watch nothing any more (#3278).
+
+        #3638: also marks the game as over, so a start confirmed afterwards
+        (a ``play`` parked while the podium went up) cannot arm the guard
+        again, and a guard that somehow survives never re-issues the song.
+        """
+        self._game_over = True
         self._disarm_stale_guard()
         self._abandoned_starts = {}
 
@@ -541,6 +550,8 @@ class MusicAssistantStrategy(PlaybackStrategy):
         Only armed when something was abandoned inside MA_STALE_START_WINDOW;
         an ordinary game never subscribes to anything here.
         """
+        if self._game_over:
+            return
         self.context.audio_wanted = True
         # A late start of the SAME song (another URI candidate of it) is the
         # right music, so it is not something to correct.
@@ -569,6 +580,8 @@ class MusicAssistantStrategy(PlaybackStrategy):
                 if own_tokens and any(t in content_id for t in own_tokens):
                     self._stop_after_correction = False
                     self._hass.async_create_task(self._silence_after_correction())
+                return
+            if self._game_over:  # #3638: never re-issue into a finished game
                 return
             stale = self._stale_start_in(
                 content_id,
@@ -1250,6 +1263,7 @@ class MusicAssistantStrategy(PlaybackStrategy):
         # abandoned list itself survives and is checked during this wait.
         self._disarm_stale_guard()
         self._disarm_endgame_watch()  # #3628: a new game owns the speaker
+        self._game_over = False  # #3638
         # #1936: cold-start budget for the very first attempt of a game only.
         first_play = self._first_play_pending
         timeout = MA_PLAYBACK_TIMEOUT * (

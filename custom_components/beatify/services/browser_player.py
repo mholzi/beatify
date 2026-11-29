@@ -219,6 +219,10 @@ class BrowserPlayerService:
         """A browser has no queue that Beatify could have replaced."""
         return True
 
+    async def silence_after_game(self) -> bool:
+        """A browser has no abandoned Music Assistant starts to silence (#3638)."""
+        return False
+
     def snapshot_saved_states(self) -> dict[str, dict[str, Any]]:
         return {}
 
