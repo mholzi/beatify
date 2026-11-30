@@ -4,6 +4,16 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.1-rc1] - 2026-11-30
+
+First candidate for 5.1.1: fixes from the 5.1.0 live test.
+
+### Fixed
+- **"Next song is loading" hint on phones** (#3626): stays pinned in view on the reveal screen, including duel mode.
+- **First song under rate limiting** (#3640, #3639): the first start of a game gets 45 seconds, and a timeout there is reported as rate limiting, not as a login problem.
+- **Music after the game** (#3638, #3641): late-start silencing is armed when the game reaches the podium on its own, and the pre-game track no longer plays for two seconds while the queue is restored.
+- **Playlist links**: broken links fixed in World Cup Anthems (#3644), Hitster 100 en Español (#3651) and Top 100 Allertijden Nederlandstalig (#3657); one Apple Music link added.
+
 ## [5.1.0] - 2026-11-27
 
 Ready for New Year's Eve.
