@@ -446,6 +446,10 @@ class MusicAssistantStrategy(PlaybackStrategy):
         # #3278: a correction made while the room was meant to be silent
         # (sample stop, pause) must be stopped again once it has loaded.
         self._stop_after_correction = False
+        # #3678: when the round's song was confirmed, set while a correction
+        # is re-issuing it: the re-issue restarts it at 0:00, so once it plays
+        # again it is sought to the elapsed position. None = nothing to seek.
+        self._resume_from: float | None = None
         # #3278: the song being started or played now. An abandoned request
         # for another URI of the SAME song landing late is the right music.
         self._current_song_key: str | None = None
@@ -526,6 +530,7 @@ class MusicAssistantStrategy(PlaybackStrategy):
             self._stale_guard_timer.cancel()
             self._stale_guard_timer = None
         self._stop_after_correction = False
+        self._resume_from = None
 
     def forget_pending_starts(self) -> None:
         """Game over or speaker retired: watch nothing any more (#3278).
@@ -565,6 +570,8 @@ class MusicAssistantStrategy(PlaybackStrategy):
         request = dict(self._last_play_request)
         self._stale_corrections = 0
         self._stop_after_correction = False
+        self._resume_from = None
+        confirmed_at = time.monotonic()
 
         # #3283: ``@callback`` makes Home Assistant run this in the event loop.
         # A plain function is handed to a ``SyncWorker`` thread instead, where
@@ -582,6 +589,19 @@ class MusicAssistantStrategy(PlaybackStrategy):
                     self._hass.async_create_task(self._silence_after_correction())
                 return
             if self._game_over:  # #3638: never re-issue into a finished game
+                self._resume_from = None
+                return
+            if (
+                self._resume_from is not None
+                and own_tokens
+                and any(t in content_id for t in own_tokens)
+            ):
+                # #3678: the round's song is back, from 0:00. Put it where the
+                # round is now.
+                position = time.monotonic() - self._resume_from
+                self._resume_from = None
+                if position >= 1:
+                    self._hass.async_create_task(self._seek_entity(position))
                 return
             stale = self._stale_start_in(
                 content_id,
@@ -607,7 +627,8 @@ class MusicAssistantStrategy(PlaybackStrategy):
                 content_id,
             )
             self._stop_after_correction = not self.context.audio_wanted
-            self._hass.async_create_task(self._reissue_play(request))
+            self._resume_from = confirmed_at if self.context.audio_wanted else None
+            self._hass.async_create_task(self._correct_stale_landing(request))
 
         self._stale_guard_unsub = async_track_state_change_event(
             self._hass, [self._entity_id], _state_changed
@@ -752,6 +773,48 @@ class MusicAssistantStrategy(PlaybackStrategy):
             )
         except (HomeAssistantError, ServiceNotFound, ConnectionError, OSError) as err:
             _LOGGER.debug("MA: stop of late start on %s failed: %s", entity_id, err)
+
+    async def _correct_stale_landing(self, request: dict[str, Any]) -> None:
+        """Cut the abandoned song, then bring the round's song back (#3678).
+
+        The abandoned start landed after the round's song was confirmed, so
+        the re-issue alone left the wrong song audible until it loaded.
+        Stopping first cuts it at once; the stop is awaited (bounded) so it
+        cannot land after the re-issue and silence the round.
+        """
+        try:
+            async with asyncio.timeout(MA_CANCEL_TIMEOUT):
+                await self._hass.services.async_call(
+                    "media_player",
+                    "media_stop",
+                    {"entity_id": self._entity_id},
+                    blocking=True,
+                )
+        except (
+            HomeAssistantError,
+            ServiceNotFound,
+            ConnectionError,
+            OSError,
+            asyncio.TimeoutError,
+        ) as err:
+            _LOGGER.debug("MA: stop of the abandoned landing failed: %s (#3678)", err)
+        if self._game_over:
+            return
+        await self._reissue_play(request)
+
+    async def _seek_entity(self, position: float) -> None:
+        """Seek the speaker to ``position`` seconds, best effort (#3678)."""
+        if self._game_over:
+            return
+        try:
+            await self._hass.services.async_call(
+                "media_player",
+                "media_seek",
+                {"entity_id": self._entity_id, "seek_position": position},
+                blocking=False,
+            )
+        except (HomeAssistantError, ServiceNotFound, ConnectionError, OSError) as err:
+            _LOGGER.debug("MA: seek after correction failed: %s (#3678)", err)
 
     async def _reissue_play(self, request: dict[str, Any]) -> None:
         """Repeat the current round's play_media request (#3278)."""

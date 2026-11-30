@@ -178,7 +178,8 @@ async def test_correction_while_stopped_is_silenced_again():
         guard(_event(_state("playing", "The Riddle", CURRENT, "t3")))
         await h.run_tasks()
 
-    assert len(h.calls("media_player", "media_stop")) == stops_before + 1
+    # One stop cuts the landing (#3678), one silences the corrected start.
+    assert len(h.calls("media_player", "media_stop")) == stops_before + 2
 
 
 @pytest.mark.asyncio
@@ -514,3 +515,94 @@ async def test_next_song_landing_while_pending_is_not_stopped_3673():
         assert await play is True
         await h.run_tasks()
     assert len(h.calls("media_player", "media_stop")) == stops_before
+
+
+def _stops(h):
+    return h.calls("media_player", "media_stop")
+
+
+@pytest.mark.asyncio
+async def test_post_confirm_landing_cuts_wrong_song_then_reissues_and_seeks_3678():
+    h = _Harness()
+    with patch.object(ma, "async_track_state_change_event", h.track):
+        await _skip_then_play(h)
+        guard, _ = h.subs[-1]
+        stops_before = len(_stops(h))
+        plays_before = len(h.calls("music_assistant", "play_media"))
+
+        # The round's song has been playing for 9 s when the dropped one lands.
+        h.strategy._note_abandoned_start(SKIPPED, "a|b")
+        t0 = ma.time.monotonic()
+        with patch.object(ma.time, "monotonic", return_value=t0):
+            h.strategy._arm_stale_guard(CURRENT, "x|y")
+        guard, _ = h.subs[-1]
+        guard(_event(_state("playing", "Bello e impossibile", SKIPPED, "t2")))
+        await h.run_tasks()
+
+        # Wrong song cut first, then the round's song re-issued.
+        assert len(_stops(h)) == stops_before + 1
+        assert len(h.calls("music_assistant", "play_media")) == plays_before + 1
+        assert not h.calls("media_player", "media_seek")
+
+        # It loads from 0:00 ~10 s after the confirm: seek to the round's position.
+        with patch.object(ma.time, "monotonic", return_value=t0 + 10.0):
+            guard(
+                _event(
+                    _state(
+                        "playing",
+                        "The Riddle",
+                        f"spotify://track/{CURRENT[-8:]}",
+                        "t3",
+                    )
+                )
+            )
+        await h.run_tasks()
+
+    seeks = h.calls("media_player", "media_seek")
+    assert len(seeks) == 1
+    assert seeks[0].args[2]["seek_position"] == pytest.approx(10.0)
+    # The seek happens once only.
+    assert h.strategy._resume_from is None
+
+
+@pytest.mark.asyncio
+async def test_post_confirm_landing_without_audio_wanted_does_not_seek_3678():
+    h = _Harness()
+    with patch.object(ma, "async_track_state_change_event", h.track):
+        await _skip_then_play(h)
+        guard, _ = h.subs[-1]
+        h.context.audio_wanted = False
+        guard(_event(_state("playing", "Bello e impossibile", SKIPPED, "t2")))
+        await h.run_tasks()
+    assert h.strategy._resume_from is None
+    assert not h.calls("media_player", "media_seek")
+
+
+@pytest.mark.asyncio
+async def test_post_confirm_landing_after_game_over_does_nothing_3678():
+    h = _Harness()
+    with patch.object(ma, "async_track_state_change_event", h.track):
+        await _skip_then_play(h)
+        guard, _ = h.subs[-1]
+        stops_before = len(_stops(h))
+        plays_before = len(h.calls("music_assistant", "play_media"))
+        h.strategy._game_over = True
+        guard(_event(_state("playing", "Bello e impossibile", SKIPPED, "t2")))
+        await h.run_tasks()
+    assert len(_stops(h)) == stops_before
+    assert len(h.calls("music_assistant", "play_media")) == plays_before
+    assert not h.calls("media_player", "media_seek")
+
+
+@pytest.mark.asyncio
+async def test_post_confirm_correction_cap_is_respected_3678():
+    h = _Harness()
+    with patch.object(ma, "async_track_state_change_event", h.track):
+        await _skip_then_play(h)
+        guard, _ = h.subs[-1]
+        stops_before = len(_stops(h))
+        for i in range(ma.MA_STALE_START_MAX_CORRECTIONS + 2):
+            h.strategy._note_abandoned_start(SKIPPED, "x|y")
+            guard(_event(_state("playing", "Bello", SKIPPED, f"t{i + 5}")))
+        await h.run_tasks()
+    assert len(_stops(h)) == stops_before + ma.MA_STALE_START_MAX_CORRECTIONS
