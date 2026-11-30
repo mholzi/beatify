@@ -19311,10 +19311,15 @@ body.theme-dark .your-result-stats .stat-value {
    the standings, 330-410 px below the fold. */
 .reveal-song-hint {
     position: fixed;
-    left: 50%;
+    /* #3664: centred with auto margins, not left: 50% + translateX(-50%),
+       which capped the shrink-to-fit width at half the viewport and wrapped
+       the text at 360 px. */
+    left: var(--space-md);
+    right: var(--space-md);
+    width: fit-content;
+    margin-inline: auto;
     bottom: calc(5.5rem + env(safe-area-inset-bottom));
     z-index: var(--z-control-bar);
-    transform: translateX(-50%);
     pointer-events: none;
     display: flex;
     align-items: center;
