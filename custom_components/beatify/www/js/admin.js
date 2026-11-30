@@ -3983,6 +3983,13 @@ function _renderPauseRecoveryBanner(data) {
             msg = BeatifyI18n.t('admin.pauseRecovery.mediaPlayerErrorProviderUnavailable') ||
                 '{provider} is not available in Music Assistant. Reconnect it there (Settings → Music Assistant → {provider} → Reconnect), then hit Resume.';
             msg = msg.replace(/\{provider\}/g, providerName);
+        } else if (providerName && data.last_error_kind === 'rate_limited') {
+            // #3674: the failures were classified as provider throttling, so
+            // the speaker and the login are fine. Say that and do not send
+            // the host to re-authenticate.
+            msg = BeatifyI18n.t('admin.pauseRecovery.mediaPlayerErrorRateLimited') ||
+                '{provider} is rate-limiting playback right now. Nothing to fix: wait a minute, then hit Resume.';
+            msg = msg.replace(/\{provider\}/g, providerName);
         } else if (providerName) {
             // #808 follow-up: name the actual provider so the user knows
             // which one to re-authenticate in Music Assistant.

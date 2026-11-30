@@ -527,6 +527,19 @@ describe('#2645 strings exist in every locale', () => {
         expect(src).toContain('admin.pauseRecovery.mediaPlayerErrorProviderUnavailable');
     });
 
+    it.each(LOCALES)('%s has a throttling headline that does not send the host to reconnect (#3674)', (code) => {
+        const pr = locale(code).admin.pauseRecovery;
+        expect(typeof pr.mediaPlayerErrorRateLimited, code).toBe('string');
+        expect(pr.mediaPlayerErrorRateLimited).toContain('{provider}');
+        expect(pr.mediaPlayerErrorRateLimited).not.toBe(pr.mediaPlayerError);
+    });
+
+    it('admin.js picks the throttling headline off last_error_kind (#3674)', () => {
+        const src = readFileSync(join(BEATIFY, 'www', 'js', 'admin.js'), 'utf8');
+        expect(src).toContain("data.last_error_kind === 'rate_limited'");
+        expect(src).toContain('admin.pauseRecovery.mediaPlayerErrorRateLimited');
+    });
+
     it('leaves the pauseRecovery subtree intact', () => {
         // admin.pauseRecovery is an OBJECT. A string written to a key one
         // character away from it would take the #805 banner's whole message
