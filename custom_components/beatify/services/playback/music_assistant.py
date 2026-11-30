@@ -618,6 +618,42 @@ class MusicAssistantStrategy(PlaybackStrategy):
             remaining, self._disarm_stale_guard
         )
 
+    def _silence_stale_landing(self, new_state: Any, own_tokens: list[str]) -> None:
+        """An abandoned start landed while the NEXT start is still pending (#3673).
+
+        ``_arm_stale_guard`` only watches a *confirmed* start, and a new
+        ``try_play`` disarms it. In the window between the two, the old guard
+        is gone and the new one not yet armed: the abandoned song took over
+        the speaker for 1-2 s (live test v5.1.1-rc3, 17 s after the give-up,
+        replacing round 9's track at its reveal). The current request is
+        still in flight and will replace it, so nothing is re-issued: the
+        stray track is stopped at once, within the same correction cap as the
+        confirmed-start guard.
+        """
+        if self._game_over or new_state is None or new_state.state != "playing":
+            return
+        attrs = new_state.attributes
+        stale = self._stale_start_in(
+            attrs.get("media_content_id") or "",
+            own_tokens,
+            attrs.get("media_title") or "",
+            attrs.get("media_artist") or "",
+        )
+        if stale is None:
+            return
+        # It landed: MA is done with that request.
+        self._abandoned_starts.pop(stale, None)
+        if self._stale_corrections >= MA_STALE_START_MAX_CORRECTIONS:
+            return
+        self._stale_corrections += 1
+        _LOGGER.warning(
+            "MA: the abandoned start of %s took over %s while the next song "
+            "is still starting — stopping it so it is not heard. (#3673)",
+            stale,
+            self._entity_id,
+        )
+        self._hass.async_create_task(self._stop_entity(self._entity_id))
+
     # -- #3628: abandoned starts that land after the game ended --------------
 
     def _disarm_endgame_watch(self) -> None:
@@ -1262,6 +1298,7 @@ class MusicAssistantStrategy(PlaybackStrategy):
         # #3278: a new start supersedes the previous one's guard; the
         # abandoned list itself survives and is checked during this wait.
         self._disarm_stale_guard()
+        self._stale_corrections = 0  # #3673: cap is per start
         self._disarm_endgame_watch()  # #3628: a new game owns the speaker
         self._game_over = False  # #3638
         # #1936: cold-start budget for the very first attempt of a game only.
@@ -1536,6 +1573,8 @@ class MusicAssistantStrategy(PlaybackStrategy):
             new_state = ev.data.get("new_state")
             if _check_state(new_state):
                 confirmed.set()
+                return
+            self._silence_stale_landing(new_state, match_tokens)
 
         unsub = async_track_state_change_event(
             self._hass, [self._entity_id], _state_changed
