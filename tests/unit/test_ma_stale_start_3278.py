@@ -532,7 +532,8 @@ async def test_post_confirm_landing_cuts_wrong_song_then_reissues_and_seeks_3678
 
         # The round's song has been playing for 9 s when the dropped one lands.
         h.strategy._note_abandoned_start(SKIPPED, "a|b")
-        with patch.object(ma.time, "monotonic", return_value=1000.0):
+        t0 = ma.time.monotonic()
+        with patch.object(ma.time, "monotonic", return_value=t0):
             h.strategy._arm_stale_guard(CURRENT, "x|y")
         guard, _ = h.subs[-1]
         guard(_event(_state("playing", "Bello e impossibile", SKIPPED, "t2")))
@@ -544,7 +545,7 @@ async def test_post_confirm_landing_cuts_wrong_song_then_reissues_and_seeks_3678
         assert not h.calls("media_player", "media_seek")
 
         # It loads from 0:00 ~10 s after the confirm: seek to the round's position.
-        with patch.object(ma.time, "monotonic", return_value=1010.0):
+        with patch.object(ma.time, "monotonic", return_value=t0 + 10.0):
             guard(
                 _event(
                     _state(
