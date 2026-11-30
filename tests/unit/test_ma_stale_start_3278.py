@@ -9,6 +9,7 @@ there through the reveal — the room heard one song and was scored on another.
 
 from __future__ import annotations
 
+import asyncio
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -459,3 +460,57 @@ async def test_relinked_abandoned_track_is_rejected_by_the_345_tolerance_3447():
             await h.strategy.play(_song(CURRENT, "The Riddle", "Nik Kershaw")) is False
         )
     assert h.context.last_failure_reason == "unavailable"
+
+
+@pytest.mark.asyncio
+async def test_abandoned_start_landing_while_next_start_pends_is_stopped_3673():
+    """No guard is armed between a new start's request and its confirmation."""
+    h = _Harness()
+    with (
+        patch.object(ma, "async_track_state_change_event", h.track),
+        patch.object(ma, "MA_PLAYBACK_TIMEOUT", 0.2),
+    ):
+        # Round N: the first song is abandoned, the next confirms (guard armed).
+        await _skip_then_play(h)
+        # Round N+1 starts: its guard is torn down, its own wait listener runs.
+        h.hass.states.get = MagicMock(return_value=_state("idle", ""))
+        play = asyncio.ensure_future(
+            h.strategy.play(_song("spotify:track:NEXT1234", "Next"))
+        )
+        await asyncio.sleep(0.02)
+        wait_listener, _ = h.subs[-1]
+
+        # The abandoned song lands mid-wait: it must be stopped, not re-issued.
+        stops_before = len(h.calls("media_player", "media_stop"))
+        plays_before = len(h.calls("music_assistant", "play_media"))
+        wait_listener(_event(_state("playing", "Bello e impossibile", SKIPPED, "t9")))
+        await h.run_tasks()
+        assert len(h.calls("media_player", "media_stop")) == stops_before + 1
+        assert len(h.calls("music_assistant", "play_media")) == plays_before
+
+        # The real request lands afterwards and still confirms normally.
+        h.current = _state("playing", "Next", "spotify://track/NEXT1234", "t10")
+        wait_listener(_event(h.current))
+        assert await play is True
+
+
+@pytest.mark.asyncio
+async def test_next_song_landing_while_pending_is_not_stopped_3673():
+    h = _Harness()
+    with (
+        patch.object(ma, "async_track_state_change_event", h.track),
+        patch.object(ma, "MA_PLAYBACK_TIMEOUT", 0.2),
+    ):
+        await _skip_then_play(h)
+        h.hass.states.get = MagicMock(return_value=_state("idle", ""))
+        play = asyncio.ensure_future(
+            h.strategy.play(_song("spotify:track:NEXT1234", "Next"))
+        )
+        await asyncio.sleep(0.02)
+        wait_listener, _ = h.subs[-1]
+        stops_before = len(h.calls("media_player", "media_stop"))
+        h.current = _state("playing", "Next", "spotify://track/NEXT1234", "t10")
+        wait_listener(_event(h.current))
+        assert await play is True
+        await h.run_tasks()
+    assert len(h.calls("media_player", "media_stop")) == stops_before
