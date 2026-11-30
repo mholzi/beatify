@@ -391,16 +391,34 @@ class RoundLifecycleMixin(GameStateBase):
         # *what* failed and *which provider* to re-authenticate, but
         # never *where* it was playing — the whole reason a game running
         # on the wrong speaker looked like a provider outage.
-        self.last_error_kind = ""
-        self.last_error_detail = (
+        detail = (
             f"{song.get('artist')} — {song.get('title')} "
             f"on {self.media_player} ({attempted_uri})"
         )
-        _LOGGER.error(
-            "Playback failed for %s on %s — speaker unreachable, pausing game",
-            attempted_uri,
-            self.media_player,
-        )
+        if failure_reason == "rate_limited":
+            # #3674: the last start was classified as provider throttling
+            # (#2682), so the speaker is fine and the provider is backing
+            # off. Pause exactly the same way, but say what happened: not an
+            # ERROR, no "speaker unreachable", and a machine-readable kind so
+            # the banner stops pointing at re-authentication.
+            self.last_error_kind = "rate_limited"
+            self.last_error_detail = detail
+            _LOGGER.warning(
+                "Playback failed for %s on %s %d times in a row while the "
+                "provider is rate limiting — pausing game; resume once the "
+                "throttling has eased (#3674)",
+                attempted_uri,
+                self.media_player,
+                self._consecutive_playback_failures,
+            )
+        else:
+            self.last_error_kind = ""
+            self.last_error_detail = detail
+            _LOGGER.error(
+                "Playback failed for %s on %s — speaker unreachable, pausing game",
+                attempted_uri,
+                self.media_player,
+            )
         # #1936: the budget is spent — reset it so the Resume button
         # gets a full one rather than pausing again on the next timeout.
         self._consecutive_playback_failures = 0

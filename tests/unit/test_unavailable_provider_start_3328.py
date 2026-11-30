@@ -249,3 +249,51 @@ async def test_a_missing_service_still_fails_at_once():
     result = await asyncio.wait_for(svc.play_song(dict(_SONG)), timeout=3)
 
     assert result is False
+
+
+@pytest.mark.asyncio
+async def test_a_pause_after_throttled_starts_is_a_warning_not_speaker_unreachable_3674(
+    caplog,
+):
+    """#3674: throttling-caused pause logs WARNING, names throttling, keeps pausing."""
+    from custom_components.beatify.game.state_lifecycle import (
+        MAX_CONSECUTIVE_PLAYBACK_FAILURES,
+    )
+
+    service = _refusing_speaker()
+    service.last_failure_reason = "rate_limited"
+    gs = _lobby_with(service)
+    gs._consecutive_playback_failures = MAX_CONSECUTIVE_PLAYBACK_FAILURES - 1
+
+    with caplog.at_level(logging.DEBUG):
+        assert await gs._skip_failed_start(dict(_SONG)) is False
+
+    assert gs.phase == GamePhase.PAUSED
+    assert gs.pause_reason == "media_player_error"
+    assert gs.get_state()["last_error_kind"] == "rate_limited"
+    assert not [r for r in caplog.records if r.levelno >= logging.ERROR]
+    line = next(r for r in caplog.records if "#3674" in r.getMessage())
+    assert line.levelno == logging.WARNING
+    assert "rate limiting" in line.getMessage()
+    assert "speaker unreachable" not in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_a_pause_after_plain_errors_still_logs_speaker_unreachable_3674(caplog):
+    from custom_components.beatify.game.state_lifecycle import (
+        MAX_CONSECUTIVE_PLAYBACK_FAILURES,
+    )
+
+    service = _refusing_speaker()
+    service.last_failure_reason = "error"
+    gs = _lobby_with(service)
+    gs._consecutive_playback_failures = MAX_CONSECUTIVE_PLAYBACK_FAILURES - 1
+
+    with caplog.at_level(logging.DEBUG):
+        assert await gs._skip_failed_start(dict(_SONG)) is False
+
+    assert gs.get_state()["last_error_kind"] == ""
+    assert any(
+        r.levelno == logging.ERROR and "speaker unreachable" in r.getMessage()
+        for r in caplog.records
+    )
