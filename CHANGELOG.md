@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.1-rc3] - 2026-11-30
+
+Third candidate for 5.1.1: playlist fix.
+
+### Fixed
+- **Yacht Rock playlist on Tidal** (#3670): 94 of 100 Tidal links pointed to the wrong track or were dead; all are repaired.
+
 ## [5.1.1-rc2] - 2026-11-30
 
 Second candidate for 5.1.1: fix from the rc1 nightly test.
