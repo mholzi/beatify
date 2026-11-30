@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.1-rc2] - 2026-11-30
+
+Second candidate for 5.1.1: fix from the rc1 nightly test.
+
+### Fixed
+- **"Next song is loading" hint on phones** (#3664): stays on one line and centered on narrow screens (360 px).
+
 ## [5.1.1-rc1] - 2026-11-30
 
 First candidate for 5.1.1: fixes from the 5.1.0 live test.
