@@ -4,6 +4,14 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.1-rc4] - 2026-11-30
+
+Fourth candidate for 5.1.1: fixes from the rc3 live test.
+
+### Fixed
+- **Dropped song no longer cuts in** (#3673): a song Beatify gave up on during provider throttling is stopped if it starts late while the next song is loading.
+- **Throttling pause explained correctly** (#3674): when the music service rate-limits playback, the pause banner says so and the log no longer blames the speaker.
+
 ## [5.1.1-rc3] - 2026-11-30
 
 Third candidate for 5.1.1: playlist fix.
