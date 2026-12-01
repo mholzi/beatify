@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.1-rc5] - 2026-12-01
+
+Fifth candidate for 5.1.1: fix from the rc4 live test.
+
+### Fixed
+- **Late dropped song cut right away** (#3678): if a song Beatify gave up on still starts after the next song is playing, it is stopped at once and the round's song continues from its position instead of restarting.
+
 ## [5.1.1-rc4] - 2026-11-30
 
 Fourth candidate for 5.1.1: fixes from the rc3 live test.
