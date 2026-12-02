@@ -71,7 +71,7 @@ what it does not do at all.
 
 **Your Music, Your Vibe** — Spotify, Apple Music, YouTube Music, Tidal, Deezer, or Amazon Music (Alexa) playlists. Curated song packs included. Create your own.
 
-**Runs Locally** — No cloud, no Beatify account, no data leaves your network. Free and open-source. (You bring your own music-streaming subscription — see [Requirements](#requirements).)
+**Runs Locally** — The game runs on your Home Assistant: no Beatify account, no cloud service needed to play. Beyond your music service, Beatify only goes online for song lookups and its display font, and when someone chooses to request a playlist or report a wrong year (those become public GitHub issues). See [What Leaves Your Network](#what-leaves-your-network). Free and open-source. (You bring your own music-streaming subscription — see [Requirements](#requirements).)
 
 **Everyone Competes** — Points, streaks, power-ups, and a dramatic finale with podium and stats. Real competition, real laughs.
 
@@ -766,9 +766,21 @@ needs a table, this needs a server. If you do not have one, the box wins.
 ### How It Works
 - Native Home Assistant integration
 - WebSocket-based real-time sync
-- Local processing—no cloud required
+- Game logic runs on your Home Assistant—no Beatify cloud service or account (see [What Leaves Your Network](#what-leaves-your-network))
 - Session persistence for reconnection
 - Up to 20+ concurrent players
+
+### What Leaves Your Network
+Beatify has no analytics and no telemetry. These are all the calls it makes to the internet:
+
+- **Your music service** (automatic, while you play). Music Assistant, Sonos or Alexa stream each song from the service you picked, and cover art comes from that service's image servers.
+- **Song previews** (automatic, only when the TV browser or a phone is the speaker). Home Assistant looks up the 30-second preview by track ID at Deezer, with Apple's iTunes as fallback, and the browser plays the clip straight from them.
+- **Song lookups for your own library** (automatic, only when you build a game from your own library). Artist and title go to MusicBrainz for the release year and to Deezer for popularity, and to Last.fm as well if you entered a Last.fm key.
+- **The display font** (automatic). The player, admin and TV pages load the Outfit font from Google Fonts, so each phone and the TV contact Google. Without internet the pages fall back to the system font.
+- **Request a playlist** (only when the host submits the form). The admin page sends the Spotify playlist URL to `beatify-api.mholzi.workers.dev`, a Cloudflare Worker run by the Beatify maintainer. It looks up the playlist name and opens a **public GitHub issue** on this repository with the URL and name. After that, Home Assistant checks the issue's status on `api.github.com` at most once an hour while the request is open.
+- **🚩 Wrong year?** (only when a player taps it on the reveal screen). Home Assistant sends artist, title, the year shown, the playlist file name (for example `70s-hits.json`) and **the reporting player's name** to the same worker, which opens a **public GitHub issue** that reads "Reported by &lt;name&gt;". There is at most one report per song per game, and a copy stays in `beatify/data_quality_reports.json`. Songs from your own library are never sent: the tap flags them for the host instead.
+
+As with any web request, the services above see the IP address the request comes from.
 
 ### Architecture
 ```
