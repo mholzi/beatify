@@ -985,6 +985,25 @@
                 <div class="reveal-report-row">
                     <button type="button" id="reveal-report-btn" class="reveal-report-btn"
                             data-i18n="reveal.reportBtn">🚩 Wrong year?</button>
+                    <!-- #3685: a report on a curated song becomes a public
+                         GitHub issue carrying the player's name. The tap opens
+                         this confirm in place; only "Report publicly" sends. -->
+                    <div id="reveal-report-confirm" class="reveal-report-confirm hidden"
+                         role="group" aria-labelledby="reveal-report-confirm-title">
+                        <p class="reveal-report-confirm__title">
+                            <span aria-hidden="true">🚩</span>
+                            <span id="reveal-report-confirm-title"></span>
+                        </p>
+                        <p id="reveal-report-confirm-body" class="reveal-report-confirm__body"></p>
+                        <div class="reveal-report-confirm__actions">
+                            <button type="button" id="reveal-report-cancel-btn"
+                                    class="btn reveal-report-confirm__cancel"
+                                    data-i18n="common.cancel">Cancel</button>
+                            <button type="button" id="reveal-report-send-btn"
+                                    class="btn btn-primary reveal-report-confirm__send"
+                                    data-i18n="reveal.reportPublicly">Report publicly</button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Admin Controls -->

@@ -7196,7 +7196,8 @@ body.theme-dark .result-value.is-bet-lost {
 /* Admin Controls */
 .reveal-report-row {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     margin-top: var(--space-md);
 }
 
@@ -7220,6 +7221,60 @@ body.theme-dark .result-value.is-bet-lost {
 .reveal-report-btn:disabled {
     cursor: default;
     opacity: 0.5;
+}
+
+/* #3685: inline confirm before a report becomes a public GitHub issue. */
+.reveal-report-confirm {
+    width: 100%;
+    box-sizing: border-box;
+    padding: var(--space-md);
+    background: var(--color-dark-surface);
+    border: 1px solid var(--color-border-neon);
+    border-radius: var(--radius-lg);
+    text-align: left;
+}
+
+.reveal-report-confirm__title {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: baseline;
+    margin: 0;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-white);
+}
+
+.reveal-report-confirm__body {
+    margin: var(--space-xs) 0 0;
+    font-size: var(--font-size-base);
+    line-height: 1.45;
+    color: var(--color-text-neon-muted);
+}
+
+.reveal-report-confirm__body strong {
+    color: var(--color-text-white);
+}
+
+.reveal-report-confirm__actions {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+}
+
+.reveal-report-confirm__actions .btn {
+    min-height: 48px;
+    border-radius: var(--radius-md);
+}
+
+.reveal-report-confirm__cancel {
+    flex: 1;
+    background: transparent;
+    color: var(--color-text-white);
+    border: 1px solid var(--color-border-neon);
+}
+
+.reveal-report-confirm__send {
+    flex: 2;
 }
 
 .reveal-admin-controls {
@@ -9434,6 +9489,12 @@ body.device-tier-low .reveal-skip-hint {
 
 .info-box-list li:last-child {
     margin-bottom: 0;
+}
+
+/* #3685: the step that says the request goes public is read, not skimmed. */
+.info-box-list .info-box-list__public {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
 }
 
 .info-box-note {

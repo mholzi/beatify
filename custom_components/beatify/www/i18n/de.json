@@ -371,7 +371,12 @@
     "flaggedForHost": "✓ Für den Gastgeber markiert",
     "finalePlayoff": "Finale",
     "coverHint": "Cover — {year} war das Original, gesucht ist die gespielte Fassung.",
-    "roundVoidedBanner": "Diese Runde zählt nicht — keine Punkte, keine gerissene Serie."
+    "roundVoidedBanner": "Diese Runde zählt nicht — keine Punkte, keine gerissene Serie.",
+    "reportPublicly": "Öffentlich melden",
+    "reportConfirmTitle": "{year} als falsch melden?",
+    "reportConfirmTitleNoYear": "Dieses Jahr als falsch melden?",
+    "reportConfirmBody": "Daraus wird ein {issue} mit deinem Namen, {name}.",
+    "reportConfirmIssue": "öffentliches GitHub-Issue"
   },
   "leaderboard": {
     "leader": "Spitzenreiter",
@@ -527,7 +532,7 @@
     "spotifyUrlPlaceholder": "https://open.spotify.com/playlist/…",
     "spotifyUrlInvalid": "Bitte gib eine gültige Spotify Playlist URL ein",
     "howItWorks": "So funktioniert's:",
-    "howItWorks1": "Wir erhalten deine Anfrage",
+    "howItWorksPublic": "Wir stellen sie als öffentliches GitHub-Issue ein (Playlist-Link und Name)",
     "howItWorks2": "Playlist wird in 24-48 Stunden erstellt",
     "howItWorks3": "Beatify aktualisieren für die neue Playlist",
     "playlistCriteriaLabel": "Was wir aufnehmen können:",
@@ -537,7 +542,7 @@
     "playlistCriteria4": "Kuratierte Größe — sehr große Playlists (1000+ Titel) lassen sich nicht verarbeiten",
     "playlistCriteria5": "Songs, die eine Partyrunde erkennt und zeitlich einordnen kann",
     "playlistCriteria6": "Frei von anstößigen oder expliziten Inhalten",
-    "submitRequest": "Anfrage senden",
+    "submitPublicly": "Öffentlich senden",
     "requestSubmitted": "Anfrage gesendet!",
     "requestEstimate": "Geschätzt: 24-48 Stunden",
     "musicService": "Musikdienst",
