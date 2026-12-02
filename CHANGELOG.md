@@ -4,6 +4,19 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.1-rc6] - 2026-12-02
+
+Sixth candidate for 5.1.1: privacy wording and repaired playlists.
+
+### Changed
+- **Public reports say so up front** (#3685): the playlist request dialog says the request becomes a public GitHub issue and its button reads "Submit publicly". "Wrong year?" on the phone now asks for confirmation first and shows that the player's name is included.
+
+### Fixed
+- **Broken songs repaired** in Anime Openings (#3682) and Ballermann Party Hits (#3686).
+
+### Docs
+- **README says what leaves your network** (#3685): the "no data leaves your network" claim is replaced by a list of every outbound call.
+
 ## [5.1.1-rc5] - 2026-12-01
 
 Fifth candidate for 5.1.1: fix from the rc4 live test.
