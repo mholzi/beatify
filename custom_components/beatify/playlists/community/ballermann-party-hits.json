@@ -1,6 +1,6 @@
 {
   "name": "Ballermann Party Hits",
-  "version": "1.32",
+  "version": "1.33",
   "tags": [
     "schlager",
     "party",
@@ -411,15 +411,6 @@
       "isrc": "DEEQ82200078",
       "uri": "spotify:track:1U9xdL004RFCKyZf0MDCJP",
       "uri_apple_music": "applemusic://track/1639865452",
-      "uri_apple_music_by_region": {
-        "us": "applemusic://track/1708222619",
-        "de": "applemusic://track/1708222619",
-        "gb": "applemusic://track/1708222619",
-        "fr": "applemusic://track/1708222619",
-        "es": "applemusic://track/1708222619",
-        "nl": "applemusic://track/1708222619",
-        "it": "applemusic://track/1708222619"
-      },
       "uri_youtube_music": "https://music.youtube.com/watch?v=gaFQ4Hhl8YE",
       "uri_tidal": "tidal://track/243163118",
       "uri_deezer": "deezer://track/1867701317",
@@ -1739,7 +1730,6 @@
       "artist": "Honk!",
       "title": "Delfin",
       "year": 2024,
-      "isrc": "DEHK92104745",
       "uri": "spotify:track:4jAHH8WkHiJQP9JlW2PlEi",
       "uri_apple_music": "applemusic://track/1750465210",
       "uri_apple_music_by_region": {
@@ -1753,7 +1743,6 @@
       },
       "uri_youtube_music": "https://music.youtube.com/watch?v=CCvfuTxBhBI",
       "uri_tidal": "tidal://track/336999816",
-      "uri_deezer": "deezer://track/2598567802",
       "alt_artists": [
         "Isi Glück"
       ],
@@ -1762,34 +1751,6 @@
       "fun_fact_es": "Un éxito de fiesta de Mallorca / Ballermann (2024).",
       "fun_fact_fr": "Un tube de fête de Majorque / Ballermann (2024).",
       "fun_fact_nl": "Een Mallorca-/Ballermann-feesthit (2024)."
-    },
-    {
-      "artist": "Julian Sommer",
-      "title": "Peter Pan",
-      "year": 2023,
-      "isrc": "DEUM72301260",
-      "uri": "spotify:track:5CvAzdenlzv3ImMcG7awJV",
-      "uri_apple_music": "applemusic://track/1701684878",
-      "uri_apple_music_by_region": {
-        "us": "applemusic://track/1701684878",
-        "de": "applemusic://track/1701684878",
-        "gb": "applemusic://track/1701684878",
-        "fr": "applemusic://track/1701684878",
-        "es": "applemusic://track/1701684878",
-        "nl": "applemusic://track/1701684878",
-        "it": "applemusic://track/1701684878"
-      },
-      "uri_youtube_music": "https://music.youtube.com/watch?v=FM2S_GrjB-Q",
-      "uri_tidal": "tidal://track/282317260",
-      "uri_deezer": "deezer://track/2195325947",
-      "alt_artists": [
-        "Mia Julia"
-      ],
-      "fun_fact": "Julian Sommer is a new-generation Mallorca party star whose \"Dicht im Flieger\" was a huge 2022 hit.",
-      "fun_fact_de": "Julian Sommer ist ein Mallorca-Partystar der neuen Generation; sein \"Dicht im Flieger\" war 2022 ein Riesenhit.",
-      "fun_fact_es": "Julian Sommer es una estrella de la nueva generación de la fiesta de Mallorca; su \"Dicht im Flieger\" fue un exitazo en 2022.",
-      "fun_fact_fr": "Julian Sommer est une star de la nouvelle génération de la fête à Majorque ; son \"Dicht im Flieger\" fut un énorme tube en 2022.",
-      "fun_fact_nl": "Julian Sommer is een Mallorca-feeststerren van de nieuwe generatie; zijn \"Dicht im Flieger\" was een grote hit in 2022."
     },
     {
       "artist": "GABBY",
@@ -1883,16 +1844,7 @@
       "year": 2023,
       "isrc": "DEUM72305270",
       "uri": "spotify:track:6AcRKskDUMJxjoTKOPeg0z",
-      "uri_apple_music": "applemusic://track/1701685708",
-      "uri_apple_music_by_region": {
-        "us": "applemusic://track/1701685708",
-        "de": "applemusic://track/1701685708",
-        "gb": "applemusic://track/1701685708",
-        "fr": "applemusic://track/1701685708",
-        "es": "applemusic://track/1701685708",
-        "nl": "applemusic://track/1701685708",
-        "it": "applemusic://track/1701685708"
-      },
+      "uri_apple_music": "applemusic://track/1687351508",
       "uri_youtube_music": "https://music.youtube.com/watch?v=PkZ7GUXWmMU",
       "uri_tidal": "tidal://track/294488588",
       "uri_deezer": "deezer://track/2280880877",
@@ -2193,15 +2145,6 @@
       "isrc": "DEUM72300395",
       "uri": "spotify:track:3AZ24YPWIpb82PaduK1FZS",
       "uri_apple_music": "applemusic://track/1671609070",
-      "uri_apple_music_by_region": {
-        "us": "applemusic://track/1701685187",
-        "de": "applemusic://track/1701685187",
-        "gb": "applemusic://track/1701685187",
-        "fr": "applemusic://track/1701685187",
-        "es": "applemusic://track/1701685187",
-        "nl": "applemusic://track/1701685187",
-        "it": "applemusic://track/1701685187"
-      },
       "uri_youtube_music": "https://music.youtube.com/watch?v=_0N1VqDP5rk",
       "uri_tidal": "tidal://track/281061881",
       "uri_deezer": "deezer://track/2185020947",
@@ -2375,15 +2318,6 @@
       "isrc": "DEUM72206287",
       "uri": "spotify:track:2LEXL4gU32Bd8pMQE7e1Mg",
       "uri_apple_music": "applemusic://track/1646225621",
-      "uri_apple_music_by_region": {
-        "us": "applemusic://track/1701685214",
-        "de": "applemusic://track/1701685214",
-        "gb": "applemusic://track/1701685214",
-        "fr": "applemusic://track/1701685214",
-        "es": "applemusic://track/1701685214",
-        "nl": "applemusic://track/1701685214",
-        "it": "applemusic://track/1701685214"
-      },
       "uri_youtube_music": "https://music.youtube.com/watch?v=8DLk2m5srJs",
       "uri_tidal": "tidal://track/250017203",
       "uri_deezer": "deezer://track/1926808767",
@@ -2427,16 +2361,7 @@
       "year": 2023,
       "isrc": "DEUM72300124",
       "uri": "spotify:track:0XwCSW7cP4e9FjhCgm21ze",
-      "uri_apple_music": "applemusic://track/1701685215",
-      "uri_apple_music_by_region": {
-        "us": "applemusic://track/1701685215",
-        "de": "applemusic://track/1701685215",
-        "gb": "applemusic://track/1701685215",
-        "fr": "applemusic://track/1701685215",
-        "es": "applemusic://track/1701685215",
-        "nl": "applemusic://track/1701685215",
-        "it": "applemusic://track/1701685215"
-      },
+      "uri_apple_music": "applemusic://track/1634783802",
       "uri_youtube_music": "https://music.youtube.com/watch?v=HuBR86nnaMA",
       "uri_tidal": "tidal://track/239091105",
       "uri_deezer": "deezer://track/2125898617",
@@ -2455,16 +2380,7 @@
       "year": 2022,
       "isrc": "DEUM72203789",
       "uri": "spotify:track:3T4DdPVqWeaC4U7vrIxlKz",
-      "uri_apple_music": "applemusic://track/1701686164",
-      "uri_apple_music_by_region": {
-        "us": "applemusic://track/1701686164",
-        "de": "applemusic://track/1701686164",
-        "gb": "applemusic://track/1701686164",
-        "fr": "applemusic://track/1701686164",
-        "es": "applemusic://track/1701686164",
-        "nl": "applemusic://track/1701686164",
-        "it": "applemusic://track/1701686164"
-      },
+      "uri_apple_music": "applemusic://track/1631121972",
       "uri_youtube_music": "https://music.youtube.com/watch?v=Ef7K02HIdGA",
       "uri_tidal": "tidal://track/234777608",
       "uri_deezer": "deezer://track/1799764447",
@@ -3923,7 +3839,6 @@
       "artist": "Markus Becker",
       "title": "Die schönste Frau der Welt",
       "year": 2015,
-      "isrc": "DEUM72309564",
       "uri": "spotify:track:1rT2BaEBHHiQRtWyH3AviW",
       "uri_apple_music": "applemusic://track/1714671423",
       "uri_apple_music_by_region": {
@@ -3937,7 +3852,6 @@
       },
       "uri_youtube_music": "https://music.youtube.com/watch?v=wrrqXZDC9YE",
       "uri_tidal": "tidal://track/46311575",
-      "uri_deezer": "deezer://track/2420409535",
       "fun_fact": "Markus Becker is a party-Schlager singer famous for the line-dance hit \"Das rote Pferd\".",
       "fun_fact_de": "Markus Becker ist ein Party-Schlager-Sänger, berühmt für den Line-Dance-Hit \"Das rote Pferd\".",
       "fun_fact_es": "Markus Becker es un cantante de Schlager fiestero famoso por el éxito de line dance \"Das rote Pferd\".",
@@ -4202,16 +4116,7 @@
       "year": 2017,
       "isrc": "DEUM71604846",
       "uri": "spotify:track:0fM3zrqfH433epM9bSW7nr",
-      "uri_apple_music": "applemusic://track/1701688010",
-      "uri_apple_music_by_region": {
-        "us": "applemusic://track/1701688010",
-        "de": "applemusic://track/1701688010",
-        "gb": "applemusic://track/1701688010",
-        "fr": "applemusic://track/1701688010",
-        "es": "applemusic://track/1701688010",
-        "nl": "applemusic://track/1701688010",
-        "it": "applemusic://track/1701688010"
-      },
+      "uri_apple_music": "applemusic://track/1444311142",
       "uri_youtube_music": "https://music.youtube.com/watch?v=VAJzBz4DtsE",
       "uri_tidal": "tidal://track/67764267",
       "uri_deezer": "deezer://track/139404723",
@@ -4455,16 +4360,7 @@
       "year": 2016,
       "isrc": "DEUM71601332",
       "uri": "spotify:track:3tqTFXu8XnTvD8xQLBJTyt",
-      "uri_apple_music": "applemusic://track/1706432499",
-      "uri_apple_music_by_region": {
-        "us": "applemusic://track/1706432499",
-        "de": "applemusic://track/1706432499",
-        "gb": "applemusic://track/1706432499",
-        "fr": "applemusic://track/1706432499",
-        "es": "applemusic://track/1706432499",
-        "nl": "applemusic://track/1706432499",
-        "it": "applemusic://track/1706432499"
-      },
+      "uri_apple_music": "applemusic://track/1444585189",
       "uri_youtube_music": "https://music.youtube.com/watch?v=VzFXDaAhqZM",
       "uri_tidal": "tidal://track/59951595",
       "uri_deezer": "deezer://track/124190262",
@@ -4511,16 +4407,7 @@
       "year": 2016,
       "isrc": "DEUM71601736",
       "uri": "spotify:track:2kjlOZ10YPK3deMN45l4bS",
-      "uri_apple_music": "applemusic://track/1701688696",
-      "uri_apple_music_by_region": {
-        "us": "applemusic://track/1701688696",
-        "de": "applemusic://track/1701688696",
-        "gb": "applemusic://track/1701688696",
-        "fr": "applemusic://track/1701688696",
-        "es": "applemusic://track/1701688696",
-        "nl": "applemusic://track/1701688696",
-        "it": "applemusic://track/1701688696"
-      },
+      "uri_apple_music": "applemusic://track/1444327645",
       "uri_youtube_music": "https://music.youtube.com/watch?v=V7rIlSiynnk",
       "uri_tidal": "tidal://track/62097800",
       "uri_deezer": "deezer://track/127244027",
