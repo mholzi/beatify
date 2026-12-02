@@ -2663,7 +2663,95 @@ function _resetReportBtn() {
         btn.textContent = utils.t('reveal.reportBtn') || '🚩 Wrong year?';
     }
     btn.disabled = false;
+    btn.classList.remove('hidden');
+    _hideReportConfirm();
     _clearReportError();
+}
+
+// #3685: a report on a curated song turns into a public GitHub issue that
+// carries the player's name. The tap opens an inline confirm in place of the
+// button that says so; only "Report publicly" sends.
+
+/**
+ * Fill `el` from a translated template, putting `{issue}` and `{name}` in
+ * <strong>. Built from text nodes, never innerHTML: the name is whatever the
+ * guest typed.
+ */
+function _fillReportConfirmBody(el, name) {
+    var template = utils.t('reveal.reportConfirmBody')
+        || 'This posts a {issue} that includes your name, {name}.';
+    var values = {
+        issue: utils.t('reveal.reportConfirmIssue') || 'public GitHub issue',
+        name: name,
+    };
+    el.textContent = '';
+    template.split(/(\{issue\}|\{name\})/).forEach(function(part) {
+        var m = /^\{(issue|name)\}$/.exec(part);
+        if (m) {
+            var strong = document.createElement('strong');
+            strong.textContent = values[m[1]];
+            el.appendChild(strong);
+        } else if (part) {
+            el.appendChild(document.createTextNode(part));
+        }
+    });
+}
+
+function _showReportConfirm(ctx) {
+    var btn = document.getElementById('reveal-report-btn');
+    var box = document.getElementById('reveal-report-confirm');
+    if (!btn || !box) return false;
+    var title = document.getElementById('reveal-report-confirm-title');
+    var body = document.getElementById('reveal-report-confirm-body');
+    var year = ctx.song.year;
+    if (title) {
+        title.textContent = year
+            ? (utils.t('reveal.reportConfirmTitle', { year: year }) || ('Report ' + year + ' as wrong?'))
+            : (utils.t('reveal.reportConfirmTitleNoYear') || 'Report this year as wrong?');
+    }
+    if (body) _fillReportConfirmBody(body, state.playerName || '');
+    btn.classList.add('hidden');
+    box.classList.remove('hidden');
+    var cancel = document.getElementById('reveal-report-cancel-btn');
+    if (cancel && cancel.focus) cancel.focus();
+    return true;
+}
+
+function _hideReportConfirm() {
+    var box = document.getElementById('reveal-report-confirm');
+    if (box) box.classList.add('hidden');
+}
+
+function _sendPublicReport() {
+    var btn = document.getElementById('reveal-report-btn');
+    var ctx = state.lastRevealContext;
+    if (!btn || !ctx || !ctx.song) return;
+
+    // #1663: a closed/absent socket previously returned silently. Tell the
+    // user instead of pretending nothing happened. The confirm stays open so
+    // they can try again.
+    if (!state.ws || state.ws.readyState !== WebSocket.OPEN) {
+        _showReportError();
+        return;
+    }
+
+    _clearReportError();
+    try {
+        state.ws.send(JSON.stringify({
+            type: 'report_data',
+            artist: ctx.song.artist || '',
+            title: ctx.song.title || '',
+            year: ctx.song.year || null,
+        }));
+    } catch (e) {
+        _showReportError();
+        return;
+    }
+
+    _hideReportConfirm();
+    btn.classList.remove('hidden');
+    btn.textContent = utils.t('reveal.reportBtnDone') || '✓ Reported — thanks!';
+    btn.disabled = true;
 }
 
 // #1663: the report submit used to fail silently (a dead WS just returned).
@@ -2738,29 +2826,23 @@ export function setupRevealReportBtn() {
             return;
         }
 
-        // #1663: a closed/absent socket previously returned silently. Tell the
-        // user instead of pretending nothing happened.
-        if (!state.ws || state.ws.readyState !== WebSocket.OPEN) {
-            _showReportError();
-            return;
-        }
-
+        // #3685: curated song → public GitHub issue. Ask first.
         _clearReportError();
-        try {
-            state.ws.send(JSON.stringify({
-                type: 'report_data',
-                artist: ctx.song.artist || '',
-                title: ctx.song.title || '',
-                year: ctx.song.year || null,
-            }));
-        } catch (e) {
-            _showReportError();
-            return;
-        }
-
-        btn.textContent = utils.t('reveal.reportBtnDone') || '✓ Reported — thanks!';
-        btn.disabled = true;
+        _showReportConfirm(ctx);
     });
+
+    var send = document.getElementById('reveal-report-send-btn');
+    if (send) send.addEventListener('click', _sendPublicReport);
+
+    var cancel = document.getElementById('reveal-report-cancel-btn');
+    if (cancel) {
+        cancel.addEventListener('click', function() {
+            _hideReportConfirm();
+            _clearReportError();
+            btn.classList.remove('hidden');
+            if (btn.focus) btn.focus();
+        });
+    }
 }
 
 // ============================================

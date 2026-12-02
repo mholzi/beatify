@@ -371,7 +371,12 @@
     "flaggedForHost": "✓ Gemeld aan de host",
     "finalePlayoff": "Finale",
     "coverHint": "Cover — {year} was het origineel; het antwoord is de versie die je net hoorde.",
-    "roundVoidedBanner": "Deze ronde telt niet — geen punten, geen reeks kwijt."
+    "roundVoidedBanner": "Deze ronde telt niet — geen punten, geen reeks kwijt.",
+    "reportPublicly": "Openbaar melden",
+    "reportConfirmTitle": "{year} als fout melden?",
+    "reportConfirmTitleNoYear": "Dit jaar als fout melden?",
+    "reportConfirmBody": "Hiermee ontstaat een {issue} met je naam, {name}.",
+    "reportConfirmIssue": "openbaar GitHub-issue"
   },
   "leaderboard": {
     "leader": "koploper",
@@ -527,7 +532,7 @@
     "spotifyUrlPlaceholder": "https://open.spotify.com/playlist/…",
     "spotifyUrlInvalid": "Voer een geldige Spotify-playlist-URL in",
     "howItWorks": "Hoe het werkt:",
-    "howItWorks1": "We ontvangen je aanvraag",
+    "howItWorksPublic": "We plaatsen het als openbaar GitHub-issue (playlistlink en naam)",
     "howItWorks2": "De playlist wordt binnen 24-48 uur gemaakt",
     "howItWorks3": "Werk Beatify bij om de nieuwe playlist te krijgen",
     "playlistCriteriaLabel": "Wat we kunnen accepteren:",
@@ -537,7 +542,7 @@
     "playlistCriteria4": "Beperkte omvang — heel grote playlists (1000+ nummers) kunnen niet verwerkt worden",
     "playlistCriteria5": "Nummers die een feestpubliek herkent en in de tijd kan plaatsen",
     "playlistCriteria6": "Vrij van expliciete of aanstootgevende inhoud",
-    "submitRequest": "Aanvraag versturen",
+    "submitPublicly": "Openbaar versturen",
     "requestSubmitted": "Aanvraag verstuurd!",
     "requestEstimate": "Geschat: 24-48 uur",
     "musicService": "Muziekdienst",

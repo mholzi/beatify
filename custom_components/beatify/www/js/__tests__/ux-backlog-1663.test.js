@@ -51,6 +51,7 @@ global.document = {
     getElementById: (id) => els[id] || null,
     querySelector: (sel) => queryMap[sel] || null,
     createElement: () => makeEl(),
+    createTextNode: (text) => ({ textContent: text }),
 };
 
 // player-reveal.js pulls in a shared mutable state + siblings; mock both.
@@ -107,16 +108,25 @@ describe('setupRevealReportBtn — #1663 failure feedback', () => {
         els['reveal-report-btn'] = btn;
         const row = makeEl();
         queryMap['.reveal-report-row'] = row;
+        // #3685: the public report goes through an inline confirm first.
+        for (const id of ['reveal-report-confirm', 'reveal-report-confirm-title',
+            'reveal-report-confirm-body', 'reveal-report-cancel-btn', 'reveal-report-send-btn']) {
+            els[id] = makeEl(id);
+        }
         setupRevealReportBtn();
-        return { btn, row };
+        const send = () => {
+            btn._listeners.click();
+            els['reveal-report-send-btn']._listeners.click();
+        };
+        return { btn, row, send };
     }
 
     it('surfaces an inline error when the socket is closed', () => {
-        const { btn, row } = wire();
+        const { btn, row, send } = wire();
         mockState.lastRevealContext = { song: { artist: 'Toto', title: 'Africa', year: 1982 } };
         mockState.ws = { readyState: WebSocket.CLOSED, send: () => {} };
 
-        btn._listeners.click();
+        send();
 
         // An error node was appended to the report row and the button stays usable.
         expect(row._appended).toBeTruthy();
@@ -125,11 +135,11 @@ describe('setupRevealReportBtn — #1663 failure feedback', () => {
     });
 
     it('surfaces an inline error when send() throws', () => {
-        const { btn, row } = wire();
+        const { btn, row, send } = wire();
         mockState.lastRevealContext = { song: { artist: 'Toto', title: 'Africa', year: 1982 } };
         mockState.ws = { readyState: WebSocket.OPEN, send: () => { throw new Error('boom'); } };
 
-        btn._listeners.click();
+        send();
 
         expect(row._appended).toBeTruthy();
         expect(row._appended.classList.contains('hidden')).toBe(false);
@@ -137,12 +147,12 @@ describe('setupRevealReportBtn — #1663 failure feedback', () => {
     });
 
     it('marks the button done on a successful send (no error node shown)', () => {
-        const { btn } = wire();
+        const { btn, send } = wire();
         mockState.lastRevealContext = { song: { artist: 'Toto', title: 'Africa', year: 1982 } };
         let sent = null;
         mockState.ws = { readyState: WebSocket.OPEN, send: (msg) => { sent = msg; } };
 
-        btn._listeners.click();
+        send();
 
         expect(JSON.parse(sent).type).toBe('report_data');
         expect(btn.disabled).toBe(true);

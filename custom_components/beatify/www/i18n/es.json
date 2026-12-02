@@ -371,7 +371,12 @@
     "flaggedForHost": "✓ Avisado al anfitrión",
     "finalePlayoff": "Final",
     "coverHint": "Versión — {year} fue el original; la respuesta es la versión que has escuchado.",
-    "roundVoidedBanner": "Esta ronda no cuenta: sin puntos, sin rachas rotas."
+    "roundVoidedBanner": "Esta ronda no cuenta: sin puntos, sin rachas rotas.",
+    "reportPublicly": "Reportar públicamente",
+    "reportConfirmTitle": "¿Reportar {year} como incorrecto?",
+    "reportConfirmTitleNoYear": "¿Reportar este año como incorrecto?",
+    "reportConfirmBody": "Esto crea una {issue} que incluye tu nombre, {name}.",
+    "reportConfirmIssue": "incidencia pública en GitHub"
   },
   "leaderboard": {
     "leader": "líder",
@@ -527,7 +532,7 @@
     "spotifyUrlPlaceholder": "https://open.spotify.com/playlist/…",
     "spotifyUrlInvalid": "Por favor ingresa una URL valida de Spotify",
     "howItWorks": "Cómo funciona:",
-    "howItWorks1": "Recibiremos tu solicitud",
+    "howItWorksPublic": "La publicamos como una incidencia pública en GitHub (enlace y nombre de la playlist)",
     "howItWorks2": "La playlist se crea en 24-48 horas",
     "howItWorks3": "Actualiza Beatify para obtenerla",
     "playlistCriteriaLabel": "Qué podemos aceptar:",
@@ -537,7 +542,7 @@
     "playlistCriteria4": "Tamaño cuidado — las listas muy grandes (más de 1000 temas) no se pueden procesar",
     "playlistCriteria5": "Canciones que una fiesta pueda reconocer y situar en el tiempo",
     "playlistCriteria6": "Sin contenido explícito ni ofensivo",
-    "submitRequest": "Enviar Solicitud",
+    "submitPublicly": "Enviar públicamente",
     "requestSubmitted": "¡Solicitud Enviada!",
     "requestEstimate": "Estimado: 24-48 horas",
     "musicService": "Servicio de Música",
