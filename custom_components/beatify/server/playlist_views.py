@@ -77,6 +77,36 @@ def _issue_to_status(
     return "ready", version
 
 
+def _classify_failure(status: int, headers: Any) -> str | None:
+    """Classify a non-200 GitHub response, or None if it is transient."""
+    if status in (404, 410):
+        return "gone"
+    if status in (403, 429):
+        try:
+            remaining = headers.get("X-RateLimit-Remaining")
+            retry_after = headers.get("Retry-After")
+        except AttributeError:
+            remaining = retry_after = None
+        if status == 429 or retry_after is not None or str(remaining) == "0":
+            return "rate_limited"
+        return "forbidden"
+    return None
+
+
+def _reset_epoch(headers: Any) -> float | None:
+    """Epoch seconds at which GitHub says the rate limit resets, if known."""
+    try:
+        retry_after = headers.get("Retry-After")
+        if retry_after is not None:
+            return datetime.now(timezone.utc).timestamp() + float(retry_after)
+        reset = headers.get("X-RateLimit-Reset")
+        if reset is not None:
+            return float(reset)
+    except (AttributeError, TypeError, ValueError):
+        pass
+    return None
+
+
 class PlaylistRequestsView(RateLimitMixin, HomeAssistantView):
     """API for managing playlist requests (Story 44).
 
@@ -99,12 +129,17 @@ class PlaylistRequestsView(RateLimitMixin, HomeAssistantView):
     GITHUB_ISSUES_API = "https://api.github.com/repos/mholzi/beatify/issues"
     POLL_INTERVAL_SECONDS = 3600
     POLL_TIMEOUT_SECONDS = 12
+    # #3694: a request that can never resolve (issue gone, or repeatedly
+    # forbidden) is flagged `poll_gave_up` and no longer polled hourly.
+    POLL_MAX_FORBIDDEN = 3
+    POLL_BACKOFF_MAX_SECONDS = 24 * 3600
 
     def __init__(self, hass: HomeAssistant) -> None:
         """Initialize view."""
         self.hass = hass
         self._storage_path = Path(hass.config.path("beatify/playlist_requests.json"))
         self._init_rate_limits()
+        self._rate_limit_reset: float | None = None
 
     def _sanitize_item(self, item: object) -> dict | None:
         """Validate and sanitize a single playlist request item."""
@@ -143,6 +178,11 @@ class PlaylistRequestsView(RateLimitMixin, HomeAssistantView):
 
     def _poll_due(self, data: dict) -> bool:
         """Return True if the GitHub status sync hasn't run within the interval."""
+        backoff_until = data.get("backoff_until")
+        if isinstance(backoff_until, (int, float)) and (
+            datetime.now(timezone.utc).timestamp() < backoff_until
+        ):
+            return False
         last_poll = data.get("last_poll")
         if not last_poll:
             return True
@@ -157,20 +197,28 @@ class PlaylistRequestsView(RateLimitMixin, HomeAssistantView):
 
     async def _fetch_issue(
         self, session: object, issue_number: object
-    ) -> tuple[str, str, list[str]] | None:
-        """Fetch a GitHub issue's state, close reason and labels, or None on failure."""
+    ) -> tuple[str, str, list[str]] | str | None:
+        """Fetch a GitHub issue's state, close reason and labels.
+
+        Returns None on a transient failure, or a marker string (#3694):
+        "gone" for 404/410 (permanent), "rate_limited" for a 403/429 with an
+        exhausted rate limit, "forbidden" for any other 403.
+        """
         try:
             async with session.get(
                 f"{self.GITHUB_ISSUES_API}/{issue_number}",
                 headers={"Accept": "application/vnd.github+json"},
             ) as resp:
                 if resp.status != 200:
+                    outcome = _classify_failure(resp.status, resp.headers)
+                    if outcome:
+                        self._rate_limit_reset = _reset_epoch(resp.headers)
                     _LOGGER.debug(
                         "Playlist-request poll: issue %s returned HTTP %s",
                         issue_number,
                         resp.status,
                     )
-                    return None
+                    return outcome
                 issue = await resp.json()
             labels = [
                 label.get("name", "")
@@ -183,6 +231,21 @@ class PlaylistRequestsView(RateLimitMixin, HomeAssistantView):
                 "Playlist-request poll: issue %s failed: %s", issue_number, err
             )
             return None
+
+    def _apply_failure(self, req: dict, outcome: str, data: dict) -> None:
+        """Record a permanent/rate-limit poll failure (#3694)."""
+        if outcome == "gone":
+            req["poll_gave_up"] = True
+        elif outcome == "rate_limited":
+            now_ts = datetime.now(timezone.utc).timestamp()
+            until = self._rate_limit_reset or now_ts + self.POLL_INTERVAL_SECONDS
+            until = min(max(until, now_ts), now_ts + self.POLL_BACKOFF_MAX_SECONDS)
+            data["backoff_until"] = max(data.get("backoff_until") or 0, until)
+        elif outcome == "forbidden":
+            failures = int(req.get("poll_failures") or 0) + 1
+            req["poll_failures"] = failures
+            if failures >= self.POLL_MAX_FORBIDDEN:
+                req["poll_gave_up"] = True
 
     async def _poll_statuses(self, data: dict) -> dict:
         """Reconcile pending request statuses against GitHub issue state (#970).
@@ -200,6 +263,7 @@ class PlaylistRequestsView(RateLimitMixin, HomeAssistantView):
             for r in requests
             if isinstance(r, dict)
             and r.get("issue_number")
+            and not r.get("poll_gave_up")
             and r.get("status") in (None, "", "pending", "ready")
         ]
         if not pending:
@@ -217,9 +281,14 @@ class PlaylistRequestsView(RateLimitMixin, HomeAssistantView):
             _LOGGER.debug("Playlist-request poll aborted: %s", err)
             return data
 
+        data.pop("backoff_until", None)
         for req, result in zip(pending, results):
             if result is None:
                 continue
+            if isinstance(result, str):
+                self._apply_failure(req, result, data)
+                continue
+            req.pop("poll_failures", None)
             state, state_reason, labels = result
             status, version = _issue_to_status(state, state_reason, labels)
             req["status"] = status
