@@ -310,6 +310,10 @@ class TestStaleTitleTimeoutIsClassified:
 
         assert "Rate Limiter" not in caplog.text
         assert "catalog/storefront" in caplog.text
+        # #3693: no evidence is not evidence of absence.
+        assert "no sign of throttling" not in caplog.text
+        assert "saw no throttling signal" in caplog.text
+        assert "does NOT rule throttling out" in caplog.text
         assert svc.last_failure_reason == "unavailable"
 
 
