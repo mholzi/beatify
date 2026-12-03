@@ -3104,6 +3104,7 @@
         el.innerHTML =
             '<div class="difficulty-stars difficulty-' + difficulty.stars + '">' + stars + '</div>' +
             '<span class="difficulty-label">' + utils.t('difficulty.' + difficulty.label) + '</span>' +
+            '<span class="difficulty-sep" aria-hidden="true"> &middot; </span>' +
             '<span class="difficulty-accuracy">' + difficulty.accuracy + '% ' + utils.t('difficulty.accuracy') + '</span>';
 
         el.classList.remove('hidden');
