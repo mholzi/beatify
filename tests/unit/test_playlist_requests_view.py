@@ -253,3 +253,92 @@ class TestStatusSyncOnGet:
         assert body["requests"][0]["status"] == "pending"
         # last_poll still stamped so a failure backs off for the full interval.
         assert body["last_poll"] is not None
+
+
+def _resp(status: int, headers: dict | None = None):
+    resp = MagicMock()
+    resp.status = status
+    resp.headers = headers or {}
+    cm = MagicMock()
+    cm.__aenter__ = AsyncMock(return_value=resp)
+    cm.__aexit__ = AsyncMock(return_value=False)
+    return cm
+
+
+class TestPollFailureHandling:
+    """#3694: 403/404/410 are handled deliberately, not retried hourly forever."""
+
+    async def test_fetch_issue_classifies_statuses(self):
+        view = _get_view_with_store({})
+        for status, headers, expected in [
+            (404, {}, "gone"),
+            (410, {}, "gone"),
+            (403, {"X-RateLimit-Remaining": "0"}, "rate_limited"),
+            (429, {}, "rate_limited"),
+            (403, {"X-RateLimit-Remaining": "12"}, "forbidden"),
+            (500, {}, None),
+        ]:
+            session = MagicMock()
+            session.get = MagicMock(return_value=_resp(status, headers))
+            assert await view._fetch_issue(session, 73) == expected
+
+    async def test_gone_issue_is_no_longer_polled(self):
+        store = {
+            "requests": [{"issue_number": 73, "status": "pending"}],
+            "last_poll": None,
+        }
+        view = _get_view_with_store(store)
+        view._fetch_issue = AsyncMock(return_value="gone")
+        with mock.patch(
+            "custom_components.beatify.server.playlist_views.async_get_clientsession",
+            return_value=MagicMock(),
+        ):
+            body = json.loads((await view.get(_get_request())).body)
+        assert body["requests"][0]["poll_gave_up"] is True
+        assert body["requests"][0]["status"] == "pending"
+
+        store["last_poll"] = None
+        view._fetch_issue.reset_mock()
+        with mock.patch(
+            "custom_components.beatify.server.playlist_views.async_get_clientsession",
+            return_value=MagicMock(),
+        ):
+            await view.get(_get_request())
+        view._fetch_issue.assert_not_awaited()
+
+    async def test_forbidden_gives_up_after_repeated_failures(self):
+        req = {"issue_number": 74, "status": "pending"}
+        store = {"requests": [req], "last_poll": None}
+        view = _get_view_with_store(store)
+        view._fetch_issue = AsyncMock(return_value="forbidden")
+        for i in range(view.POLL_MAX_FORBIDDEN):
+            assert not req.get("poll_gave_up")
+            store["last_poll"] = None
+            with mock.patch(
+                "custom_components.beatify.server.playlist_views.async_get_clientsession",
+                return_value=MagicMock(),
+            ):
+                await view.get(_get_request())
+        assert req["poll_gave_up"] is True
+
+    async def test_rate_limit_backs_off_until_reset(self):
+        store = {
+            "requests": [{"issue_number": 73, "status": "pending"}],
+            "last_poll": None,
+        }
+        view = _get_view_with_store(store)
+        reset = datetime.now(timezone.utc).timestamp() + 7200
+        view._rate_limit_reset = reset
+        view._fetch_issue = AsyncMock(return_value="rate_limited")
+        with mock.patch(
+            "custom_components.beatify.server.playlist_views.async_get_clientsession",
+            return_value=MagicMock(),
+        ):
+            body = json.loads((await view.get(_get_request())).body)
+        assert body["backoff_until"] == reset
+        assert not body["requests"][0].get("poll_gave_up")
+        # Even with an old last_poll, the backoff blocks the next poll.
+        body["last_poll"] = "2000-01-01T00:00:00+00:00"
+        assert view._poll_due(body) is False
+        body["backoff_until"] = 1.0
+        assert view._poll_due(body) is True
