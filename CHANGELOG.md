@@ -4,6 +4,16 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.1-rc7] - 2026-12-03
+
+Seventh candidate for 5.1.1: fixes from the rc6 live test.
+
+### Fixed
+- **"Wrong year?" confirm buttons reachable** (#3691): the reaction bar no longer covers them on the phone.
+- **Throttling warning tells the truth** (#3693): a start timeout no longer claims "no sign of throttling" while Music Assistant reports rate limiting.
+- **Reveal label spacing** (#3692): difficulty and accuracy are separated ("MEDIUM SONG · 50% accuracy").
+- **Playlist request status** (#3694): requests whose GitHub issue is gone or keeps answering 403 are no longer polled every hour; rate limits wait for the reset.
+
 ## [5.1.1-rc6] - 2026-12-02
 
 Sixth candidate for 5.1.1: privacy wording and repaired playlists.
