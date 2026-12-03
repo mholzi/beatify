@@ -1,6 +1,6 @@
 {
   "name": "Harder Styles",
-  "version": "1.28",
+  "version": "1.29",
   "tags": [
     "hardstyle",
     "hardcore",
@@ -544,7 +544,6 @@
       "artist": "Neroz",
       "title": "Nothin Like The Oldschool",
       "year": 2015,
-      "isrc": "BEB681500240",
       "uri": "spotify:track:3hDNn9nGEWEVrQ2icQqgHs",
       "uri_apple_music": "applemusic://track/1171768517",
       "uri_apple_music_by_region": {
@@ -558,7 +557,6 @@
       },
       "uri_youtube_music": "https://music.youtube.com/watch?v=ZdP1SG3kVl0",
       "uri_tidal": null,
-      "uri_deezer": "deezer://track/100604920",
       "alt_artists": [
         "Regain"
       ],
@@ -600,7 +598,6 @@
       "artist": "Tuneboy",
       "title": "Antares - Extended Version",
       "year": 2015,
-      "isrc": "ITC941501131",
       "uri": "spotify:track:5YDFD6okPDNcfkcTOc2cF2",
       "uri_apple_music": "applemusic://track/1008838916",
       "uri_apple_music_by_region": {
@@ -614,7 +611,6 @@
       },
       "uri_youtube_music": "https://music.youtube.com/watch?v=wxwCjA9feZI",
       "uri_tidal": null,
-      "uri_deezer": "deezer://track/104966962",
       "alt_artists": [
         "TNT",
         "Technoboy"
@@ -1085,7 +1081,6 @@
       "artist": "Adaro",
       "title": "Bring You The Pain",
       "year": 2016,
-      "isrc": "NLH3Q1600046",
       "uri": "spotify:track:3IzdRONvhVLmHcLtZJfdvW",
       "uri_apple_music": "applemusic://track/1181012459",
       "uri_apple_music_by_region": {
@@ -1099,7 +1094,6 @@
       },
       "uri_youtube_music": "https://music.youtube.com/watch?v=MQIO99CwZYs",
       "uri_tidal": "tidal://track/84930087",
-      "uri_deezer": "deezer://track/135668952",
       "alt_artists": [
         "Digital Punk"
       ],
@@ -1298,7 +1292,7 @@
       "artist": "Noisecontrollers",
       "title": "This Is Eternity",
       "year": 2017,
-      "isrc": "NLH2L1700140",
+      "isrc": "NLH2L1700141",
       "uri": "spotify:track:1ZzwvEblGtDuZJMqhpaKkK",
       "uri_apple_music": "applemusic://track/1470616634",
       "uri_apple_music_by_region": {
@@ -1312,7 +1306,7 @@
       },
       "uri_youtube_music": "https://music.youtube.com/watch?v=uWsSsz2s-tI",
       "uri_tidal": "tidal://track/112326334",
-      "uri_deezer": "deezer://track/392762822",
+      "uri_deezer": "deezer://track/704152262",
       "alt_artists": [
         "Bass Modulators"
       ],
@@ -2954,7 +2948,7 @@
       },
       "uri_youtube_music": "https://music.youtube.com/watch?v=bCKgg9_8VzE",
       "uri_tidal": "tidal://track/98581977",
-      "uri_deezer": "deezer://track/583568962",
+      "uri_deezer": "deezer://track/3842749371",
       "alt_artists": [
         "B-Front"
       ],
@@ -3334,7 +3328,7 @@
       },
       "uri_youtube_music": "https://music.youtube.com/watch?v=EgYhOsZRUIo",
       "uri_tidal": "tidal://track/97606874",
-      "uri_deezer": "deezer://track/717106182",
+      "uri_deezer": "deezer://track/576243682",
       "alt_artists": [
         "Tha Playah"
       ],
