@@ -2714,6 +2714,8 @@ function _showReportConfirm(ctx) {
     box.classList.remove('hidden');
     var cancel = document.getElementById('reveal-report-cancel-btn');
     if (cancel && cancel.focus) cancel.focus();
+    // #3691: bring the buttons above the fixed reaction bar.
+    if (box.scrollIntoView) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     return true;
 }
 

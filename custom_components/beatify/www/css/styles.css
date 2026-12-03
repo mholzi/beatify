@@ -7224,6 +7224,17 @@ body.theme-dark .result-value.is-bet-lost {
 }
 
 /* #3685: inline confirm before a report becomes a public GitHub issue. */
+/* #3691: the reaction bar is fixed over the bottom of the view. While the
+   confirm is open, reserve its height so the buttons scroll fully above it
+   (bar ~84px + safe area; +70px when the admin control bar lifts the bar). */
+#reveal-view:has(.reveal-report-confirm:not(.hidden)) .reveal-container {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+}
+
+main:has(.admin-control-bar:not(.hidden)) #reveal-view:has(.reveal-report-confirm:not(.hidden)) .reveal-container {
+    padding-bottom: calc(170px + env(safe-area-inset-bottom));
+}
+
 .reveal-report-confirm {
     width: 100%;
     box-sizing: border-box;
