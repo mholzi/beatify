@@ -4,6 +4,18 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.1] - 2026-12-04
+
+Steadier music and clearer words before the holidays.
+
+### 🔓 Public means public
+
+Requesting a playlist and flagging a wrong year both create a public GitHub issue. The request dialog now says so, its button reads "Submit publicly", and "Wrong year?" asks first and shows that your player name goes with it. The README lists every outbound call.
+
+### 🎧 Calmer under throttling
+
+When a music service rate-limits playback, the first song gets more time, a skipped song can no longer take over the speaker, and the warning says what is really happening. The music stays quiet after the podium. On phones the loading hint stays in view, and the "Wrong year?" buttons sit above the reaction bar. Broken songs in several playlists play again.
+
 ## [5.1.1-rc7] - 2026-12-03
 
 Seventh candidate for 5.1.1: fixes from the rc6 live test.
