@@ -1441,6 +1441,7 @@
       "switchCount": "{count} opzioni",
       "styleClassic": "Classico",
       "styleClassicLine": "Indovinare l'anno, nient'altro. Per i turni in cui si chiacchiera.",
+      "styleClassicLineTitleArtist": "Indovinare titolo e artista, nient'altro. Per i turni in cui si chiacchiera.",
       "styleDramatic": "Drammatico",
       "styleDramaticLine": "Cresce, e l'ultimo turno decide tutto.",
       "styleChaos": "Caos",

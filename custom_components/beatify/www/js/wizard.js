@@ -1558,6 +1558,10 @@ export const PLAY_STYLES = [
         nameFallback: 'Classic',
         lineKey: 'wizard.step4.styleClassicLine',
         lineFallback: 'Guess the year, nothing else. For rounds where people talk.',
+        // The style keeps the core mode, so under Title & Artist the
+        // year wording would describe a game nobody is playing.
+        lineTitleArtistKey: 'wizard.step4.styleClassicLineTitleArtist',
+        lineTitleArtistFallback: 'Name the song and the artist, nothing else. For rounds where people talk.',
         modes: ['artist'],
     },
     {
@@ -1584,6 +1588,25 @@ export const PLAY_STYLES = [
         ],
     },
 ];
+
+/**
+ * The description line for a style under the current core mode.
+ * Returns the i18n key and its English fallback.
+ */
+export function playStyleLine(style, titleArtist) {
+    return titleArtist && style.lineTitleArtistKey
+        ? [style.lineTitleArtistKey, style.lineTitleArtistFallback]
+        : [style.lineKey, style.lineFallback];
+}
+
+/**
+ * The modes a style turns on that the current core mode shows. Title &
+ * Artist hides the artist challenge and closest wins, so the style
+ * card must not list them either.
+ */
+export function playStyleVisibleModes(style, titleArtist) {
+    return style.modes.filter((k) => !(titleArtist && (k === 'artist' || k === 'closest')));
+}
 
 /**
  * Apply a play style: every mode it names ON, every other mode OFF.
@@ -1774,7 +1797,7 @@ function _renderPlayStyles() {
 
     el.innerHTML = PLAY_STYLES.map((style) => {
         const on = style.key === active;
-        const names = style.modes
+        const names = playStyleVisibleModes(style, chosenTitleArtistMode)
             .map((k) => {
                 const m = GAME_MODES.find((g) => g.key === k);
                 return m ? `${m.icon} ${_t(m.titleKey, m.titleFallback)}` : '';
@@ -1786,7 +1809,7 @@ function _renderPlayStyles() {
             <div class="wiz-style-glyph" aria-hidden="true">${style.glyph}</div>
             <div class="wiz-style-body">
                 <div class="wiz-style-name">${_t(style.nameKey, style.nameFallback)}</div>
-                <div class="wiz-style-line">${_t(style.lineKey, style.lineFallback)}</div>
+                <div class="wiz-style-line">${_t(...playStyleLine(style, chosenTitleArtistMode))}</div>
                 <div class="wiz-style-what">${escapeAttr(names)}</div>
             </div>
         </div>`;

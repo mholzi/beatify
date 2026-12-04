@@ -1441,6 +1441,7 @@
       "switchCount": "{count} switches",
       "styleClassic": "Classic",
       "styleClassicLine": "Guess the year, nothing else. For rounds where people talk.",
+      "styleClassicLineTitleArtist": "Name the song and the artist, nothing else. For rounds where people talk.",
       "styleDramatic": "Dramatic",
       "styleDramaticLine": "It builds, and the last round decides it.",
       "styleChaos": "Chaos",

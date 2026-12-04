@@ -1441,6 +1441,7 @@
       "switchCount": "{count} options",
       "styleClassic": "Classique",
       "styleClassicLine": "Deviner l'année, rien d'autre. Pour les tours où l'on discute.",
+      "styleClassicLineTitleArtist": "Trouver le titre et l'artiste, rien d'autre. Pour les tours où l'on discute.",
       "styleDramatic": "Dramatique",
       "styleDramaticLine": "Ça monte, et la dernière manche décide.",
       "styleChaos": "Chaos",

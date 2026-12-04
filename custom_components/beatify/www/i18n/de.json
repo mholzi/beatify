@@ -1441,6 +1441,7 @@
       "switchCount": "{count} Schalter",
       "styleClassic": "Klassisch",
       "styleClassicLine": "Jahr raten, sonst nichts. Für Runden, in denen geredet wird.",
+      "styleClassicLineTitleArtist": "Titel und Interpret nennen, sonst nichts. Für Runden, in denen geredet wird.",
       "styleDramatic": "Dramatisch",
       "styleDramaticLine": "Es steigert sich, und die letzte Runde entscheidet.",
       "styleChaos": "Chaos",

@@ -1441,6 +1441,7 @@
       "switchCount": "{count} schakelaars",
       "styleClassic": "Klassiek",
       "styleClassicLine": "Het jaar raden, verder niets. Voor rondes waarin gepraat wordt.",
+      "styleClassicLineTitleArtist": "Titel en artiest raden, verder niets. Voor rondes waarin gepraat wordt.",
       "styleDramatic": "Dramatisch",
       "styleDramaticLine": "Het loopt op, en de laatste ronde beslist.",
       "styleChaos": "Chaos",

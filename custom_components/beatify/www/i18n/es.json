@@ -1441,6 +1441,7 @@
       "switchCount": "{count} opciones",
       "styleClassic": "Clásico",
       "styleClassicLine": "Adivinar el año y nada más. Para rondas en las que se charla.",
+      "styleClassicLineTitleArtist": "Adivinar la canción y el artista y nada más. Para rondas en las que se charla.",
       "styleDramatic": "Dramático",
       "styleDramaticLine": "Va subiendo, y la última ronda lo decide.",
       "styleChaos": "Caos",
