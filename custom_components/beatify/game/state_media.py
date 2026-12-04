@@ -34,10 +34,12 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import logging
+import time
 from typing import TYPE_CHECKING
 
 from custom_components.beatify.const import VOLUME_STEP
 
+from .state_auto_advance import _SAMPLE_RESUME_GRACE
 from .state_contract import GameStateBase
 
 if TYPE_CHECKING:
@@ -94,6 +96,9 @@ class MediaControlMixin(GameStateBase):
             return
         if not self._media_player_service:
             return
+        # #3709: the play is non-blocking, so until the speaker reports
+        # playing the song-end poll must not read idle as "song finished".
+        self._sample_resume_until = time.monotonic() + _SAMPLE_RESUME_GRACE
         try:
             await self._media_player_service.play()
             _LOGGER.info("Song resumed for the reveal after the sample stop")
