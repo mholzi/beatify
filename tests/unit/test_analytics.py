@@ -711,6 +711,27 @@ class TestComputeStreakStats:
         assert stats["total_streaks"] == 7
         assert stats["has_data"] is True
 
+    def test_renderer_reads_only_keys_the_server_sends(self):
+        """#3716: analytics.js read streak_7_count; the server sends streak_10_count."""
+        import re
+        from pathlib import Path
+
+        www = Path(__file__).parents[2] / "custom_components" / "beatify" / "www"
+        js = (www / "js" / "analytics.js").read_text(encoding="utf-8")
+        html = (www / "analytics.html").read_text(encoding="utf-8")
+        start = js.index("function renderStreakStats")
+        block = js[start : js.index("function updateStreakCard", start)]
+        read = set(re.findall(r"streakStats\.(streak_\w+)", block))
+        ts = self.now
+        self.storage._data["games"] = [
+            _make_game_record(ended_at=ts - 60, streak_10_count=1)
+        ]
+        sent = self.storage.compute_streak_stats("30d")
+        assert read, "renderer reads no streak keys"
+        assert read <= set(sent)
+        assert "streak-10-value" in html
+        assert "streak-7" not in html
+
 
 # ---------------------------------------------------------------------------
 # TestComputeBetStats

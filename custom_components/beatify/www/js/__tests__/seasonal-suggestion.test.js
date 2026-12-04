@@ -261,3 +261,26 @@ describe('#1585 data-driven occasions + i18n', () => {
         });
     });
 });
+
+describe('#3721 occasion `years` restriction', () => {
+    it('World Cup is restricted to tournament years', () => {
+        const wc = SEASONAL_OCCASIONS.find((o) => o.id === 'worldcup');
+        expect(wc.years).toContain(2026);
+        expect(wc.years).toContain(2030);
+        expect(wc.years).not.toContain(2027);
+    });
+
+    it('suggests World Cup in a tournament year', () => {
+        const pick = pickSeasonalSuggestion([WORLDCUP, FILLER], new Date('2030-06-15T12:00:00'));
+        expect(pick?.occasion.id).toBe('worldcup');
+    });
+
+    it('does not suggest World Cup in a non-tournament year', () => {
+        expect(pickSeasonalSuggestion([WORLDCUP, FILLER], new Date('2027-06-15T12:00:00'))).toBeNull();
+    });
+
+    it('occasions without `years` still apply every year', () => {
+        const pick = pickSeasonalSuggestion([SUMMER, WORLDCUP], new Date('2027-06-15T12:00:00'));
+        expect(pick?.occasion.id).toBe('summer');
+    });
+});

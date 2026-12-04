@@ -3252,6 +3252,18 @@ function showAdminPlayingView(data) {
     // take out.
     adminState.lastLeaderboard = data.leaderboard || [];
     renderAdminLeaderboard(data.leaderboard, null, true);
+
+    // #3717: read-only artist / movie challenge options for the spectator view.
+    // The sections were rendered by renderAdminChallengeOptions until its call
+    // was dropped; the payload carries `options` during PLAYING (answer hidden).
+    [['artist_challenge', 'admin-artist-challenge', 'admin-artist-options'],
+     ['movie_challenge', 'admin-movie-challenge', 'admin-movie-options']].forEach(function(c) {
+        var sec = document.getElementById(c[1]);
+        var ch = data[c[0]];
+        var has = !!(ch && Array.isArray(ch.options) && ch.options.length);
+        if (has) renderAdminChallengeOptions(c[2], ch.options);
+        if (sec) sec.classList.toggle('hidden', !has);
+    });
 }
 
 /**
@@ -3645,8 +3657,8 @@ function showAdminRevealView(data) {
     // Artist challenge reveal
     var artistReveal = document.getElementById('admin-artist-reveal-section');
     if (artistReveal) {
-        if (data.artist_challenge && data.artist_challenge.correct_answer) {
-            document.getElementById('admin-artist-reveal-name').textContent = data.artist_challenge.correct_answer;
+        if (data.artist_challenge && data.artist_challenge.correct_artist) {
+            document.getElementById('admin-artist-reveal-name').textContent = data.artist_challenge.correct_artist;
             artistReveal.classList.remove('hidden');
         } else {
             artistReveal.classList.add('hidden');
@@ -3656,8 +3668,8 @@ function showAdminRevealView(data) {
     // Movie challenge reveal
     var movieReveal = document.getElementById('admin-movie-reveal-section');
     if (movieReveal) {
-        if (data.movie_challenge && data.movie_challenge.correct_answer) {
-            document.getElementById('admin-movie-reveal-name').textContent = data.movie_challenge.correct_answer;
+        if (data.movie_challenge && data.movie_challenge.correct_movie) {
+            document.getElementById('admin-movie-reveal-name').textContent = data.movie_challenge.correct_movie;
             movieReveal.classList.remove('hidden');
         } else {
             movieReveal.classList.add('hidden');
