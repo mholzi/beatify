@@ -19,9 +19,11 @@
                 "title": "Opciones de Beatify",
                 "description": "Ajustes avanzados de autenticación. Déjalos con sus valores predeterminados a menos que sepas que los necesitas.",
                 "data": {
+                    "allow_non_admin_host": "Permitir que usuarios de Home Assistant sin permisos de administrador sean anfitriones",
                     "enable_companion_auth_bypass": "Activar el bypass de autenticación de la app HA Android Companion"
                 },
                 "data_description": {
+                    "allow_non_admin_host": "DESACTIVADO por defecto: solo los administradores de Home Assistant pueden ser anfitriones y usar los controles del anfitrión (altavoces, luces, playlists). Actívalo si alguien en tu casa organiza partidas con una cuenta de Home Assistant sin permisos de administrador. Se aplica al instante.",
                     "enable_companion_auth_bypass": "Desactivado de forma predeterminada. Cuando está activado, las solicitudes de la app HA Android Companion en tu red local se tratan como el anfitrión sin necesidad de iniciar sesión. Esto debilita la autenticación y debería permanecer DESACTIVADO salvo que la app Companion realmente no pueda autenticarse. NO lo actives si Beatify es accesible a través de Home Assistant Cloud (Nabu Casa) o cualquier proxy inverso (nginx, Traefik, Caddy, …): el bypass no es seguro detrás de un proxy inverso. Beatify lo rechaza en solicitudes con cabeceras de reenvío o procedentes de un proxy de confianza configurado, pero un proxy que no se identifica podría permitir que un visitante de Internet organice partidas sin credenciales."
                 }
             }

@@ -253,12 +253,42 @@ def is_companion_trusted_meta(meta: dict | None, hass: HomeAssistant) -> bool:
     return trusted
 
 
+def non_admin_host_allowed(hass: HomeAssistant) -> bool:
+    """Return True if the "allow non-admin users to host" option is on (#3723).
+
+    Read live from ``hass.data`` so the options-update listener can flip it
+    without a reload. Absent (fresh setup, tests, existing installs that never
+    opened the options flow) means the default: admins only.
+    """
+    domain_data = hass.data.get(DOMAIN, {})
+    if not isinstance(domain_data, dict):
+        return False
+    return bool(domain_data.get("allow_non_admin_host", False))
+
+
+def refresh_token_may_host(hass: HomeAssistant, refresh_token: object) -> bool:
+    """Return True if the user behind ``refresh_token`` may hold host rights.
+
+    #3723: host rights are limited to Home Assistant admin users, consistent
+    with ``async_require_admin`` in ``ha_services.py``. The
+    ``allow_non_admin_host`` option lets any valid Home Assistant account host.
+    """
+    user = getattr(refresh_token, "user", None)
+    if user is None:
+        return False
+    if getattr(user, "is_admin", False):
+        return True
+    return non_admin_host_allowed(hass)
+
+
 def is_authorized_http(request: web.Request, hass: HomeAssistant) -> bool:
     """Return True if ``request`` may invoke a #998-protected endpoint.
 
     Two paths are accepted:
       - Standard HA Bearer: ``Authorization: Bearer <token>`` that
-        ``hass.auth.async_validate_access_token`` resolves to a refresh token.
+        ``hass.auth.async_validate_access_token`` resolves to a refresh token
+        whose user is a Home Assistant admin, or any user when the
+        ``allow_non_admin_host`` option is on (#3723).
       - Companion bypass: see :func:`is_companion_trusted_request`.
 
     Views that previously set ``requires_auth = True`` flip to ``False`` and
@@ -277,11 +307,18 @@ def is_authorized_http(request: web.Request, hass: HomeAssistant) -> bool:
             bearer_present = True
             result = hass.auth.async_validate_access_token(token)
             if result is not None:
-                _WIRE_LOGGER.debug(
-                    "[Companion-Debug] HTTP path=%s bearer_valid=True (bypass not consulted)",
+                if refresh_token_may_host(hass, result):
+                    _WIRE_LOGGER.debug(
+                        "[Companion-Debug] HTTP path=%s bearer_valid=True (bypass not consulted)",
+                        request.path,
+                    )
+                    return True
+                _LOGGER.warning(
+                    "Beatify host request refused on %s: the Home Assistant user "
+                    "is not an admin (enable 'Allow non-admin Home Assistant users "
+                    "to host' in the Beatify options to allow it)",
                     request.path,
                 )
-                return True
     if bearer_present:
         _WIRE_LOGGER.debug(
             "[Companion-Debug] HTTP path=%s bearer_present=True bearer_valid=False (falling back to bypass)",

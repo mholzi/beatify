@@ -19,9 +19,11 @@
                 "title": "Options de Beatify",
                 "description": "Paramètres d'authentification avancés. Laissez-les sur leurs valeurs par défaut sauf si vous savez en avoir besoin.",
                 "data": {
+                    "allow_non_admin_host": "Autoriser les utilisateurs Home Assistant non administrateurs à animer",
                     "enable_companion_auth_bypass": "Activer le contournement d'authentification de l'app HA Android Companion"
                 },
                 "data_description": {
+                    "allow_non_admin_host": "DÉSACTIVÉ par défaut : seuls les administrateurs Home Assistant peuvent animer une partie et utiliser les commandes de l'animateur (enceintes, lumières, playlists). Activez cette option si quelqu'un chez vous anime depuis un compte Home Assistant non administrateur. Prend effet immédiatement.",
                     "enable_companion_auth_bypass": "Désactivé par défaut. Lorsqu'il est activé, les requêtes de l'app HA Android Companion sur votre réseau local sont traitées comme l'hôte sans connexion. Cela affaiblit l'authentification et doit rester DÉSACTIVÉ sauf si l'app Companion ne peut vraiment pas s'authentifier. NE l'activez PAS si Beatify est accessible via Home Assistant Cloud (Nabu Casa) ou n'importe quel proxy inverse (nginx, Traefik, Caddy, …) : le contournement n'est pas sûr derrière un proxy inverse. Beatify le refuse pour les requêtes portant des en-têtes de transfert ou provenant d'un proxy de confiance configuré, mais un proxy qui ne se signale pas pourrait laisser un visiteur d'Internet héberger des parties sans identifiants."
                 }
             }

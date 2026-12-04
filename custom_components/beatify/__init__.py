@@ -23,7 +23,9 @@ from homeassistant.helpers.storage import Store
 
 from .analytics import AnalyticsStorage
 from .const import (
+    CONF_ALLOW_NON_ADMIN_HOST,
     CONF_ENABLE_COMPANION_AUTH_BYPASS,
+    DEFAULT_ALLOW_NON_ADMIN_HOST,
     DEFAULT_ENABLE_COMPANION_AUTH_BYPASS,
     DOMAIN,
     ROUND_SUPERVISOR_INTERVAL_SECONDS,
@@ -224,6 +226,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     companion_auth_bypass_enabled = entry.options.get(
         CONF_ENABLE_COMPANION_AUTH_BYPASS, DEFAULT_ENABLE_COMPANION_AUTH_BYPASS
     )
+    # #3723: host-permission opt-in, same live-read pattern as the bypass.
+    allow_non_admin_host = entry.options.get(
+        CONF_ALLOW_NON_ADMIN_HOST, DEFAULT_ALLOW_NON_ADMIN_HOST
+    )
 
     # Store game infrastructure. #2716 dropped "entry_id", "media_players" and
     # "playlists" from this dict: nothing ever read them. build_status_response
@@ -238,6 +244,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         "stats": stats_service,
         "analytics": analytics,
         "companion_auth_bypass_enabled": companion_auth_bypass_enabled,
+        "allow_non_admin_host": allow_non_admin_host,
     }
 
     # #1357: refresh the bypass flag in place when the options change. No full
@@ -411,9 +418,10 @@ async def _async_supervise_round(
 async def _async_update_options(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Refresh in-place state when the integration options change (#1357).
 
-    Currently this only mirrors the ``enable_companion_auth_bypass`` toggle into
-    ``hass.data[DOMAIN]``. The auth helper reads that value live per request, so
-    flipping the option takes effect immediately without reloading the entry.
+    Mirrors the ``enable_companion_auth_bypass`` and ``allow_non_admin_host``
+    (#3723) toggles into ``hass.data[DOMAIN]``. The auth helpers read those
+    values live per request, so flipping an option takes effect immediately
+    without reloading the entry.
     """
     domain_data = hass.data.get(DOMAIN)
     if not isinstance(domain_data, dict):
@@ -421,9 +429,14 @@ async def _async_update_options(hass: HomeAssistant, entry: ConfigEntry) -> None
     domain_data["companion_auth_bypass_enabled"] = entry.options.get(
         CONF_ENABLE_COMPANION_AUTH_BYPASS, DEFAULT_ENABLE_COMPANION_AUTH_BYPASS
     )
+    domain_data["allow_non_admin_host"] = entry.options.get(
+        CONF_ALLOW_NON_ADMIN_HOST, DEFAULT_ALLOW_NON_ADMIN_HOST
+    )
     _LOGGER.debug(
-        "Beatify options updated: companion_auth_bypass_enabled=%s",
+        "Beatify options updated: companion_auth_bypass_enabled=%s "
+        "allow_non_admin_host=%s",
         domain_data["companion_auth_bypass_enabled"],
+        domain_data["allow_non_admin_host"],
     )
 
 

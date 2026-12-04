@@ -168,12 +168,21 @@ action requires a valid HA login. **Players are unaffected** — joining a game
 at `/beatify/play` stays password-free, so guests still scan the QR code and
 play with zero friction.
 
-> Any Home Assistant user account can host — Beatify does not distinguish
-> between HA admin and non-admin users.
+> By default only Home Assistant **administrators** can host. A non-admin HA
+> account (a child's, a guest's, a dashboard-only user) is refused on the host
+> page with a login error. If your household hosts from a non-admin account,
+> turn on **Allow non-admin Home Assistant users to host** in the options below.
 
 ### Options (Settings → Devices & Services → Beatify → Configure)
 
-Beatify exposes a single option in its options flow:
+Beatify exposes two options in its options flow, both OFF by default:
+
+**Allow non-admin Home Assistant users to host** — OFF by default.
+
+When OFF, only Home Assistant administrators can open the host page, start
+and end games, and use the host controls (speakers, lights, playlists). When
+ON, any Home Assistant user account can host. The change applies right away,
+no restart needed.
 
 **Enable HA Android Companion auth bypass** — OFF by default.
 

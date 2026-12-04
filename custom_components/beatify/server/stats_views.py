@@ -11,6 +11,7 @@ from aiohttp import web
 from homeassistant.components.http import HomeAssistantView
 
 from custom_components.beatify.const import DOMAIN
+from custom_components.beatify.server.companion_auth import non_admin_host_allowed
 from custom_components.beatify.server.base import (
     RateLimitMixin,
     _apply_html_lang,
@@ -66,8 +67,18 @@ class StatsView(HomeAssistantView):
         """Initialize view."""
         self.hass = hass
 
-    async def get(self, request: web.Request) -> web.Response:  # noqa: ARG002
+    async def get(self, request: web.Request) -> web.Response:
         """Get game statistics summary and history."""
+        # #3723: HA's middleware admits any logged-in user; host data is for
+        # admins unless the "allow non-admin users to host" option is on.
+        user = request.get("hass_user")
+        if not (
+            user is not None
+            and (getattr(user, "is_admin", False) or non_admin_host_allowed(self.hass))
+        ):
+            return web.json_response(
+                {"error": "Unauthorized", "code": "UNAUTHORIZED"}, status=403
+            )
         stats_service = self.hass.data.get(DOMAIN, {}).get("stats")
 
         if not stats_service:
