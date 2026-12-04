@@ -887,6 +887,10 @@ The neon dark theme is built-in and looks stunning. Custom theming is on the roa
 
 ## What's New
 
+### v5.1.1 — Said Out Loud 🔓
+- **Public means public**: requesting a playlist or flagging a wrong year creates a public GitHub issue, and the dialogs now say so before you submit (#3685)
+- **Calmer under throttling**: the first song gets more time, a skipped song can no longer take over the speaker, the warning names rate limiting, the music stays quiet after the podium, and on phones the loading hint and the "Wrong year?" buttons stay in view (#3640, #3639, #3693, #3641, #3638, #3626, #3664, #3691)
+
 ### v5.1.0 — Race the Room 🏁
 - **First one wins**: Title & Artist gets a live race, where whoever names the title or the artist first takes the points, and the next round can start on its own after 10 or 15 seconds (#3557, #3558)
 - **New Year's Eve, fewer hiccups**: three new playlists including New Year's Eve and Swedish Top 100, setup can hide speakers you never use, and a slow music service no longer stalls the game after a reveal (#3526, #3616, #3537, #3562)
