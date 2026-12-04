@@ -98,6 +98,12 @@ _LOGGER = logging.getLogger(__name__)
 # resume latency plus the watchdog's kick.
 _ANNOUNCE_RESUME_GRACE = 6.0
 
+# #3709: how long after the reveal's resume of a sample-stopped song an
+# ``idle`` read is still attributed to the resume still being on its way. The
+# media_play is fire-and-forget, so the first polls can see the speaker idle.
+# Bounded so a speaker that never resumes still reaches the song-end / dwell.
+_SAMPLE_RESUME_GRACE = 10.0
+
 
 class RevealAutoAdvanceMixin(GameStateBase):
     """REVEAL auto-advance behavior for :class:`GameState`.
@@ -113,6 +119,31 @@ class RevealAutoAdvanceMixin(GameStateBase):
         if self._auto_advance_task is not None:
             self._auto_advance_task.cancel()
             self._auto_advance_task = None
+
+    def _sample_resume_pending(self) -> bool:
+        """True while the post-sample-stop resume has not shown up (#3709).
+
+        ``_resume_sample_playback`` sets ``_sample_resume_until`` and fires a
+        non-blocking play, so the next poll can read the still-idle speaker as
+        "song finished" (#3152 sample rounds, #3199 intro rounds). The flag
+        clears on the first ``playing``/``buffering`` read, or when the grace
+        runs out (dead speaker), after which the normal song-end logic applies.
+        """
+        until = getattr(self, "_sample_resume_until", 0.0)
+        if not until:
+            return False
+        if time.monotonic() >= until:
+            self._sample_resume_until = 0.0
+            return False
+        service = getattr(self, "_media_player_service", None)
+        try:
+            pstate = service.get_playback_state() if service else None
+        except Exception:  # noqa: BLE001 — a poll error must not stall
+            pstate = None
+        if pstate in ("playing", "buffering"):
+            self._sample_resume_until = 0.0
+            return False
+        return True
 
     def _song_finished(self) -> bool:
         """True once the round's song is no longer playing (#1012).
@@ -148,6 +179,12 @@ class RevealAutoAdvanceMixin(GameStateBase):
             _LOGGER.debug(
                 "song-finished poll: the host stopped the song — not a song "
                 "end, keeping the reveal up (#2690)"
+            )
+            return False
+        if self._sample_resume_pending():
+            _LOGGER.debug(
+                "song-finished poll: sample-stop resume not confirmed yet — "
+                "not a song end, keeping the reveal up (#3709)"
             )
             return False
         if getattr(self, "platform", None) == PLATFORM_BROWSER:
