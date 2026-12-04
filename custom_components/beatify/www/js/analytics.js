@@ -110,10 +110,10 @@
         // Update streak values (works with both old cards and new badges)
         updateStreakCard('streak-3-value', streakStats.streak_3_count);
         updateStreakCard('streak-5-value', streakStats.streak_5_count);
-        updateStreakCard('streak-7-value', streakStats.streak_7_count);
+        updateStreakCard('streak-10-value', streakStats.streak_10_count);
 
         // Cache total for combined summary
-        cachedStreakTotal = (streakStats.streak_3_count || 0) + (streakStats.streak_5_count || 0) + (streakStats.streak_7_count || 0);
+        cachedStreakTotal = (streakStats.streak_3_count || 0) + (streakStats.streak_5_count || 0) + (streakStats.streak_10_count || 0);
         updateAchievementsSummary();
     }
 

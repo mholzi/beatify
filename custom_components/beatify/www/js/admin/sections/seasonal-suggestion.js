@@ -23,6 +23,13 @@ import { tr } from '../util.js';
 
 const utils = () => window.BeatifyUtils || {};
 
+/** Tournament years: 2026, 2030, ... up to 2098 (#3721). */
+function worldCupYears() {
+    const years = [];
+    for (let y = 2026; y < 2100; y += 4) years.push(y);
+    return years;
+}
+
 /**
  * Occasion calendar — date window → bundled playlist filename.
  *
@@ -73,9 +80,10 @@ export const SEASONAL_OCCASIONS = [
         id: 'worldcup',
         filename: 'world-cup-anthems.json',
         emoji: '⚽',
-        // FIFA World Cup 2026 runs mid-June to mid-July.
+        // FIFA World Cup runs mid-June to mid-July, every four years (#3721).
         start: '06-11',
         end: '07-19',
+        years: worldCupYears(),
         reasonKey: 'admin.seasonalReasonWorldCup',
         reason: 'World Cup fever — anthems for every match-day party.',
     },
@@ -148,6 +156,8 @@ export function pickSeasonalSuggestion(filteredPlaylists, now = new Date()) {
     const md = monthDay(now);
     for (const occasion of SEASONAL_OCCASIONS) {
         if (!inWindow(md, occasion.start, occasion.end)) continue;
+        // #3721: optional `years` restricts an occasion to specific years.
+        if (occasion.years && !occasion.years.includes(now.getFullYear())) continue;
         if (isDismissed(occasion, now)) continue;
         const playlist = filteredPlaylists.find(
             (p) => p && p.filename === occasion.filename && p.is_valid,
