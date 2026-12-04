@@ -1099,6 +1099,10 @@ window.BeatifyUtils = (function() {
                 // in the players array (#1665) — the TV just never read it.
                 sabotaged_by: p.sabotaged_by,
                 sabotage_effect: p.sabotage_effect,
+                // #3722: steals ride along the same way, so the TV standings
+                // row can name thief and victim (phones already did).
+                stole_from: p.stole_from,
+                was_stolen_by: p.was_stolen_by,
                 // #2578: sitzt dieses Stechen aus — nicht dasselbe wie eliminated.
                 playoff_spectator: p.playoff_spectator,
                 // #3000: taken out by the host (#2746). Without it the host's

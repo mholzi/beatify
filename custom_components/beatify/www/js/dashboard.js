@@ -2075,9 +2075,20 @@
                 + '</span>';
         }
 
+        // #3722: steals on the TV, same slot as the sabotage badge. Thief row
+        // gets a cyan chip, victim row a dashed one; no steal, no markup.
+        var stealBadge = '';
+        if (entry.stole_from) {
+            stealBadge = '<span class="steal-badge steal-badge--thief">🥷 ' + utils.escapeHtml(
+                utils.t('steal.stolenFrom', { name: entry.stole_from }) || ('stole ' + entry.stole_from)) + '</span>';
+        } else if (Array.isArray(entry.was_stolen_by) && entry.was_stolen_by.length) {
+            stealBadge = '<span class="steal-badge steal-badge--victim">🎯 ' + utils.escapeHtml(
+                utils.t('steal.stolenBy', { name: entry.was_stolen_by.join(', ') }) || 'stolen') + '</span>';
+        }
+
         return '<div class="leaderboard-entry ' + rankClass + ' ' + animationClass + ' ' + disconnectedClass + ' ' + eliminatedClass + '">' +
             '<span class="entry-rank">#' + entry.rank + '</span>' +
-            '<span class="entry-name">' + skullPrefix + utils.escapeHtml(entry.name) + awayBadge + (opts.betBadge || '') + finalistBadge + sabotageBadge + '</span>' +
+            '<span class="entry-name">' + skullPrefix + utils.escapeHtml(entry.name) + awayBadge + (opts.betBadge || '') + finalistBadge + sabotageBadge + stealBadge + '</span>' +
             '<span class="entry-meta">' +
                 streakIndicator +
                 changeIndicator +
