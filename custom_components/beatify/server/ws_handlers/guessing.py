@@ -8,7 +8,7 @@ monolithic ``ws_handlers`` module — behavior is unchanged.
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from aiohttp import web
 
@@ -82,6 +82,49 @@ async def _reject_out_of_play(
     return True
 
 
+async def _reject_sabotaged(
+    ws: web.WebSocketResponse, player: Any, game_state: GameState
+) -> bool:
+    """Enforce the sabotage freeze and personal timer-cut (#1665, #3713).
+
+    Shared by the year handler and both Title & Artist handlers: the effects
+    are enforced HERE, on the victim's submit path — never on the client. The
+    state broadcast is one frame for everyone (build_state_message ->
+    broadcast), so a per-player deadline cannot be expressed through it; the
+    client is merely *told* about the effect and renders it, while the server
+    is what actually holds the line. Before #3713 only the year handler had
+    this logic, so a sabotage under Title & Artist spent a token on nothing.
+
+    Sends the error frame and returns True when the guess must be rejected.
+    """
+    if player.sabotage_freeze_until is not None and (
+        game_state.current_time() < player.sabotage_freeze_until
+    ):
+        await ws.send_json(
+            {
+                "type": "error",
+                "code": ERR_FROZEN,
+                "message": "Frozen — hold on",
+            }
+        )
+        return True
+
+    # Timer-cut: this player's personal deadline is the round deadline minus the
+    # cut. The round itself still ends at the shared deadline for everyone else.
+    if player.sabotage_deadline_cut_ms and game_state.deadline is not None:
+        personal_deadline = game_state.deadline - player.sabotage_deadline_cut_ms
+        if game_state.current_time() * 1000 >= personal_deadline:
+            await ws.send_json(
+                {
+                    "type": "error",
+                    "code": ERR_ROUND_EXPIRED,
+                    "message": "Time's up!",
+                }
+            )
+            return True
+    return False
+
+
 async def handle_submit(
     handler: BeatifyWebSocketHandler,
     ws: web.WebSocketResponse,
@@ -143,36 +186,10 @@ async def handle_submit(
         )
         return
 
-    # Issue #1665: sabotage effects are enforced HERE, on the victim's submit
-    # path — never on the client. The state broadcast is one frame for everyone
-    # (build_state_message → broadcast), so a per-player deadline cannot be
-    # expressed through it; the client is merely *told* about the effect and
-    # renders it, while the server is what actually holds the line.
-    if player.sabotage_freeze_until is not None and (
-        game_state.current_time() < player.sabotage_freeze_until
-    ):
-        await ws.send_json(
-            {
-                "type": "error",
-                "code": ERR_FROZEN,
-                "message": "Frozen — hold on",
-            }
-        )
+    # #1665 / #3713: sabotage freeze + personal timer-cut, shared by every
+    # guess handler.
+    if await _reject_sabotaged(ws, player, game_state):
         return
-
-    # Timer-cut: this player's personal deadline is the round deadline minus the
-    # cut. The round itself still ends at the shared deadline for everyone else.
-    if player.sabotage_deadline_cut_ms and game_state.deadline is not None:
-        personal_deadline = game_state.deadline - player.sabotage_deadline_cut_ms
-        if game_state.current_time() * 1000 >= personal_deadline:
-            await ws.send_json(
-                {
-                    "type": "error",
-                    "code": ERR_ROUND_EXPIRED,
-                    "message": "Time's up!",
-                }
-            )
-            return
 
     year = data.get("year")
     # #2623: validate against the range the player was actually offered, not
@@ -774,6 +791,10 @@ async def handle_title_artist_guess(
     if await _reject_out_of_play(ws, player):
         return
 
+    # #3713: sabotage freeze / timer-cut apply to Title & Artist too.
+    if await _reject_sabotaged(ws, player, game_state):
+        return
+
     # One title/artist attempt per player per round (#2498). Without this the
     # handler overwrites the stored guess and answers every attempt with its
     # classification (``exact`` / ``fuzzy`` / ``near_miss`` / ``skipped``), so a
@@ -928,6 +949,10 @@ async def handle_title_artist_race_guess(
 
     # #1748 / #2612: reject guesses from any player out of this round.
     if await _reject_out_of_play(ws, player):
+        return
+
+    # #3713: sabotage freeze / timer-cut apply to Title & Artist too.
+    if await _reject_sabotaged(ws, player, game_state):
         return
 
     if not game_state.title_artist_challenge or not game_state.title_artist_race_mode:

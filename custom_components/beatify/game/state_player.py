@@ -171,7 +171,14 @@ class PlayerLifecycleMixin(GameStateBase):
     def use_sabotage(self, saboteur_name: str, target_name: str) -> dict[str, Any]:
         """Execute sabotage power-up (#1665). Delegates to PowerUpManager."""
         return self._powerup_manager.use_sabotage(
-            saboteur_name, target_name, self.players, self.phase, self._now()
+            saboteur_name,
+            target_name,
+            self.players,
+            self.phase,
+            self._now(),
+            # #3713: Title & Artist has no bet, so a forced bet would be a
+            # silently wasted token.
+            forced_bet_allowed=not self.title_artist_mode,
         )
 
     def remove_player(self, name: str) -> None:
