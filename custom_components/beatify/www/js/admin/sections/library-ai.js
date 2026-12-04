@@ -260,7 +260,7 @@ function _ensureModal() {
                 saveBtn.disabled = false;
             }
         } catch (e) {
-            result.innerHTML = `<p class="library-ai-bad">Save failed</p>`;
+            result.innerHTML = `<p class="library-ai-bad">${_t('admin.libraryAi.saveFailed', 'Save failed')}</p>`;
             saveBtn.disabled = false;
         }
     });

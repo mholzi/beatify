@@ -88,7 +88,8 @@
         "rampup": "die Songs laufen von leicht nach schwer",
         "titleArtistRace": "ihr ratet Titel und Interpret um die Wette, der erste richtige Tipp gewinnt"
       }
-    }
+    },
+    "qrLibraryMissing": "QR-Code-Bibliothek nicht geladen"
   },
   "game": {
     "yearLabel": "Jahr",
@@ -821,7 +822,8 @@
       "hintNotScanned": "In deiner Bibliothek, aber der Scan ist noch nicht dort angekommen. Jeder Scan ergänzt weitere.",
       "hintNotInLibrary": "Füge sie deiner Music-Assistant-Bibliothek hinzu und scanne dann erneut.",
       "hintDuplicate": "Zwei Fassungen desselben Songs zählen als einer.",
-      "wayRelaxGate": "Jahres-Genauigkeit lockern → {n} nutzbar"
+      "wayRelaxGate": "Jahres-Genauigkeit lockern → {n} nutzbar",
+      "engineVersion": "My-Music-Engine v{version} · von DMW"
     },
     "providerMyLibrary": "Meine Musik",
     "ttsPreRoundDelay": "Timer-Verzögerung (s)",
@@ -946,7 +948,8 @@
       "matched": "In deiner Bibliothek gefunden: ",
       "unmatched": "Nicht gefunden (übersprungen): ",
       "resolveFailed": "Songs konnten nicht geprüft werden — ist Home Assistant erreichbar?",
-      "saved": "Gespeichert! Du findest sie unter Playlists → Meine."
+      "saved": "Gespeichert! Du findest sie unter Playlists → Meine.",
+      "saveFailed": "Speichern fehlgeschlagen"
     },
     "providerWarning": {
       "musicAssistant": "Premium-Konto muss in Music Assistant eingerichtet sein",
@@ -960,7 +963,8 @@
       "amazonNeedsEcho": "Amazon Music braucht einen Amazon Echo (alexa_media)"
     },
     "titleArtistRaceMode": "Live-Buzzer (Race)",
-    "titleArtistRaceModeHint": "Unbegrenzt raten, alle sehen die Tipps live. Wer Titel oder Interpret zuerst nennt, holt die 10 Punkte. Die Runde endet, wenn beides gefunden ist oder die Zeit abläuft."
+    "titleArtistRaceModeHint": "Unbegrenzt raten, alle sehen die Tipps live. Wer Titel oder Interpret zuerst nennt, holt die 10 Punkte. Die Runde endet, wenn beides gefunden ist oder die Zeit abläuft.",
+    "statusLoadFailed": "Status konnte nicht geladen werden"
   },
   "analyticsDashboard": {
     "title": "Beatify Statistik",
@@ -1338,7 +1342,11 @@
   "share": {
     "share_tab": "📤 Teilen",
     "share_save": "📤 Teilen",
-    "share_copied": "Kopiert!"
+    "share_copied": "Kopiert!",
+    "winnerBadge": "🏆 GEWINNER",
+    "statExact": "exakt",
+    "statStreak": "Serie",
+    "shareTitle": "Meine Beatify-Ergebnisse"
   },
   "wizard": {
     "skip": "Einrichtung überspringen",

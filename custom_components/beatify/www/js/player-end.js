@@ -546,9 +546,10 @@ export function parseShareStats(emojiGrid) {
         var line = lines[i].trim();
         if (line === '') continue;
 
-        // "👑 name: 10pts" — the crown prefixes the player's own line.
+        // "👑 name: 10pts" — the crown prefixes the player's own line. It is on
+        // EVERY player's line, so it says nothing about winning (#3715): isWinner
+        // comes from the leaderboard rank in renderShareTab.
         if (line.indexOf('👑') !== -1) {
-            stats.isWinner = true;
             var pm = line.match(/(?:👑\s*)?([^:]+?):\s*(\d+)\s*pts?/i);
             if (pm) {
                 stats.playerName = pm[1].trim();
@@ -571,6 +572,17 @@ export function parseShareStats(emojiGrid) {
         }
     }
     return stats;
+}
+
+/**
+ * #3715: the winner badge follows the final leaderboard rank (1st place, ties
+ * included since they share rank 1), never the crown in the share text, which
+ * game/share.py writes for every player.
+ * @param {Object|null} currentPlayer - the player's final-leaderboard entry
+ * @returns {boolean}
+ */
+export function isShareWinner(currentPlayer) {
+    return !!currentPlayer && parseInt(currentPlayer.rank, 10) === 1;
 }
 
 /**
@@ -612,7 +624,7 @@ function renderShareTab(shareData, currentPlayer) {
     var stats = {
         playerName: (currentPlayer && currentPlayer.name) || gridStats.playerName || 'Beatify Player',
         score: currentPlayer ? String(currentPlayer.score) : (gridStats.score || '0'),
-        isWinner: gridStats.isWinner,
+        isWinner: isShareWinner(currentPlayer),
         correct: gridStats.correct,
         exact: gridStats.exact,
         streak: currentPlayer ? String(currentPlayer.best_streak || 0) : gridStats.streak
@@ -709,7 +721,7 @@ function renderVisualCard(stats, playlistName) {
         ctx.fillText('ify', ifyX, topY);
 
         if (isWinner) {
-            var badgeText = '🏆 WINNER';
+            var badgeText = _endText('share.winnerBadge', '🏆 WINNER');
             ctx.font = '800 13px Inter, system-ui, sans-serif';
             var bTextW = ctx.measureText(badgeText).width;
             var bW = bTextW + 28;
@@ -830,10 +842,10 @@ function renderVisualCard(stats, playlistName) {
         var footerY = 720;
         var parts = [];
         if (statsExact && statsExact !== '0') {
-            parts.push({ type: 'stat', num: statsExact, label: ' exact' });
+            parts.push({ type: 'stat', num: statsExact, label: ' ' + _endText('share.statExact', 'exact') });
         }
         if (statsStreak && statsStreak !== '0') {
-            parts.push({ type: 'stat', num: '🔥' + statsStreak, label: ' streak' });
+            parts.push({ type: 'stat', num: '🔥' + statsStreak, label: ' ' + _endText('share.statStreak', 'streak') });
         }
         parts.push({ type: 'url', text: 'beatify.life' });
 
@@ -893,7 +905,7 @@ function exportCanvas(canvas) {
         if (!blob) return;
         if (navigator.share && navigator.canShare) {
             var file = new File([blob], 'beatify-results.png', { type: 'image/png' });
-            var nativeShareData = { files: [file], title: 'My Beatify Results' };
+            var nativeShareData = { files: [file], title: _endText('share.shareTitle', 'My Beatify Results') };
             if (navigator.canShare(nativeShareData)) {
                 navigator.share(nativeShareData).catch(function() {
                     downloadBlob(blob);

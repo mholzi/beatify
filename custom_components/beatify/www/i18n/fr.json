@@ -88,7 +88,8 @@
         "rampup": "les morceaux vont du plus facile au plus difficile",
         "titleArtistRace": "vous faites la course au titre et à l'artiste, la première bonne réponse gagne"
       }
-    }
+    },
+    "qrLibraryMissing": "Bibliothèque de codes QR non chargée"
   },
   "game": {
     "yearLabel": "Année",
@@ -821,7 +822,8 @@
       "hintNotScanned": "Dans ta bibliothèque, mais l’analyse ne les a pas encore atteintes. Chaque analyse en ajoute d'autres.",
       "hintNotInLibrary": "Ajoute-les à ta bibliothèque Music Assistant, puis relance une analyse.",
       "hintDuplicate": "Deux versions de la même chanson comptent pour une.",
-      "wayRelaxGate": "Assouplir la précision d’année → {n} utilisables"
+      "wayRelaxGate": "Assouplir la précision d’année → {n} utilisables",
+      "engineVersion": "Moteur My Music v{version} · par DMW"
     },
     "providerMyLibrary": "Ma musique",
     "ttsPreRoundDelay": "Délai du minuteur (s)",
@@ -946,7 +948,8 @@
       "matched": "Trouvés dans ta bibliothèque : ",
       "unmatched": "Introuvables (ignorés) : ",
       "resolveFailed": "Impossible de vérifier les titres — Home Assistant est-il joignable ?",
-      "saved": "Enregistrée ! Retrouve-la sous Playlists → Mes playlists."
+      "saved": "Enregistrée ! Retrouve-la sous Playlists → Mes playlists.",
+      "saveFailed": "Échec de l’enregistrement"
     },
     "providerWarning": {
       "musicAssistant": "Un compte Premium doit être configuré dans Music Assistant",
@@ -960,7 +963,8 @@
       "amazonNeedsEcho": "Amazon Music nécessite un Amazon Echo (alexa_media)"
     },
     "titleArtistRaceMode": "Course en direct",
-    "titleArtistRaceModeHint": "Essais illimités, tout le monde voit les propositions en direct. Le premier qui trouve le titre ou l'artiste remporte ces 10 points. La manche s'arrête quand les deux sont trouvés ou que le temps est écoulé."
+    "titleArtistRaceModeHint": "Essais illimités, tout le monde voit les propositions en direct. Le premier qui trouve le titre ou l'artiste remporte ces 10 points. La manche s'arrête quand les deux sont trouvés ou que le temps est écoulé.",
+    "statusLoadFailed": "Impossible de charger l’état"
   },
   "analyticsDashboard": {
     "title": "Statistiques Beatify",
@@ -1338,7 +1342,11 @@
   "share": {
     "share_tab": "📤 Partager",
     "share_save": "📤 Partager",
-    "share_copied": "Copié !"
+    "share_copied": "Copié !",
+    "winnerBadge": "🏆 GAGNANT",
+    "statExact": "exactes",
+    "statStreak": "série",
+    "shareTitle": "Mes résultats Beatify"
   },
   "wizard": {
     "skip": "Passer la configuration",

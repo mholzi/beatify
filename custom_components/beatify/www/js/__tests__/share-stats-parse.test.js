@@ -7,6 +7,9 @@
  * (missing lines, empty input) degrade to blank fields instead of throwing.
  */
 import { describe, it, expect, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
 
 global.window = { BeatifyUtils: {} };
 global.document = { getElementById: () => null };
@@ -22,7 +25,7 @@ vi.mock('../player-utils.js', () => ({
 }));
 vi.mock('../notify.js', () => ({ showToast: () => {} }));
 
-const { parseShareStats } = await import('../player-end.js');
+const { parseShareStats, isShareWinner } = await import('../player-end.js');
 
 // Mirrors game/share.py::build_emoji_grid output exactly.
 function makeGrid() {
@@ -44,7 +47,7 @@ describe('parseShareStats (#1664)', () => {
         expect(parseShareStats(makeGrid())).toEqual({
             playerName: 'Alice',
             score: '42',
-            isWinner: true,
+            isWinner: false,
             correct: '3/5',
             exact: '2',
             streak: '4',
@@ -72,5 +75,30 @@ describe('parseShareStats (#1664)', () => {
         expect(s.correct).toBe('');
         expect(s.exact).toBe('');
         expect(s.streak).toBe('');
+    });
+});
+
+describe('winner badge (#3715)', () => {
+    it('the crown on every player line does not make anyone the winner', () => {
+        expect(parseShareStats(makeGrid()).isWinner).toBe(false);
+    });
+
+    it('isShareWinner follows the leaderboard rank, ties included', () => {
+        expect(isShareWinner({ rank: 1 })).toBe(true);
+        expect(isShareWinner({ rank: '1' })).toBe(true);
+        expect(isShareWinner({ rank: 2 })).toBe(false);
+        expect(isShareWinner({ rank: 8 })).toBe(false);
+        expect(isShareWinner({})).toBe(false);
+        expect(isShareWinner(null)).toBe(false);
+    });
+
+    it('card labels exist in all six locales', () => {
+        const dir = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'i18n');
+        for (const l of ['en', 'de', 'es', 'fr', 'it', 'nl']) {
+            const share = JSON.parse(readFileSync(join(dir, `${l}.json`), 'utf8')).share;
+            for (const k of ['winnerBadge', 'statExact', 'statStreak', 'shareTitle']) {
+                expect(share[k], `${l}: share.${k}`).toBeTruthy();
+            }
+        }
     });
 });

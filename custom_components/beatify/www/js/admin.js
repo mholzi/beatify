@@ -1245,7 +1245,7 @@ async function loadStatus() {
         console.error('Failed to load status:', error);
         const container = document.getElementById('media-players-list');
         if (container) {
-            container.innerHTML = '<span class="status-error">Failed to load status</span>';
+            container.innerHTML = '<span class="status-error">' + escapeHtml(BeatifyI18n.t('admin.statusLoadFailed')) + '</span>';
         }
         // #1868: that container lives in the legacy flat layout, which CSS keeps
         // hidden — so on its own this branch renders an error nobody can see and,
