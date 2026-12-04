@@ -205,6 +205,7 @@ class PowerUpManager:
         phase: Any,
         now: float,
         effect_roll: Callable[[Sequence[str]], str] = random.choice,
+        forced_bet_allowed: bool = True,
     ) -> dict[str, Any]:
         """Execute sabotage: roll an effect and apply it to the target (#1665).
 
@@ -218,6 +219,9 @@ class PowerUpManager:
             phase: Current game phase (compared against PLAYING)
             now: Current timestamp
             effect_roll: Chooser over SABOTAGE_EFFECTS — injectable for tests
+            forced_bet_allowed: False in Title & Artist, which has no bet (#3713);
+                the forced-bet effect is then not in the pool, so the token
+                always lands a freeze or a timer-cut
 
         Returns:
             dict with success + rolled effect, or error code on failure
@@ -265,7 +269,12 @@ class PowerUpManager:
         if target.sabotaged_by is not None:
             return {"success": False, "error": ERR_TARGET_ALREADY_SABOTAGED}
 
-        effect = effect_roll(SABOTAGE_EFFECTS)
+        pool = (
+            SABOTAGE_EFFECTS
+            if forced_bet_allowed
+            else tuple(e for e in SABOTAGE_EFFECTS if e != SABOTAGE_FORCED_BET)
+        )
+        effect = effect_roll(pool)
 
         # Apply the rolled effect to the target. Each one is enforced server-side
         # on the target's submit path (see ws_handlers/guessing.py); the target

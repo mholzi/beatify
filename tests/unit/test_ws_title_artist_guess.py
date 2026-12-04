@@ -16,6 +16,8 @@ from unittest.mock import AsyncMock, MagicMock
 from custom_components.beatify.const import (
     ARTIST_POINTS,
     DOMAIN,
+    ERR_FROZEN,
+    ERR_ROUND_EXPIRED,
     MAX_GUESS_LEN,
     TITLE_POINTS,
 )
@@ -294,3 +296,78 @@ class TestTitleArtistOneAttemptPerRound:
         )
         sent = [c.args[0] for c in ws.send_json.call_args_list]
         assert any(m.get("type") == "title_artist_guess_ack" for m in sent), sent
+
+
+class TestSabotageEnforcedInTitleArtist:
+    """#3713: freeze and timer-cut hold in Title & Artist, not just year guesses."""
+
+    async def _playing(self):
+        handler, gs = _make_handler_game()
+        ws = _ws()
+        gs.add_player("Alice", ws)
+        gs.get_player("Alice").connected = True
+        await gs.start_round()
+        assert gs.phase == GamePhase.PLAYING
+        return handler, gs, ws
+
+    @staticmethod
+    def _guess(gs):
+        return {
+            "type": "title_artist_guess",
+            "title": gs.current_song["title"],
+            "artist": gs.current_song["artist"],
+        }
+
+    async def test_freeze_rejects_guess(self):
+        handler, gs, ws = await self._playing()
+        alice = gs.get_player("Alice")
+        alice.sabotage_freeze_until = gs.current_time() + 60
+
+        await handler._handle_message(ws, self._guess(gs))
+
+        assert ws.send_json.call_args.args[0]["code"] == ERR_FROZEN
+        assert alice.has_title_artist_guess is False
+        assert alice.submitted is False
+        gs._cancel_auto_advance()
+
+    async def test_expired_freeze_accepts_guess(self):
+        handler, gs, ws = await self._playing()
+        alice = gs.get_player("Alice")
+        alice.sabotage_freeze_until = gs.current_time() - 1
+
+        await handler._handle_message(ws, self._guess(gs))
+
+        assert alice.has_title_artist_guess is True
+        gs._cancel_auto_advance()
+
+    async def test_timer_cut_rejects_guess_after_personal_deadline(self):
+        handler, gs, ws = await self._playing()
+        alice = gs.get_player("Alice")
+        # Personal deadline already behind us, shared deadline still ahead.
+        alice.sabotage_deadline_cut_ms = int(
+            (gs.deadline - gs.current_time() * 1000) + 1000
+        )
+
+        await handler._handle_message(ws, self._guess(gs))
+
+        assert ws.send_json.call_args.args[0]["code"] == ERR_ROUND_EXPIRED
+        assert alice.has_title_artist_guess is False
+        gs._cancel_auto_advance()
+
+    async def test_race_guess_is_frozen_too(self):
+        handler, gs, ws = await self._playing()
+        gs.title_artist_race_mode = True
+        alice = gs.get_player("Alice")
+        alice.sabotage_freeze_until = gs.current_time() + 60
+
+        await handler._handle_message(
+            ws,
+            {
+                "type": "title_artist_race_guess",
+                "title": gs.current_song["title"],
+                "artist": "",
+            },
+        )
+
+        assert ws.send_json.call_args.args[0]["code"] == ERR_FROZEN
+        gs._cancel_auto_advance()

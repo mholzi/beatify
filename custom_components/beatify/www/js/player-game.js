@@ -1815,6 +1815,13 @@ export function handleTitleArtistSubmit() {
     if (!titleArtistRaceMode && hasSubmitted) return;
     if (meOutOfPlay()) return;  // #827 / #2612: out-of-play players can't submit
 
+    // #3713: freeze effect — same local guard as handleSubmitGuess; the server
+    // rejects the guess with ERR_FROZEN anyway.
+    if (sabotageFreezeUntilMs && Date.now() < sabotageFreezeUntilMs) {
+        showSubmitError(utils.t('sabotage.frozen') || 'Frozen — hold on');
+        return;
+    }
+
     var titleInput = document.getElementById('ta-title-input');
     var artistInput = document.getElementById('ta-artist-input');
     var submitBtn = document.getElementById('submit-btn');

@@ -343,3 +343,52 @@ class TestResetSemantics:
         alice.reset_for_new_game()
         assert alice.sabotage_available is False
         assert alice.sabotage_used is False
+
+
+class TestForcedBetExcludedInTitleArtist:
+    """#3713: Title & Artist has no bet, so a forced bet must never be rolled."""
+
+    def test_pool_without_forced_bet_when_not_allowed(self):
+        state = _make_game(["Alice", "Bob"])
+        state.get_player("Alice").sabotage_available = True
+        seen = []
+
+        def roll(effects):
+            seen.append(tuple(effects))
+            return effects[0]
+
+        result = state._powerup_manager.use_sabotage(
+            "Alice",
+            "Bob",
+            state.players,
+            state.phase,
+            state._now(),
+            effect_roll=roll,
+            forced_bet_allowed=False,
+        )
+        assert result["success"] is True
+        assert SABOTAGE_FORCED_BET not in seen[0]
+        assert result["effect"] != SABOTAGE_FORCED_BET
+
+    def test_state_passes_flag_from_title_artist_mode(self):
+        state = _make_game(["Alice", "Bob"])
+        state.get_player("Alice").sabotage_available = True
+        state.title_artist_mode = True
+        seen = []
+        state._powerup_manager.use_sabotage = lambda *a, **k: seen.append(k) or {}
+        state.use_sabotage("Alice", "Bob")
+        assert seen[0]["forced_bet_allowed"] is False
+
+    def test_default_pool_unchanged(self):
+        state = _make_game(["Alice", "Bob"])
+        state.get_player("Alice").sabotage_available = True
+        seen = []
+
+        def roll(effects):
+            seen.append(tuple(effects))
+            return effects[0]
+
+        state._powerup_manager.use_sabotage(
+            "Alice", "Bob", state.players, state.phase, state._now(), effect_roll=roll
+        )
+        assert SABOTAGE_FORCED_BET in seen[0]
