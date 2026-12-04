@@ -533,7 +533,7 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
 
             async def _regen_library_songs(gs: Any) -> None:
                 fresh_songs, regen_err = await _generate_library_songs(
-                    self.hass, {}, title_artist_mode=bool(title_artist_mode)
+                    self.hass, {}, title_artist_mode=bool(gs.title_artist_mode)
                 )
                 if regen_err is None and fresh_songs and gs.replace_songs(fresh_songs):
                     _LOGGER.info(
@@ -610,6 +610,8 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
                             )
 
             game_state.pre_start_hook = _regen_library_songs
+            # Kept for the whole session so a rematch can re-arm it (#3710).
+            game_state.library_regen_hook = _regen_library_songs
 
         result["warnings"] = warnings
         result["admin_token"] = (

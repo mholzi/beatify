@@ -91,6 +91,7 @@ from dataclasses import replace
 from typing import Any
 
 from custom_components.beatify.const import (
+    PROVIDER_MA_LIBRARY,
     ROUND_DURATION_MAX,
     ROUND_DURATION_MIN,
     SAMPLE_DURATION_OPTIONS,
@@ -285,6 +286,11 @@ class GameSetupMixin(GameStateBase):
         opts.apply_to(self)
 
         self.storefront = storefront
+        # A new game starts without library hooks; the view installs them
+        # again for a Crate Digger game. Stops a hook from a lobby that was
+        # replaced without being started from firing in this game.
+        self.pre_start_hook = None
+        self.library_regen_hook = None
 
         # Reset error detail
         self.last_error_detail = ""
@@ -519,6 +525,10 @@ class GameSetupMixin(GameStateBase):
             # Issue #447: Disable TTS
             await self.disable_tts()
             self._reset_game_internals()
+            # A Crate Digger lobby that is ended without starting would
+            # otherwise leave its hooks armed for whatever game comes next.
+            self.pre_start_hook = None
+            self.library_regen_hook = None
             self.game_id = None
             self.reported_songs = set()  # #2688
             self.rematched_from_game_id = None  # #2947
@@ -693,6 +703,20 @@ class GameSetupMixin(GameStateBase):
             preserved.rampup_order_enabled,
             preserved.max_rounds,
         )
+        # #3710: a Crate Digger (library) game generates its songs in the
+        # pre-start hook, which fires once. Re-arm it so "Play again" draws a
+        # fresh pool from the current settings, honouring the recent-song
+        # exclusion, instead of replaying the songs the room just heard. A
+        # playlist swap means the host picked the music, so no regeneration.
+        self.pre_start_hook = None
+        regen = getattr(self, "library_regen_hook", None)
+        if (
+            swap_songs is None
+            and regen is not None
+            and self.provider == PROVIDER_MA_LIBRARY
+            and not self.playlists
+        ):
+            self.pre_start_hook = regen
         # #1377: derive total_rounds from the filtered/deduped playable pool
         # (exactly like create_game, state_setup.py), not the raw song list.
         # Using len(preserved["songs"]) inflated total_rounds whenever the
@@ -752,6 +776,9 @@ class GameSetupMixin(GameStateBase):
             self.provider,
             self.storefront,
             bool(getattr(self, "rampup_order_enabled", False)),
+            # #3711: the round cap is part of the game configuration. Without
+            # it the manager falls back to "play every song".
+            self.max_rounds,
         )
         if manager.get_total_count() <= 0:
             _LOGGER.warning(
@@ -863,7 +890,7 @@ class GameSetupMixin(GameStateBase):
         provider: str,
         storefront: str | None,
         rampup_order_enabled: bool,
-        max_rounds: int = 0,
+        max_rounds: int,
     ) -> PlaylistManager:
         """Construct a :class:`PlaylistManager`, wiring ramp-up ordering (#1726).
 
