@@ -1557,7 +1557,11 @@ export const PLAY_STYLES = [
         nameKey: 'wizard.step4.styleClassic',
         nameFallback: 'Classic',
         lineKey: 'wizard.step4.styleClassicLine',
-        lineFallback: 'Guess the year, nothing else. For rounds where people talk.',
+        lineFallback: 'Guess the year, plus the artist bonus. For rounds where people talk.',
+        // #3718: the core mode decides what is guessed, so Classic reads
+        // differently when Title & Artist (or Race) is the core mode.
+        lineKeyTitleArtist: 'wizard.step4.styleClassicLineTitleArtist',
+        lineFallbackTitleArtist: 'Name the song and the artist, nothing else. For rounds where people talk.',
         modes: ['artist'],
     },
     {
@@ -1781,12 +1785,15 @@ function _renderPlayStyles() {
             })
             .filter(Boolean)
             .join(' · ');
+        const line = chosenTitleArtistMode && style.lineKeyTitleArtist
+            ? _t(style.lineKeyTitleArtist, style.lineFallbackTitleArtist)
+            : _t(style.lineKey, style.lineFallback);
         return `<div class="wiz-style-panel ${on ? 'sel' : 'dim'}" data-style="${style.key}"
                      data-accent="${style.accent}" role="button" tabindex="0" aria-pressed="${on}">
             <div class="wiz-style-glyph" aria-hidden="true">${style.glyph}</div>
             <div class="wiz-style-body">
                 <div class="wiz-style-name">${_t(style.nameKey, style.nameFallback)}</div>
-                <div class="wiz-style-line">${_t(style.lineKey, style.lineFallback)}</div>
+                <div class="wiz-style-line">${line}</div>
                 <div class="wiz-style-what">${escapeAttr(names)}</div>
             </div>
         </div>`;

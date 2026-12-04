@@ -225,6 +225,7 @@ describe('#2692 the new copy exists in every locale', () => {
         'switchCount',
         'styleClassic',
         'styleClassicLine',
+        'styleClassicLineTitleArtist',
         'styleDramatic',
         'styleDramaticLine',
         'styleChaos',
@@ -267,5 +268,20 @@ describe('#2692 the new copy exists in every locale', () => {
             expect(en[k], `admin.${k} missing`).toBeTruthy();
             expect(en[`${k}Hint`], `admin.${k}Hint missing`).toBeTruthy();
         }
+    });
+});
+
+describe('#3718 Classic line follows the core mode', () => {
+    it('has a Title & Artist variant that does not mention the year', () => {
+        for (const code of LOCALES) {
+            const step4 = locale(code).wizard.step4;
+            expect(step4.styleClassicLineTitleArtist).not.toBe(step4.styleClassicLine);
+        }
+        expect(locale('en').wizard.step4.styleClassicLineTitleArtist).not.toMatch(/year/i);
+    });
+
+    it('the renderer picks the Title & Artist line from the core mode', () => {
+        expect(WIZARD_SRC).toContain('lineKeyTitleArtist');
+        expect(WIZARD_SRC).toMatch(/chosenTitleArtistMode && style\.lineKeyTitleArtist/);
     });
 });
