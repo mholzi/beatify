@@ -383,8 +383,8 @@ class PlayerRegistry:
         return [
             {
                 "name": p.name,
-                # #1664 PR-1: stable id alias (== session_id), additive enabler
-                "player_id": p.player_id,
+                # ``player_id`` (== session_id) is the reconnect secret, so it
+                # never goes into a broadcast row; rows are keyed by ``name``.
                 "score": p.score,
                 "connected": p.connected,
                 # #2718: how long they have been gone, so the host's lobby can

@@ -3,8 +3,8 @@
 Covers the registry-key migration from display-name to the stable
 ``player_id``, the retained name-based reconnect fallback, the F6 case-fix
 (get_player / remove_player / set_admin share one case-insensitive semantic),
-steal targeting after the key change, and the player_id exposure in the
-state broadcast.
+steal targeting after the key change, and that the player_id stays out of
+the state broadcast.
 """
 
 from __future__ import annotations
@@ -45,13 +45,13 @@ class TestRegistryKeyedByPlayerId:
         assert self.state.players[player.player_id] is player
         assert "Alice" not in self.state.players
 
-    def test_get_players_state_exposes_player_id(self):
+    def test_get_players_state_omits_player_id(self):
         self.state.add_player("Alice", _healthy_ws())
         rows = self.state.get_players_state()
         assert len(rows) == 1
         row = rows[0]
         assert row["name"] == "Alice"
-        assert row["player_id"] == self.state.get_player("Alice").player_id
+        assert "player_id" not in row
 
 
 class TestSessionIdReconnect:
