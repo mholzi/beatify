@@ -19,9 +19,11 @@
                 "title": "Beatify options",
                 "description": "Advanced authentication settings. Leave these at their defaults unless you know you need them.",
                 "data": {
+                    "allow_non_admin_host": "Allow non-admin Home Assistant users to host",
                     "enable_companion_auth_bypass": "Enable HA Android Companion auth bypass"
                 },
                 "data_description": {
+                    "allow_non_admin_host": "OFF by default: only Home Assistant administrators can host games and use the host controls (speakers, lights, playlists). Turn this on if someone in your household hosts from a non-admin Home Assistant account. Takes effect immediately.",
                     "enable_companion_auth_bypass": "OFF by default. When on, requests from the HA Android Companion app on your local network are treated as the host without a login. This weakens authentication and should stay OFF unless the Companion app genuinely cannot authenticate. Do NOT enable it if Beatify is reachable through Home Assistant Cloud (Nabu Casa) or any reverse proxy (nginx, Traefik, Caddy, …): the bypass is unsafe behind a reverse proxy. Beatify refuses it for requests that carry forwarding headers or come from a configured trusted proxy, but a proxy that hides itself could still let an internet visitor host games without credentials."
                 }
             }

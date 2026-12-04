@@ -16,7 +16,9 @@ from homeassistant.core import callback
 from homeassistant.helpers import config_validation as cv
 
 from .const import (
+    CONF_ALLOW_NON_ADMIN_HOST,
     CONF_ENABLE_COMPANION_AUTH_BYPASS,
+    DEFAULT_ALLOW_NON_ADMIN_HOST,
     DEFAULT_ENABLE_COMPANION_AUTH_BYPASS,
     DOMAIN,
 )
@@ -90,9 +92,13 @@ class BeatifyConfigFlow(ConfigFlow, domain=DOMAIN):
 class BeatifyOptionsFlow(OptionsFlow):
     """Options flow for Beatify (#1357).
 
-    Exposes the single ``enable_companion_auth_bypass`` toggle. The bypass is
-    OFF by default; enabling it weakens auth on the local network and should
-    stay off unless the HA Android Companion app genuinely cannot authenticate.
+    Exposes two toggles, both OFF by default:
+
+    * ``allow_non_admin_host`` (#3723): lets any valid Home Assistant account
+      host, not only admins.
+    * ``enable_companion_auth_bypass``: weakens auth on the local network and
+      should stay off unless the HA Android Companion app genuinely cannot
+      authenticate.
     """
 
     async def async_step_init(
@@ -107,8 +113,16 @@ class BeatifyOptionsFlow(OptionsFlow):
             CONF_ENABLE_COMPANION_AUTH_BYPASS,
             DEFAULT_ENABLE_COMPANION_AUTH_BYPASS,
         )
+        allow_non_admin_host = self.config_entry.options.get(
+            CONF_ALLOW_NON_ADMIN_HOST,
+            DEFAULT_ALLOW_NON_ADMIN_HOST,
+        )
         data_schema = vol.Schema(
             {
+                vol.Optional(
+                    CONF_ALLOW_NON_ADMIN_HOST,
+                    default=allow_non_admin_host,
+                ): cv.boolean,
                 vol.Optional(
                     CONF_ENABLE_COMPANION_AUTH_BYPASS,
                     default=current,

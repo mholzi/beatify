@@ -10,6 +10,15 @@ DOMAIN = "beatify"
 CONF_ENABLE_COMPANION_AUTH_BYPASS = "enable_companion_auth_bypass"
 DEFAULT_ENABLE_COMPANION_AUTH_BYPASS = False
 
+# Host permissions (#3723). By default only Home Assistant admin users may host
+# (claim the host role over WebSocket, call the host HTTP endpoints). This
+# option restores the earlier behaviour where any valid Home Assistant account
+# may host. Read live from hass.data[DOMAIN]["allow_non_admin_host"], so
+# toggling it takes effect without a reload. Absent on existing installs, which
+# therefore get the default (admins only) without any migration.
+CONF_ALLOW_NON_ADMIN_HOST = "allow_non_admin_host"
+DEFAULT_ALLOW_NON_ADMIN_HOST = False
+
 # Game configuration
 MAX_PLAYERS = 20
 MIN_PLAYERS = 1

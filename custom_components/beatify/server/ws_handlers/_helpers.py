@@ -15,7 +15,10 @@ from aiohttp import web
 from custom_components.beatify.const import DOMAIN
 from custom_components.beatify.events import fire_game_ended
 from custom_components.beatify.game.state import GameState
-from custom_components.beatify.server.companion_auth import is_companion_trusted_meta
+from custom_components.beatify.server.companion_auth import (
+    is_companion_trusted_meta,
+    refresh_token_may_host,
+)
 from custom_components.beatify.server.serializers import (
     host_player_sockets,
     redact_state_for_player,
@@ -76,7 +79,9 @@ def _is_ha_authenticated(
     1. **Bearer token via ``ha_token`` field.** The standard #998 path:
        client obtains an HA access token via OAuth (desktop) or the
        Companion ``externalAppV2`` bridge (rc5+ Android) and sends it.
-       Validated against ``hass.auth.async_validate_access_token``.
+       Validated against ``hass.auth.async_validate_access_token``. #3723:
+       the token's user must be a Home Assistant admin unless the
+       ``allow_non_admin_host`` option is on.
 
     2. **HA Android Companion trust on local network.** When the OAuth and
        Companion-bridge paths both fail (the #1120/#1131 saga), this
@@ -135,6 +140,19 @@ def _is_ha_authenticated(
             "token from a different HA install?)",
             len(token),
             token[:12],
+        )
+        return False
+    if not refresh_token_may_host(handler.hass, result):
+        if _ws_companion_trusted(ws, handler.hass):
+            _LOGGER.info(
+                "[WS auth] admin_connect: ha_token user is not an admin — "
+                "accepting via Companion bypass"
+            )
+            return True
+        _LOGGER.warning(
+            "[WS auth] admin_connect rejected: the Home Assistant user is not an "
+            "admin (enable 'Allow non-admin Home Assistant users to host' in the "
+            "Beatify options to allow it)"
         )
         return False
     return True

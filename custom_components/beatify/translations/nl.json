@@ -19,9 +19,11 @@
         "title": "Beatify-opties",
         "description": "Geavanceerde authenticatie-instellingen. Laat deze op de standaardwaarden staan tenzij je zeker weet dat je ze nodig hebt.",
         "data": {
+          "allow_non_admin_host": "Home Assistant-gebruikers zonder beheerdersrechten laten hosten",
           "enable_companion_auth_bypass": "Auth-bypass voor de HA Android Companion-app inschakelen"
         },
         "data_description": {
+          "allow_non_admin_host": "Standaard UIT: alleen beheerders van Home Assistant kunnen spellen hosten en de hostbediening gebruiken (speakers, lampen, afspeellijsten). Zet dit aan als iemand in je huishouden host met een Home Assistant-account zonder beheerdersrechten. Werkt direct.",
           "enable_companion_auth_bypass": "Standaard UIT. Indien ingeschakeld worden verzoeken van de HA Android Companion-app op je lokale netwerk zonder login als host behandeld. Dit verzwakt de authenticatie en moet UIT blijven tenzij de Companion-app echt niet kan authenticeren. Schakel dit NIET in als Beatify bereikbaar is via Home Assistant Cloud (Nabu Casa) of welke reverse proxy dan ook (nginx, Traefik, Caddy, …): achter een reverse proxy is de bypass onveilig. Beatify weigert hem bij verzoeken met doorstuur-headers of van een ingestelde trusted proxy, maar een proxy die zich niet kenbaar maakt kan een bezoeker van internet toch zonder inloggegevens spellen laten hosten."
         }
       }
