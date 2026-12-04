@@ -1439,6 +1439,19 @@ function handleGameEnded() {
 
     var endView = document.getElementById('end-view');
     if (!endView || !endView.classList.contains('hidden')) {
+        // #3714: the podium is already up (host tapped New game from the end
+        // screen). Keep it, but the "stay put · no rescanning" promise is now
+        // false: the socket is closed and the new game has a new id. Swap in
+        // the rescan message and take the host's controls away.
+        if (endView) {
+            var msgEl = document.getElementById('end-player-message');
+            if (msgEl) {
+                renderEndPlayerMessage(msgEl);
+                msgEl.classList.remove('hidden');
+            }
+            var ctrlEl = document.getElementById('end-admin-controls');
+            if (ctrlEl) ctrlEl.classList.add('hidden');
+        }
         return;
     }
 

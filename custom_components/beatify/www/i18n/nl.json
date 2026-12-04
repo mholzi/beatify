@@ -88,7 +88,8 @@
         "rampup": "de nummers gaan van makkelijk naar moeilijk",
         "titleArtistRace": "jullie racen om titel en artiest, de eerste goede gok wint"
       }
-    }
+    },
+    "qrLibraryMissing": "QR-codebibliotheek niet geladen"
   },
   "game": {
     "yearLabel": "Jaar",
@@ -821,7 +822,8 @@
       "hintNotScanned": "In je bibliotheek, maar de scan is er nog niet aan toegekomen. Elke scan voegt er meer toe.",
       "hintNotInLibrary": "Voeg ze toe aan je Music Assistant-bibliotheek en scan daarna opnieuw.",
       "hintDuplicate": "Twee versies van hetzelfde nummer tellen als één.",
-      "wayRelaxGate": "Jaarnauwkeurigheid versoepelen → {n} bruikbaar"
+      "wayRelaxGate": "Jaarnauwkeurigheid versoepelen → {n} bruikbaar",
+      "engineVersion": "My Music-engine v{version} · door DMW"
     },
     "providerMyLibrary": "Mijn muziek",
     "ttsPreRoundDelay": "Timervertraging (s)",
@@ -946,7 +948,8 @@
       "matched": "Gevonden in je bibliotheek: ",
       "unmatched": "Niet gevonden (overgeslagen): ",
       "resolveFailed": "Kon de nummers niet controleren — is Home Assistant bereikbaar?",
-      "saved": "Opgeslagen! Je vindt hem onder Playlists → Mijn."
+      "saved": "Opgeslagen! Je vindt hem onder Playlists → Mijn.",
+      "saveFailed": "Opslaan mislukt"
     },
     "providerWarning": {
       "musicAssistant": "Premium-account moet zijn ingesteld in Music Assistant",
@@ -960,7 +963,8 @@
       "amazonNeedsEcho": "Amazon Music heeft een Amazon Echo nodig (alexa_media)"
     },
     "titleArtistRaceMode": "Live-race (buzzer)",
-    "titleArtistRaceModeHint": "Onbeperkt raden, iedereen ziet de gokken live. Wie als eerste de titel of de artiest noemt, pakt die 10 punten. De ronde eindigt als beide geraden zijn of de tijd om is."
+    "titleArtistRaceModeHint": "Onbeperkt raden, iedereen ziet de gokken live. Wie als eerste de titel of de artiest noemt, pakt die 10 punten. De ronde eindigt als beide geraden zijn of de tijd om is.",
+    "statusLoadFailed": "Status laden mislukt"
   },
   "analyticsDashboard": {
     "title": "Beatify Analytics",
@@ -1338,7 +1342,11 @@
   "share": {
     "share_tab": "📤 Delen",
     "share_save": "📤 Delen",
-    "share_copied": "Gekopieerd!"
+    "share_copied": "Gekopieerd!",
+    "winnerBadge": "🏆 WINNAAR",
+    "statExact": "exact",
+    "statStreak": "reeks",
+    "shareTitle": "Mijn Beatify-resultaten"
   },
   "wizard": {
     "skip": "Setup overslaan",

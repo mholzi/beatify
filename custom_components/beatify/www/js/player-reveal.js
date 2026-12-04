@@ -1580,7 +1580,7 @@ function renderAwardBadges(awards) {
     }
 
     if (awards.length > 3) {
-        badges.push('<span class="song-badges-more">+' + (awards.length - 3) + ' more</span>');
+        badges.push('<span class="song-badges-more">' + escapeHtml(utils.t('dashboard.standingsMore', { count: awards.length - 3 })) + '</span>');
     }
 
     return badges;

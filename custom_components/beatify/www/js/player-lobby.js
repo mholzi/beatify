@@ -236,7 +236,7 @@ export function renderQRCode(joinUrl) {
             correctLevel: QRCode.CorrectLevel.M
         });
     } else {
-        container.innerHTML = '<p class="status-error">QR code library not loaded</p>';
+        container.innerHTML = '<p class="status-error">' + escapeHtml(utils.t('lobby.qrLibraryMissing')) + '</p>';
     }
 
     container.onclick = openQRModal;
@@ -267,7 +267,7 @@ function openQRModal() {
             correctLevel: QRCode.CorrectLevel.M
         });
     } else {
-        modalCode.innerHTML = '<p class="status-error">QR code library not loaded</p>';
+        modalCode.innerHTML = '<p class="status-error">' + escapeHtml(utils.t('lobby.qrLibraryMissing')) + '</p>';
     }
 
     modal.classList.remove('hidden');
@@ -336,7 +336,7 @@ export function openInviteModal() {
             correctLevel: QRCode.CorrectLevel.M
         });
     } else {
-        modalCode.innerHTML = '<p class="status-error">QR code library not loaded</p>';
+        modalCode.innerHTML = '<p class="status-error">' + escapeHtml(utils.t('lobby.qrLibraryMissing')) + '</p>';
     }
 
     if (urlInput) {

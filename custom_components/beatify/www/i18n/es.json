@@ -88,7 +88,8 @@
         "rampup": "las canciones van de fácil a difícil",
         "titleArtistRace": "competís por el título y el artista, y gana la primera respuesta correcta"
       }
-    }
+    },
+    "qrLibraryMissing": "Biblioteca de códigos QR no cargada"
   },
   "game": {
     "yearLabel": "Año",
@@ -821,7 +822,8 @@
       "hintNotScanned": "Están en tu biblioteca, pero el escaneo aún no ha llegado a ellas. Cada escaneo añade más.",
       "hintNotInLibrary": "Añádelas a tu biblioteca de Music Assistant y vuelve a escanear.",
       "hintDuplicate": "Dos versiones de la misma canción cuentan como una.",
-      "wayRelaxGate": "Relajar la precisión de año → {n} utilizables"
+      "wayRelaxGate": "Relajar la precisión de año → {n} utilizables",
+      "engineVersion": "Motor My Music v{version} · de DMW"
     },
     "providerMyLibrary": "Mi música",
     "ttsPreRoundDelay": "Retraso del temporizador (s)",
@@ -946,7 +948,8 @@
       "matched": "Encontradas en tu biblioteca: ",
       "unmatched": "No encontradas (omitidas): ",
       "resolveFailed": "No se pudieron comprobar las canciones: ¿es accesible Home Assistant?",
-      "saved": "¡Guardada! La encontrarás en Playlists → Mías."
+      "saved": "¡Guardada! La encontrarás en Playlists → Mías.",
+      "saveFailed": "Error al guardar"
     },
     "providerWarning": {
       "musicAssistant": "La cuenta Premium debe estar configurada en Music Assistant",
@@ -960,7 +963,8 @@
       "amazonNeedsEcho": "Amazon Music requiere un Amazon Echo (alexa_media)"
     },
     "titleArtistRaceMode": "Carrera en directo",
-    "titleArtistRaceModeHint": "Intentos ilimitados y todos ven las respuestas en directo. Quien acierte primero el título o el intérprete se lleva esos 10 puntos. La ronda termina cuando se aciertan los dos o se acaba el tiempo."
+    "titleArtistRaceModeHint": "Intentos ilimitados y todos ven las respuestas en directo. Quien acierte primero el título o el intérprete se lleva esos 10 puntos. La ronda termina cuando se aciertan los dos o se acaba el tiempo.",
+    "statusLoadFailed": "No se pudo cargar el estado"
   },
   "analyticsDashboard": {
     "title": "Estadísticas de Beatify",
@@ -1338,7 +1342,11 @@
   "share": {
     "share_tab": "📤 Compartir",
     "share_save": "📤 Compartir",
-    "share_copied": "¡Copiado!"
+    "share_copied": "¡Copiado!",
+    "winnerBadge": "🏆 GANADOR",
+    "statExact": "exactas",
+    "statStreak": "racha",
+    "shareTitle": "Mis resultados de Beatify"
   },
   "wizard": {
     "skip": "Saltar configuración",

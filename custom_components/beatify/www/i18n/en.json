@@ -88,7 +88,8 @@
         "rampup": "the songs run easiest to hardest",
         "titleArtistRace": "you race for title and artist, and the first right guess wins"
       }
-    }
+    },
+    "qrLibraryMissing": "QR code library not loaded"
   },
   "game": {
     "yearLabel": "Year",
@@ -821,7 +822,8 @@
       "hintNotScanned": "In your library, but the scan has not reached these yet. Every scan adds more.",
       "hintNotInLibrary": "Add these to your Music Assistant library, then scan again.",
       "hintDuplicate": "Two versions of the same song count as one.",
-      "wayRelaxGate": "Relax year accuracy → {n} usable"
+      "wayRelaxGate": "Relax year accuracy → {n} usable",
+      "engineVersion": "My Music engine v{version} · by DMW"
     },
     "providerMyLibrary": "My Music",
     "ttsPreRoundDelay": "Timer delay (s)",
@@ -946,7 +948,8 @@
       "matched": "Matched in your library: ",
       "unmatched": "Not found (skipped): ",
       "resolveFailed": "Could not check the songs — is Home Assistant reachable?",
-      "saved": "Saved! Find it under Playlists → Mine."
+      "saved": "Saved! Find it under Playlists → Mine.",
+      "saveFailed": "Save failed"
     },
     "providerWarning": {
       "musicAssistant": "Premium account must be configured in Music Assistant",
@@ -960,7 +963,8 @@
       "amazonNeedsEcho": "Amazon Music requires an Amazon Echo (alexa_media)"
     },
     "titleArtistRaceMode": "Live race (buzzer)",
-    "titleArtistRaceModeHint": "Unlimited guesses, shown live to everyone. The first to name the title or the artist wins those 10 points. The round ends when both are found or time runs out."
+    "titleArtistRaceModeHint": "Unlimited guesses, shown live to everyone. The first to name the title or the artist wins those 10 points. The round ends when both are found or time runs out.",
+    "statusLoadFailed": "Failed to load status"
   },
   "analyticsDashboard": {
     "title": "Beatify Analytics",
@@ -1338,7 +1342,11 @@
   "share": {
     "share_tab": "📤 Share",
     "share_save": "📤 Share",
-    "share_copied": "Copied!"
+    "share_copied": "Copied!",
+    "winnerBadge": "🏆 WINNER",
+    "statExact": "exact",
+    "statStreak": "streak",
+    "shareTitle": "My Beatify Results"
   },
   "wizard": {
     "skip": "Skip setup",
