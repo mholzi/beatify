@@ -2715,8 +2715,15 @@ function _showReportConfirm(ctx) {
     box.classList.remove('hidden');
     var cancel = document.getElementById('reveal-report-cancel-btn');
     if (cancel && cancel.focus) cancel.focus();
-    // #3691: bring the buttons above the fixed reaction bar.
-    if (box.scrollIntoView) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    // #3691/#3705: bring the buttons (not just the box) above the fixed
+    // reaction bar. The row's scroll-margin-bottom (CSS) equals the bar height;
+    // wait one frame so the extra bottom padding is laid out first.
+    var raf = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 0); };
+    raf(function () {
+        var actions = box.querySelector && box.querySelector('.reveal-report-confirm__actions');
+        var target = actions || box;
+        if (target.scrollIntoView) target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
     return true;
 }
 

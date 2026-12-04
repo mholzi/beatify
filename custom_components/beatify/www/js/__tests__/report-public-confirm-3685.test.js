@@ -75,6 +75,7 @@ vi.mock('../player-utils.js', () => ({
     stopConfetti: () => {},
 }));
 
+global.window.requestAnimationFrame = (fn) => fn();
 const { setupRevealReportBtn } = await import('../player-reveal.js');
 
 const IDS = ['reveal-report-btn', 'reveal-report-confirm', 'reveal-report-confirm-title',
@@ -177,5 +178,39 @@ describe('library songs stay off the public path — #3685', () => {
         expect(sent[0].type).toBe('report_data');
         expect(confirmHidden()).toBe(true);
         expect(els['reveal-report-btn'].disabled).toBe(true);
+    });
+});
+
+describe('opening the confirm scrolls its buttons into view — #3705', () => {
+    it('scrolls the actions row (not the box) with block nearest', () => {
+        const actions = makeEl('actions');
+        actions.scrollIntoView = vi.fn();
+        const box = els['reveal-report-confirm'];
+        box.scrollIntoView = vi.fn();
+        box.querySelector = (sel) => (sel === '.reveal-report-confirm__actions' ? actions : null);
+
+        click('reveal-report-btn');
+
+        expect(actions.scrollIntoView).toHaveBeenCalledTimes(1);
+        expect(actions.scrollIntoView.mock.calls[0][0].block).toBe('nearest');
+        expect(box.scrollIntoView).not.toHaveBeenCalled();
+    });
+
+    it('waits for a frame so the bottom padding is laid out first', () => {
+        const actions = makeEl('actions');
+        actions.scrollIntoView = vi.fn();
+        const box = els['reveal-report-confirm'];
+        box.querySelector = () => actions;
+        const orig = global.window.requestAnimationFrame;
+        let queued;
+        global.window.requestAnimationFrame = (fn) => { queued = fn; };
+        try {
+            click('reveal-report-btn');
+            expect(actions.scrollIntoView).not.toHaveBeenCalled();
+            queued();
+            expect(actions.scrollIntoView).toHaveBeenCalledTimes(1);
+        } finally {
+            global.window.requestAnimationFrame = orig;
+        }
     });
 });
