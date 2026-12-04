@@ -7235,6 +7235,10 @@ main:has(.admin-control-bar:not(.hidden)) #reveal-view:has(.reveal-report-confir
     padding-bottom: calc(170px + env(safe-area-inset-bottom));
 }
 
+main:has(.admin-control-bar:not(.hidden)) .reveal-report-confirm__actions {
+    scroll-margin-bottom: calc(170px + env(safe-area-inset-bottom));
+}
+
 .reveal-report-confirm {
     width: 100%;
     box-sizing: border-box;
@@ -7267,6 +7271,8 @@ main:has(.admin-control-bar:not(.hidden)) #reveal-view:has(.reveal-report-confir
 }
 
 .reveal-report-confirm__actions {
+    /* #3705: scrollIntoView stops this far above the fixed reaction bar. */
+    scroll-margin-bottom: calc(100px + env(safe-area-inset-bottom));
     display: flex;
     gap: var(--space-sm);
     margin-top: var(--space-md);
