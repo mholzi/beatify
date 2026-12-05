@@ -884,12 +884,13 @@
 }
 
 /* #3722: Steal chips in the standings row, next to the sabotage badge.
-   Thief: cyan (--color-accent-secondary) solid; victim: dashed neutral. */
+   Thief: cyan (--color-accent-secondary); victim: solid neutral fill, white
+   text (~10:1). Sized at --font-size-md to match the 16px row text (#3736). */
 .steal-badge {
     display: inline-block;
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-md);
     font-weight: var(--font-weight-bold);
-    padding: 1px 8px;
+    padding: 2px 12px;
     border-radius: 999px;
     margin-left: var(--space-xs);
     white-space: nowrap;
@@ -903,9 +904,9 @@
 }
 
 .steal-badge--victim {
-    color: var(--color-text-neon-muted);
-    background: transparent;
-    border: 1px dashed rgba(179, 179, 194, 0.55);
+    color: var(--color-text-white);
+    background: #3a3a52;
+    border: 1px solid var(--color-text-neon-muted);
 }
 
 .sabotage-badge small {
