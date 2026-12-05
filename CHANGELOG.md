@@ -4,6 +4,24 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.2-rc1] - 2026-12-05
+
+First candidate for 5.1.2: fixes from the December review sweep.
+
+### Changed
+- **Hosting is for Home Assistant admins by default** (#3723): only admin users can start and run a game; a switch in the integration options opens hosting to all users again.
+- **Steals on the TV** (#3722): steals show as badges in the standings row.
+
+### Fixed
+- **Reveal stays up after a sample stop** (#3709) while the resume is unconfirmed.
+- **Crate Digger rematch** (#3710, #3711, #3712): fresh songs, round cap kept, live Title & Artist flag used.
+- **Sabotage in Title & Artist** (#3713): freeze and timer cut apply to every guess type.
+- **End screen** (#3714, #3715, #3724): rescan hint after New game, WINNER only on the winner's share card, remaining English strings localized.
+- **Admin** (#3716, #3717, #3721): 10+ streak badge in analytics, spectator challenge view, World Cup suggestion needs a year.
+- **Setup wizard** (#3718): the Classic play-style line follows the core mode.
+- **Hardened public game state** (#3729).
+- **Broken songs repaired** in Finnish Iskelmä Classics (#3733).
+
 ## [5.1.1] - 2026-12-04
 
 Steadier music and clearer words before the holidays.
