@@ -32,6 +32,7 @@ function render(lang, { playlists = ['80s Hits', 'Rock'], lights = true, tts = t
         PROVIDERS: [{ id: 'apple_music', label: 'Apple Music' }],
         chosenProvider: 'apple_music',
         chosenLevelUps: { lights, tts },
+        chosenLightEntityIds: new Set(lights ? ['light.a'] : []),
         chosenPlaylists: new Set(playlists),
         _playlistName: (p) => p,
         chosenTitleArtistMode: false,

@@ -2453,7 +2453,9 @@ function _renderDoneSummary() {
     // the way step 5 names them; "none" has its own key because it has to
     // agree with the "Atmosphere" label in the gendered languages.
     const extras = [];
-    if (chosenLevelUps.lights) extras.push(_t('wizard.step5.lights.title', 'Party lights'));
+    // #3737: the game only gets lights when at least one is picked (the payload
+    // is null otherwise), so the summary must not claim them either.
+    if (chosenLevelUps.lights && chosenLightEntityIds.size > 0) extras.push(_t('wizard.step5.lights.title', 'Party lights'));
     if (chosenLevelUps.tts) extras.push(_t('wizard.step5.tts.title', 'Voice announcements'));
     const atmosphere = extras.length ? extras.join(' + ') : _t('wizard.summary.atmosphereNone', 'none');
 
