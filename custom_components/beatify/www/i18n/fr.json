@@ -665,6 +665,7 @@
       "libraryPlaylistLabel": "ta bibliothèque",
       "noPlaylist": "aucune playlist",
       "playlistCount": "{count} playlists",
+      "sample": "Extrait {n}s",
       "noSpeaker": "aucune enceinte",
       "playersStale": "Liste des joueurs mise à jour il y a {seconds} s. Home Assistant ne répond pas ; la liste se rattrapera toute seule."
     },
@@ -1514,7 +1515,8 @@
       "atmosphere": "Ambiance",
       "rounds": "manches",
       "playlistsPicked": "{n} choisies · {first} + d'autres",
-      "atmosphereNone": "aucune"
+      "atmosphereNone": "aucune",
+      "sample": "Extrait {n}s"
     },
     "step3lib": {
       "eyebrow": "Étape 3 · Ta bibliothèque",

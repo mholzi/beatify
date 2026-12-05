@@ -3,7 +3,7 @@
  * was selected (the game then gets party_lights: null).
  */
 import { describe, it, expect } from 'vitest';
-import { doneSummaryHtml, roundsSummaryPart } from '../wizard.js';
+import { doneSummaryHtml, roundsSummaryPart, sampleSummaryPart } from '../wizard.js';
 import { declaration, evaluate, readSource, locale } from './helpers/js-source.js';
 
 const pack = locale('en');
@@ -32,6 +32,8 @@ function render(levelUps, lightIds) {
         chosenMaxRounds: 0,
         chosenLanguage: 'en',
         _t: t,
+        chosenSampleDuration: 0,
+        sampleSummaryPart,
         roundsSummaryPart,
         doneSummaryHtml,
     })();

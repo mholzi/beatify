@@ -665,6 +665,7 @@
       "libraryPlaylistLabel": "your library",
       "noPlaylist": "no playlist",
       "playlistCount": "{count} playlists",
+      "sample": "Song {n}s",
       "noSpeaker": "no speaker",
       "playersStale": "Player list last updated {seconds} s ago. Home Assistant isn't answering; the list catches up on its own."
     },
@@ -1514,7 +1515,8 @@
       "atmosphere": "Atmosphere",
       "rounds": "rounds",
       "playlistsPicked": "{n} picked · {first} + more",
-      "atmosphereNone": "none"
+      "atmosphereNone": "none",
+      "sample": "Song {n}s"
     },
     "step3lib": {
       "eyebrow": "Step 3 · Your library",
