@@ -2481,11 +2481,12 @@ function _renderDoneSummary() {
         coreModeLabel += ` · ${_t('wizard.step4.raceShort', 'Race')}`;  // #3557
     }
     const roundsPart = ` · ${roundsSummaryPart(chosenMaxRounds, _t)}`;
+    const durationPart = `${chosenDuration}s${sampleSummaryPart(chosenSampleDuration, chosenDuration, _t)}`;
     // #3004: the same label as the difficulty chip on step 4, not the raw id.
     const difficultyLabel = _t(`wizard.step4.${chosenDifficulty}`, chosenDifficulty);
     const modeSummary = chosenTitleArtistMode
-        ? `${coreModeLabel} · ${chosenDuration}s${roundsPart} · ${chosenLanguage.toUpperCase()}`
-        : `${coreModeLabel} · ${difficultyLabel} · ${chosenDuration}s${roundsPart} · ${chosenLanguage.toUpperCase()}`;
+        ? `${coreModeLabel} · ${durationPart}${roundsPart} · ${chosenLanguage.toUpperCase()}`
+        : `${coreModeLabel} · ${difficultyLabel} · ${durationPart}${roundsPart} · ${chosenLanguage.toUpperCase()}`;
 
     el.innerHTML = doneSummaryHtml({ speaker, provider, playlistLabel, modeSummary, atmosphere }, _t);
 }
@@ -2506,6 +2507,25 @@ export function roundsSummaryPart(maxRounds, t) {
     return maxRounds > 0
         ? `${maxRounds} ${t('wizard.summary.rounds', 'rounds')}`
         : t('dashboard.allSongs', 'All songs');
+}
+
+/**
+ * The sample length on the summary's mode line (#3738).
+ *
+ * A song cut after 10 s changes how the round feels — the speaker goes quiet
+ * while players are still answering — yet only the TV lobby said so. The
+ * segment sits right after the answer time it belongs to ("15s · Song 10s").
+ * "Whole round" is the default and adds nothing, so the line stays as it was.
+ *
+ * @param {number} sample - chosen sample length, 0 = whole round
+ * @param {number} roundDuration - the answer time in seconds
+ * @param {function(string, string, Object=): string} t - key, fallback, params
+ * @returns {string} `' · Song 10s'`, or `''`
+ */
+export function sampleSummaryPart(sample, roundDuration, t) {
+    const seconds = normalizeSampleDuration(sample, roundDuration);
+    if (!seconds) return '';
+    return ` · ${t('wizard.summary.sample', 'Song {n}s', { n: String(seconds) })}`;
 }
 
 // Issue #2874 — the "you're ready" summary on the last wizard step. `speaker` is

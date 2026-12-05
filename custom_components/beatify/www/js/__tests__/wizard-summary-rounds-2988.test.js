@@ -7,7 +7,7 @@
  * #2958 ("All songs") — no new strings.
  */
 import { describe, it, expect } from 'vitest';
-import { roundsSummaryPart, doneSummaryHtml } from '../wizard.js';
+import { roundsSummaryPart, doneSummaryHtml, sampleSummaryPart } from '../wizard.js';
 import { declaration, evaluate, readSource, locale } from './helpers/js-source.js';
 
 const LANGS = ['de', 'en', 'es', 'fr', 'it', 'nl'];
@@ -60,6 +60,8 @@ describe('the summary mode line carries the round count (#2988)', () => {
             chosenMaxRounds: maxRounds,
             chosenLanguage: 'en',
             _t: t,
+            chosenSampleDuration: 0,
+            sampleSummaryPart,
             roundsSummaryPart,
             doneSummaryHtml,
         })();

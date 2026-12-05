@@ -21,6 +21,7 @@ import {
     DIFFICULTY_DEFAULT,
     MAX_NAME_LENGTH,
     normalizeRevealAutoAdvance,
+    normalizeSampleDuration,
 } from '../game-constants.js';
 import { tr, interpolate } from '../translate.js';
 
@@ -350,6 +351,26 @@ export function roundDurationLabel(adminState) {
 }
 
 /**
+ * The sample length the home setup line reports (#3738).
+ *
+ * Same rule as `roundDurationLabel`: once a game exists, the server's
+ * `sample_duration` is what the round will actually do, so it wins over the
+ * stored setting. Without a game (or from a payload that predates #3152) the
+ * stored setting is checked against the answer time it would run with.
+ *
+ * @param {Object} adminState - shared admin state (`currentGame`, `selectedDuration`)
+ * @param {*} storedSample - `sampleDuration` from the stored settings blob
+ * @returns {number} seconds, 0 = the song plays for the whole round
+ */
+export function activeSampleDuration(adminState, storedSample) {
+    const game = adminState && adminState.currentGame;
+    if (game && typeof game === 'object' && typeof game.sample_duration === 'number') {
+        return normalizeSampleDuration(game.sample_duration, game.round_duration);
+    }
+    return normalizeSampleDuration(storedSample, adminState && adminState.selectedDuration);
+}
+
+/**
  * True when the admin is showing *something* the user can act on (#1868).
  *
  * The admin has two roots and neither is visible by default: `#home-view` is
@@ -661,6 +682,7 @@ export function lobbyPlaylistPaths(settings) {
  * @param {string} setup.roundDurationLabel - from `roundDurationLabel(adminState)`
  * @param {string} setup.language - game language code
  * @param {number} setup.revealAutoAdvance - seconds, 0 = off
+ * @param {number} [setup.sampleDuration] - seconds from `activeSampleDuration`, 0 = whole round (#3738)
  * @param {(key: string, fallback: string, params?: Object) => string} t
  * @returns {string}
  */
@@ -694,7 +716,12 @@ export function buildHomeMeta(setup, t) {
     );
 
     const language = String(setup.language || 'en').toUpperCase();
-    const mode = `${difficultyLabel} · ${setup.roundDurationLabel} · ${language} · ⏭️ ${autoLabel}`;
+    // #3738: "Song 10s" right after the answer time it cuts short, only when
+    // the song does not play for the whole round.
+    const sample = Number(setup.sampleDuration) > 0
+        ? ` · ${t('admin.home.sample', 'Song {n}s', { n: Number(setup.sampleDuration) })}`
+        : '';
+    const mode = `${difficultyLabel} · ${setup.roundDurationLabel}${sample} · ${language} · ⏭️ ${autoLabel}`;
     return `${setup.speakerLabel} · ${playlistLabel} · ${mode}`;
 }
 

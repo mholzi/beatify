@@ -665,6 +665,7 @@
       "libraryPlaylistLabel": "la tua libreria",
       "noPlaylist": "nessuna playlist",
       "playlistCount": "{count} playlist",
+      "sample": "Brano {n}s",
       "noSpeaker": "nessun altoparlante",
       "playersStale": "Elenco giocatori aggiornato {seconds} s fa. Home Assistant non risponde; l'elenco si aggiornerà da solo."
     },
@@ -1514,7 +1515,8 @@
       "atmosphere": "Atmosfera",
       "rounds": "turni",
       "playlistsPicked": "{n} scelte · {first} + altre",
-      "atmosphereNone": "nessuna"
+      "atmosphereNone": "nessuna",
+      "sample": "Brano {n}s"
     },
     "step3lib": {
       "eyebrow": "Passo 3 · La tua libreria",

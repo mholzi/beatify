@@ -78,6 +78,7 @@ import {
     acquireWakeLockFirst,
     applyStoredGameSettings,
     roundDurationLabel,
+    activeSampleDuration,
     adminHasVisibleView,
     createRenderCoalescer,
     adminStateEqual,
@@ -847,6 +848,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     roundDurationLabel: roundDurationLabel(adminState),
                     language: s.language,
                     revealAutoAdvance: s.revealAutoAdvance,
+                    sampleDuration: activeSampleDuration(adminState, s.sampleDuration),  // #3738
                 }, tr);
                 const metaEl = document.getElementById('home-meta');
                 if (metaEl) metaEl.textContent = meta;

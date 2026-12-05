@@ -7,7 +7,7 @@
  * Runs the shipped `_renderDoneSummary` against each shipped locale.
  */
 import { describe, it, expect } from 'vitest';
-import { roundsSummaryPart, doneSummaryHtml } from '../wizard.js';
+import { roundsSummaryPart, doneSummaryHtml, sampleSummaryPart } from '../wizard.js';
 import { declaration, evaluate, readSource, locale } from './helpers/js-source.js';
 import { translator } from './helpers/mini-dom.js';
 
@@ -41,6 +41,8 @@ function render(lang, { playlists = ['80s Hits', 'Rock'], lights = true, tts = t
         chosenMaxRounds: 20,
         chosenLanguage: lang,
         _t: tFor(lang),
+        chosenSampleDuration: 0,
+        sampleSummaryPart,
         roundsSummaryPart,
         doneSummaryHtml,
     })();

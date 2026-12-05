@@ -665,6 +665,7 @@
       "libraryPlaylistLabel": "deine Bibliothek",
       "noPlaylist": "keine Playlist",
       "playlistCount": "{count} Playlists",
+      "sample": "Song {n}s",
       "noSpeaker": "kein Lautsprecher",
       "playersStale": "Spielerliste zuletzt vor {seconds} s aktualisiert. Home Assistant antwortet nicht; die Liste holt von selbst auf."
     },
@@ -1514,7 +1515,8 @@
       "atmosphere": "Atmosphäre",
       "rounds": "Runden",
       "playlistsPicked": "{n} gewählt · {first} + weitere",
-      "atmosphereNone": "keine"
+      "atmosphereNone": "keine",
+      "sample": "Song {n}s"
     },
     "step3lib": {
       "eyebrow": "Schritt 3 · Deine Bibliothek",
