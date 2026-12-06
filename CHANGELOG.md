@@ -4,6 +4,18 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.2-rc2] - 2026-12-06
+
+Second candidate for 5.1.2: TV badges, wizard summary and sample length.
+
+### Changed
+- **Sample length in the summary** (#3738, #3743): the wizard summary and the admin home line show "Song 10s" when the song play length is set.
+
+### Fixed
+- **Steal badges on the TV** (#3736, #3739): bigger text, and a higher-contrast victim badge.
+- **Wizard summary** (#3737, #3740, #3742): Party lights only listed when a light is selected.
+- **Broken songs repaired** in EDM Anthems (#3744, #3745).
+
 ## [5.1.2-rc1] - 2026-12-05
 
 First candidate for 5.1.2: fixes from the December review sweep.
