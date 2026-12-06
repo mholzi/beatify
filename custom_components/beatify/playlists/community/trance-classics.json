@@ -1,6 +1,6 @@
 {
   "name": "Trance Classics",
-  "version": "1.17",
+  "version": "1.18",
   "tags": [
     "trance",
     "hands-up",
@@ -2253,7 +2253,7 @@
       "uri_apple_music_by_region": {
         "us": "applemusic://track/1711820967",
         "de": "applemusic://track/1668179033",
-        "gb": "applemusic://track/1704614656",
+        "gb": null,
         "fr": "applemusic://track/1668179033",
         "es": "applemusic://track/1668179033",
         "nl": "applemusic://track/383517266",
