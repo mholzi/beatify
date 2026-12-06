@@ -72,6 +72,10 @@ MA_PLAYBACK_TIMEOUT = 25.0
 # #3101: bound on each cancel call issued after a start is abandoned.
 MA_CANCEL_TIMEOUT = 3.0
 
+# #3748: speaker states in which an abandoned start counts as having taken the
+# speaker over. "idle"/"buffering" carry the late track's title while it loads.
+_LANDING_STATES = ("playing", "buffering", "idle")
+
 # #3562: hard deadline of ONE start attempt = its playback budget plus this
 # grace. The budget itself only bounds the wait for the speaker to confirm; the
 # awaits around it (queue snapshot, the post-timeout state read, the cancel
@@ -580,10 +584,15 @@ class MusicAssistantStrategy(PlaybackStrategy):
         @callback
         def _state_changed(ev) -> None:
             new_state = ev.data.get("new_state")
-            if new_state is None or new_state.state != "playing":
+            if new_state is None or new_state.state not in _LANDING_STATES:
                 return
             content_id = new_state.attributes.get("media_content_id") or ""
-            if self._stop_after_correction:
+            # #3748: the abandoned song can take the speaker over while it is
+            # still loading (idle / buffering, its title already set), cutting
+            # the round's song before it ever reports "playing". Those states
+            # only feed the stale check below.
+            is_playing = new_state.state == "playing"
+            if is_playing and self._stop_after_correction:
                 if own_tokens and any(t in content_id for t in own_tokens):
                     self._stop_after_correction = False
                     self._hass.async_create_task(self._silence_after_correction())
@@ -592,7 +601,8 @@ class MusicAssistantStrategy(PlaybackStrategy):
                 self._resume_from = None
                 return
             if (
-                self._resume_from is not None
+                is_playing
+                and self._resume_from is not None
                 and own_tokens
                 and any(t in content_id for t in own_tokens)
             ):
@@ -651,7 +661,11 @@ class MusicAssistantStrategy(PlaybackStrategy):
         stray track is stopped at once, within the same correction cap as the
         confirmed-start guard.
         """
-        if self._game_over or new_state is None or new_state.state != "playing":
+        if (
+            self._game_over
+            or new_state is None
+            or new_state.state not in _LANDING_STATES
+        ):
             return
         attrs = new_state.attributes
         stale = self._stale_start_in(

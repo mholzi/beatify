@@ -606,3 +606,39 @@ async def test_post_confirm_correction_cap_is_respected_3678():
             guard(_event(_state("playing", "Bello", SKIPPED, f"t{i + 5}")))
         await h.run_tasks()
     assert len(_stops(h)) == stops_before + ma.MA_STALE_START_MAX_CORRECTIONS
+
+
+@pytest.mark.asyncio
+async def test_abandoned_start_loading_while_idle_is_cut_at_once_3748():
+    """The late track shows up as idle + its title before it plays (rc2)."""
+    h = _Harness()
+    with patch.object(ma, "async_track_state_change_event", h.track):
+        await _skip_then_play(h)
+        guard, _ = h.subs[-1]
+        stops_before = len(_stops(h))
+        plays_before = len(h.calls("music_assistant", "play_media"))
+
+        # Round 4 REVEAL: speaker idle with the abandoned track's title, long
+        # before it reports "playing".
+        guard(_event(_state("idle", "Bello e impossibile", SKIPPED, "t2")))
+        await h.run_tasks()
+
+    assert len(_stops(h)) == stops_before + 1
+    plays = h.calls("music_assistant", "play_media")
+    assert len(plays) == plays_before + 1
+    assert plays[-1].args[2]["media_id"] == CURRENT
+
+
+@pytest.mark.asyncio
+async def test_idle_without_abandoned_track_is_ignored_3748():
+    h = _Harness()
+    with patch.object(ma, "async_track_state_change_event", h.track):
+        await _skip_then_play(h)
+        guard, _ = h.subs[-1]
+        stops_before = len(_stops(h))
+        plays_before = len(h.calls("music_assistant", "play_media"))
+        guard(_event(_state("idle", "The Riddle", CURRENT, "t3")))
+        guard(_event(_state("idle", "", "", "t4")))
+        await h.run_tasks()
+    assert len(_stops(h)) == stops_before
+    assert len(h.calls("music_assistant", "play_media")) == plays_before
