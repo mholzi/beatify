@@ -2277,7 +2277,7 @@
         renderFinalePlayoffBanner(data, 'dashboard-playoff-banner-reveal');
 
         // Render motivational message (Story 14.4)
-        renderMotivationalMessage(data.game_performance);
+        renderMotivationalMessage(data.idle_halt ? null : data.game_performance);
 
         // #2502 / #2833: the axis sizes its rows from the band's height, so it
         // is drawn after every banner that can push the band down. Still before

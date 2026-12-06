@@ -485,7 +485,11 @@ class GameStateSerializer:
         if gs.round_analytics:
             state["round_analytics"] = gs.round_analytics.to_dict()
         # Game performance comparison (Story 14.4 AC2, AC3, AC4, AC6)
-        game_performance = gs.get_game_performance()
+        # #3747: a round nobody played has nothing to compare, and the idle
+        # banner already says so; "Excellent! +20.9 pts" next to it contradicts.
+        game_performance = (
+            gs.get_game_performance() if gs.round_had_engagement() else None
+        )
         if game_performance:
             state["game_performance"] = game_performance
         # Song difficulty rating (Story 15.1 AC1, AC4)
