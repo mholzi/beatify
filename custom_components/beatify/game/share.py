@@ -94,6 +94,11 @@ def build_share_data(game_state: Any) -> dict[str, Any]:
             )
         else:
             playlist_name = playlist_path.replace(".json", "").replace("-", " ").title()
+        # #3749: a mixed game must not read as a single-playlist game on a
+        # card that gets shared. Keep the first name readable and count the
+        # rest: "70S Hits + 1" stays one short line on the card.
+        if len(game_state.playlists) > 1:
+            playlist_name = f"{playlist_name} + {len(game_state.playlists) - 1}"
 
     total_rounds = game_state.round
 
