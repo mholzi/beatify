@@ -265,7 +265,7 @@ class TestShareCard:
         card = build_emoji_grid(player, "90s Hits", 2)
 
         assert "2 collected | 1968–2004" in card
-        assert card.strip().endswith("beatify.fun")
+        assert card.strip().endswith("beatify-prod.web.app")
 
     def test_share_card_omits_the_line_when_nothing_was_collected(self):
         player = make_player("Alice", score=0)

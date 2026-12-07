@@ -631,7 +631,7 @@ function renderShareTab(shareData, currentPlayer) {
     };
 
     // Render the vinyl card into the inline <img> preview.
-    renderVisualCard(stats, shareData.playlist_name).then(function(canvas) {
+    renderVisualCard(stats, shareData.playlist_name, shareData.share_url).then(function(canvas) {
         var img = document.getElementById('share-card-image');
         if (img && canvas) {
             img.src = canvas.toDataURL('image/png');
@@ -659,9 +659,10 @@ function renderShareTab(shareData, currentPlayer) {
  *
  * @param {{playerName: string, score: string, isWinner: boolean, correct: string, exact: string, streak: string}} stats
  * @param {string} playlistName - Name of the playlist
+ * @param {string} [shareUrl] - Share URL from share_data (#3757), same as in the share text
  * @returns {Promise<HTMLCanvasElement>}
  */
-function renderVisualCard(stats, playlistName) {
+function renderVisualCard(stats, playlistName, shareUrl) {
     var W = 800, H = 800;
     var canvas = document.createElement('canvas');
     canvas.width = W;
@@ -838,7 +839,7 @@ function renderVisualCard(stats, playlistName) {
         ctx.fillStyle = '#b3b3c2';
         ctx.fillText('"' + (playlistName || 'Beatify') + '"', vinylCX, nameLineY + 32);
 
-        // ── Stats footer: "N exact · 🔥N streak · beatify.fun" with number highlights ──
+        // ── Stats footer: "N exact · 🔥N streak · <share url>" with number highlights ──
         var footerY = 720;
         var parts = [];
         if (statsExact && statsExact !== '0') {
@@ -847,7 +848,7 @@ function renderVisualCard(stats, playlistName) {
         if (statsStreak && statsStreak !== '0') {
             parts.push({ type: 'stat', num: '🔥' + statsStreak, label: ' ' + _endText('share.statStreak', 'streak') });
         }
-        parts.push({ type: 'url', text: 'beatify.life' });
+        parts.push({ type: 'url', text: shareUrl || 'beatify-prod.web.app' });
 
         // Measure entire row so we can center it as a unit
         ctx.font = '600 15px Inter, system-ui, sans-serif';
