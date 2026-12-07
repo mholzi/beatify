@@ -25,6 +25,7 @@ from custom_components.beatify.const import (
     ERR_SESSION_TAKEOVER,
     ERR_UNAUTHORIZED,
     REACTION_THROTTLE_SECONDS,
+    ROUND_WATCHDOG_GRACE_SECONDS,
 )
 from custom_components.beatify.game.state import GamePhase, GameState
 from custom_components.beatify.server.serializers import build_state_message
@@ -325,8 +326,25 @@ async def handle_round_timeout(
     on), so the server timer firing and nudges from several clients all racing
     is harmless. The WARNING is intentional — it is the breadcrumb that the
     server-side round timer failed to fire.
+
+    #3758: the client countdown and the server timer hit the deadline within
+    tens of milliseconds of each other, so a request that lands just past it
+    is normally the server timer about to finish. Inside
+    ``ROUND_WATCHDOG_GRACE_SECONDS`` the request is ignored (DEBUG only); the
+    server backstop (``force_end_round_if_overdue``) still covers a dead timer.
     """
     if game_state.phase == GamePhase.PLAYING and game_state.is_deadline_passed():
+        deadline = game_state.deadline
+        if deadline is not None:
+            overdue = (int(game_state._round_manager._now() * 1000) - deadline) / 1000.0
+            if overdue < ROUND_WATCHDOG_GRACE_SECONDS:
+                _LOGGER.debug(
+                    "Round %d %.3fs past its deadline — client watchdog yields "
+                    "to the server round timer (#3758)",
+                    game_state.round,
+                    overdue,
+                )
+                return
         _LOGGER.warning(
             "Round %d still PLAYING past its deadline — client watchdog "
             "forcing end_round (the server round timer did not fire)",

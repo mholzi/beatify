@@ -107,6 +107,9 @@ SONG_STARTING_HINT_DELAY_SECONDS = 3.0
 # and should still be the thing that ends the round.
 ROUND_SUPERVISOR_INTERVAL_SECONDS = 2
 ROUND_OVERDUE_GRACE_SECONDS = 2.0
+# #3758: a client watchdog end_round request this close to the deadline is
+# the server timer's ~40 ms race, not a failure: yield to the timer.
+ROUND_WATCHDOG_GRACE_SECONDS = 1.0
 # #3340: an admin next_round that reaches a PLAYING round younger than this is
 # stale (sent against the previous round's REVEAL, or a double tap) and is
 # ignored instead of revealing the round it just started.
