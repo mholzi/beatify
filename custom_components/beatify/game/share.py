@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from ..const import SHARE_URL
+
 if TYPE_CHECKING:
     from .player import PlayerSession
 
@@ -65,7 +67,7 @@ def build_emoji_grid(
 
     lines += [
         "",
-        "beatify.fun",
+        SHARE_URL,
     ]
 
     return "\n".join(lines)
@@ -111,4 +113,5 @@ def build_share_data(game_state: Any) -> dict[str, Any]:
         "emoji_grids": emoji_grids,
         "playlist_name": playlist_name,
         "total_rounds": total_rounds,
+        "share_url": SHARE_URL,
     }

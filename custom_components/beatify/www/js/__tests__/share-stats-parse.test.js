@@ -38,7 +38,7 @@ function makeGrid() {
         '',
         '🎯 2 Exact | 💰 1/3 Bets',
         '',
-        'beatify.fun',
+        'beatify-prod.web.app',
     ].join('\n');
 }
 

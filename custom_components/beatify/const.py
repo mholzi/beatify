@@ -425,6 +425,9 @@ MIN_NEAR_MISSES_FOR_AWARD = 2  # Minimum near misses to qualify for So Close
 MAX_SUPERLATIVES = 6  # Maximum number of superlatives to display
 
 # External URLs
+# #3757: the one URL a share card (text and image) points to. The frontend
+# reads it from share_data["share_url"], so it lives in one place only.
+SHARE_URL = "beatify-prod.web.app"
 PLAYLIST_DOCS_URL = "https://github.com/mholzi/beatify/wiki/Creating-Playlists"
 MEDIA_PLAYER_DOCS_URL = "https://www.home-assistant.io/integrations/#media-player"
 
