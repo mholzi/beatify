@@ -4,6 +4,14 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.2-rc4] - 2026-12-07
+
+Fourth candidate for 5.1.2: fixes from the rc3 night test.
+
+### Fixed
+- **False watchdog warning** (#3758, #3759): a round nobody answered no longer logs a warning; the server timer gets a short grace window before the client watchdog ends the round.
+- **One share URL** (#3757, #3762): the share text and the share card image now point to the same site.
+
 ## [5.1.2-rc3] - 2026-12-07
 
 Third candidate for 5.1.2: fixes from the rc2 night test.
