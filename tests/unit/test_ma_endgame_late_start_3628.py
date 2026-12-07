@@ -102,7 +102,7 @@ async def test_watch_survives_forget_and_is_capped_and_expires():
             watch(_event(_state("playing", "Bello", SKIPPED, f"t{i}")))
         await h.run_tasks()
         assert len(_stops(h)) == ma.MA_ENDGAME_MAX_STOPS
-        h.strategy._disarm_endgame_watch()
+        h.strategy._guard.disarm_endgame()
         unsub.assert_called_once()
 
 

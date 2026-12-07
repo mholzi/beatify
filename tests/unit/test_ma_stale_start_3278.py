@@ -15,7 +15,11 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 
 from custom_components.beatify.services.media_player import MediaPlayerService
-from custom_components.beatify.services.playback import music_assistant as ma
+from custom_components.beatify.services.playback import (
+    late_start_guard,
+    music_assistant as ma,
+)
+from custom_components.beatify.services.playback.late_start_guard import GuardState
 from custom_components.beatify.services.playback.context import PlayerContext
 from custom_components.beatify.services.playback.music_assistant import (
     MusicAssistantStrategy,
@@ -155,7 +159,7 @@ async def test_no_guard_without_an_abandoned_start():
     # Only try_play's own confirmation listener — and it is already gone.
     assert len(h.subs) == 1
     h.subs[0][1].assert_called_once()
-    assert h.strategy._stale_guard_unsub is None
+    assert not h.strategy._guard.watching
 
 
 @pytest.mark.asyncio
@@ -196,7 +200,7 @@ async def test_late_start_of_the_same_song_is_left_alone():
                 )
             )
             assert await h.strategy.play(_song(CURRENT, "The Riddle")) is True
-    assert h.strategy._stale_guard_unsub is None
+    assert not h.strategy._guard.watching
 
 
 @pytest.mark.asyncio
@@ -219,7 +223,7 @@ async def test_expired_abandoned_start_is_ignored():
     with patch.object(ma, "async_track_state_change_event", h.track):
         await _skip_then_play(h)
         guard, _ = h.subs[-1]
-        with patch.object(ma, "MA_STALE_START_WINDOW", -1.0):
+        with patch.object(late_start_guard, "MA_STALE_START_WINDOW", -1.0):
             guard(_event(_state("playing", "Bello e impossibile", SKIPPED, "t2")))
         await h.run_tasks()
     assert h.calls("music_assistant", "play_media")[-1].args[2]["media_id"] == CURRENT
@@ -234,7 +238,7 @@ async def test_corrections_are_capped():
         guard, _ = h.subs[-1]
         for i in range(ma.MA_STALE_START_MAX_CORRECTIONS + 2):
             # Each arrival counts once; re-add so the guard sees it again.
-            h.strategy._note_abandoned_start(SKIPPED, "x|y")
+            h.strategy._guard.on_abandoned(SKIPPED, "x|y")
             guard(_event(_state("playing", "Bello", SKIPPED, f"t{i + 5}")))
         await h.run_tasks()
     assert len(h.calls("music_assistant", "play_media")) == (
@@ -334,8 +338,8 @@ async def _abandon_then_land_late(h: _Harness, age: float) -> bool:
             )
             is False
         )
-        stamp, key = h.strategy._abandoned_starts[SKIPPED]
-        h.strategy._abandoned_starts[SKIPPED] = (stamp - age, key)
+        stamp, key = h.strategy._guard.abandoned_starts[SKIPPED]
+        h.strategy._guard.abandoned_starts[SKIPPED] = (stamp - age, key)
         h.hass.states.get = MagicMock(
             side_effect=_reads(
                 _state("idle", ""),
@@ -405,7 +409,7 @@ async def test_relinked_abandoned_start_is_replaced_by_the_current_song_3447():
     plays = h.calls("music_assistant", "play_media")
     assert len(plays) == plays_before + 1
     assert plays[-1].args[2]["media_id"] == CURRENT
-    assert SKIPPED not in h.strategy._abandoned_starts
+    assert SKIPPED not in h.strategy._guard.abandoned_starts
 
 
 @pytest.mark.asyncio
@@ -531,9 +535,9 @@ async def test_post_confirm_landing_cuts_wrong_song_then_reissues_and_seeks_3678
         plays_before = len(h.calls("music_assistant", "play_media"))
 
         # The round's song has been playing for 9 s when the dropped one lands.
-        h.strategy._note_abandoned_start(SKIPPED, "a|b")
-        t0 = ma.time.monotonic()
-        with patch.object(ma.time, "monotonic", return_value=t0):
+        h.strategy._guard.on_abandoned(SKIPPED, "a|b")
+        t0 = late_start_guard.time.monotonic()
+        with patch.object(late_start_guard.time, "monotonic", return_value=t0):
             h.strategy._arm_stale_guard(CURRENT, "x|y")
         guard, _ = h.subs[-1]
         guard(_event(_state("playing", "Bello e impossibile", SKIPPED, "t2")))
@@ -545,7 +549,7 @@ async def test_post_confirm_landing_cuts_wrong_song_then_reissues_and_seeks_3678
         assert not h.calls("media_player", "media_seek")
 
         # It loads from 0:00 ~10 s after the confirm: seek to the round's position.
-        with patch.object(ma.time, "monotonic", return_value=t0 + 10.0):
+        with patch.object(late_start_guard.time, "monotonic", return_value=t0 + 10.0):
             guard(
                 _event(
                     _state(
@@ -562,7 +566,7 @@ async def test_post_confirm_landing_cuts_wrong_song_then_reissues_and_seeks_3678
     assert len(seeks) == 1
     assert seeks[0].args[2]["seek_position"] == pytest.approx(10.0)
     # The seek happens once only.
-    assert h.strategy._resume_from is None
+    assert h.strategy._guard.resume_from is None
 
 
 @pytest.mark.asyncio
@@ -574,7 +578,7 @@ async def test_post_confirm_landing_without_audio_wanted_does_not_seek_3678():
         h.context.audio_wanted = False
         guard(_event(_state("playing", "Bello e impossibile", SKIPPED, "t2")))
         await h.run_tasks()
-    assert h.strategy._resume_from is None
+    assert h.strategy._guard.resume_from is None
     assert not h.calls("media_player", "media_seek")
 
 
@@ -586,7 +590,7 @@ async def test_post_confirm_landing_after_game_over_does_nothing_3678():
         guard, _ = h.subs[-1]
         stops_before = len(_stops(h))
         plays_before = len(h.calls("music_assistant", "play_media"))
-        h.strategy._game_over = True
+        h.strategy._guard._state = GuardState.GAME_OVER  # watcher survives
         guard(_event(_state("playing", "Bello e impossibile", SKIPPED, "t2")))
         await h.run_tasks()
     assert len(_stops(h)) == stops_before
@@ -602,7 +606,7 @@ async def test_post_confirm_correction_cap_is_respected_3678():
         guard, _ = h.subs[-1]
         stops_before = len(_stops(h))
         for i in range(ma.MA_STALE_START_MAX_CORRECTIONS + 2):
-            h.strategy._note_abandoned_start(SKIPPED, "x|y")
+            h.strategy._guard.on_abandoned(SKIPPED, "x|y")
             guard(_event(_state("playing", "Bello", SKIPPED, f"t{i + 5}")))
         await h.run_tasks()
     assert len(_stops(h)) == stops_before + ma.MA_STALE_START_MAX_CORRECTIONS
