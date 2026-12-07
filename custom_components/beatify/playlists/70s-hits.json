@@ -1,6 +1,6 @@
 {
   "name": "70s Hits",
-  "version": "1.27",
+  "version": "1.28",
   "tags": [
     "1970s",
     "classic-rock",
@@ -419,9 +419,9 @@
       "year": 1978,
       "isrc": "GBUM71029610",
       "uri": "spotify:track:5T8EDUDqKcs6OSOwEsfqG7",
-      "uri_apple_music": "applemusic://track/1702759635",
+      "uri_apple_music": "applemusic://track/1440807138",
       "uri_apple_music_by_region": {
-        "us": "applemusic://track/1802959266",
+        "us": "applemusic://track/1440807138",
         "de": "applemusic://track/6781079522",
         "gb": "applemusic://track/6781080941",
         "fr": "applemusic://track/6781080941",
@@ -2414,7 +2414,7 @@
       "year": 1976,
       "isrc": "USMO17600526",
       "uri": "spotify:track:4pNiE4LCVV74vfIBaUHm1b",
-      "uri_apple_music": "applemusic://track/1440788542",
+      "uri_apple_music": "applemusic://track/1446743186",
       "uri_apple_music_by_region": {
         "us": "applemusic://track/6767399173",
         "de": "applemusic://track/6767399173",
@@ -3349,7 +3349,7 @@
         "nl": "applemusic://track/1892521978",
         "it": "applemusic://track/1892521978"
       },
-      "uri_youtube_music": "https://music.youtube.com/watch?v=low6Coqrw9Y",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=kln_bIndDJg",
       "uri_tidal": "tidal://track/1111197",
       "uri_deezer": "deezer://track/7087537",
       "fun_fact": "A 70s classic (1979).",
@@ -3725,7 +3725,7 @@
         "it": "applemusic://track/1855489134"
       },
       "uri_youtube_music": "https://music.youtube.com/watch?v=_k4slku58u0",
-      "uri_tidal": "tidal://track/473739614",
+      "uri_tidal": "tidal://track/543930890",
       "uri_deezer": "deezer://track/3093902351",
       "fun_fact": "A 70s classic (1975).",
       "fun_fact_de": "Ein 70er-Klassiker (1975).",
