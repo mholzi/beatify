@@ -16,6 +16,7 @@ import pytest
 
 from custom_components.beatify.game.state import GamePhase, GameState
 from custom_components.beatify.services.media_player import MediaPlayerService
+from custom_components.beatify.services.playback import late_start_guard
 from custom_components.beatify.services.playback import music_assistant as ma
 from custom_components.beatify.services.playback import queue_restore
 from custom_components.beatify.services.playback.queue_restore import MaQueueRestorer
@@ -42,7 +43,10 @@ async def test_guard_never_reissues_once_the_game_is_over_3638():
         guard, _ = h.subs[-1]
         h.strategy.forget_pending_starts()  # what END does
         # Even an abandoned start still on the books must not be re-issued.
-        h.strategy._abandoned_starts[SKIPPED] = (ma.time.monotonic(), "x|y")
+        h.strategy._guard.abandoned_starts[SKIPPED] = (
+            late_start_guard.time.monotonic(),
+            "x|y",
+        )
         h.hass.services.async_call.reset_mock()
         guard(_event(_state("playing", "Bello e impossibile", SKIPPED, "t9")))
         await h.run_tasks()
@@ -56,7 +60,10 @@ async def test_a_start_confirmed_after_the_game_ended_arms_no_guard_3638():
         await _skip_then_play(h)
         h.strategy.forget_pending_starts()
         before = len(h.subs)
-        h.strategy._abandoned_starts[SKIPPED] = (ma.time.monotonic(), "x|y")
+        h.strategy._guard.abandoned_starts[SKIPPED] = (
+            late_start_guard.time.monotonic(),
+            "x|y",
+        )
         h.strategy._last_play_request = {"media_id": CURRENT}
         h.strategy._arm_stale_guard(CURRENT, "a|b")
     assert len(h.subs) == before
@@ -101,7 +108,7 @@ async def test_new_play_clears_the_game_over_flag_3638():
     h.strategy.forget_pending_starts()
     with patch.object(ma, "MA_PLAYBACK_TIMEOUT", 0.05):
         await h.strategy.play({"title": "X", "artist": "Y", "uri": CURRENT})
-    assert h.strategy._game_over is False
+    assert not h.strategy._guard.game_over
 
 
 @pytest.mark.asyncio

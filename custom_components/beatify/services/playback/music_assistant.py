@@ -16,7 +16,6 @@ from __future__ import annotations
 import asyncio
 import logging
 import re
-import time
 from typing import Any, ClassVar
 
 from homeassistant.core import callback
@@ -25,6 +24,14 @@ from homeassistant.helpers.event import async_track_state_change_event
 
 from ...providers import get_provider, name_fallback_providers, provider_uri_fields
 from .base import PlaybackStrategy
+from .late_start_guard import (  # noqa: F401  (re-exported: tests and docs use them)
+    MA_ENDGAME_MAX_STOPS,
+    MA_STALE_START_MAX_CORRECTIONS,
+    MA_STALE_START_WINDOW,
+    GuardHooks,
+    LateStartGuard,
+)
+from .late_start_guard import song_key as _guard_song_key
 from .uris import convert_uri_for_ma, uri_match_tokens
 
 _LOGGER = logging.getLogger(__name__)
@@ -72,10 +79,6 @@ MA_PLAYBACK_TIMEOUT = 25.0
 # #3101: bound on each cancel call issued after a start is abandoned.
 MA_CANCEL_TIMEOUT = 3.0
 
-# #3748: speaker states in which an abandoned start counts as having taken the
-# speaker over. "idle"/"buffering" carry the late track's title while it loads.
-_LANDING_STATES = ("playing", "buffering", "idle")
-
 # #3562: hard deadline of ONE start attempt = its playback budget plus this
 # grace. The budget itself only bounds the wait for the speaker to confirm; the
 # awaits around it (queue snapshot, the post-timeout state read, the cancel
@@ -88,29 +91,6 @@ MA_ATTEMPT_GRACE = 5.0
 # game. It goes through the same Music Assistant provider that is rate
 # limiting, and a blocking service call has no timeout of its own.
 MA_QUEUE_SNAPSHOT_TIMEOUT = 5.0
-
-# #3278: how long a start Beatify gave up on can still land on the speaker.
-#
-# The #3101 cancel (stop + clear queue) does not reach a request that Music
-# Assistant is still resolving: its provider sits in a rate-limiter backoff,
-# and when that finally answers MA loads the track into whatever queue exists
-# by then — the NEXT round's. Measured in the v4.8.6-rc2 live test with
-# Spotify: the abandoned song took over the speaker 23 s after the skip and
-# 48 s after it was requested, one second after the next round had been
-# confirmed. MA's Apple Music limiter runs up to ~65 s. 120 s from the moment
-# Beatify gave up covers both with room to spare; past it, an old request is
-# not worth watching for.
-#
-# #3418: widened to 300 s. The v4.8.8-rc7 live test (Spotify, heavy rate
-# limiting) saw an abandoned start land 184 s after Beatify gave up, 64 s past
-# the old window, and the round was then scored against the wrong song.
-MA_STALE_START_WINDOW = 300.0
-# #3278: at most this many corrections per confirmed start, so a speaker that
-# keeps flipping cannot turn the guard into a play_media loop.
-MA_STALE_START_MAX_CORRECTIONS = 3
-# #3628: at most this many stops by the post-game watch, so a speaker that
-# keeps flipping cannot turn it into a media_stop loop.
-MA_ENDGAME_MAX_STOPS = 10
 
 # #1936: the FIRST play of a game gets more time (25.0s → 33.3s, 45s since #3640). A
 # speaker idle for a while was measured at 10.1s to first audio (Sonos via MA,
@@ -427,278 +407,46 @@ class MusicAssistantStrategy(PlaybackStrategy):
         # one — so it is remembered and used to explain the next timeout.
         # NOT reset per song: throttling spans songs, which is the point.
         self._last_slow_start: tuple[float, float] | None = None
-        # #3278: starts Beatify gave up on that Music Assistant may still
-        # deliver late — ``uri -> (when abandoned, song key)``. NOT reset per
-        # song: the whole point is that they outlive the song they belonged to.
-        self._abandoned_starts: dict[str, tuple[float, str]] = {}
+        # #3765: the late-start protection (abandoned starts, stale-start
+        # watcher, end-game watcher) lives in its own state machine.
+        self._guard = LateStartGuard(
+            GuardHooks(
+                entity_id=lambda: self._entity_id,
+                audio_wanted=lambda: self.context.audio_wanted,
+                track_state=lambda entities, cb: async_track_state_change_event(
+                    self._hass, entities, cb
+                ),
+                schedule=lambda coro: self._hass.async_create_task(coro),
+                stop_entity=lambda entity_id: self._stop_entity(entity_id),
+                correct_stale_landing=lambda req: self._correct_stale_landing(req),
+                seek_entity=lambda pos: self._seek_entity(pos),
+                silence_after_correction=lambda: self._silence_after_correction(),
+            ),
+            _normalize_for_match,
+        )
         # #3278: the service data of the most recent play_media request, so
         # the guard can repeat it exactly (name fallback included).
         self._last_play_request: dict[str, Any] | None = None
-        # #3278: the guard watching a confirmed start for a late takeover.
-        self._stale_guard_unsub: Any = None
-        self._stale_guard_timer: asyncio.TimerHandle | None = None
-        self._stale_corrections = 0
-        # #3628: the watch that outlives the game, silencing abandoned starts
-        # that land after end-game. Separate from the guard above on purpose:
-        # forget_pending_starts() tears that one down at the same moment.
-        self._endgame_unsub: Any = None
-        self._endgame_timer: asyncio.TimerHandle | None = None
-        self._endgame_stops = 0
-        # #3638: set once the game is over (END / end-game); the #3278 guard
-        # neither arms nor re-issues while it is set. Cleared by the next play.
-        self._game_over = False
-        # #3278: a correction made while the room was meant to be silent
-        # (sample stop, pause) must be stopped again once it has loaded.
-        self._stop_after_correction = False
-        # #3678: when the round's song was confirmed, set while a correction
-        # is re-issuing it: the re-issue restarts it at 0:00, so once it plays
-        # again it is sought to the elapsed position. None = nothing to seek.
-        self._resume_from: float | None = None
-        # #3278: the song being started or played now. An abandoned request
-        # for another URI of the SAME song landing late is the right music.
-        self._current_song_key: str | None = None
 
     # -- #3278: abandoned starts that land late ------------------------------
 
     @staticmethod
     def _song_key(song: dict[str, Any]) -> str:
         """Identity of a song for the stale-start guard, independent of URI."""
-        return (
-            _normalize_for_match(song.get("artist") or "").strip()
-            + "|"
-            + _normalize_for_match(song.get("title") or "").strip()
-        )
-
-    def _note_abandoned_start(self, uri: str, song_key: str) -> None:
-        """Remember a play request Beatify gave up on (#3278).
-
-        #3283: stamped with ``time.monotonic()``, not the event loop's clock.
-        These entries are read from state-change listeners, and a reading that
-        needs a loop must never be able to fail there.
-        """
-        self._abandoned_starts[uri] = (time.monotonic(), song_key)
-
-    def _live_abandoned_starts(self) -> dict[str, tuple[float, str]]:
-        """Drop entries past MA_STALE_START_WINDOW and return the rest."""
-        now = time.monotonic()
-        self._abandoned_starts = {
-            uri: entry
-            for uri, entry in self._abandoned_starts.items()
-            if now - entry[0] <= MA_STALE_START_WINDOW
-        }
-        return self._abandoned_starts
-
-    def _stale_start_in(
-        self,
-        content_id: str,
-        own_tokens: list[str],
-        title: str = "",
-        artist: str = "",
-    ) -> str | None:
-        """The abandoned URI the speaker is now playing, if it is one (#3278).
-
-        A track that carries a token of the URI we are playing right now is
-        never stale, and a speaker that reports no ``media_content_id`` never
-        triggers anything — so the normal path, with nothing abandoned,
-        behaves exactly as before.
-
-        #3447: Music Assistant can resolve an abandoned Spotify id to another
-        id of the same recording (relinking), so the content id alone misses
-        it. The speaker's title + artist, normalised exactly like the song key
-        stored with the abandoned start, recognise it as well.
-        """
-        if not content_id:
-            return None
-        if own_tokens and any(token in content_id for token in own_tokens):
-            return None
-        played_key = (
-            self._song_key({"title": title, "artist": artist})
-            if title and artist
-            else None
-        )
-        for uri, (_, song_key) in self._live_abandoned_starts().items():
-            if song_key == self._current_song_key:
-                continue
-            if any(token in content_id for token in uri_match_tokens(uri)):
-                return uri
-            if played_key is not None and played_key == song_key:
-                return uri
-        return None
-
-    def _disarm_stale_guard(self) -> None:
-        """Stop watching the previous start (a new one begins, or game over)."""
-        if self._stale_guard_unsub is not None:
-            self._stale_guard_unsub()
-            self._stale_guard_unsub = None
-        if self._stale_guard_timer is not None:
-            self._stale_guard_timer.cancel()
-            self._stale_guard_timer = None
-        self._stop_after_correction = False
-        self._resume_from = None
+        return _guard_song_key(song, _normalize_for_match)
 
     def forget_pending_starts(self) -> None:
-        """Game over or speaker retired: watch nothing any more (#3278).
-
-        #3638: also marks the game as over, so a start confirmed afterwards
-        (a ``play`` parked while the podium went up) cannot arm the guard
-        again, and a guard that somehow survives never re-issues the song.
-        """
-        self._game_over = True
-        self._disarm_stale_guard()
-        self._abandoned_starts = {}
+        """Game over or speaker retired: watch nothing any more (#3278, #3638)."""
+        self._guard.on_game_over()
 
     def _arm_stale_guard(self, uri: str, song_key: str) -> None:
-        """Watch a confirmed start for an abandoned one taking it over (#3278).
-
-        Music Assistant can finish a request Beatify gave up on long after the
-        skip and swap the speaker to it mid-round — the room then hears one
-        song while the reveal and the scores are for another. When that
-        happens, the current round's request is issued again (and silenced
-        again if Beatify had stopped the song in the meantime).
-
-        Only armed when something was abandoned inside MA_STALE_START_WINDOW;
-        an ordinary game never subscribes to anything here.
-        """
-        if self._game_over:
+        """Watch a confirmed start for an abandoned one taking it over (#3278)."""
+        if self._guard.game_over:
             return
         self.context.audio_wanted = True
-        # A late start of the SAME song (another URI candidate of it) is the
-        # right music, so it is not something to correct.
-        live = self._live_abandoned_starts()
-        for abandoned_uri in [u for u, (_, k) in live.items() if k == song_key]:
-            del live[abandoned_uri]
-        if not live or self._last_play_request is None:
-            return
-
-        own_tokens = uri_match_tokens(uri)
-        request = dict(self._last_play_request)
-        self._stale_corrections = 0
-        self._stop_after_correction = False
-        self._resume_from = None
-        confirmed_at = time.monotonic()
-
-        # #3283: ``@callback`` makes Home Assistant run this in the event loop.
-        # A plain function is handed to a ``SyncWorker`` thread instead, where
-        # the stale check raised "no current event loop" on every call and the
-        # correction below was never reached.
-        @callback
-        def _state_changed(ev) -> None:
-            new_state = ev.data.get("new_state")
-            if new_state is None or new_state.state not in _LANDING_STATES:
-                return
-            content_id = new_state.attributes.get("media_content_id") or ""
-            # #3748: the abandoned song can take the speaker over while it is
-            # still loading (idle / buffering, its title already set), cutting
-            # the round's song before it ever reports "playing". Those states
-            # only feed the stale check below.
-            is_playing = new_state.state == "playing"
-            if is_playing and self._stop_after_correction:
-                if own_tokens and any(t in content_id for t in own_tokens):
-                    self._stop_after_correction = False
-                    self._hass.async_create_task(self._silence_after_correction())
-                return
-            if self._game_over:  # #3638: never re-issue into a finished game
-                self._resume_from = None
-                return
-            if (
-                is_playing
-                and self._resume_from is not None
-                and own_tokens
-                and any(t in content_id for t in own_tokens)
-            ):
-                # #3678: the round's song is back, from 0:00. Put it where the
-                # round is now.
-                position = time.monotonic() - self._resume_from
-                self._resume_from = None
-                if position >= 1:
-                    self._hass.async_create_task(self._seek_entity(position))
-                return
-            stale = self._stale_start_in(
-                content_id,
-                own_tokens,
-                new_state.attributes.get("media_title") or "",
-                new_state.attributes.get("media_artist") or "",
-            )
-            if stale is None:
-                return
-            # It landed: MA is done with that request.
-            self._abandoned_starts.pop(stale, None)
-            if self._stale_corrections >= MA_STALE_START_MAX_CORRECTIONS:
-                return
-            self._stale_corrections += 1
-            _LOGGER.warning(
-                "MA: the abandoned start of %s took over %s while %s should be "
-                "playing (now %r). Music Assistant finished the old request "
-                "late — re-issuing the current song so the room hears the song "
-                "that is scored. (#3278)",
-                stale,
-                self._entity_id,
-                uri,
-                content_id,
-            )
-            self._stop_after_correction = not self.context.audio_wanted
-            self._resume_from = confirmed_at if self.context.audio_wanted else None
-            self._hass.async_create_task(self._correct_stale_landing(request))
-
-        self._stale_guard_unsub = async_track_state_change_event(
-            self._hass, [self._entity_id], _state_changed
-        )
-        now = time.monotonic()
-        remaining = max(MA_STALE_START_WINDOW - (now - w) for w, _ in live.values())
-        self._stale_guard_timer = asyncio.get_running_loop().call_later(
-            remaining, self._disarm_stale_guard
-        )
-
-    def _silence_stale_landing(self, new_state: Any, own_tokens: list[str]) -> None:
-        """An abandoned start landed while the NEXT start is still pending (#3673).
-
-        ``_arm_stale_guard`` only watches a *confirmed* start, and a new
-        ``try_play`` disarms it. In the window between the two, the old guard
-        is gone and the new one not yet armed: the abandoned song took over
-        the speaker for 1-2 s (live test v5.1.1-rc3, 17 s after the give-up,
-        replacing round 9's track at its reveal). The current request is
-        still in flight and will replace it, so nothing is re-issued: the
-        stray track is stopped at once, within the same correction cap as the
-        confirmed-start guard.
-        """
-        if (
-            self._game_over
-            or new_state is None
-            or new_state.state not in _LANDING_STATES
-        ):
-            return
-        attrs = new_state.attributes
-        stale = self._stale_start_in(
-            attrs.get("media_content_id") or "",
-            own_tokens,
-            attrs.get("media_title") or "",
-            attrs.get("media_artist") or "",
-        )
-        if stale is None:
-            return
-        # It landed: MA is done with that request.
-        self._abandoned_starts.pop(stale, None)
-        if self._stale_corrections >= MA_STALE_START_MAX_CORRECTIONS:
-            return
-        self._stale_corrections += 1
-        _LOGGER.warning(
-            "MA: the abandoned start of %s took over %s while the next song "
-            "is still starting — stopping it so it is not heard. (#3673)",
-            stale,
-            self._entity_id,
-        )
-        self._hass.async_create_task(self._stop_entity(self._entity_id))
+        self._guard.on_confirmed(uri, song_key, self._last_play_request)
 
     # -- #3628: abandoned starts that land after the game ended --------------
-
-    def _disarm_endgame_watch(self) -> None:
-        """Stop the post-game silence watch (a new game starts, or it expired)."""
-        if self._endgame_unsub is not None:
-            self._endgame_unsub()
-            self._endgame_unsub = None
-        if self._endgame_timer is not None:
-            self._endgame_timer.cancel()
-            self._endgame_timer = None
 
     def _speaker_group(self) -> list[str]:
         """The target speaker and the members it is grouped with (#3628)."""
@@ -725,55 +473,15 @@ class MusicAssistantStrategy(PlaybackStrategy):
         Returns True when a watch was armed. Does nothing for a game that
         abandoned nothing, so the ordinary end-game is unchanged.
         """
-        live = dict(self._live_abandoned_starts())
+        live = dict(self._guard.live_starts())
         if not live:
             return False
-        self._disarm_endgame_watch()
+        self._guard.disarm_endgame()
         entities = self._speaker_group()
         for entity_id in entities:
             await self._cancel_pending_start(entity_id)
 
-        self._endgame_stops = 0
-
-        @callback
-        def _state_changed(ev) -> None:
-            new_state = ev.data.get("new_state")
-            if new_state is None or new_state.state != "playing":
-                return
-            if self._endgame_stops >= MA_ENDGAME_MAX_STOPS:
-                return
-            content_id = new_state.attributes.get("media_content_id") or ""
-            played_key = self._song_key(
-                {
-                    "title": new_state.attributes.get("media_title") or "",
-                    "artist": new_state.attributes.get("media_artist") or "",
-                }
-            )
-            for uri, (_, song_key) in live.items():
-                if any(t in content_id for t in uri_match_tokens(uri)) or (
-                    played_key != "|" and played_key == song_key
-                ):
-                    break
-            else:
-                return
-            self._endgame_stops += 1
-            entity_id = ev.data.get("entity_id") or self._entity_id
-            _LOGGER.warning(
-                "MA: an abandoned start landed on %s after the game ended "
-                "(now %r) — stopping it so the room stays silent. (#3628)",
-                entity_id,
-                content_id,
-            )
-            self._hass.async_create_task(self._stop_entity(entity_id))
-
-        self._endgame_unsub = async_track_state_change_event(
-            self._hass, entities, _state_changed
-        )
-        now = time.monotonic()
-        remaining = max(MA_STALE_START_WINDOW - (now - w) for w, _ in live.values())
-        self._endgame_timer = asyncio.get_running_loop().call_later(
-            remaining, self._disarm_endgame_watch
-        )
+        self._guard.arm_endgame(live, entities)
         return True
 
     async def _stop_entity(self, entity_id: str) -> None:
@@ -812,13 +520,13 @@ class MusicAssistantStrategy(PlaybackStrategy):
             asyncio.TimeoutError,
         ) as err:
             _LOGGER.debug("MA: stop of the abandoned landing failed: %s (#3678)", err)
-        if self._game_over:
+        if self._guard.game_over:
             return
         await self._reissue_play(request)
 
     async def _seek_entity(self, position: float) -> None:
         """Seek the speaker to ``position`` seconds, best effort (#3678)."""
-        if self._game_over:
+        if self._guard.game_over:
             return
         try:
             await self._hass.services.async_call(
@@ -1100,7 +808,7 @@ class MusicAssistantStrategy(PlaybackStrategy):
 
         candidates = self.uri_candidates(song)
         song_key = self._song_key(song)
-        self._current_song_key = song_key
+        self._guard.current_song_key = song_key
         expected_title = song.get("title") or ""
         expected_artist = song.get("artist") or ""
 
@@ -1163,7 +871,7 @@ class MusicAssistantStrategy(PlaybackStrategy):
                 return False
             # #3278: Beatify gave up on this request, Music Assistant may not
             # have. Remember it so a late arrival is recognised.
-            self._note_abandoned_start(uri, song_key)
+            self._guard.on_abandoned(uri, song_key)
             if self.last_failure_reason == "rate_limited":
                 # #3604: the provider is backing off, and every further
                 # candidate (or the name search) goes through the same
@@ -1374,10 +1082,7 @@ class MusicAssistantStrategy(PlaybackStrategy):
         self.last_attempted_uri = uri
         # #3278: a new start supersedes the previous one's guard; the
         # abandoned list itself survives and is checked during this wait.
-        self._disarm_stale_guard()
-        self._stale_corrections = 0  # #3673: cap is per start
-        self._disarm_endgame_watch()  # #3628: a new game owns the speaker
-        self._game_over = False  # #3638
+        self._guard.on_play_requested()
         # #1936: cold-start budget for the very first attempt of a game only.
         first_play = self._first_play_pending
         timeout = MA_PLAYBACK_TIMEOUT * (
@@ -1568,7 +1273,7 @@ class MusicAssistantStrategy(PlaybackStrategy):
 
                 # #3278: a song Beatify gave up on earlier, landing late, is
                 # not this song starting — whatever its title or artist.
-                if self._stale_start_in(
+                if self._guard.stale_start_in(
                     state.attributes.get("media_content_id") or "",
                     match_tokens,
                     current_title,
@@ -1651,7 +1356,7 @@ class MusicAssistantStrategy(PlaybackStrategy):
             if _check_state(new_state):
                 confirmed.set()
                 return
-            self._silence_stale_landing(new_state, match_tokens)
+            self._guard.on_state_while_starting(new_state, match_tokens)
 
         unsub = async_track_state_change_event(
             self._hass, [self._entity_id], _state_changed
@@ -1863,7 +1568,7 @@ class MusicAssistantStrategy(PlaybackStrategy):
         # Music Assistant delivered late — not progress on THIS request, so the
         # #345 tolerance below must not wave it through. Cancel and skip, like
         # any start that never arrived.
-        stale = self._stale_start_in(
+        stale = self._guard.stale_start_in(
             content_id_after,
             match_tokens,
             title_after or "",
@@ -1872,7 +1577,7 @@ class MusicAssistantStrategy(PlaybackStrategy):
             else "",
         )
         if stale is not None:
-            self._abandoned_starts.pop(stale, None)
+            self._guard.forget(stale)
             _LOGGER.warning(
                 "MA playback failed after %.1fs for %s — the speaker is playing "
                 "%r instead, a start Beatify abandoned earlier that Music "
