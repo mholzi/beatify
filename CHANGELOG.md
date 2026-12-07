@@ -4,6 +4,16 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.2-rc3] - 2026-12-07
+
+Third candidate for 5.1.2: fixes from the rc2 night test.
+
+### Fixed
+- **Praise banner on an idle round** (#3747, #3751): the TV no longer praises a round nobody played.
+- **Abandoned song start** (#3748, #3750): a timed-out start is cut as soon as it takes the speaker, so it cannot cut into the next round.
+- **Share card of a mixed game** (#3749, #3752): every playlist is named, not only the first.
+- **Broken song repaired** in Trance Classics (#3753, #3754).
+
 ## [5.1.2-rc2] - 2026-12-06
 
 Second candidate for 5.1.2: TV badges, wizard summary and sample length.
