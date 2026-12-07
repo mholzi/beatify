@@ -4,6 +4,16 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.2-rc5] - 2026-12-07
+
+Fifth candidate for 5.1.2: playlist repairs and an internal cleanup of song playback.
+
+### Fixed
+- **Apple Music links in 40s-50s Classics** (#3766, #3767): 36 dead regional links replaced, so those songs play again.
+
+### Changed
+- **Late-start guard** (#3765, #3768): the logic that stops a late song start from cutting into the next round moved into its own module. No behaviour change.
+
 ## [5.1.2-rc4] - 2026-12-07
 
 Fourth candidate for 5.1.2: fixes from the rc3 night test.
