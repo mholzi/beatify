@@ -35,6 +35,7 @@ from custom_components.beatify.server.base import (
 )
 from custom_components.beatify.server.companion_auth import is_authorized_http
 from custom_components.beatify.server.serializers import (
+    build_public_status_response,
     build_status_response,
 )
 from custom_components.beatify.server.setup_state import (
@@ -584,19 +585,57 @@ class SwJsView(HomeAssistantView):
 # ---------------------------------------------------------------------------
 
 
-class StatusView(HomeAssistantView):
-    """API endpoint for admin page status."""
+class StatusView(RateLimitMixin, HomeAssistantView):
+    """API endpoint for admin page status.
+
+    ``requires_auth`` is False so the Companion path keeps working (#1131);
+    the check runs in the handler instead. A caller that passes
+    :func:`is_authorized_http` (the admin screen, the wizard and the playlist
+    hub all send the HA token through ``BeatifyAuth.fetch``) gets the full
+    payload. Anyone else gets :func:`build_public_status_response`, is held to
+    ``RATE_LIMIT_REQUESTS`` per minute, and is served from a short cache.
+    """
 
     url = "/beatify/api/status"
     name = "beatify:api:status"
     requires_auth = False
 
+    RATE_LIMIT_REQUESTS = 30
+    RATE_LIMIT_WINDOW = 60  # seconds
+    PUBLIC_CACHE_TTL = 5.0  # seconds
+
     def __init__(self, hass: HomeAssistant) -> None:
         """Initialize the status view."""
         self.hass = hass
+        self._init_rate_limits()
+        self._public_cache: dict | None = None
+        self._public_cache_at: float = 0.0
+
+    async def _public_status(self) -> dict:
+        """Return the reduced payload, rebuilt at most every few seconds."""
+        now = monotonic()
+        if (
+            self._public_cache is not None
+            and now - self._public_cache_at < self.PUBLIC_CACHE_TTL
+        ):
+            return self._public_cache
+        playlists = await async_discover_playlists(self.hass)
+        saved_setup = await self.hass.async_add_executor_job(read_setup, self.hass)
+        self._public_cache = build_public_status_response(
+            version=_get_version(self.hass),
+            playlists=playlists,
+            saved_setup=saved_setup,
+        )
+        self._public_cache_at = now
+        return self._public_cache
 
     async def get(self, request: web.Request) -> web.Response:
         """Return current status as JSON."""
+        if not is_authorized_http(request, self.hass):
+            if not self._check_rate_limit(request.remote or "unknown"):
+                return _json_error("Too many requests", 429, code="RATE_LIMITED")
+            return web.json_response(await self._public_status())
+
         # Fetch media players fresh (not cached) - Story 8-2.
         # #1704: the player list and the native→MA twin remap (#1627: lets the
         # admin frontend heal a stale saved selection pointing at a now-hidden
@@ -635,15 +674,8 @@ class StatusView(HomeAssistantView):
             self.hass, media_players, saved_setup
         )
 
-        # #2332: this view stays unauthenticated on purpose — the wizard
-        # (`wizard.js`) and the playlist hub fetch it with a bare `fetch` and
-        # no token, so a hard `is_authorized_http` gate here would break setup
-        # and the playlist picker. What must not stay open is the answer:
-        # `active_game` carried `admin_song.year` to anyone who could reach
-        # the port, because the #1366 redaction was only ever wired into the
-        # WebSocket path. Players are unauthenticated by design and on the
-        # same network, so reading it was one browser tab away and left no
-        # trace. Authorized callers (the admin screen) get the full payload.
+        # Only authorized callers reach this point, so the admin screen gets
+        # the round's answers (#2332) along with the rest of the payload.
         status = build_status_response(
             self.hass,
             version=_get_version(self.hass),
@@ -651,7 +683,6 @@ class StatusView(HomeAssistantView):
             playlists=playlists,
             media_player_twin_remap=media_player_twin_remap,
             saved_setup=saved_setup,
-            redact_answers=not is_authorized_http(request, self.hass),
         )
 
         return web.json_response(status)

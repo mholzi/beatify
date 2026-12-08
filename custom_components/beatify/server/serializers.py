@@ -444,11 +444,9 @@ def build_status_response(
     active_game = None
     if game_state and game_state.game_id:
         active_game = game_state.get_state()
-        # #2332: same treatment the WebSocket broadcast already gets. The
-        # endpoint stays open — the wizard (``wizard.js``) and the playlist
-        # hub fetch it without a token and would break under a hard auth
-        # gate, which is why ``requires_auth`` is False in the first place.
-        # Only the answers come out.
+        # #2332: same treatment the WebSocket broadcast already gets. Callers
+        # without host rights now get build_public_status_response instead;
+        # this stays as a second line for any caller that opts in.
         if redact_answers and isinstance(active_game, dict):
             active_game = redact_state_for_player(active_game)
 
@@ -472,6 +470,35 @@ def build_status_response(
         # isConfigured() check, but survives a device/browser switch.
         "setup_complete": _is_setup_complete(saved_setup),
         "saved_setup": saved_setup,
+    }
+
+
+def build_public_status_response(
+    *,
+    version: str,
+    playlists: list[dict[str, Any]],
+    saved_setup: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Build the reduced ``/api/status`` payload for a caller without host rights.
+
+    The admin screen and the wizard call the endpoint with the host's Home
+    Assistant token and get :func:`build_status_response`. Everyone else gets
+    only what a guest page could use: the version, whether setup is done, and
+    the playlist names. No speaker list, no saved setup, no server paths and
+    no running game.
+    """
+    return {
+        "version": version,
+        "setup_complete": _is_setup_complete(saved_setup),
+        "playlists": [
+            {
+                "name": meta.get("name"),
+                "song_count": meta.get("song_count", 0),
+                "source": meta.get("source"),
+            }
+            for meta in playlists
+            if isinstance(meta, dict)
+        ],
     }
 
 

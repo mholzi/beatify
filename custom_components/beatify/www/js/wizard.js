@@ -345,7 +345,7 @@ export async function fetchJsonResult(url, fetchFn) {
 }
 
 async function _fetchStatus() {
-    const res = await fetchJsonResult('/beatify/api/status', (u) => fetch(u));
+    const res = await fetchJsonResult('/beatify/api/status', (u) => BeatifyAuth.fetch(u));
     statusLoadFailed = !res.ok;
     return res.ok ? res.data : null;
 }
