@@ -500,3 +500,44 @@ async def test_regression_table(rig, phase, abandoned, events, expect):
 
     for name in ("correct", "stop", "seek", "silence"):
         assert len(rig.calls(name)) == expect.get(name, 0), name
+
+
+# -- #3772: Music Assistant reports a library:// alias -------------------------
+
+LIBRARY_ALIAS = "library://track/732"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("artist", ["Someone", ""])
+async def test_library_alias_of_an_abandoned_song_is_corrected_3772(rig, artist):
+    rig.abandon()
+    rig.confirm()
+    rig.fire(rig.subs[0].cb, "playing", LIBRARY_ALIAS, "Bello e impossibile", artist)
+    await rig.drain()
+    assert len(rig.calls("correct")) == 1
+    assert rig.guard.abandoned_starts == {}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("artist", ["Someone", ""])
+async def test_library_alias_of_the_current_song_is_left_alone_3772(rig, artist):
+    rig.abandon()
+    rig.confirm()
+    rig.fire(rig.subs[0].cb, "playing", LIBRARY_ALIAS, "The Riddle", artist)
+    await rig.drain()
+    assert rig.calls("correct") == []
+    assert SKIPPED in rig.guard.abandoned_starts
+
+
+def test_title_only_match_needs_a_library_alias_and_not_the_current_title_3772(rig):
+    rig.abandon()
+    own = ["q2h9Au8V"]
+    # A plain foreign id with a bare title is not enough on its own.
+    assert (
+        rig.guard.stale_start_in("spotify:track:zzz", own, "Bello e impossibile")
+        is None
+    )
+    # Same title as the round's own song: never abandoned, even if it also
+    # matches the title of an abandoned start by a different artist.
+    rig.abandon("spotify:track:other", "other|the riddle")
+    assert rig.guard.stale_start_in(LIBRARY_ALIAS, own, "The Riddle") is None
