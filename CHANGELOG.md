@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.2-rc6] - 2026-12-08
+
+Sixth candidate for 5.1.2: one fix from the rc5 night test.
+
+### Fixed
+- **Late-start guard with library links** (#3772, #3773): a song start that timed out is now also recognised when the speaker reports it as a library link without an artist, so it no longer cuts into the next round.
+
 ## [5.1.2-rc5] - 2026-12-07
 
 Fifth candidate for 5.1.2: playlist repairs and an internal cleanup of song playback.
