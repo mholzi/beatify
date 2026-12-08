@@ -494,7 +494,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // fetch of an endpoint the wizard hits anyway is a cheap price for the
     // decision being made on the real state.
     try {
-        const seedResp = await fetch('/beatify/api/status');
+        const seedResp = await BeatifyAuth.fetch('/beatify/api/status');
         if (seedResp.ok) {
             const seedStatus = await seedResp.json();
             adminState.setupComplete = seedStatus.setup_complete === true;
@@ -1149,7 +1149,7 @@ async function loadStatus() {
         // THIS device between the request and the response is newer than the
         // blob in the response, so adopting the response would revert the pick.
         const requestedAt = Date.now();
-        const response = await fetch('/beatify/api/status');
+        const response = await BeatifyAuth.fetch('/beatify/api/status');
 
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
@@ -2654,7 +2654,7 @@ function startLobbyPolling() {
         }
 
         try {
-            var response = await fetch('/beatify/api/status');
+            var response = await BeatifyAuth.fetch('/beatify/api/status');
             if (!response.ok) throw new Error('HTTP ' + response.status);
 
             var status = await response.json();

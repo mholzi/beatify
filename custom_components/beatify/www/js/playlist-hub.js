@@ -66,7 +66,13 @@ function _escape(s) {
 }
 
 function _fetchJson(url) {
-    return fetch(url, { credentials: 'same-origin' })
+    // The full /api/status payload needs the host's HA token, so go through
+    // BeatifyAuth when the page has it (the admin page always does).
+    const auth = window.BeatifyAuth;
+    const fetcher = (auth && typeof auth.fetch === 'function')
+        ? auth.fetch.bind(auth)
+        : window.fetch.bind(window);
+    return fetcher(url, { credentials: 'same-origin' })
         .then((r) => {
             if (!r.ok) throw new Error(`HTTP ${r.status}`);
             return r.json();

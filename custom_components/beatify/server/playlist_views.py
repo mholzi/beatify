@@ -7,6 +7,7 @@ import contextlib
 import json
 import logging
 import re
+import time
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
@@ -512,7 +513,7 @@ class SavePlaylistView(RateLimitMixin, HomeAssistantView):
         )
 
 
-class NextPlaylistsView(HomeAssistantView):
+class NextPlaylistsView(RateLimitMixin, HomeAssistantView):
     """What the end screen offers after the podium (#2648).
 
     Variant B of the design gate turns the end screen into the start screen: a
@@ -520,29 +521,36 @@ class NextPlaylistsView(HomeAssistantView):
     menu whose only two doors were "the same again" and "throw everyone out".
     This view answers what goes in that grid.
 
-    Unauthenticated on purpose, exactly like ``StatusView``: it is served to
-    the host's phone, which is a player page with no HA token, and the payload
-    is playlist names and song counts — the same list ``/beatify/api/status``
-    has always handed to the wizard and the playlist hub. Nothing here reveals
-    a running game's answers.
+    Unauthenticated on purpose: it is served to the host's phone, which is a
+    player page with no HA token, and the payload is playlist names, relative
+    paths and song counts. Nothing here reveals a running game's answers, its
+    id or a server path. Requests are rate limited per client, and the
+    discovery result is reused for ``CACHE_TTL`` seconds.
     """
 
     url = "/beatify/api/next-playlists"
     name = "beatify:api:next-playlists"
     requires_auth = False
 
+    RATE_LIMIT_REQUESTS = 20
+    RATE_LIMIT_WINDOW = 60  # seconds
+    CACHE_TTL = 5.0  # seconds
+
     def __init__(self, hass: HomeAssistant) -> None:
         """Initialize view."""
         self.hass = hass
+        self._init_rate_limits()
+        self._cache: tuple[list[dict], list[str]] | None = None
+        self._cache_at: float = 0.0
 
-    async def get(self, request: web.Request) -> web.Response:
-        """Return the suggested tiles plus the full catalogue for search."""
+    async def _catalogue_inputs(
+        self, domain_data: dict[str, Any]
+    ) -> tuple[list[dict], list[str]]:
+        """Return discovery metas and recent stems, reused for a few seconds."""
+        now = time.monotonic()
+        if self._cache is not None and now - self._cache_at < self.CACHE_TTL:
+            return self._cache
         metas = await async_discover_playlists(self.hass)
-        playlist_dir = get_playlist_directory(self.hass)
-
-        domain_data = self.hass.data.get(DOMAIN, {})
-        game_state = domain_data.get("game")
-        current_paths = list(getattr(game_state, "playlists", None) or [])
 
         # The local game log records the FIRST playlist of each game as a file
         # stem (see game/state_serialization.py), which is exactly the key the
@@ -557,6 +565,21 @@ class NextPlaylistsView(HomeAssistantView):
                     for item in analytics.get_recent_playlists(limit=24)
                     if item.get("name")
                 ]
+        self._cache = (metas, recent_stems)
+        self._cache_at = now
+        return self._cache
+
+    async def get(self, request: web.Request) -> web.Response:
+        """Return the suggested tiles plus the full catalogue for search."""
+        if not self._check_rate_limit(request.remote or "unknown"):
+            return _json_error("Too many requests", 429, code="RATE_LIMITED")
+
+        domain_data = self.hass.data.get(DOMAIN, {})
+        metas, recent_stems = await self._catalogue_inputs(domain_data)
+        playlist_dir = get_playlist_directory(self.hass)
+
+        game_state = domain_data.get("game")
+        current_paths = list(getattr(game_state, "playlists", None) or [])
 
         tiles = build_next_playlist_tiles(
             metas, playlist_dir, current_paths, recent_stems
