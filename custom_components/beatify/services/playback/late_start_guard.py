@@ -40,6 +40,7 @@ from typing import Any
 
 from homeassistant.core import callback
 
+from ...library.ma_client import is_library_uri
 from .uris import uri_match_tokens
 
 _LOGGER = logging.getLogger(__name__)
@@ -209,6 +210,12 @@ class LateStartGuard:
         id of the same recording (relinking), so the content id alone misses
         it. The speaker's title + artist, normalised exactly like the song key
         stored with the abandoned start, recognise it as well.
+
+        #3772: Music Assistant can also report its own ``library://track/N``
+        alias, which no URI token matches. The title + artist key covers it;
+        when the alias comes without an artist, the title alone is compared to
+        the title part of the stored key. The round's own song (current key)
+        is never a candidate, so it cannot be mistaken for an abandoned one.
         """
         if not content_id:
             return None
@@ -219,12 +226,22 @@ class LateStartGuard:
             if title and artist
             else None
         )
+        title_only = (
+            self._normalize(title).strip()
+            if title and not artist and is_library_uri(content_id)
+            else None
+        )
+        current_title = (self.current_song_key or "").partition("|")[2]
+        if title_only is not None and title_only == current_title:
+            title_only = None  # the round's own song, whoever sings it
         for uri, (_, key) in self.live_starts().items():
             if key == self.current_song_key:
                 continue
             if any(token in content_id for token in uri_match_tokens(uri)):
                 return uri
             if played_key is not None and played_key == key:
+                return uri
+            if title_only and title_only == key.partition("|")[2]:
                 return uri
         return None
 
