@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.2-rc7] - 2026-12-08
+
+Seventh candidate for 5.1.2: hardening of the status endpoint.
+
+### Security
+- **Status endpoint hardened** (#3775): callers without host rights get a reduced payload and are rate limited; the admin page, the wizard and the playlist hub send the host token.
+
 ## [5.1.2-rc6] - 2026-12-08
 
 Sixth candidate for 5.1.2: one fix from the rc5 night test.
