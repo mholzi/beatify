@@ -4,6 +4,15 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.2-rc8] - 2026-12-09
+
+Eighth candidate for 5.1.2: fixes from the rc7 night test and playlist repairs.
+
+### Fixed
+- **70s Hits artist names** (#3777, #3781): four truncated artist names restored.
+- **Dead links in 70s Hits** (#3769, #3770): five dead Apple Music, YouTube Music and Tidal links replaced.
+- **Status rate limit** (#3779, #3780): the 429 answer of the status endpoint now carries a Retry-After header.
+
 ## [5.1.2-rc7] - 2026-12-08
 
 Seventh candidate for 5.1.2: hardening of the status endpoint.
