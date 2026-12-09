@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import math
 import threading
 import time
 from pathlib import Path
@@ -371,6 +372,16 @@ class RateLimitMixin:
             return False
         times.append(now)
         return True
+
+    def _retry_after(self, ip: str) -> int:
+        """Whole seconds until ``ip`` frees a slot in its bucket (minimum 1)."""
+        now = time.time()
+        times = [
+            t for t in self._rate_limits.get(ip, []) if t > now - self.RATE_LIMIT_WINDOW
+        ]
+        if not times:
+            return 1
+        return max(1, math.ceil(min(times) + self.RATE_LIMIT_WINDOW - now))
 
 
 class BeatifyAdminView(HomeAssistantView):

@@ -632,8 +632,15 @@ class StatusView(RateLimitMixin, HomeAssistantView):
     async def get(self, request: web.Request) -> web.Response:
         """Return current status as JSON."""
         if not is_authorized_http(request, self.hass):
-            if not self._check_rate_limit(request.remote or "unknown"):
-                return _json_error("Too many requests", 429, code="RATE_LIMITED")
+            # The bucket is keyed on the remote address (request.remote), so
+            # every client behind one reverse proxy or a local forwarder
+            # (e.g. 127.0.0.1) shares a single bucket. Authorized calls are
+            # not limited at all.
+            client_ip = request.remote or "unknown"
+            if not self._check_rate_limit(client_ip):
+                response = _json_error("Too many requests", 429, code="RATE_LIMITED")
+                response.headers["Retry-After"] = str(self._retry_after(client_ip))
+                return response
             return web.json_response(await self._public_status())
 
         # Fetch media players fresh (not cached) - Story 8-2.
