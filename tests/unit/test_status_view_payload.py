@@ -10,6 +10,7 @@ limit and reuse their discovery result for a few seconds.
 from __future__ import annotations
 
 import json
+import time
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -95,6 +96,11 @@ async def _get(view, request, *, authorized: bool):
     return resp.status, json.loads(resp.body)
 
 
+async def _get_response(view, request, *, authorized: bool):
+    with patch.object(views_mod, "is_authorized_http", return_value=authorized):
+        return await view.get(request)
+
+
 class TestStatusWithoutHostRights:
     async def test_only_the_reduced_payload(self, stubs):
         hass, gs = _hass()
@@ -142,6 +148,28 @@ class TestStatusWithoutHostRights:
         # Another client is counted on its own.
         status, _ = await _get(view, _request("203.0.113.8"), authorized=False)
         assert status == 200
+
+    async def test_429_carries_retry_after_and_200_does_not(self, stubs):
+        hass, _ = _hass()
+        view = StatusView(hass)
+        for _ in range(view.RATE_LIMIT_REQUESTS):
+            resp = await _get_response(view, _request(), authorized=False)
+            assert resp.status == 200
+            assert "Retry-After" not in resp.headers
+        resp = await _get_response(view, _request(), authorized=False)
+        assert resp.status == 429
+        retry_after = int(resp.headers["Retry-After"])
+        assert 1 <= retry_after <= view.RATE_LIMIT_WINDOW
+
+    async def test_retry_after_is_at_least_one_second(self, stubs):
+        hass, _ = _hass()
+        view = StatusView(hass)
+        # Oldest hit is about to expire: still never reports 0.
+        view._rate_limits["198.51.100.1"] = [
+            time.time() - view.RATE_LIMIT_WINDOW + 0.01
+        ]
+        assert view._retry_after("198.51.100.1") == 1
+        assert view._retry_after("unseen") == 1
 
 
 class TestStatusWithHostRights:
