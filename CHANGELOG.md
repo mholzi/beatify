@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.2-rc10] - 2026-12-10
+
+Tenth candidate for 5.1.2: the setup wizard's More settings sheet is simpler.
+
+### Changed
+- **Wizard More settings** (#3788): the sheet is now three groups instead of one long list.
+
 ## [5.1.2-rc9] - 2026-12-10
 
 Ninth candidate for 5.1.2: a simpler setup wizard and a share-text fix.
