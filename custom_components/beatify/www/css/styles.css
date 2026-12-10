@@ -11522,6 +11522,9 @@ body.home-mode .home-view {
     flex-direction: column;
     gap: var(--space-sm);
 }
+/* The body scrolls; nothing in it may be squeezed to fit instead. */
+.wiz-more-sheet .wiz-more-body > *,
+.wiz-set-group > * { flex-shrink: 0; }
 .wiz-set-eyebrow {
     margin: 0;
     font-family: var(--font-display);
@@ -11547,21 +11550,20 @@ body.home-mode .home-view {
     border-top: 1px solid var(--color-border-neon);
 }
 .wiz-set-label {
-    display: flex;
-    flex-direction: column;
     font-family: var(--font-body);
     font-weight: 700;
     font-size: var(--font-size-base);
     color: var(--color-text-white);
 }
 .wiz-set-sub {
+    display: block;
     font-weight: 400;
     font-size: var(--font-size-sm);
     color: var(--color-text-light);
 }
 
 /* Timing: the chip buttons become one segmented control. */
-.wiz-seg {
+.wiz-segs {
     flex-wrap: nowrap;
     gap: 0;
     margin-left: auto;
@@ -11569,7 +11571,7 @@ body.home-mode .home-view {
     border-radius: var(--radius-md);
     overflow: hidden;
 }
-.wiz-seg .wiz-chip {
+.wiz-segs .wiz-chip {
     min-width: 44px;
     min-height: 44px;
     padding: 0 var(--space-sm);
@@ -11580,13 +11582,13 @@ body.home-mode .home-view {
     font-size: var(--font-size-sm);
     font-variant-numeric: tabular-nums;
 }
-.wiz-seg .wiz-chip + .wiz-chip { border-left: 1px solid var(--color-border-neon); }
-.wiz-seg .wiz-chip.active {
+.wiz-segs .wiz-chip + .wiz-chip { border-left: 1px solid var(--color-border-neon); }
+.wiz-segs .wiz-chip.active {
     background: rgba(0, 245, 255, 0.12);
     color: var(--color-accent-secondary);
     box-shadow: none;
 }
-.wiz-seg .wiz-chip:disabled:hover { background: transparent; }
+.wiz-segs .wiz-chip:disabled:hover { background: transparent; }
 
 /* Custom rounds: − n + */
 .wiz-stepper {
@@ -11686,10 +11688,12 @@ body.home-mode .home-view {
 .wiz-mode-card.wiz-mode-row:hover,
 .wiz-mode-card.wiz-mode-row.on { background: transparent; border-color: var(--color-border-neon); }
 .wiz-mode-row .wiz-mode-icon { font-size: var(--font-size-lg); margin-top: 0; }
-.wiz-mode-name {
+.wiz-mode-row .wiz-mode-name {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     justify-content: center;
+    gap: 1px;
     width: 100%;
     min-height: 44px;
     padding: 2px 0;
@@ -11700,7 +11704,7 @@ body.home-mode .home-view {
     text-align: left;
     cursor: pointer;
 }
-.wiz-mode-row .wiz-mode-title { font-size: var(--font-size-base); }
+.wiz-mode-row .wiz-mode-title { font-size: var(--font-size-base); line-height: 1.25; }
 .wiz-mode-line {
     font-size: var(--font-size-sm);
     line-height: 1.35;

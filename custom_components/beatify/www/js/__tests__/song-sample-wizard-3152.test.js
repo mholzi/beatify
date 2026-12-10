@@ -259,7 +259,7 @@ describe('the wizard markup and persistence (#3152)', () => {
         expect(sample).toBeGreaterThan(timer);
         expect(rounds).toBeGreaterThan(sample);
         expect(html).toContain('data-i18n="wizard.step4.songPlays">Song plays</span>');
-        expect(html).toContain('<div id="wiz-sample" class="wiz-chip-group wiz-seg" role="group" aria-labelledby="wiz-sample-label"></div>');
+        expect(html).toContain('<div id="wiz-sample" class="wiz-chip-group wiz-segs" role="group" aria-labelledby="wiz-sample-label"></div>');
         expect(html).toContain('<div id="wiz-sample-hint" class="wiz-difficulty-hint hidden"></div>');
     });
 
