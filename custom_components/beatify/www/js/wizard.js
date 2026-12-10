@@ -1205,6 +1205,10 @@ function _renderPlaylists() {
         backLabel: _t('wizard.back', 'Back'),
         // #2987: "STEP 3 · PLAYLIST", like the eyebrow on every other step.
         eyebrow: _t('wizard.step3.eyebrow', 'Step 3 · Playlist'),
+        // KISS option B: the three suggestions only offer playlists the
+        // service picked in step 2 can play. A getter, because Back to step 2
+        // can change it after the hub is mounted.
+        getProvider: () => chosenProvider,
         onSelectionChange(paths) {
             chosenPlaylists.clear();
             for (const p of paths) chosenPlaylists.add(p);

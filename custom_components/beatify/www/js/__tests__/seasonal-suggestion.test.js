@@ -284,3 +284,34 @@ describe('#3721 occasion `years` restriction', () => {
         expect(pick?.occasion.id).toBe('summer');
     });
 });
+
+describe('Christmas and New Year\'s Eve (KISS step 3)', () => {
+    const XMAS = { ...playlist('christmas-hits.json', 'Christmas Hits'), source: 'community' };
+    const NYE = playlist('new-years-eve.json', "New Year's Eve");
+
+    it('picks Christmas from 1 to 26 December', () => {
+        for (const d of ['2026-12-01', '2026-12-10', '2026-12-26']) {
+            expect(pickSeasonalSuggestion([FILLER, XMAS, NYE], new Date(`${d}T12:00:00`))?.occasion.id).toBe('christmas');
+        }
+        expect(pickSeasonalSuggestion([XMAS], new Date('2026-11-30T12:00:00'))).toBeNull();
+    });
+
+    it('matches only the community christmas-hits.json, not a same-named file elsewhere', () => {
+        const own = { ...playlist('christmas-hits.json', 'My Xmas'), source: 'bundled' };
+        expect(pickSeasonalSuggestion([own], new Date('2026-12-10T12:00:00'))).toBeNull();
+    });
+
+    it("picks New Year's Eve across the year boundary (27 Dec to 1 Jan)", () => {
+        for (const d of ['2026-12-27', '2026-12-31', '2027-01-01']) {
+            expect(pickSeasonalSuggestion([XMAS, NYE], new Date(`${d}T12:00:00`))?.occasion.id).toBe('newyearseve');
+        }
+        expect(pickSeasonalSuggestion([NYE], new Date('2027-01-02T12:00:00'))).toBeNull();
+        expect(pickSeasonalSuggestion([NYE], new Date('2026-12-26T12:00:00'))).toBeNull();
+    });
+
+    it("anchors the New Year's Eve dismiss to the December year", () => {
+        expect(pickSeasonalSuggestion([NYE], new Date('2027-01-01T12:00:00'))).not.toBeNull();
+        store.beatify_seasonal_dismissed_newyearseve_2026 = '1';
+        expect(pickSeasonalSuggestion([NYE], new Date('2027-01-01T12:00:00'))).toBeNull();
+    });
+});

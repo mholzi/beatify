@@ -419,8 +419,6 @@
     "supportedPlayersHint": "Werkt met Music Assistant-, Sonos- en Alexa-speakers.",
     "supportedPlayersLink": "Chromecast of Nest? Gebruik Music Assistant.",
     "playlists": "Playlists",
-    "playlistTabList": "Playlists",
-    "playlistTabMix": "Mix",
     "mixTitle": "Slimme playlist-mixer",
     "mixSubtitle": "Kies tags — Beatify stelt direct een ontdubbelde set samen uit je catalogus.",
     "mixTargetCount": "Aantal nummers doel",
@@ -689,6 +687,8 @@
     "seasonalReasonEurovision": "Eurovisietijd — speel de winnaars van 1956 tot nu.",
     "seasonalReasonWorldCup": "WK-koorts — hymnes voor elk wedstrijdfeest.",
     "seasonalReasonSummer": "De zomer is begonnen — 100 hymnes voor het tuinfeest.",
+    "seasonalReasonChristmas": "Kerst komt eraan — de feesthits voor je kerstfeest.",
+    "seasonalReasonNewYearsEve": "Oudejaarsavond — tel af met de feestanthems.",
     "seasonalBadge": "Suggestie van het seizoen",
     "seasonalAdd": "Toevoegen",
     "seasonalDismiss": "Seizoenssuggestie sluiten",
@@ -1735,8 +1735,16 @@
       "removeAria": "{name} verwijderen",
       "openAria": "Geselecteerde playlists tonen"
     },
-    "topTabs": {
-      "label": "Playlistbron"
+    "picks": {
+      "title": "Wat gaat er draaien?",
+      "mostPlayed": "Jouw meest gespeelde",
+      "inSeason": "Past bij het seizoen",
+      "editorsPick": "Keuze van de redactie",
+      "browseAll": "Alle {n} bekijken",
+      "mix": "Mix voor mij"
+    },
+    "filter": {
+      "all": "Alle"
     }
   },
   "playlistGenerator": {

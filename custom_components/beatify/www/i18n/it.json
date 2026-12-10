@@ -419,8 +419,6 @@
     "supportedPlayersHint": "Funziona con altoparlanti Music Assistant, Sonos e Alexa.",
     "supportedPlayersLink": "Chromecast o Nest? Usa Music Assistant.",
     "playlists": "Playlist",
-    "playlistTabList": "Playlist",
-    "playlistTabMix": "Mix",
     "mixTitle": "Mixer intelligente di playlist",
     "mixSubtitle": "Scegli le etichette — Beatify compone al volo una selezione senza doppioni dal tuo catalogo.",
     "mixTargetCount": "Canzoni desiderate",
@@ -689,6 +687,8 @@
     "seasonalReasonEurovision": "È tempo di Eurovision — gioca con i brani vincitori dal 1956 a oggi.",
     "seasonalReasonWorldCup": "Febbre da Mondiali — inni per ogni festa in giornata di partita.",
     "seasonalReasonSummer": "È arrivata l'estate — 100 inni per la festa in giardino.",
+    "seasonalReasonChristmas": "Arriva il Natale — le hit delle feste per la tua festa.",
+    "seasonalReasonNewYearsEve": "Capodanno — il conto alla rovescia con gli inni da festa.",
     "seasonalBadge": "Proposta di stagione",
     "seasonalAdd": "Aggiungi",
     "seasonalDismiss": "Nascondi la proposta di stagione",
@@ -1735,8 +1735,16 @@
       "removeAria": "Togli {name}",
       "openAria": "Mostra le playlist scelte"
     },
-    "topTabs": {
-      "label": "Origine della playlist"
+    "picks": {
+      "title": "Cosa mettiamo?",
+      "mostPlayed": "La tua più giocata",
+      "inSeason": "Di stagione",
+      "editorsPick": "Scelta della redazione",
+      "browseAll": "Vedi tutte le {n}",
+      "mix": "Mixa per me"
+    },
+    "filter": {
+      "all": "Tutte"
     }
   },
   "playlistGenerator": {

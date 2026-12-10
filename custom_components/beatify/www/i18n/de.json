@@ -419,8 +419,6 @@
     "supportedPlayersHint": "Geht mit Music Assistant, Sonos und Alexa.",
     "supportedPlayersLink": "Chromecast oder Nest? Nimm Music Assistant.",
     "playlists": "Playlisten",
-    "playlistTabList": "Playlisten",
-    "playlistTabMix": "Mix",
     "mixTitle": "Smart Playlist Mixer",
     "mixSubtitle": "Tags wählen — Beatify baut on-the-fly ein dedupliziertes Set aus deinem Katalog.",
     "mixTargetCount": "Ziel-Songzahl",
@@ -689,6 +687,8 @@
     "seasonalReasonEurovision": "Eurovision-Zeit — spiele die Gewinner von 1956 bis heute.",
     "seasonalReasonWorldCup": "WM-Fieber — Hymnen für jede Spieltags-Party.",
     "seasonalReasonSummer": "Der Sommer ist da — 100 Hymnen für die Gartenparty.",
+    "seasonalReasonChristmas": "Bald ist Weihnachten — die Festtags-Hits für deine Weihnachtsfeier.",
+    "seasonalReasonNewYearsEve": "Silvester — zählt mit den Party-Hymnen runter.",
     "seasonalBadge": "Vorschlag der Saison",
     "seasonalAdd": "Hinzufügen",
     "seasonalDismiss": "Saisonvorschlag schließen",
@@ -1735,8 +1735,16 @@
       "removeAria": "{name} entfernen",
       "openAria": "Ausgewählte Playlists anzeigen"
     },
-    "topTabs": {
-      "label": "Playlist-Quelle"
+    "picks": {
+      "title": "Was soll laufen?",
+      "mostPlayed": "Deine meistgespielte",
+      "inSeason": "Passt zur Saison",
+      "editorsPick": "Tipp der Redaktion",
+      "browseAll": "Alle {n} ansehen",
+      "mix": "Für mich mixen"
+    },
+    "filter": {
+      "all": "Alle"
     }
   },
   "playlistGenerator": {
