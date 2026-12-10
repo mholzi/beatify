@@ -11400,6 +11400,14 @@ body.home-mode .home-view {
 }
 .wiz-body--mode .wiz-title { font-size: var(--font-size-2xl); }
 
+/* Short phones (360x640): the two-line style description would push the
+   summary line under the CTA bar, so the step closes up a little. */
+@media (max-height: 700px) {
+    .wiz-body--mode { gap: 10px; padding-top: var(--space-sm); }
+    .wiz-body--mode .wiz-title { font-size: var(--font-size-xl); }
+    .wiz-body--mode .wiz-more-line { margin-top: 0; }
+}
+
 .wiz-pick-row {
     display: grid;
     grid-auto-flow: column;
