@@ -1415,7 +1415,6 @@
     "step4": {
       "eyebrow": "Passo 4 · Modalità di gioco",
       "title": "Come vuoi giocare?",
-      "sub": "Le impostazioni predefinite vanno bene per quasi tutte le feste. Modificale se vuoi.",
       "difficulty": "Difficoltà",
       "timer": "Tempo per turno",
       "sample": "La canzone suona",
@@ -1443,7 +1442,6 @@
       "modeTitleArtist": "Titolo e artista",
       "modeTitleArtistHint": "Scrivi titolo e artista della canzone.",
       "taScoring": "Titolo 10 · Artista 5 · Parziale 5/3",
-      "modePlaying": "In gioco",
       "bonusModes": "Modalità bonus",
       "playStyle": "Stile di gioco",
       "setIndividually": "Imposta una per una",
@@ -1457,7 +1455,16 @@
       "styleChaosLine": "Possono farsi dispetti a vicenda. Non per i suoceri.",
       "styleCustom": "Personalizzato",
       "taRaceScoring": "Titolo 10 · Artista 10 · vince la prima risposta giusta",
-      "raceShort": "Gara"
+      "raceShort": "Gara",
+      "modeYearShort": "Anno",
+      "howLong": "Quanto dura?",
+      "howLongMinutes": "~{min} min",
+      "howLongSongs": "{n} brani",
+      "change": "Modifica",
+      "moreTitle": "Altre impostazioni",
+      "moreDone": "Fatto",
+      "summaryAutoAdvance": "Avanzamento automatico {value}",
+      "styleCustomLine": "Personalizzato: il tuo mix di opzioni, in Modifica."
     },
     "done": {
       "badge": "PRONTI A GIOCARE",

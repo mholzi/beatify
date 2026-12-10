@@ -1415,7 +1415,6 @@
     "step4": {
       "eyebrow": "Étape 4 · Mode de jeu",
       "title": "Comment veux-tu jouer ?",
-      "sub": "Les réglages par défaut conviennent pour la plupart. Ajuste si tu veux.",
       "difficulty": "Difficulté",
       "timer": "Temps par manche",
       "sample": "La chanson joue",
@@ -1443,7 +1442,6 @@
       "modeTitleArtist": "Titre & Artiste",
       "modeTitleArtistHint": "Tapez le titre et l'artiste.",
       "taScoring": "Titre 10 · Artiste 5 · Partiel 5/3",
-      "modePlaying": "Actif",
       "bonusModes": "Modes bonus",
       "playStyle": "Style de jeu",
       "setIndividually": "Régler un par un",
@@ -1457,7 +1455,16 @@
       "styleChaosLine": "Ils peuvent se chercher des noises. Pas pour la belle-famille.",
       "styleCustom": "Personnalisé",
       "taRaceScoring": "Titre 10 · Artiste 10 · la première bonne réponse gagne",
-      "raceShort": "Course"
+      "raceShort": "Course",
+      "modeYearShort": "Année",
+      "howLong": "Combien de temps ?",
+      "howLongMinutes": "~{min} min",
+      "howLongSongs": "{n} morceaux",
+      "change": "Modifier",
+      "moreTitle": "Plus de réglages",
+      "moreDone": "Terminé",
+      "summaryAutoAdvance": "Avance auto {value}",
+      "styleCustomLine": "Personnalisé : ton propre mélange d’options, sous Modifier."
     },
     "done": {
       "badge": "PRÊT À JOUER",
