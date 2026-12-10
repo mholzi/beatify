@@ -27,6 +27,8 @@ describe('howLongOptions', () => {
         expect(opts[1].sub).toBe('~17 min');
         expect(opts[2].sub).toBe('120 songs');
         expect(opts[2].active).toBe(true);
+        // Every option is an icon-over-label card.
+        for (const o of opts) expect(o.icon).toBeTruthy();
     });
 
     it('drops a preset the pool cannot fill', () => {

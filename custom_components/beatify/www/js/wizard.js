@@ -1696,16 +1696,15 @@ const CORE_MODES = [
 function _renderCoreMode() {
     const el = document.getElementById('wiz-coremode');
     if (!el) return;
-    // KISS (option B): one compact row — icon and a short name. The one-line
-    // explanation stays reachable as the tooltip and the accessible description.
+    // KISS (option B): the same icon-over-label card as the play styles and
+    // "How long?". The one-line explanation stays reachable as the tooltip and
+    // the accessible description.
     el.innerHTML = CORE_MODES.map((m) => {
         const sel = m.selected();
         const hint = escapeAttr(_t(m.hintKey, m.hintFallback));
-        return `<div class="wiz-coremode-card wiz-coremode-card--${m.accent} ${sel ? 'selected' : 'dim'}" data-coremode="${m.key}" role="button" tabindex="0" aria-pressed="${sel}" title="${hint}" aria-description="${hint}">
-            <div class="wiz-mode-icon" aria-hidden="true">${m.icon}</div>
-            <div class="wiz-mode-body">
-                <div class="wiz-mode-title">${_t(m.shortKey, m.shortFallback)}</div>
-            </div>
+        return `<div class="wiz-pick wiz-coremode-card wiz-coremode-card--${m.accent} ${sel ? 'sel selected' : ''}" data-accent="${m.accent}" data-coremode="${m.key}" role="button" tabindex="0" aria-pressed="${sel}" title="${hint}" aria-description="${hint}">
+            <span class="wiz-pick-icon" aria-hidden="true">${m.icon}</span>
+            <span class="wiz-pick-label">${_t(m.shortKey, m.shortFallback)}</span>
         </div>`;
     }).join('');
     el.querySelectorAll('[data-coremode]').forEach((card) => {
@@ -2028,8 +2027,11 @@ function _renderRounds() {
     }
 }
 
+// Icons for the "How long?" cards: a quick game, a longer one, the whole pool.
+const HOW_LONG_ICONS = { 10: '⏱️', 20: '⏳', 0: '🎶' };
+
 /**
- * KISS (option B): the "How long?" row on step 4 — 10, 20 or all songs.
+ * KISS (option B): the "How long?" cards on step 4 — 10, 20 or all songs.
  *
  * Pure so it can be tested without a DOM. The presets come from
  * roundCountOptions, so a preset the pool cannot fill is dropped the same way
@@ -2043,7 +2045,7 @@ function _renderRounds() {
  * @param {number} maxRounds - chosen cap, 0 = all songs
  * @param {boolean} customOpen - the sheet's Custom field is open
  * @param {function(string, string, Object=): string} t - key, fallback, params
- * @returns {Array<{id: number, top: string, sub: string, label: string, active: boolean}>}
+ * @returns {Array<{id: number, icon: string, top: string, sub: string, label: string, active: boolean}>}
  */
 export function howLongOptions(pool, duration, maxRounds, customOpen, t) {
     const presets = roundCountOptions(pool)
@@ -2058,6 +2060,7 @@ export function howLongOptions(pool, duration, maxRounds, customOpen, t) {
     };
     const out = presets.map((o) => ({
         id: o.id,
+        icon: HOW_LONG_ICONS[o.id] || HOW_LONG_ICONS[20],
         top: String(o.id),
         sub: t('wizard.step4.howLongMinutes', '~{min} min', { min: String(estimateGameMinutes(o.id, duration)) }),
         label: approx(o.id),
@@ -2065,6 +2068,7 @@ export function howLongOptions(pool, duration, maxRounds, customOpen, t) {
     }));
     out.push({
         id: 0,
+        icon: HOW_LONG_ICONS[0],
         top: t('wizard.step4.roundsAll', 'All'),
         sub: pool > 0 ? t('wizard.step4.howLongSongs', '{n} songs', { n: String(pool) }) : '',
         label: pool > 0 ? approx(pool) : '',
@@ -2082,7 +2086,8 @@ function _renderHowLong() {
         const label = o.label ? ` aria-label="${escapeAttr(`${o.top} · ${o.label}`)}" title="${escapeAttr(o.label)}"` : '';
         const sub = o.sub ? `<span class="wiz-pick-sub">${escapeText(o.sub)}</span>` : '';
         return `<button type="button" class="wiz-pick wiz-howlong-seg ${o.active ? 'sel' : ''}" data-howlong="${o.id}" aria-pressed="${o.active}"${label}>
-            <span class="wiz-pick-label wiz-pick-label--big">${escapeText(o.top)}</span>${sub}
+            <span class="wiz-pick-icon" aria-hidden="true">${o.icon}</span>
+            <span class="wiz-pick-label">${escapeText(o.top)}</span>${sub}
         </button>`;
     }).join('');
     el.querySelectorAll('[data-howlong]').forEach((btn) => {

@@ -11390,7 +11390,8 @@ body.home-mode .home-view {
 
 /* Wizard Step 4 — game mode cards (Artist Challenge / Intro Mode / Closest Wins) */
 /* KISS option B (wizard step 4): three questions and one summary line.
-   Play style and "How long?" are one segmented row each (.wiz-pick-row);
+   Game mode, play style and "How long?" all use the same .wiz-pick card,
+   icon over label (#wiz-coremode is a two-column grid, the others .wiz-pick-row);
    only the selected style's line shows underneath. Everything else sits in
    the "Change" sheet (#wiz-more-sheet). */
 .wiz-body--mode {
@@ -11406,6 +11407,7 @@ body.home-mode .home-view {
     .wiz-body--mode { gap: 10px; padding-top: var(--space-sm); }
     .wiz-body--mode .wiz-title { font-size: var(--font-size-xl); }
     .wiz-body--mode .wiz-more-line { margin-top: 0; }
+    .wiz-body--mode .wiz-pick { min-height: 56px; padding: 6px var(--space-xs); gap: 1px; }
 }
 
 .wiz-pick-row {
@@ -11421,7 +11423,7 @@ body.home-mode .home-view {
     align-items: center;
     justify-content: center;
     gap: 2px;
-    min-height: 56px;
+    min-height: 64px;
     padding: var(--space-sm) var(--space-xs);
     background: var(--color-dark-surface);
     border: 1.5px solid var(--color-border-neon);
@@ -11441,11 +11443,6 @@ body.home-mode .home-view {
     font-size: var(--font-size-sm);
     line-height: 1.2;
     text-align: center;
-}
-.wiz-pick-label--big {
-    font-weight: 900;
-    font-size: var(--font-size-xl);
-    font-variant-numeric: tabular-nums;
 }
 
 .wiz-pick-sub {
@@ -11609,69 +11606,12 @@ body.home-mode .home-view {
     background: var(--color-bg-primary);
 }
 
-/* Wizard Step 4 — core game-mode selector (#1180).
-   "Pick your game" split: two poster panels, each with its own accent
-   (year = pink, title&artist = cyan). The chosen one lifts + glows and shows a
-   "Playing" badge; the other dims. Shared .wiz-mode-* type rules are overridden
-   only inside .wiz-coremode-card so the bonus-mode cards are unaffected. */
+/* Step 4 game mode: two cards side by side (Year / Title & Artist). */
 .wiz-coremode-cards {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--space-sm);
 }
-.wiz-coremode-card {
-    position: relative;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: var(--space-sm);
-    min-height: 52px;
-    padding: var(--space-sm);
-    background: var(--color-dark-surface);
-    border: 1.5px solid var(--color-border-neon);
-    border-radius: var(--radius-xl);
-    cursor: pointer;
-    overflow: hidden;
-    transition: transform var(--transition-fast), box-shadow var(--transition-fast),
-                background var(--transition-fast), border-color var(--transition-fast),
-                opacity var(--transition-fast);
-}
-.wiz-coremode-card:hover { background: var(--color-dark-surface-hover); }
-.wiz-coremode-card .wiz-mode-icon {
-    font-size: var(--font-size-2xl);
-    margin-top: 0;
-}
-.wiz-coremode-card .wiz-mode-body { flex: none; }
-.wiz-coremode-card .wiz-mode-title {
-    font-weight: 900;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-}
-
-/* Selected — accent fill + lift + glow, per mode. */
-.wiz-coremode-card.selected { transform: translateY(-2px); }
-.wiz-coremode-card--pink.selected {
-    border-color: var(--color-accent-primary);
-    background: radial-gradient(120% 100% at 50% 0%, rgba(255, 45, 106, 0.22), rgba(255, 45, 106, 0.04));
-    box-shadow: 0 0 24px rgba(255, 45, 106, 0.30);
-}
-.wiz-coremode-card--cyan.selected {
-    border-color: var(--color-accent-secondary);
-    background: radial-gradient(120% 100% at 50% 0%, rgba(0, 245, 255, 0.20), rgba(0, 245, 255, 0.03));
-    box-shadow: 0 0 24px rgba(0, 245, 255, 0.28);
-}
-
-/* Unselected — dimmed, but lifts toward full on hover so it still feels pickable. */
-.wiz-coremode-card.dim { opacity: 0.5; }
-.wiz-coremode-card.dim:hover { opacity: 0.8; }
-
-@media (prefers-reduced-motion: reduce) {
-    .wiz-coremode-card { transition: none; }
-    .wiz-coremode-card.selected { transform: none; }
-}
-
 /* Home-view: Cast to TV link */
 .home-cast-link {
     display: inline-flex;
