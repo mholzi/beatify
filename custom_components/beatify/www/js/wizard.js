@@ -40,6 +40,7 @@ import {
 // shared mirror of const.py. Both used to be written out again right here — the
 // hints under a "keep in sync" comment that was the only safeguard.
 import {
+    DIFFICULTY_SCORING,
     REVEAL_AUTO_ADVANCE_OPTIONS,
     SAMPLE_DURATION_OPTIONS,
     SUDDEN_DEATH_MIN_PLAYERS,
@@ -280,10 +281,8 @@ let chosenDuration = 45;
 let chosenSampleDuration = 0;
 let chosenRevealAutoAdvance = 0; // #1028: REVEAL auto-advance seconds (0 = off, default)
 // #1475: rounds per game. 0 = every song, which is what every game did before
-// this setting existed. `customRoundsOpen` only tracks whether the number field
-// is revealed — the value itself always lives in chosenMaxRounds.
+// this setting existed.
 let chosenMaxRounds = 0;
-let customRoundsOpen = false;
 let chosenLanguage = 'en';
 // Game-mode toggles (defaults match admin.js: artistChallenge on, movieQuiz on, intro off, closestWins off)
 let chosenArtistChallenge = true;
@@ -308,8 +307,8 @@ let chosenBetScaling = false;         // #1727
 let chosenSabotage = false;           // #1665
 // #2692: which play style is selected, or null for a hand-picked combination.
 let chosenPlayStyle = 'classic';
-// #2692: whether the eleven individual switches are unfolded.
-let modesExpanded = false;
+// KISS (sheet option B): the switches whose long description is open.
+const expandedModeHints = new Set();
 const chosenLevelUps = { lights: false, tts: false };
 // Details the user sets when a level-up is toggled on
 let cachedLights = null; // HA lights from /api/lights
@@ -1300,6 +1299,13 @@ function _chipPicked(elId, value, wasActive) {
     if (chip) window.BeatifyUtils?.pickFeedback?.(chip);
 }
 
+// KISS (sheet option B): a number of seconds shows as the bare number, as a
+// segment in a row whose label already says what it counts; the unit is spoken.
+function _secondsAria(seconds, t) {
+    return escapeAttr(t('wizard.step4.secondsAria', '{n} seconds', { n: String(seconds) })
+        .replace('{n}', String(seconds)));
+}
+
 function _renderChipGroup(elId, items, active, onPick) {
     const el = document.getElementById(elId);
     if (!el) return;
@@ -1308,9 +1314,10 @@ function _renderChipGroup(elId, items, active, onPick) {
             const id = typeof item === 'object' ? item.id : item;
             const label = typeof item === 'object'
                 ? (item.labelKey ? _t(item.labelKey, item.labelFallback) : item.label)
-                : `${item}s`;
+                : String(item);
+            const aria = typeof item === 'object' ? '' : ` aria-label="${_secondsAria(item, _t)}"`;
             const isActive = id === active;
-            return `<button type="button" class="wiz-chip ${isActive ? 'active' : ''}" data-value="${id}">${label}</button>`;
+            return `<button type="button" class="wiz-chip ${isActive ? 'active' : ''}" data-value="${id}" aria-pressed="${isActive}"${aria}>${label}</button>`;
         })
         .join('');
     el.querySelectorAll('.wiz-chip').forEach((btn) => {
@@ -1328,8 +1335,8 @@ function _renderChipGroup(elId, items, active, onPick) {
 /**
  * The "Song plays for" chips on step 4 (#3152).
  *
- * "Whole round" first, then one chip per SAMPLE_DURATION_OPTIONS entry, in the
- * same markup as the timer chips. A step that is not shorter than the answer
+ * "All" (the whole round) first, then one chip per SAMPLE_DURATION_OPTIONS
+ * entry, in the same markup as the timer chips. A step that is not shorter than the answer
  * time stays visible but is disabled: the host sees that it exists and why it
  * is out of reach, and the server would reject it anyway.
  *
@@ -1340,16 +1347,25 @@ function _renderChipGroup(elId, items, active, onPick) {
  */
 export function sampleChipsHtml(chosen, roundDuration, t) {
     const active = normalizeSampleDuration(chosen, roundDuration);
-    const chips = [{ id: 0, label: t('wizard.step4.sampleWholeRound', 'Whole round'), disabled: false }]
+    // KISS (sheet option B): "All" and bare numbers, as segments in the
+    // "Song plays" row; the full wording is what a screen reader hears.
+    const chips = [{
+        id: 0,
+        label: t('wizard.step4.sampleAll', 'All'),
+        aria: escapeAttr(t('wizard.step4.sampleWholeRound', 'Whole round')),
+        disabled: false,
+    }]
         .concat(SAMPLE_DURATION_OPTIONS.map((seconds) => ({
             id: seconds,
-            label: `${seconds}s`,
+            label: String(seconds),
+            aria: _secondsAria(seconds, t),
             disabled: !(seconds < roundDuration),
         })));
     return chips
         .map((chip) => {
             const off = chip.disabled ? ' disabled aria-disabled="true"' : '';
-            return `<button type="button" class="wiz-chip ${chip.id === active ? 'active' : ''}" data-value="${chip.id}"${off}>${chip.label}</button>`;
+            const on = chip.id === active;
+            return `<button type="button" class="wiz-chip ${on ? 'active' : ''}" data-value="${chip.id}" aria-pressed="${on}" aria-label="${chip.aria}"${off}>${chip.label}</button>`;
         })
         .join('');
 }
@@ -1424,6 +1440,9 @@ function _setGameModeToggle(key, value) {
 const GAME_MODES = [
     {
         key: 'artist',
+        group: 'bonus',
+        lineKey: 'wizard.step4.modeLineArtist',
+        lineFallback: '+5 for the artist',
         icon: '🎤',
         titleKey: 'admin.artistChallenge',
         titleFallback: 'Artist Challenge',
@@ -1434,6 +1453,11 @@ const GAME_MODES = [
     },
     {
         key: 'movie',
+        group: 'bonus',
+        nameKey: 'wizard.step4.modeNameMovie',
+        nameFallback: 'Movie Quiz',
+        lineKey: 'wizard.step4.modeLineMovie',
+        lineFallback: 'soundtracks only',
         icon: '🎬',
         titleKey: 'admin.movieQuiz',
         titleFallback: 'Movie Quiz Bonus',
@@ -1444,6 +1468,9 @@ const GAME_MODES = [
     },
     {
         key: 'intro',
+        group: 'twists',
+        lineKey: 'wizard.step4.modeLineIntro',
+        lineFallback: '1 in 5 rounds: intro only',
         icon: '⚡',
         titleKey: 'admin.introMode',
         titleFallback: 'Intro Mode',
@@ -1454,6 +1481,9 @@ const GAME_MODES = [
     },
     {
         key: 'closest',
+        group: 'twists',
+        lineKey: 'wizard.step4.modeLineClosest',
+        lineFallback: 'only the closest scores',
         icon: '🎯',
         titleKey: 'admin.closestWinsMode',
         titleFallback: 'Closest Wins',
@@ -1467,6 +1497,9 @@ const GAME_MODES = [
     // Defaults ON, but is gated to >=3 connected players (see _renderGameModes).
     {
         key: 'suddenDeath',
+        group: 'twists',
+        lineKey: 'wizard.step4.modeLineSuddenDeath',
+        lineFallback: 'lowest drops out · {min}+ players',
         icon: '💀',
         titleKey: 'admin.suddenDeathMode',
         titleFallback: 'Sudden Death',
@@ -1480,6 +1513,11 @@ const GAME_MODES = [
     // only a place to be rendered.
     {
         key: 'rampupOrder',
+        group: 'close',
+        nameKey: 'wizard.step4.modeNameRampup',
+        nameFallback: 'Ramp-up',
+        lineKey: 'wizard.step4.modeLineRampup',
+        lineFallback: 'hardest song last',
         icon: '📈',
         titleKey: 'admin.rampupOrder',
         titleFallback: 'Ramp-up Ordering',
@@ -1490,6 +1528,9 @@ const GAME_MODES = [
     },
     {
         key: 'finaleDouble',
+        group: 'close',
+        lineKey: 'wizard.step4.modeLineFinaleDouble',
+        lineFallback: 'last round counts double',
         icon: '✨',
         titleKey: 'admin.finaleDouble',
         titleFallback: 'Finale ×2',
@@ -1500,6 +1541,11 @@ const GAME_MODES = [
     },
     {
         key: 'finaleTiebreaker',
+        group: 'close',
+        nameKey: 'wizard.step4.modeNameTiebreaker',
+        nameFallback: 'Tiebreaker',
+        lineKey: 'wizard.step4.modeLineTiebreaker',
+        lineFallback: 'a tie plays one more song',
         icon: '⚔️',
         titleKey: 'admin.finaleTiebreaker',
         titleFallback: 'Finale Tiebreaker',
@@ -1510,6 +1556,9 @@ const GAME_MODES = [
     },
     {
         key: 'comebackToken',
+        group: 'close',
+        lineKey: 'wizard.step4.modeLineComeback',
+        lineFallback: 'steal for the trailing third',
         icon: '🎁',
         titleKey: 'admin.comebackToken',
         titleFallback: 'Comeback Token',
@@ -1520,6 +1569,11 @@ const GAME_MODES = [
     },
     {
         key: 'betScaling',
+        group: 'mess',
+        nameKey: 'wizard.step4.modeNameBetScaling',
+        nameFallback: 'Bet Scaling',
+        lineKey: 'wizard.step4.modeLineBetScaling',
+        lineFallback: 'bets pay more on Hard',
         icon: '🎲',
         titleKey: 'admin.difficultyBetScaling',
         titleFallback: 'Difficulty Bet Scaling',
@@ -1530,6 +1584,9 @@ const GAME_MODES = [
     },
     {
         key: 'sabotage',
+        group: 'mess',
+        lineKey: 'wizard.step4.modeLineSabotage',
+        lineFallback: 'one token per player',
         icon: '💣',
         titleKey: 'admin.sabotage',
         titleFallback: 'Sabotage',
@@ -1820,89 +1877,154 @@ function _renderPlayStyles() {
             }
         });
     });
-
-    // The fold label carries the count so the switches never look absent.
-    const countEl = document.getElementById('wiz-modes-toggle-count');
-    if (countEl) {
-        const visible = GAME_MODES.filter((m) => !(
-            chosenTitleArtistMode && (m.key === 'artist' || m.key === 'closest')
-        )).length;
-        countEl.textContent = _t(
-            'wizard.step4.switchCount',
-            '{count} switches',
-            { count: visible },
-        );
-    }
 }
 
-/** #2692: fold/unfold the individual switch list. Wired once. */
-function _wireModesToggle() {
-    const btn = document.getElementById('wiz-modes-toggle');
-    const list = document.getElementById('wiz-modes');
-    if (!btn || !list || btn.dataset.wired === '1') return;
-    btn.dataset.wired = '1';
-    btn.addEventListener('click', () => {
-        modesExpanded = !modesExpanded;
-        list.hidden = !modesExpanded;
-        btn.setAttribute('aria-expanded', modesExpanded ? 'true' : 'false');
-    });
+// KISS (sheet option B): the eleven switches in four themes. A theme with no
+// visible switch (Title & Artist hides two) is left out.
+export const MODE_GROUPS = [
+    { key: 'bonus', labelKey: 'wizard.step4.themeBonus', labelFallback: 'Bonus questions' },
+    { key: 'twists', labelKey: 'wizard.step4.themeTwists', labelFallback: 'Round twists' },
+    { key: 'close', labelKey: 'wizard.step4.themeClose', labelFallback: 'Keep it close' },
+    { key: 'mess', labelKey: 'wizard.step4.themeMess', labelFallback: 'Mess with friends' },
+];
+
+/**
+ * Which switches sit under which theme, in display order. Pure so the grouping
+ * can be tested: every mode in exactly one theme, none lost.
+ *
+ * @param {Array<{key: string, group: string}>} modes - GAME_MODES or a subset
+ * @returns {Array<{group: Object, modes: Array}>} non-empty themes only
+ */
+export function groupModes(modes) {
+    return MODE_GROUPS
+        .map((group) => ({ group, modes: modes.filter((m) => m.group === group.key) }))
+        .filter((g) => g.modes.length > 0);
+}
+
+function _modeRowHtml(m, suddenDeathDisabled) {
+    const on = m.get();
+    // Issue #827 — Sudden Death below the player floor: dimmed, its switch
+    // disabled, and (#1799) the short line swapped for the requirement itself,
+    // because a tooltip never shows on touch.
+    const disabled = m.key === 'suddenDeath' && suddenDeathDisabled;
+    // #2699: the floor is `{min}`-interpolated, so the number on screen can
+    // only ever be the one const.py holds.
+    const minParams = { min: SUDDEN_DEATH_MIN_PLAYERS };
+    const titleAttr = disabled
+        ? ` title="${escapeAttr(_t('admin.suddenDeathDisabledTooltip', 'Sudden Death needs at least {min} players.', minParams))}"`
+        : '';
+    const name = m.nameKey ? _t(m.nameKey, m.nameFallback) : _t(m.titleKey, m.titleFallback);
+    const line = modeHintHtml(
+        disabled,
+        _t('admin.suddenDeathDisabledGate', 'Needs at least {min} players', minParams),
+        _t(m.lineKey, m.lineFallback, minParams),
+    )
+        // Phrasing content: the line sits inside the name button.
+        .replace('<div class="wiz-mode-hint', '<span class="wiz-mode-line')
+        .replace(/<\/div>$/, '</span>');
+    const open = expandedModeHints.has(m.key);
+    const descId = `wiz-mode-desc-${m.key}`;
+    return `<div class="wiz-mode-card wiz-mode-row ${on ? 'on' : ''}${disabled ? ' disabled' : ''}" data-mode="${m.key}" aria-disabled="${disabled}"${titleAttr}>
+            <div class="wiz-mode-icon" aria-hidden="true">${m.icon}</div>
+            <div class="wiz-mode-body">
+                <button type="button" class="wiz-mode-name" aria-expanded="${open}" aria-controls="${descId}">
+                    <span class="wiz-mode-title">${name}</span>
+                    ${line}
+                </button>
+                <div class="wiz-mode-hint" id="${descId}"${open ? '' : ' hidden'}>${_t(m.hintKey, m.hintFallback, minParams)}</div>
+            </div>
+            <button type="button" class="wiz-mode-switch" role="switch" aria-checked="${on}" aria-label="${escapeAttr(name)}"${disabled ? ' disabled' : ''}><span class="wiz-lvl-toggle"></span></button>
+        </div>`;
 }
 
 function _renderGameModes() {
     const el = document.getElementById('wiz-modes');
     if (!el) return;
-    // #2692: the list starts folded; the style above answers the step.
-    el.hidden = !modesExpanded;
-    _wireModesToggle();
     // Issue #827 — Sudden Death is only playable at or above the const.py floor.
     // When below that, force the choice off so an undersized game never starts in
-    // Sudden Death, and render the card disabled (dimmed, non-interactive).
+    // Sudden Death.
     const suddenDeathDisabled = _connectedPlayerCount() < SUDDEN_DEATH_MIN_PLAYERS;
     if (suddenDeathDisabled) chosenSuddenDeath = false;
-    el.innerHTML = GAME_MODES.map((m) => {
-        const on = m.get();
-        // #1180: hide modes incompatible with Title & Artist mode (artist
-        // challenge + closest wins). Movie quiz and intro stay (compatible).
-        if (chosenTitleArtistMode && (m.key === 'artist' || m.key === 'closest')) {
-            return '';
-        }
-        // Issue #827 — disabled Sudden Death card: dimmed, non-interactive, with
-        // a tooltip explaining the player-count requirement.
-        // Issue #1799 — the tooltip is hover-only, so on touch (the primary way
-        // the wizard is used) the requirement was invisible and the dimmed card
-        // read as broken. Swap the hint line for the requirement itself, and
-        // mark it .gated so the CSS can keep it legible against the dimming.
-        const disabled = m.key === 'suddenDeath' && suddenDeathDisabled;
-        // #2699: the floor is `{min}`-interpolated into all three strings, so
-        // the number on screen can only ever be the one const.py holds.
-        const minParams = { min: SUDDEN_DEATH_MIN_PLAYERS };
-        const titleAttr = disabled
-            ? ` title="${escapeAttr(_t('admin.suddenDeathDisabledTooltip', 'Sudden Death needs at least {min} players.', minParams))}"`
-            : '';
-        const hint = modeHintHtml(
-            disabled,
-            _t('admin.suddenDeathDisabledGate', 'Needs at least {min} players', minParams),
-            _t(m.hintKey, m.hintFallback, minParams),
-        );
-        return `<div class="wiz-mode-card ${on ? 'on' : ''}${disabled ? ' disabled' : ''}" data-mode="${m.key}" role="button" tabindex="0" aria-disabled="${disabled}"${titleAttr}>
-            <div class="wiz-mode-icon" aria-hidden="true">${m.icon}</div>
-            <div class="wiz-mode-body">
-                <div class="wiz-mode-title">${_t(m.titleKey, m.titleFallback)}</div>
-                ${hint}
-            </div>
-            <div class="wiz-lvl-toggle"></div>
-        </div>`;
-    }).join('');
+    // #1180: hide modes incompatible with Title & Artist mode (artist
+    // challenge + closest wins). Movie quiz and intro stay (compatible).
+    const visible = GAME_MODES.filter((m) => !(
+        chosenTitleArtistMode && (m.key === 'artist' || m.key === 'closest')
+    ));
+    el.innerHTML = groupModes(visible).map(({ group, modes }) => `<div class="wiz-mode-group" data-mode-group="${group.key}">
+            <div class="wiz-mode-group-label">${_t(group.labelKey, group.labelFallback)}</div>
+            ${modes.map((m) => _modeRowHtml(m, suddenDeathDisabled)).join('')}
+        </div>`).join('');
     el.querySelectorAll('[data-mode]').forEach((card) => {
-        card.addEventListener('click', () => {
-            const mode = GAME_MODES.find((m) => m.key === card.dataset.mode);
+        const key = card.dataset.mode;
+        // Tapping the name opens the long description; anywhere else on the
+        // row flips the switch.
+        card.querySelector('.wiz-mode-name')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (expandedModeHints.has(key)) expandedModeHints.delete(key);
+            else expandedModeHints.add(key);
+            _renderGameModes();
+            el.querySelector(`[data-mode="${key}"] .wiz-mode-name`)?.focus();
+        });
+        card.addEventListener('click', (e) => {
+            const mode = GAME_MODES.find((m) => m.key === key);
             if (!mode) return;
-            // Issue #827 — the disabled Sudden Death card must not be flippable on.
+            // Issue #827 — the disabled Sudden Death switch must not be flippable on.
             if (mode.key === 'suddenDeath' && suddenDeathDisabled) return;
+            const fromSwitch = !!(e.target && e.target.closest && e.target.closest('.wiz-mode-switch'));
             mode.set(!mode.get());
             _renderGameModes();
             // #2692: a hand-flipped switch can invalidate the style label.
             _renderPlayStyles();
+            if (fromSwitch) el.querySelector(`[data-mode="${key}"] .wiz-mode-switch`)?.focus();
+        });
+    });
+}
+
+// KISS (sheet option B): the icon for each difficulty card.
+const DIFFICULTY_ICONS = { easy: '🌱', normal: '🎯', hard: '🔥' };
+
+/**
+ * The short scoring line under a difficulty card: the widest band that still
+ * scores, from DIFFICULTY_SCORING (so "±5 yrs" for Normal). Hard has no near
+ * band, so its close band is the widest.
+ *
+ * @param {string} level - 'easy' | 'normal' | 'hard'
+ * @param {Function} t - translate(key, fallback, params)
+ * @returns {string}
+ */
+export function difficultyShortLine(level, t) {
+    const scoring = DIFFICULTY_SCORING[level] || DIFFICULTY_SCORING.normal;
+    const range = scoring.near_range > 0 && scoring.near_points > 0
+        ? scoring.near_range
+        : scoring.close_range;
+    return t('wizard.step4.difficultyShort', '±{n} yrs', { n: String(range) })
+        .replace('{n}', String(range));
+}
+
+// Same card as step 4 (.wiz-pick), cyan when selected. The full scoring
+// sentence stays in #wiz-difficulty-hint, read out as the group's description.
+function _renderDifficultyCards() {
+    const el = document.getElementById('wiz-difficulty');
+    if (!el) return;
+    el.innerHTML = DIFFICULTIES.map((d) => {
+        const on = d.id === chosenDifficulty;
+        const full = escapeAttr(difficultyHint(d.id, _t));
+        return `<button type="button" class="wiz-pick wiz-diff-card ${on ? 'sel active' : ''}" data-value="${d.id}" aria-pressed="${on}" title="${full}">
+            <span class="wiz-pick-icon" aria-hidden="true">${DIFFICULTY_ICONS[d.id]}</span>
+            <span class="wiz-pick-label">${_t(d.labelKey, d.labelFallback)}</span>
+            <span class="wiz-pick-sub">${escapeText(difficultyShortLine(d.id, _t))}</span>
+        </button>`;
+    }).join('');
+    el.querySelectorAll('[data-value]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const val = btn.dataset.value;
+            const wasOn = val === chosenDifficulty;
+            chosenDifficulty = val;
+            _renderDifficulty();
+            if (!wasOn) {
+                const again = el.querySelector(`[data-value="${val}"]`);
+                if (again) window.BeatifyUtils?.pickFeedback?.(again);
+            }
         });
     });
 }
@@ -1933,74 +2055,70 @@ function _renderDifficulty() {
         }
     }
     if (display.showChips) {
-        _renderChipGroup('wiz-difficulty', DIFFICULTIES, chosenDifficulty, (val) => {
-            chosenDifficulty = val;
-            _renderDifficulty();
-        });
+        _renderDifficultyCards();
         _renderDifficultyHint();
     }
     _renderMoreSummary();  // KISS option B: difficulty is on the summary line
 }
 
-// #1475: rounds chips + the revealed number field.
-//
-// Not built through _renderChipGroup because two of the chips are not plain
-// values: "All" carries the pool size in its label and "Custom" toggles a field
-// instead of setting the value. Sharing the .wiz-chip markup keeps it visually
-// identical to the timer group above it.
+// KISS (sheet option B): the 10/20/All presets live in "How long?" on step 4,
+// so the sheet keeps only a stepper for a number of your own.
+const ROUND_STEP = 5;
+
+/**
+ * One tap on the "Custom rounds" stepper.
+ *
+ * Steps to the next multiple of ROUND_STEP, never under MIN_ROUNDS, and
+ * through clampRoundCount, so a cap at or above the pool comes back as 0
+ * ("all songs"), the same value the "All" card on step 4 sets. From "all
+ * songs", minus starts at the pool (or at the largest preset when the pool is
+ * unknown) and plus has nowhere to go.
+ *
+ * @param {number} current - chosen cap, 0 = all songs
+ * @param {number} direction - -1 or +1
+ * @param {number} pool - playable songs (0 = unknown)
+ * @returns {number} the new cap, 0 = all songs
+ */
+export function stepRoundCount(current, direction, pool) {
+    if (direction > 0) {
+        if (!current) return 0;
+        return clampRoundCount(Math.floor(current / ROUND_STEP) * ROUND_STEP + ROUND_STEP, pool);
+    }
+    const from = current > 0 ? current : (pool > 0 ? pool : ROUND_STEP * 7);
+    const next = Math.max(MIN_ROUNDS, Math.ceil(from / ROUND_STEP) * ROUND_STEP - ROUND_STEP);
+    return clampRoundCount(next, pool);
+}
+
 function _renderRounds() {
     const el = document.getElementById('wiz-rounds');
     if (!el) return;
     const pool = availableSongs(Array.from(chosenPlaylists), (cachedStatus && cachedStatus.playlists) || []);
-    const options = roundCountOptions(pool);
-    const isCustom = customRoundsOpen
-        || (chosenMaxRounds > 0 && !options.some((o) => o.id === chosenMaxRounds));
 
-    el.innerHTML = options
-        .map((opt) => {
-            let label;
-            let isActive;
-            if (opt.kind === 'all') {
-                label = pool > 0
-                    ? `${_t('wizard.step4.roundsAll', 'All')} (${pool})`
-                    : _t('wizard.step4.roundsAll', 'All');
-                isActive = !isCustom && chosenMaxRounds === 0;
-            } else if (opt.kind === 'custom') {
-                label = _t('wizard.step4.roundsCustom', 'Custom');
-                isActive = isCustom;
-            } else {
-                label = String(opt.id);
-                isActive = !isCustom && chosenMaxRounds === opt.id;
-            }
-            return `<button type="button" class="wiz-chip ${isActive ? 'active' : ''}" data-value="${opt.id}">${label}</button>`;
-        })
-        .join('');
-
-    el.querySelectorAll('.wiz-chip').forEach((btn) => {
+    el.querySelectorAll('[data-rounds-step]').forEach((btn) => {
+        const dir = parseInt(btn.dataset.roundsStep, 10);
+        // Plus is spent on "all songs"; minus at the floor.
+        const stuck = dir > 0
+            ? chosenMaxRounds === 0
+            : (chosenMaxRounds > 0 && chosenMaxRounds <= MIN_ROUNDS)
+                || (chosenMaxRounds === 0 && pool > 0 && pool <= MIN_ROUNDS);
+        btn.disabled = stuck;
+        if (btn.dataset.wired) return;
+        btn.dataset.wired = '1';
         btn.addEventListener('click', () => {
-            const raw = btn.dataset.value;
-            const wasActive = btn.classList.contains('active');
-            if (raw === 'custom') {
-                customRoundsOpen = true;
-                // Seed the field with the current cap so the host edits a
-                // number instead of facing an empty box; "All" seeds MIN.
-                if (chosenMaxRounds === 0) chosenMaxRounds = clampRoundCount(MIN_ROUNDS, pool);
-            } else {
-                customRoundsOpen = false;
-                chosenMaxRounds = clampRoundCount(parseInt(raw, 10), pool);
-            }
+            const p = availableSongs(Array.from(chosenPlaylists), (cachedStatus && cachedStatus.playlists) || []);
+            chosenMaxRounds = stepRoundCount(chosenMaxRounds, dir, p);
             _renderGameMode();
-            _chipPicked('wiz-rounds', raw, wasActive);
         });
     });
 
     const field = document.getElementById('wiz-rounds-custom');
     if (field) {
-        field.classList.toggle('hidden', !isCustom);
         const input = field.querySelector('input');
         if (input) {
             input.min = String(MIN_ROUNDS);
             if (pool > 0) input.max = String(pool);
+            // "All songs" shows as the word, so the field never claims a cap.
+            input.placeholder = _t('wizard.step4.roundsAll', 'All');
             if (document.activeElement !== input) {
                 input.value = chosenMaxRounds > 0 ? String(chosenMaxRounds) : '';
             }
@@ -2012,7 +2130,6 @@ function _renderRounds() {
                 input.addEventListener('change', () => {
                     const p = availableSongs(Array.from(chosenPlaylists), (cachedStatus && cachedStatus.playlists) || []);
                     chosenMaxRounds = clampRoundCount(input.value, p);
-                    if (chosenMaxRounds === 0) customRoundsOpen = false;
                     _renderGameMode();
                 });
             }
@@ -2024,9 +2141,7 @@ function _renderRounds() {
         const effective = chosenMaxRounds > 0 ? chosenMaxRounds : pool;
         const minutes = estimateGameMinutes(effective, chosenDuration);
         hint.textContent = minutes > 0
-            ? _t('wizard.step4.roundsHint', 'approx. {min} min for {rounds} rounds')
-                .replace('{min}', String(minutes))
-                .replace('{rounds}', String(effective))
+            ? _t('wizard.step4.howLongMinutes', '~{min} min', { min: String(minutes) })
             : '';
     }
 }
@@ -2038,10 +2153,10 @@ const HOW_LONG_ICONS = { 10: '⏱️', 20: '⏳', 0: '🎶' };
  * KISS (option B): the "How long?" cards on step 4 — 10, 20 or all songs.
  *
  * Pure so it can be tested without a DOM. The presets come from
- * roundCountOptions, so a preset the pool cannot fill is dropped the same way
- * the chip group in the sheet drops it; 30 and "Custom" stay in the sheet.
+ * roundCountOptions, so a preset the pool cannot fill is dropped. Any other
+ * cap is set with the "Custom rounds" stepper in the sheet.
  * Minutes are estimateGameMinutes (round time plus a reveal estimate), shown
- * with "~" because they are an estimate. A cap set in the sheet (30, Custom)
+ * with "~" because they are an estimate. A cap set in the sheet (say 30)
  * matches no segment, so none is on and the summary line names the cap.
  *
  * @param {number} pool - playable songs across the selected playlists (0 = unknown)
@@ -2085,7 +2200,7 @@ function _renderHowLong() {
     const el = document.getElementById('wiz-howlong');
     if (!el) return;
     const pool = availableSongs(Array.from(chosenPlaylists), (cachedStatus && cachedStatus.playlists) || []);
-    const options = howLongOptions(pool, chosenDuration, chosenMaxRounds, customRoundsOpen, _t);
+    const options = howLongOptions(pool, chosenDuration, chosenMaxRounds, false, _t);
     el.innerHTML = options.map((o) => {
         const label = o.label ? ` aria-label="${escapeAttr(`${o.top} · ${o.label}`)}" title="${escapeAttr(o.label)}"` : '';
         const sub = o.sub ? `<span class="wiz-pick-sub">${escapeText(o.sub)}</span>` : '';
@@ -2098,7 +2213,6 @@ function _renderHowLong() {
         btn.addEventListener('click', () => {
             const raw = btn.dataset.howlong;
             const wasOn = btn.classList.contains('sel');
-            customRoundsOpen = false;
             chosenMaxRounds = clampRoundCount(parseInt(raw, 10), pool);
             _renderGameMode();
             if (!wasOn) {
@@ -2138,7 +2252,7 @@ function _renderMoreSummary() {
     const el = document.getElementById('wiz-more-summary');
     if (!el) return;
     const pool = availableSongs(Array.from(chosenPlaylists), (cachedStatus && cachedStatus.playlists) || []);
-    const roundsShown = howLongOptions(pool, chosenDuration, chosenMaxRounds, customRoundsOpen, _t)
+    const roundsShown = howLongOptions(pool, chosenDuration, chosenMaxRounds, false, _t)
         .some((o) => o.active);
     el.innerHTML = summarySegmentsHtml(step4SummaryText({
         titleArtist: chosenTitleArtistMode,
@@ -2195,6 +2309,32 @@ function _wireMoreSheet() {
     });
 }
 
+// KISS (sheet option B): "Next round" — on the host's tap, or after a delay.
+// The delays are REVEAL_AUTO_ADVANCE_OPTIONS (the mirror of const.py), shown as
+// bare seconds like the other timing rows.
+const NEXT_ROUND_SEGMENTS = REVEAL_AUTO_ADVANCE_OPTIONS.map((seconds) => (seconds > 0
+    ? seconds
+    : { id: 0, labelKey: 'wizard.step4.nextRoundTap', labelFallback: 'Tap' }));
+
+// KISS (sheet option B): the announcement language is one row with a native
+// picker. Same values and the same handler the chip row had.
+function _renderLanguagePicker(onPick) {
+    const select = document.getElementById('wiz-language-select');
+    if (!select) return;
+    select.innerHTML = LANGUAGES
+        .map((l) => `<option value="${l.id}"${l.id === chosenLanguage ? ' selected' : ''}>${l.label}</option>`)
+        .join('');
+    select.value = chosenLanguage;
+    if (select.dataset.wired) return;
+    select.dataset.wired = '1';
+    select.addEventListener('change', () => {
+        const val = select.value;
+        Promise.resolve(onPick(val)).then(() => {
+            document.getElementById('wiz-language-select')?.focus();
+        });
+    });
+}
+
 function _renderGameMode() {
     _renderCoreMode();
     _renderRaceToggle();  // #3557
@@ -2205,11 +2345,11 @@ function _renderGameMode() {
     });
     _renderSampleDuration();  // #3152
     _renderRounds();
-    _renderChipGroup('wiz-autoadvance', AUTO_ADVANCE_OPTIONS, chosenRevealAutoAdvance, (val) => {
+    _renderChipGroup('wiz-autoadvance', NEXT_ROUND_SEGMENTS, chosenRevealAutoAdvance, (val) => {
         chosenRevealAutoAdvance = normalizeRevealAutoAdvance(val);
         _renderGameMode();
     });
-    _renderChipGroup('wiz-language', LANGUAGES, chosenLanguage, async (val) => {
+    _renderLanguagePicker(async (val) => {
         chosenLanguage = val;
         // Switch the UI language immediately so the user sees the wizard in the
         // language they just picked. Without this, "Ansagesprache" only took

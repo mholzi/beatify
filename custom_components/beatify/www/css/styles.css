@@ -11514,27 +11514,226 @@ body.home-mode .home-view {
 }
 .wiz-more-done { width: 100%; flex-shrink: 0; }
 
-/* The fold. Dashed on purpose — it is a way in, not a fourth style. */
-.wiz-manual-line {
+/* KISS (sheet option B): three groups with eyebrow headings, Scoring /
+   Timing / Extras. Selected state is cyan; pink stays on Done alone. */
+.wiz-more-sheet .wiz-more-body { gap: var(--space-lg); }
+.wiz-set-group {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    margin-top: var(--space-xs);
-    padding: 11px 14px;
-    background: transparent;
-    border: 1px dashed var(--color-border-neon);
-    border-radius: var(--radius-lg);
-    color: var(--color-text-neon-muted);
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+/* The body scrolls; nothing in it may be squeezed to fit instead. */
+.wiz-more-sheet .wiz-more-body > *,
+.wiz-set-group > * { flex-shrink: 0; }
+.wiz-set-eyebrow {
+    margin: 0;
     font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--font-size-sm);
-    cursor: pointer;
+    font-weight: 900;
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent-secondary);
 }
 
-.wiz-manual-line:hover { background: var(--color-dark-surface); }
+/* Scoring: the step 4 card, three across. */
+.wiz-set-diff .wiz-pick { min-height: 72px; }
 
-.wiz-manual-count { color: var(--color-text-light); font-weight: 500; }
+/* A label on the left, its control on the right; the control drops under the
+   label when the row is too narrow (the six "Next round" segments at 360 px). */
+.wiz-set-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border-neon);
+}
+.wiz-set-label {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: var(--font-size-base);
+    color: var(--color-text-white);
+}
+.wiz-set-sub {
+    display: block;
+    font-weight: 400;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+}
+
+/* Timing: the chip buttons become one segmented control. */
+.wiz-segs {
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-left: auto;
+    border: 1px solid var(--color-border-neon);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+.wiz-segs .wiz-chip {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 var(--space-sm);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: var(--color-text-neon-muted);
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+.wiz-segs .wiz-chip + .wiz-chip { border-left: 1px solid var(--color-border-neon); }
+.wiz-segs .wiz-chip.active {
+    background: rgba(0, 245, 255, 0.12);
+    color: var(--color-accent-secondary);
+    box-shadow: none;
+}
+.wiz-segs .wiz-chip:disabled:hover { background: transparent; }
+
+/* Custom rounds: − n + */
+.wiz-stepper {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-left: auto;
+}
+.wiz-step-btn {
+    width: 44px;
+    height: 44px;
+    background: var(--color-dark-surface);
+    border: 1px solid var(--color-border-neon);
+    border-radius: var(--radius-md);
+    color: var(--color-text-white);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--font-size-xl);
+    line-height: 1;
+    cursor: pointer;
+}
+.wiz-step-btn:hover { background: var(--color-dark-surface-hover); }
+.wiz-step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.wiz-stepper .wiz-rounds-custom { margin-top: 0; }
+.wiz-stepper .wiz-rounds-custom input {
+    width: 3.5em;
+    min-height: 44px;
+    padding: 0 var(--space-xs);
+    background: transparent;
+    border-color: transparent;
+    color: var(--color-accent-secondary);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--font-size-lg);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+.wiz-stepper .wiz-rounds-custom input::-webkit-inner-spin-button,
+.wiz-stepper .wiz-rounds-custom input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.wiz-stepper .wiz-rounds-custom input::placeholder { color: var(--color-accent-secondary); }
+.wiz-stepper .wiz-rounds-custom input:focus { border-color: var(--color-accent-secondary); }
+
+/* Extras: the language as a row with a picker ("English ›"). */
+.wiz-set-picker {
+    position: relative;
+    margin-left: auto;
+}
+.wiz-set-picker::after {
+    content: '›';
+    position: absolute;
+    right: var(--space-sm);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-light);
+    pointer-events: none;
+}
+.wiz-set-select {
+    min-width: 96px;
+    min-height: 44px;
+    padding: 0 calc(var(--space-sm) + 14px) 0 var(--space-sm);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    color: var(--color-text-light);
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    text-align: right;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+.wiz-set-select:focus-visible { border-color: var(--color-accent-secondary); outline: none; }
+.wiz-set-select option { background: var(--color-surface-dark); color: var(--color-text-white); }
+
+/* Extras: the eleven switches in four themes, one row each. */
+.wiz-mode-groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+.wiz-mode-group-label {
+    margin-top: var(--space-xs);
+    font-weight: 700;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+}
+.wiz-mode-card.wiz-mode-row {
+    align-items: center;
+    padding: var(--space-xs) 0;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--color-border-neon);
+    border-radius: 0;
+}
+.wiz-mode-card.wiz-mode-row:hover,
+.wiz-mode-card.wiz-mode-row.on { background: transparent; border-color: var(--color-border-neon); }
+.wiz-mode-row .wiz-mode-icon { font-size: var(--font-size-lg); margin-top: 0; }
+.wiz-mode-row .wiz-mode-name {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1px;
+    width: 100%;
+    min-height: 44px;
+    padding: 2px 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.wiz-mode-row .wiz-mode-title { font-size: var(--font-size-base); line-height: 1.25; }
+.wiz-mode-line {
+    font-size: var(--font-size-sm);
+    line-height: 1.35;
+    color: var(--color-text-light);
+}
+.wiz-mode-line.gated { color: var(--color-warning); font-weight: 600; }
+.wiz-mode-row .wiz-mode-hint { margin: 0 0 var(--space-sm); }
+.wiz-mode-switch {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+.wiz-mode-switch .wiz-lvl-toggle { margin-top: 0; }
+.wiz-mode-card.wiz-mode-row.on .wiz-lvl-toggle {
+    background: var(--color-accent-secondary);
+    border-color: var(--color-accent-secondary);
+}
+.wiz-mode-card.wiz-mode-row.on .wiz-lvl-toggle::after {
+    left: 18px;
+    background: var(--color-bg-primary);
+}
+/* #1799: the gated row dims its own parts, never the line that says why. */
+.wiz-mode-row.disabled .wiz-mode-switch { opacity: 0.45; }
 
 .wiz-mode-cards {
     display: flex;

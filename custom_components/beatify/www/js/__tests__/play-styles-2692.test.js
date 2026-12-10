@@ -80,16 +80,15 @@ describe('#2692 the six modes are reachable from the wizard', () => {
         expect(WIZARD_SRC).toContain(`key: '${wizard}'`);
     });
 
-    it('the step leads with the play style, not with eleven switches', () => {
+    it('the step leads with the play style; the switches live in the sheet', () => {
         expect(ADMIN_HTML).toContain('id="wiz-play-styles"');
-        // The switch list is present but folded — hidden, not removed.
-        expect(ADMIN_HTML).toMatch(/id="wiz-modes"[^>]*hidden/);
-        expect(ADMIN_HTML).toContain('id="wiz-modes-toggle"');
-    });
-
-    it('the fold is a real disclosure, with a state a screen reader can read', () => {
-        expect(ADMIN_HTML).toMatch(/id="wiz-modes-toggle"[\s\S]*?aria-expanded="false"/);
-        expect(ADMIN_HTML).toMatch(/aria-controls="wiz-modes"/);
+        // KISS (sheet option B): the switch list sits open in the "Change"
+        // sheet, so the step itself still makes one decision.
+        const sheet = ADMIN_HTML.indexOf('id="wiz-more-sheet"');
+        expect(sheet).toBeGreaterThan(-1);
+        expect(ADMIN_HTML.indexOf('id="wiz-modes"')).toBeGreaterThan(sheet);
+        expect(ADMIN_HTML).not.toMatch(/id="wiz-modes"[^>]*hidden/);
+        expect(ADMIN_HTML).not.toContain('id="wiz-modes-toggle"');
     });
 });
 
@@ -221,8 +220,6 @@ describe('#2692 the settings actually reach the server', () => {
 describe('#2692 the new copy exists in every locale', () => {
     const KEYS = [
         'playStyle',
-        'setIndividually',
-        'switchCount',
         'styleClassic',
         'styleClassicLine',
         'styleClassicLineTitleArtist',
@@ -237,10 +234,6 @@ describe('#2692 the new copy exists in every locale', () => {
         for (const k of KEYS) {
             expect(step4?.[k], `wizard.step4.${k} missing in ${code}`).toBeTruthy();
         }
-    });
-
-    it.each(LOCALES)('%s keeps the switch-count placeholder', (code) => {
-        expect(locale(code).wizard.step4.switchCount).toContain('{count}');
     });
 
     it.each(LOCALES.filter((c) => c !== 'en'))(
