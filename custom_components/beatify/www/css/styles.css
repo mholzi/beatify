@@ -14545,7 +14545,7 @@ body.theme-dark .your-result-stats .stat-value {
 
 /* KISS option B: step 3 opens on three large suggestions. The selected card
    takes the cyan ring of a selected answer (DESIGN.md: arcade tiles). */
-.plh-picks-body {
+.plh-body.plh-picks-body {
     padding: 4px 14px 110px;
 }
 
@@ -15978,7 +15978,7 @@ body.theme-dark .your-result-stats .stat-value {
     .plh-eyebrow { padding: 18px 24px 4px; }
     .plh-shelf-head { padding: 0 24px 10px; }
     .plh-banner, .plh-new-request { margin-left: 24px; margin-right: 24px; }
-    .plh-picks-body { padding-left: 24px; padding-right: 24px; }
+    .plh-body.plh-picks-body { padding-left: 24px; padding-right: 24px; }
     .plh-req-list { padding: 0 24px; }
     .plh-mine-head { padding: 14px 24px 6px; }
 }
