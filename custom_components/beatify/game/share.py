@@ -23,7 +23,10 @@ _RESULT_EMOJI: dict[str, str] = {
 
 
 def build_emoji_grid(
-    player: PlayerSession, playlist_name: str, total_rounds: int
+    player: PlayerSession,
+    playlist_name: str,
+    total_rounds: int,
+    is_winner: bool = True,
 ) -> str:
     """Build Wordle-style emoji grid for text sharing.
 
@@ -31,6 +34,7 @@ def build_emoji_grid(
         player: PlayerSession with round_results populated
         playlist_name: Display name of the playlist
         total_rounds: Total rounds played in the game
+        is_winner: Only winners (rank 1, ties included) get the crown (#3783)
 
     Returns:
         Formatted text string ready for clipboard/sharing
@@ -47,7 +51,7 @@ def build_emoji_grid(
 
     lines = [
         f"🎵 Beatify — {playlist_name}",
-        f"👑 {player.name}: {player.score}pts",
+        f"{'👑' if is_winner else '🎮'} {player.name}: {player.score}pts",
         "",
         emoji_row,
         f"  {scored_count}/{total_rounds} correct | 🔥 Best Streak: {player.best_streak}",
@@ -106,8 +110,12 @@ def build_share_data(game_state: Any) -> dict[str, Any]:
 
     emoji_grids: dict[str, str] = {}
     # #1664 PR-2: players keyed by player_id — key the grid by display name
+    # #3783: the crown belongs to rank 1 only (tied winners share it).
+    top_score = max((p.score for p in game_state.players.values()), default=0)
     for player in game_state.players.values():
-        emoji_grids[player.name] = build_emoji_grid(player, playlist_name, total_rounds)
+        emoji_grids[player.name] = build_emoji_grid(
+            player, playlist_name, total_rounds, is_winner=player.score == top_score
+        )
 
     return {
         "emoji_grids": emoji_grids,
