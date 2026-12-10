@@ -1728,8 +1728,16 @@
       "removeAria": "{name} entfernen",
       "openAria": "Ausgewählte Playlists anzeigen"
     },
-    "topTabs": {
-      "label": "Playlist-Quelle"
+    "picks": {
+      "title": "Was soll laufen?",
+      "mostPlayed": "Deine meistgespielte",
+      "inSeason": "Passt zur Saison",
+      "editorsPick": "Tipp der Redaktion",
+      "browseAll": "Alle {n} ansehen",
+      "mix": "Für mich mixen"
+    },
+    "filter": {
+      "all": "Alle"
     }
   },
   "playlistGenerator": {

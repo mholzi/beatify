@@ -283,6 +283,12 @@ const SUGGESTION_COUNT = 3;
 /** Can this playlist be played with the configured music service? */
 export function coversProvider(playlist, provider) {
     if (!playlist || playlist.is_valid === false) return false;
+    // A count the server sent is the answer, even 0: providerCountForPlaylist
+    // falls back to the song count for Spotify/Amazon on a falsy count, which
+    // would suggest a playlist that has no playable song on the service.
+    const spec = PROVIDERS.find((p) => p.id === provider);
+    const known = spec && spec.countKey ? playlist[spec.countKey] : undefined;
+    if (typeof known === 'number') return known > 0;
     return providerCountForPlaylist(playlist, provider) > 0;
 }
 
@@ -318,9 +324,9 @@ export function pickSuggestions({ playlists, topUsage, provider, seasonal } = {}
     if (top.length) add(top[0].playlist, 'mostPlayed');
 
     if (typeof seasonal === 'function') {
-        let season = null;
+        let season;
         try { season = seasonal(covered.filter((p) => !used.has(keyOf(p)))); }
-        catch (e) { season = null; }
+        catch { season = null; }
         if (season && covered.includes(season)) add(season, 'inSeason');
     }
 

@@ -1728,8 +1728,16 @@
       "removeAria": "Quitar {name}",
       "openAria": "Mostrar listas seleccionadas"
     },
-    "topTabs": {
-      "label": "Origen de la lista"
+    "picks": {
+      "title": "¿Qué suena?",
+      "mostPlayed": "Tu más jugada",
+      "inSeason": "De temporada",
+      "editorsPick": "Elección del editor",
+      "browseAll": "Ver las {n}",
+      "mix": "Mézclalo por mí"
+    },
+    "filter": {
+      "all": "Todas"
     }
   },
   "playlistGenerator": {

@@ -1728,8 +1728,16 @@
       "removeAria": "{name} verwijderen",
       "openAria": "Geselecteerde playlists tonen"
     },
-    "topTabs": {
-      "label": "Playlistbron"
+    "picks": {
+      "title": "Wat gaat er draaien?",
+      "mostPlayed": "Jouw meest gespeelde",
+      "inSeason": "Past bij het seizoen",
+      "editorsPick": "Keuze van de redactie",
+      "browseAll": "Alle {n} bekijken",
+      "mix": "Mix voor mij"
+    },
+    "filter": {
+      "all": "Alle"
     }
   },
   "playlistGenerator": {

@@ -1728,8 +1728,16 @@
       "removeAria": "Retirer {name}",
       "openAria": "Afficher les playlists sélectionnées"
     },
-    "topTabs": {
-      "label": "Source de la playlist"
+    "picks": {
+      "title": "On écoute quoi ?",
+      "mostPlayed": "Ta plus jouée",
+      "inSeason": "De saison",
+      "editorsPick": "Choix de la rédaction",
+      "browseAll": "Voir les {n}",
+      "mix": "Mixe pour moi"
+    },
+    "filter": {
+      "all": "Toutes"
     }
   },
   "playlistGenerator": {

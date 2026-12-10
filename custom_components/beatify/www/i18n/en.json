@@ -1728,8 +1728,16 @@
       "removeAria": "Remove {name}",
       "openAria": "Show selected playlists"
     },
-    "topTabs": {
-      "label": "Playlist source"
+    "picks": {
+      "title": "What should play?",
+      "mostPlayed": "Your most-played",
+      "inSeason": "In season",
+      "editorsPick": "Editor's pick",
+      "browseAll": "Browse all {n}",
+      "mix": "Mix for me"
+    },
+    "filter": {
+      "all": "All"
     }
   },
   "playlistGenerator": {

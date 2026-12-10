@@ -33,12 +33,12 @@ function mountHub(options) {
 }
 
 describe('the hub renders an eyebrow only when given one (#2987)', () => {
-    it('renders the label above the tab strip', () => {
+    it('renders the label above the suggestions', () => {
         const html = mountHub({ eyebrow: 'Step 3 · Playlist', onContinue() {} });
         const at = html.indexOf('plh-eyebrow');
         expect(at).toBeGreaterThan(-1);
         expect(html).toContain('>Step 3 · Playlist</div>');
-        expect(at).toBeLessThan(html.indexOf('plh-toptabs'));
+        expect(at).toBeLessThan(html.indexOf('plh-picks-view'));
     });
 
     it('escapes it', () => {

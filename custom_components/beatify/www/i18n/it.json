@@ -1728,8 +1728,16 @@
       "removeAria": "Togli {name}",
       "openAria": "Mostra le playlist scelte"
     },
-    "topTabs": {
-      "label": "Origine della playlist"
+    "picks": {
+      "title": "Cosa mettiamo?",
+      "mostPlayed": "La tua più giocata",
+      "inSeason": "Di stagione",
+      "editorsPick": "Scelta della redazione",
+      "browseAll": "Vedi tutte le {n}",
+      "mix": "Mixa per me"
+    },
+    "filter": {
+      "all": "Tutte"
     }
   },
   "playlistGenerator": {
