@@ -123,64 +123,36 @@
             <button type="button" id="wiz-request-playlist" class="btn btn-ghost wiz-request-playlist" data-i18n="admin.home.requestNew" hidden style="display:none !important">+ Request new playlist</button>
         </section>
 
-        <!-- Frame 4: game mode -->
-        <section class="wiz-frame" data-frame="4" hidden>
-            <div class="wiz-body">
+        <!-- Frame 4: game mode.
+             KISS (option B): three questions on the step itself — what is
+             guessed, how wild, how long — and one summary line for the rest.
+             "Change" opens #wiz-more-sheet, which holds the existing setting
+             groups moved, not rebuilt, so their ids stay what wizard.js and
+             the tests address. -->
+        <section class="wiz-frame wiz-frame-mode" data-frame="4" hidden>
+            <div class="wiz-body wiz-body--mode">
                 <div class="wiz-eyebrow" data-i18n="wizard.step4.eyebrow">Step 4 · Game mode</div>
                 <h2 class="wiz-title" data-i18n="wizard.step4.title">How do you want to play?</h2>
-                <p class="wiz-sub" data-i18n="wizard.step4.sub">Defaults work for most parties. Tweak if you want.</p>
                 <div class="wiz-field">
                     <label class="wiz-field-label" data-i18n="wizard.step4.coreMode">Game mode</label>
                     <div id="wiz-coremode" class="wiz-coremode-cards"></div>
                     <!-- #3557: the Race variant of Title & Artist, full width under the two cards -->
                     <div id="wiz-coremode-race" class="wiz-mode-cards wiz-coremode-race hidden"></div>
                 </div>
-                <div class="wiz-field">
-                    <label class="wiz-field-label" data-i18n="wizard.step4.difficulty">Difficulty</label>
-                    <div id="wiz-difficulty" class="wiz-chip-group"></div>
-                    <div id="wiz-difficulty-hint" class="wiz-difficulty-hint"></div>
-                    <div id="wiz-difficulty-summary" class="wiz-difficulty-hint hidden"></div>
-                </div>
-                <div class="wiz-field">
-                    <label class="wiz-field-label" data-i18n="wizard.step4.timer">Time per round</label>
-                    <div id="wiz-timer" class="wiz-chip-group"></div>
-                </div>
-                <div class="wiz-field">
-                    <label class="wiz-field-label" data-i18n="wizard.step4.sample">Song plays for</label>
-                    <div id="wiz-sample" class="wiz-chip-group"></div>
-                    <div id="wiz-sample-hint" class="wiz-difficulty-hint hidden"></div>
-                </div>
-                <div class="wiz-field">
-                    <label class="wiz-field-label" data-i18n="wizard.step4.rounds">Number of rounds</label>
-                    <div id="wiz-rounds" class="wiz-chip-group"></div>
-                    <div id="wiz-rounds-custom" class="wiz-rounds-custom hidden">
-                        <input type="number" min="10" step="1" inputmode="numeric"
-                               aria-labelledby="wiz-rounds-custom-label">
-                        <span id="wiz-rounds-custom-label" data-i18n="wizard.step4.roundsCustomLabel">rounds (min. 10)</span>
-                    </div>
-                    <div id="wiz-rounds-hint" class="wiz-difficulty-hint"></div>
-                </div>
-                <div class="wiz-field">
-                    <label class="wiz-field-label" data-i18n="wizard.step4.autoAdvance">Auto-advance reveal</label>
-                    <div id="wiz-autoadvance" class="wiz-chip-group"></div>
-                </div>
-                <div class="wiz-field">
-                    <label class="wiz-field-label" data-i18n="wizard.step4.language">Announcement language</label>
-                    <div id="wiz-language" class="wiz-chip-group"></div>
-                </div>
-                <!-- #2692: the play style comes first and answers the whole
-                     step in one tap. The eleven individual switches stay
-                     underneath for anyone who wants a combination the three
-                     styles do not offer — they are not hidden, only folded. -->
+                <!-- #2692: the play style answers the bonus layer in one tap. -->
                 <div class="wiz-field">
                     <label class="wiz-field-label" data-i18n="wizard.step4.playStyle">Play style</label>
-                    <div id="wiz-play-styles" class="wiz-style-stack"></div>
-                    <button type="button" id="wiz-modes-toggle" class="wiz-manual-line" aria-expanded="false" aria-controls="wiz-modes">
-                        <span data-i18n="wizard.step4.setIndividually">Set individually</span>
-                        <span id="wiz-modes-toggle-count" class="wiz-manual-count"></span>
-                    </button>
-                    <div id="wiz-modes" class="wiz-mode-cards" hidden></div>
+                    <div id="wiz-play-styles" class="wiz-pick-row" role="group"></div>
+                    <p id="wiz-play-style-line" class="wiz-style-desc" aria-live="polite"></p>
                 </div>
+                <div class="wiz-field">
+                    <label class="wiz-field-label" data-i18n="wizard.step4.howLong">How long?</label>
+                    <div id="wiz-howlong" class="wiz-pick-row" role="group"></div>
+                </div>
+                <button type="button" id="wiz-more-open" class="wiz-more-line" aria-haspopup="dialog" aria-controls="wiz-more-sheet">
+                    <span id="wiz-more-summary" class="wiz-more-summary"></span>
+                    <span class="wiz-more-change" data-i18n="wizard.step4.change">Change</span>
+                </button>
             </div>
         </section>
 
@@ -211,6 +183,63 @@
         <div class="wiz-cta">
             <button type="button" class="btn btn-ghost wiz-back" id="wiz-back" data-i18n="wizard.back">Back</button>
             <button type="button" class="btn btn-primary wiz-next" id="wiz-next" data-i18n="wizard.continue" disabled>Continue</button>
+        </div>
+
+        <!-- Step 4 "Change" sheet. A sibling of .wiz-cta rather than inside
+             frame 4: the frame and the CTA bar share z-index 1, and the later
+             CTA would paint over anything inside the frame. -->
+        <div id="wiz-more-sheet" class="sheet-backdrop wiz-more-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="wiz-more-title" aria-hidden="true">
+            <div class="sheet-dim" data-wiz-more-close></div>
+            <div class="sheet modal-content wiz-more-panel">
+                <div class="sheet-header">
+                    <h3 class="sheet-title" id="wiz-more-title" data-i18n="wizard.step4.moreTitle">More settings</h3>
+                    <button type="button" class="sheet-close wiz-more-x" data-wiz-more-close aria-label="Close" data-i18n-aria-label="common.close">&times;</button>
+                </div>
+                <div class="wiz-more-body">
+                    <div class="wiz-field">
+                        <label class="wiz-field-label" data-i18n="wizard.step4.difficulty">Difficulty</label>
+                        <div id="wiz-difficulty" class="wiz-chip-group"></div>
+                        <div id="wiz-difficulty-hint" class="wiz-difficulty-hint"></div>
+                        <div id="wiz-difficulty-summary" class="wiz-difficulty-hint hidden"></div>
+                    </div>
+                    <div class="wiz-field">
+                        <label class="wiz-field-label" data-i18n="wizard.step4.timer">Time per round</label>
+                        <div id="wiz-timer" class="wiz-chip-group"></div>
+                    </div>
+                    <div class="wiz-field">
+                        <label class="wiz-field-label" data-i18n="wizard.step4.sample">Song plays for</label>
+                        <div id="wiz-sample" class="wiz-chip-group"></div>
+                        <div id="wiz-sample-hint" class="wiz-difficulty-hint hidden"></div>
+                    </div>
+                    <div class="wiz-field">
+                        <label class="wiz-field-label" data-i18n="wizard.step4.rounds">Number of rounds</label>
+                        <div id="wiz-rounds" class="wiz-chip-group"></div>
+                        <div id="wiz-rounds-custom" class="wiz-rounds-custom hidden">
+                            <input type="number" min="10" step="1" inputmode="numeric"
+                                   aria-labelledby="wiz-rounds-custom-label">
+                            <span id="wiz-rounds-custom-label" data-i18n="wizard.step4.roundsCustomLabel">rounds (min. 10)</span>
+                        </div>
+                        <div id="wiz-rounds-hint" class="wiz-difficulty-hint"></div>
+                    </div>
+                    <div class="wiz-field">
+                        <label class="wiz-field-label" data-i18n="wizard.step4.autoAdvance">Auto-advance reveal</label>
+                        <div id="wiz-autoadvance" class="wiz-chip-group"></div>
+                    </div>
+                    <div class="wiz-field">
+                        <label class="wiz-field-label" data-i18n="wizard.step4.language">Announcement language</label>
+                        <div id="wiz-language" class="wiz-chip-group"></div>
+                    </div>
+                    <div class="wiz-field">
+                        <label class="wiz-field-label" data-i18n="wizard.step4.modes">Game modes</label>
+                        <button type="button" id="wiz-modes-toggle" class="wiz-manual-line" aria-expanded="false" aria-controls="wiz-modes">
+                            <span data-i18n="wizard.step4.setIndividually">Set individually</span>
+                            <span id="wiz-modes-toggle-count" class="wiz-manual-count"></span>
+                        </button>
+                        <div id="wiz-modes" class="wiz-mode-cards" hidden></div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-primary wiz-more-done" data-wiz-more-close data-i18n="wizard.step4.moreDone">Done</button>
+            </div>
         </div>
     </div>
 

@@ -104,7 +104,12 @@ SIZE_EXEMPT: dict[str, tuple[int, str]] = {
 }
 
 # Pairs (sorted keys) allowed closer than MIN_GAP, with the reason.
-GAP_EXEMPT: dict[tuple[str, str], str] = {}
+GAP_EXEMPT: dict[tuple[str, str], str] = {
+    # The test shows all wizard frames at once; they share one flex column and
+    # overflow into each other, so step 1's speaker "Save" lands next to step
+    # 4's summary line. In the app only one frame is visible at a time.
+    ("btn", "wiz-more-open"): "two wizard frames overlap only in the reveal-all step",
+}
 
 INJECT = r"""
 (() => {

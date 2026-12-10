@@ -20,6 +20,7 @@ import {
 import { PROVIDERS } from './providers.generated.js';
 import { tr as _t } from './translate.js';  // #3582
 import { createTvConnectionWatch } from './admin/browser-playback.js';
+import { createModalFocusTrap } from './modal-focus-trap.js';
 import {
     splitSpeakers,
     defaultVisible,
@@ -592,6 +593,7 @@ export function _showFrame(n, opts = {}) {
         n = currentStep >= 3 ? 1 : 3;
         if (n === 3) _persistGameSettings();
     }
+    _closeMoreSheet();  // KISS option B: the step 4 sheet never outlives its step
     const direction = opts.instant ? null : wizardStepDirection(currentStep, n, _reducedMotion());
     document.querySelectorAll('.wiz-frame').forEach((frame) => {
         const frameNum = parseInt(frame.dataset.frame, 10);
@@ -1673,6 +1675,8 @@ const CORE_MODES = [
         accent: 'pink',
         titleKey: 'wizard.step4.modeYear',
         titleFallback: 'Year mode',
+        shortKey: 'wizard.step4.modeYearShort',
+        shortFallback: 'Year',
         hintKey: 'wizard.step4.modeYearHint',
         hintFallback: "Guess each song's release year.",
         selected: () => !chosenTitleArtistMode,
@@ -1684,6 +1688,8 @@ const CORE_MODES = [
         accent: 'cyan',
         titleKey: 'wizard.step4.modeTitleArtist',
         titleFallback: 'Title & Artist',
+        shortKey: 'wizard.step4.modeTitleArtist',
+        shortFallback: 'Title & Artist',
         hintKey: 'wizard.step4.modeTitleArtistHint',
         hintFallback: 'Type the song title + artist.',
         selected: () => chosenTitleArtistMode,
@@ -1694,18 +1700,15 @@ const CORE_MODES = [
 function _renderCoreMode() {
     const el = document.getElementById('wiz-coremode');
     if (!el) return;
+    // KISS (option B): the same icon-over-label card as the play styles and
+    // "How long?". The one-line explanation stays reachable as the tooltip and
+    // the accessible description.
     el.innerHTML = CORE_MODES.map((m) => {
         const sel = m.selected();
-        const badge = sel
-            ? `<span class="wiz-coremode-badge">${_t('wizard.step4.modePlaying', 'Playing')}</span>`
-            : '';
-        return `<div class="wiz-coremode-card wiz-coremode-card--${m.accent} ${sel ? 'selected' : 'dim'}" data-coremode="${m.key}" role="button" tabindex="0" aria-pressed="${sel}">
-            ${badge}
-            <div class="wiz-mode-icon" aria-hidden="true">${m.icon}</div>
-            <div class="wiz-mode-body">
-                <div class="wiz-mode-title">${_t(m.titleKey, m.titleFallback)}</div>
-                <div class="wiz-mode-hint">${_t(m.hintKey, m.hintFallback)}</div>
-            </div>
+        const hint = escapeAttr(_t(m.hintKey, m.hintFallback));
+        return `<div class="wiz-pick wiz-coremode-card wiz-coremode-card--${m.accent} ${sel ? 'sel selected' : ''}" data-accent="${m.accent}" data-coremode="${m.key}" role="button" tabindex="0" aria-pressed="${sel}" title="${hint}" aria-description="${hint}">
+            <span class="wiz-pick-icon" aria-hidden="true">${m.icon}</span>
+            <span class="wiz-pick-label">${_t(m.shortKey, m.shortFallback)}</span>
         </div>`;
     }).join('');
     el.querySelectorAll('[data-coremode]').forEach((card) => {
@@ -1768,9 +1771,11 @@ function _renderRaceToggle() {
 /**
  * #2692: render the three play styles.
  *
- * Only the selected style shows what it switches on. Listing all three
- * expansions at once turns the one decision back into a comparison table, and
- * a comparison table is what the host has no time for.
+ * KISS (option B): one segmented row, and under it the line of the selected
+ * style only. Listing all three explanations at once turns the one decision
+ * back into a comparison table, and a comparison table is what the host has no
+ * time for. With a hand-picked combination no segment is on and the line says
+ * so ("Custom").
  */
 function _renderPlayStyles() {
     const el = document.getElementById('wiz-play-styles');
@@ -1782,32 +1787,37 @@ function _renderPlayStyles() {
 
     el.innerHTML = PLAY_STYLES.map((style) => {
         const on = style.key === active;
-        const names = style.modes
-            .map((k) => {
-                const m = GAME_MODES.find((g) => g.key === k);
-                return m ? `${m.icon} ${_t(m.titleKey, m.titleFallback)}` : '';
-            })
-            .filter(Boolean)
-            .join(' · ');
-        const line = chosenTitleArtistMode && style.lineKeyTitleArtist
-            ? _t(style.lineKeyTitleArtist, style.lineFallbackTitleArtist)
-            : _t(style.lineKey, style.lineFallback);
-        return `<div class="wiz-style-panel ${on ? 'sel' : 'dim'}" data-style="${style.key}"
-                     data-accent="${style.accent}" role="button" tabindex="0" aria-pressed="${on}">
-            <div class="wiz-style-glyph" aria-hidden="true">${style.glyph}</div>
-            <div class="wiz-style-body">
-                <div class="wiz-style-name">${_t(style.nameKey, style.nameFallback)}</div>
-                <div class="wiz-style-line">${line}</div>
-                <div class="wiz-style-what">${escapeAttr(names)}</div>
-            </div>
-        </div>`;
+        return `<button type="button" class="wiz-pick wiz-style-seg ${on ? 'sel' : ''}" data-style="${style.key}"
+                     data-accent="${style.accent}" aria-pressed="${on}">
+            <span class="wiz-pick-icon" aria-hidden="true">${style.glyph}</span>
+            <span class="wiz-pick-label">${_t(style.nameKey, style.nameFallback)}</span>
+        </button>`;
     }).join('');
 
-    el.querySelectorAll('[data-style]').forEach((panel) => {
-        panel.addEventListener('click', () => {
-            applyPlayStyle(panel.dataset.style);
+    const lineEl = document.getElementById('wiz-play-style-line');
+    if (lineEl) {
+        const style = PLAY_STYLES.find((s) => s.key === active);
+        let line;
+        if (!style) {
+            line = _t('wizard.step4.styleCustomLine', 'Custom: your own mix of switches. See Change.');
+        } else {
+            line = chosenTitleArtistMode && style.lineKeyTitleArtist
+                ? _t(style.lineKeyTitleArtist, style.lineFallbackTitleArtist)
+                : _t(style.lineKey, style.lineFallback);
+        }
+        lineEl.textContent = line;
+    }
+
+    el.querySelectorAll('[data-style]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const wasOn = btn.classList.contains('sel');
+            applyPlayStyle(btn.dataset.style);
             _renderPlayStyles();
             _renderGameModes();
+            if (!wasOn) {
+                const again = el.querySelector(`[data-style="${btn.dataset.style}"]`);
+                if (again) window.BeatifyUtils?.pickFeedback?.(again);
+            }
         });
     });
 
@@ -1929,6 +1939,7 @@ function _renderDifficulty() {
         });
         _renderDifficultyHint();
     }
+    _renderMoreSummary();  // KISS option B: difficulty is on the summary line
 }
 
 // #1475: rounds chips + the revealed number field.
@@ -2020,6 +2031,170 @@ function _renderRounds() {
     }
 }
 
+// Icons for the "How long?" cards: a quick game, a longer one, the whole pool.
+const HOW_LONG_ICONS = { 10: '⏱️', 20: '⏳', 0: '🎶' };
+
+/**
+ * KISS (option B): the "How long?" cards on step 4 — 10, 20 or all songs.
+ *
+ * Pure so it can be tested without a DOM. The presets come from
+ * roundCountOptions, so a preset the pool cannot fill is dropped the same way
+ * the chip group in the sheet drops it; 30 and "Custom" stay in the sheet.
+ * Minutes are estimateGameMinutes (round time plus a reveal estimate), shown
+ * with "~" because they are an estimate. A cap set in the sheet (30, Custom)
+ * matches no segment, so none is on and the summary line names the cap.
+ *
+ * @param {number} pool - playable songs across the selected playlists (0 = unknown)
+ * @param {number} duration - seconds per round
+ * @param {number} maxRounds - chosen cap, 0 = all songs
+ * @param {boolean} customOpen - the sheet's Custom field is open
+ * @param {function(string, string, Object=): string} t - key, fallback, params
+ * @returns {Array<{id: number, icon: string, top: string, sub: string, label: string, active: boolean}>}
+ */
+export function howLongOptions(pool, duration, maxRounds, customOpen, t) {
+    const presets = roundCountOptions(pool)
+        .filter((o) => o.kind === 'preset' && o.id <= 20);
+    const approx = (rounds) => {
+        const min = estimateGameMinutes(rounds, duration);
+        return min > 0
+            ? t('wizard.step4.roundsHint', 'approx. {min} min for {rounds} rounds')
+                .replace('{min}', String(min))
+                .replace('{rounds}', String(rounds))
+            : '';
+    };
+    const out = presets.map((o) => ({
+        id: o.id,
+        icon: HOW_LONG_ICONS[o.id] || HOW_LONG_ICONS[20],
+        top: String(o.id),
+        sub: t('wizard.step4.howLongMinutes', '~{min} min', { min: String(estimateGameMinutes(o.id, duration)) }),
+        label: approx(o.id),
+        active: !customOpen && maxRounds === o.id,
+    }));
+    out.push({
+        id: 0,
+        icon: HOW_LONG_ICONS[0],
+        top: t('wizard.step4.roundsAll', 'All'),
+        sub: pool > 0 ? t('wizard.step4.howLongSongs', '{n} songs', { n: String(pool) }) : '',
+        label: pool > 0 ? approx(pool) : '',
+        active: !customOpen && maxRounds === 0,
+    });
+    return out;
+}
+
+function _renderHowLong() {
+    const el = document.getElementById('wiz-howlong');
+    if (!el) return;
+    const pool = availableSongs(Array.from(chosenPlaylists), (cachedStatus && cachedStatus.playlists) || []);
+    const options = howLongOptions(pool, chosenDuration, chosenMaxRounds, customRoundsOpen, _t);
+    el.innerHTML = options.map((o) => {
+        const label = o.label ? ` aria-label="${escapeAttr(`${o.top} · ${o.label}`)}" title="${escapeAttr(o.label)}"` : '';
+        const sub = o.sub ? `<span class="wiz-pick-sub">${escapeText(o.sub)}</span>` : '';
+        return `<button type="button" class="wiz-pick wiz-howlong-seg ${o.active ? 'sel' : ''}" data-howlong="${o.id}" aria-pressed="${o.active}"${label}>
+            <span class="wiz-pick-icon" aria-hidden="true">${o.icon}</span>
+            <span class="wiz-pick-label">${escapeText(o.top)}</span>${sub}
+        </button>`;
+    }).join('');
+    el.querySelectorAll('[data-howlong]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const raw = btn.dataset.howlong;
+            const wasOn = btn.classList.contains('sel');
+            customRoundsOpen = false;
+            chosenMaxRounds = clampRoundCount(parseInt(raw, 10), pool);
+            _renderGameMode();
+            if (!wasOn) {
+                const again = el.querySelector(`[data-howlong="${raw}"]`);
+                if (again) window.BeatifyUtils?.pickFeedback?.(again);
+            }
+        });
+    });
+}
+
+/**
+ * KISS (option B): the one line on step 4 that stands for everything in the
+ * "Change" sheet. Built from the same pieces as the finished summary
+ * (difficulty label, `{n}s`, sampleSummaryPart, roundsSummaryPart, the
+ * language code), so both say the same thing about the same game. Difficulty
+ * is left out under Title & Artist, as on the finished summary. The round cap
+ * only appears when the "How long?" row cannot show it (30 or Custom).
+ *
+ * @returns {string} segments joined by ' · ', for summarySegmentsHtml
+ */
+export function step4SummaryText({
+    titleArtist, difficulty, duration, sample, autoAdvance, language, maxRounds, roundsShown,
+}, t) {
+    const parts = [];
+    if (!titleArtist) parts.push(t(`wizard.step4.${difficulty}`, difficulty));
+    parts.push(`${duration}s${sampleSummaryPart(sample, duration, t)}`);
+    if (!roundsShown) parts.push(roundsSummaryPart(maxRounds, t));
+    const adv = autoAdvanceChipLabel(normalizeRevealAutoAdvance(autoAdvance));
+    parts.push(t('wizard.step4.summaryAutoAdvance', 'Auto-advance {value}', {
+        value: adv.key ? t(adv.key, adv.fallback) : adv.fallback,
+    }));
+    parts.push(String(language || 'en').toUpperCase());
+    return parts.join(' · ');
+}
+
+function _renderMoreSummary() {
+    const el = document.getElementById('wiz-more-summary');
+    if (!el) return;
+    const pool = availableSongs(Array.from(chosenPlaylists), (cachedStatus && cachedStatus.playlists) || []);
+    const roundsShown = howLongOptions(pool, chosenDuration, chosenMaxRounds, customRoundsOpen, _t)
+        .some((o) => o.active);
+    el.innerHTML = summarySegmentsHtml(step4SummaryText({
+        titleArtist: chosenTitleArtistMode,
+        difficulty: chosenDifficulty,
+        duration: chosenDuration,
+        sample: chosenSampleDuration,
+        autoAdvance: chosenRevealAutoAdvance,
+        language: chosenLanguage,
+        maxRounds: chosenMaxRounds,
+        roundsShown,
+    }, _t));
+}
+
+// The "Change" sheet. It only shows and hides: the groups inside it are the
+// ones step 4 always rendered, so their state is the wizard's state.
+let _moreSheetTrap = null;
+
+function _moreSheetOpen() {
+    const sheet = document.getElementById('wiz-more-sheet');
+    return !!sheet && !sheet.classList.contains('hidden');
+}
+
+function _openMoreSheet() {
+    const sheet = document.getElementById('wiz-more-sheet');
+    if (!sheet) return;
+    sheet.classList.remove('hidden');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.getElementById('wiz-more-open')?.setAttribute('aria-expanded', 'true');
+    if (!_moreSheetTrap) _moreSheetTrap = createModalFocusTrap(sheet);
+    _moreSheetTrap.activate({
+        onEscape: _closeMoreSheet,
+        initialFocus: sheet.querySelector('.wiz-more-x'),
+    });
+}
+
+function _closeMoreSheet() {
+    const sheet = document.getElementById('wiz-more-sheet');
+    if (!sheet || sheet.classList.contains('hidden')) return;
+    sheet.classList.add('hidden');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.getElementById('wiz-more-open')?.setAttribute('aria-expanded', 'false');
+    if (_moreSheetTrap) _moreSheetTrap.deactivate();
+}
+
+function _wireMoreSheet() {
+    const open = document.getElementById('wiz-more-open');
+    const sheet = document.getElementById('wiz-more-sheet');
+    if (!open || !sheet || open.dataset.wired === '1') return;
+    open.dataset.wired = '1';
+    open.setAttribute('aria-expanded', 'false');
+    open.addEventListener('click', _openMoreSheet);
+    sheet.querySelectorAll('[data-wiz-more-close]').forEach((btn) => {
+        btn.addEventListener('click', _closeMoreSheet);
+    });
+}
+
 function _renderGameMode() {
     _renderCoreMode();
     _renderRaceToggle();  // #3557
@@ -2051,6 +2226,9 @@ function _renderGameMode() {
     });
     _renderGameModes();
     _renderPlayStyles();   // #2692
+    _renderHowLong();      // KISS option B
+    _renderMoreSummary();
+    _wireMoreSheet();
 }
 
 function _lightsDetailHtml() {
@@ -2542,13 +2720,20 @@ export function sampleSummaryPart(sample, roundDuration, t) {
 // own no-wrap span, so the line only breaks between segments — never inside
 // "Alle Songs" or "10 Runden", and never leaving a lone "DE" behind. The "·"
 // stays at the end of the line it closes. Same text as before, only split.
+//
+// The segment markup is its own export so step 4's summary line (KISS option B)
+// wraps the same way.
+export function summarySegmentsHtml(modeSummary) {
+    const segments = String(modeSummary).split(' · ');
+    return segments
+        .map((seg, i) => `<span class="wiz-done-seg">${escapeText(seg)}${i < segments.length - 1 ? ' ·' : ''}</span>`)
+        .join(' ');
+}
+
 export function doneSummaryHtml({ speaker, provider, playlistLabel, modeSummary, atmosphere }, t) {
     const line = (key, fallback, valueHtml) =>
         `<div class="wiz-done-line"><span>${t(key, fallback)}</span><strong>${valueHtml}</strong></div>`;
-    const segments = String(modeSummary).split(' · ');
-    const modeHtml = segments
-        .map((seg, i) => `<span class="wiz-done-seg">${escapeText(seg)}${i < segments.length - 1 ? ' ·' : ''}</span>`)
-        .join(' ');
+    const modeHtml = summarySegmentsHtml(modeSummary);
     return `
         ${line('wizard.summary.speaker', 'Speaker', escapeText(speaker))}
         ${line('wizard.summary.service', 'Service', escapeText(provider))}

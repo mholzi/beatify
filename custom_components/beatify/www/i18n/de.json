@@ -1415,7 +1415,6 @@
     "step4": {
       "eyebrow": "Schritt 4 · Spielmodus",
       "title": "Wie möchtest du spielen?",
-      "sub": "Standardwerte passen für die meisten Partys. Anpassen optional.",
       "difficulty": "Schwierigkeit",
       "timer": "Zeit pro Runde",
       "sample": "Song läuft",
@@ -1443,7 +1442,6 @@
       "modeTitleArtist": "Titel & Interpret",
       "modeTitleArtistHint": "Tippe Titel + Interpret.",
       "taScoring": "Titel 10 · Interpret 5 · Teiltreffer 5/3",
-      "modePlaying": "Aktiv",
       "bonusModes": "Zusatz-Modi",
       "playStyle": "Spielstil",
       "setIndividually": "Einzeln einstellen",
@@ -1457,7 +1455,16 @@
       "styleChaosLine": "Sie dürfen sich gegenseitig ärgern. Nicht für die Schwiegereltern.",
       "styleCustom": "Eigene Auswahl",
       "taRaceScoring": "Titel 10 · Interpret 10 · der erste richtige Tipp gewinnt",
-      "raceShort": "Race"
+      "raceShort": "Race",
+      "modeYearShort": "Jahr",
+      "howLong": "Wie lange?",
+      "howLongMinutes": "~{min} Min",
+      "howLongSongs": "{n} Songs",
+      "change": "Ändern",
+      "moreTitle": "Weitere Einstellungen",
+      "moreDone": "Fertig",
+      "summaryAutoAdvance": "Auto-Weiter {value}",
+      "styleCustomLine": "Eigene Auswahl: deine Mischung aus Schaltern, unter Ändern."
     },
     "done": {
       "badge": "BEREIT ZUM SPIELEN",

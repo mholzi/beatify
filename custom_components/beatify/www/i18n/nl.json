@@ -1415,7 +1415,6 @@
     "step4": {
       "eyebrow": "Stap 4 · Spelmodus",
       "title": "Hoe wil je spelen?",
-      "sub": "Standaardinstellingen werken voor de meeste feesten. Pas aan indien gewenst.",
       "difficulty": "Moeilijkheid",
       "timer": "Tijd per ronde",
       "sample": "Nummer speelt",
@@ -1443,7 +1442,6 @@
       "modeTitleArtist": "Titel & Artiest",
       "modeTitleArtistHint": "Typ de titel en artiest.",
       "taScoring": "Titel 10 · Artiest 5 · Gedeeltelijk 5/3",
-      "modePlaying": "Actief",
       "bonusModes": "Bonusmodi",
       "playStyle": "Speelstijl",
       "setIndividually": "Los instellen",
@@ -1457,7 +1455,16 @@
       "styleChaosLine": "Ze mogen elkaar dwarszitten. Niet voor de schoonfamilie.",
       "styleCustom": "Eigen keuze",
       "taRaceScoring": "Titel 10 · Artiest 10 · de eerste goede gok wint",
-      "raceShort": "Race"
+      "raceShort": "Race",
+      "modeYearShort": "Jaar",
+      "howLong": "Hoe lang?",
+      "howLongMinutes": "~{min} min",
+      "howLongSongs": "{n} nummers",
+      "change": "Wijzigen",
+      "moreTitle": "Meer instellingen",
+      "moreDone": "Klaar",
+      "summaryAutoAdvance": "Auto-doorgaan {value}",
+      "styleCustomLine": "Eigen keuze: je eigen mix van schakelaars, onder Wijzigen."
     },
     "done": {
       "badge": "KLAAR OM TE SPELEN",

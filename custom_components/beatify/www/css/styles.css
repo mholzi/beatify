@@ -11389,77 +11389,130 @@ body.home-mode .home-view {
 .home-cta-join.hidden { display: none; }
 
 /* Wizard Step 4 — game mode cards (Artist Challenge / Intro Mode / Closest Wins) */
-/* #2692: play styles — one big decision above the eleven switches.
-   Only the selected panel expands to say what it turns on; three open
-   expansions would turn the one decision back into a comparison table. */
-.wiz-style-stack {
-    display: flex;
-    flex-direction: column;
+/* KISS option B (wizard step 4): three questions and one summary line.
+   Game mode, play style and "How long?" all use the same .wiz-pick card,
+   icon over label (#wiz-coremode is a two-column grid, the others .wiz-pick-row);
+   only the selected style's line shows underneath. Everything else sits in
+   the "Change" sheet (#wiz-more-sheet). */
+.wiz-body--mode {
+    gap: 14px;
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-md);
+}
+.wiz-body--mode .wiz-title { font-size: var(--font-size-2xl); }
+
+/* Short phones (360x640): the two-line style description would push the
+   summary line under the CTA bar, so the step closes up a little. */
+@media (max-height: 700px) {
+    .wiz-body--mode { gap: 10px; padding-top: var(--space-sm); }
+    .wiz-body--mode .wiz-title { font-size: var(--font-size-xl); }
+    .wiz-body--mode .wiz-more-line { margin-top: 0; }
+    .wiz-body--mode .wiz-pick { min-height: 56px; padding: 6px var(--space-xs); gap: 1px; }
+}
+
+.wiz-pick-row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
     gap: var(--space-sm);
 }
 
-.wiz-style-panel {
-    position: relative;
+.wiz-pick {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 14px;
-    padding: var(--space-md) 14px;
+    justify-content: center;
+    gap: 2px;
+    min-height: 64px;
+    padding: var(--space-sm) var(--space-xs);
     background: var(--color-dark-surface);
     border: 1.5px solid var(--color-border-neon);
     border-radius: var(--radius-lg);
-    cursor: pointer;
-    transition: border-color var(--transition-fast), background var(--transition-fast), opacity var(--transition-fast);
-}
-
-.wiz-style-panel.dim { opacity: 0.55; }
-.wiz-style-panel.dim:hover { opacity: 0.85; }
-
-.wiz-style-glyph { font-size: 32px; line-height: 1; flex-shrink: 0; }
-
-.wiz-style-body { min-width: 0; }
-
-.wiz-style-name {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: var(--font-size-lg);
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
     color: var(--color-text-white);
-    line-height: 1;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: border-color var(--transition-fast), background var(--transition-fast);
 }
+.wiz-pick:hover { background: var(--color-dark-surface-hover); }
 
-.wiz-style-line {
+.wiz-pick-icon { font-size: var(--font-size-xl); line-height: 1; }
+
+.wiz-pick-label {
+    font-family: var(--font-display);
+    font-weight: 700;
     font-size: var(--font-size-sm);
-    color: var(--color-text-neon-muted);
-    margin-top: 5px;
-    line-height: 1.4;
+    line-height: 1.2;
+    text-align: center;
 }
 
-/* Only the chosen style lists its modes. */
-.wiz-style-what {
-    display: none;
+.wiz-pick-sub {
     font-size: var(--font-size-xs);
-    color: var(--color-text-light);
-    margin-top: 7px;
-    line-height: 1.5;
+    color: var(--color-text-neon-muted);
+    line-height: 1.2;
+    text-align: center;
 }
 
-.wiz-style-panel.sel .wiz-style-what { display: block; }
-
-.wiz-style-panel[data-accent="cyan"].sel {
+/* Selected: the style keeps its accent; "How long?" is a number, so cyan. */
+.wiz-pick.sel,
+.wiz-pick[data-accent="cyan"].sel {
     border-color: var(--color-accent-secondary);
     background: rgba(0, 245, 255, 0.10);
 }
-
-.wiz-style-panel[data-accent="pink"].sel {
+.wiz-pick[data-accent="pink"].sel {
     border-color: var(--color-accent-primary);
     background: rgba(255, 45, 106, 0.10);
 }
-
-.wiz-style-panel[data-accent="orange"].sel {
+.wiz-pick[data-accent="orange"].sel {
     border-color: var(--color-warning-alt);
     background: rgba(255, 102, 0, 0.10);
 }
+
+.wiz-style-desc {
+    margin: 2px 0 0;
+    font-size: var(--font-size-sm);
+    line-height: 1.4;
+    color: var(--color-text-neon-muted);
+}
+
+/* The summary line: everything the sheet holds, and the way into it. */
+.wiz-more-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    width: 100%;
+    min-height: 48px;
+    margin-top: var(--space-xs);
+    padding: 10px 14px;
+    background: var(--color-dark-surface);
+    border: 1px solid var(--color-border-neon);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-neon-muted);
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    text-align: left;
+    cursor: pointer;
+}
+.wiz-more-line:hover { background: var(--color-dark-surface-hover); }
+.wiz-more-summary { min-width: 0; line-height: 1.4; }
+.wiz-more-change {
+    flex-shrink: 0;
+    font-weight: 700;
+    color: var(--color-accent-secondary);
+}
+
+/* The sheet reuses the bottom-sheet modal (.sheet-backdrop / .sheet) and sits
+   above the wizard's CTA bar. */
+.wiz-more-sheet .sheet { max-height: 88%; display: flex; flex-direction: column; padding-bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0)); }
+.wiz-more-sheet .sheet-close { width: 44px; height: 44px; font-size: var(--font-size-xl); }
+.wiz-more-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    overflow-y: auto;
+    padding-bottom: var(--space-md);
+}
+.wiz-more-done { width: 100%; flex-shrink: 0; }
 
 /* The fold. Dashed on purpose — it is a way in, not a fourth style. */
 .wiz-manual-line {
@@ -11553,90 +11606,12 @@ body.home-mode .home-view {
     background: var(--color-bg-primary);
 }
 
-/* Wizard Step 4 — core game-mode selector (#1180).
-   "Pick your game" split: two poster panels, each with its own accent
-   (year = pink, title&artist = cyan). The chosen one lifts + glows and shows a
-   "Playing" badge; the other dims. Shared .wiz-mode-* type rules are overridden
-   only inside .wiz-coremode-card so the bonus-mode cards are unaffected. */
+/* Step 4 game mode: two cards side by side (Year / Title & Artist). */
 .wiz-coremode-cards {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--space-sm);
 }
-.wiz-coremode-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 6px;
-    padding: var(--space-md) var(--space-sm);
-    background: var(--color-dark-surface);
-    border: 1.5px solid var(--color-border-neon);
-    border-radius: var(--radius-xl);
-    cursor: pointer;
-    overflow: hidden;
-    transition: transform var(--transition-fast), box-shadow var(--transition-fast),
-                background var(--transition-fast), border-color var(--transition-fast),
-                opacity var(--transition-fast);
-}
-.wiz-coremode-card:hover { background: var(--color-dark-surface-hover); }
-.wiz-coremode-card .wiz-mode-icon {
-    font-size: 32px;
-    margin-top: 0;
-}
-.wiz-coremode-card .wiz-mode-body { flex: none; }
-.wiz-coremode-card .wiz-mode-title {
-    font-weight: 900;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-}
-.wiz-coremode-card .wiz-mode-hint { color: var(--color-text-light); }
-
-/* Selected — accent fill + lift + glow, per mode. */
-.wiz-coremode-card.selected { transform: translateY(-2px); }
-.wiz-coremode-card--pink.selected {
-    border-color: var(--color-accent-primary);
-    background: radial-gradient(120% 100% at 50% 0%, rgba(255, 45, 106, 0.22), rgba(255, 45, 106, 0.04));
-    box-shadow: 0 0 24px rgba(255, 45, 106, 0.30);
-}
-.wiz-coremode-card--cyan.selected {
-    border-color: var(--color-accent-secondary);
-    background: radial-gradient(120% 100% at 50% 0%, rgba(0, 245, 255, 0.20), rgba(0, 245, 255, 0.03));
-    box-shadow: 0 0 24px rgba(0, 245, 255, 0.28);
-}
-
-/* Unselected — dimmed, but lifts toward full on hover so it still feels pickable. */
-.wiz-coremode-card.dim { opacity: 0.5; }
-.wiz-coremode-card.dim:hover { opacity: 0.8; }
-
-/* "Playing" badge, top-right, tinted to the panel's accent. */
-.wiz-coremode-badge {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 9px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 2px 7px;
-    border-radius: var(--radius-full);
-}
-.wiz-coremode-card--pink .wiz-coremode-badge {
-    background: var(--color-accent-primary-fill);
-    color: var(--color-text-white);
-}
-.wiz-coremode-card--cyan .wiz-coremode-badge {
-    background: var(--color-accent-secondary);
-    color: #04222a;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .wiz-coremode-card { transition: none; }
-    .wiz-coremode-card.selected { transform: none; }
-}
-
 /* Home-view: Cast to TV link */
 .home-cast-link {
     display: inline-flex;

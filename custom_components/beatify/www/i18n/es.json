@@ -1415,7 +1415,6 @@
     "step4": {
       "eyebrow": "Paso 4 · Modo de juego",
       "title": "¿Cómo quieres jugar?",
-      "sub": "Los valores por defecto funcionan para la mayoría. Ajusta si quieres.",
       "difficulty": "Dificultad",
       "timer": "Tiempo por ronda",
       "sample": "La canción suena",
@@ -1443,7 +1442,6 @@
       "modeTitleArtist": "Título e Intérprete",
       "modeTitleArtistHint": "Escribe el título y el intérprete.",
       "taScoring": "Título 10 · Intérprete 5 · Parcial 5/3",
-      "modePlaying": "Activo",
       "bonusModes": "Modos extra",
       "playStyle": "Estilo de juego",
       "setIndividually": "Ajustar uno a uno",
@@ -1457,7 +1455,16 @@
       "styleChaosLine": "Pueden fastidiarse entre ellos. No para la familia política.",
       "styleCustom": "Personalizado",
       "taRaceScoring": "Título 10 · Intérprete 10 · gana el primero que acierta",
-      "raceShort": "Carrera"
+      "raceShort": "Carrera",
+      "modeYearShort": "Año",
+      "howLong": "¿Cuánto dura?",
+      "howLongMinutes": "~{min} min",
+      "howLongSongs": "{n} canciones",
+      "change": "Cambiar",
+      "moreTitle": "Más ajustes",
+      "moreDone": "Listo",
+      "summaryAutoAdvance": "Avance automático {value}",
+      "styleCustomLine": "Personalizado: tu propia mezcla de opciones, en Cambiar."
     },
     "done": {
       "badge": "LISTO PARA JUGAR",

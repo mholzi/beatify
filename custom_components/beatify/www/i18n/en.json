@@ -1415,7 +1415,6 @@
     "step4": {
       "eyebrow": "Step 4 · Game mode",
       "title": "How do you want to play?",
-      "sub": "Defaults work for most parties. Tweak if you want.",
       "difficulty": "Difficulty",
       "timer": "Time per round",
       "sample": "Song plays for",
@@ -1443,7 +1442,6 @@
       "modeTitleArtist": "Title & Artist",
       "modeTitleArtistHint": "Type the song title + artist.",
       "taScoring": "Title 10 · Artist 5 · Partial 5/3",
-      "modePlaying": "Playing",
       "bonusModes": "Bonus modes",
       "playStyle": "Play style",
       "setIndividually": "Set individually",
@@ -1457,7 +1455,16 @@
       "styleChaosLine": "They get to mess with each other. Not for the in-laws.",
       "styleCustom": "Custom",
       "taRaceScoring": "Title 10 · Artist 10 · first correct guess wins",
-      "raceShort": "Race"
+      "raceShort": "Race",
+      "modeYearShort": "Year",
+      "howLong": "How long?",
+      "howLongMinutes": "~{min} min",
+      "howLongSongs": "{n} songs",
+      "change": "Change",
+      "moreTitle": "More settings",
+      "moreDone": "Done",
+      "summaryAutoAdvance": "Auto-advance {value}",
+      "styleCustomLine": "Custom: your own mix of switches, set under Change."
     },
     "done": {
       "badge": "READY TO PLAY",
