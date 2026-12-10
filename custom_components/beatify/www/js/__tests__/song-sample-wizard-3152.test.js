@@ -52,10 +52,17 @@ describe('normalizeSampleDuration (#3152)', () => {
 });
 
 describe('the "Song plays for" chips (#3152)', () => {
-    it('offers "Whole round" first, then every step, formatted like the timer chips', () => {
+    it('offers "All" first, then every step as a bare number, like the timer segments', () => {
         const row = chips(sampleChipsHtml(0, 60, t));
         expect(row.map((c) => c.value)).toEqual([0, ...SAMPLE_DURATION_OPTIONS]);
-        expect(row.map((c) => c.label)).toEqual(['Whole round', '10s', '15s', '20s', '30s']);
+        expect(row.map((c) => c.label)).toEqual(['All', '10', '15', '20', '30']);
+    });
+
+    it('speaks the full wording: "Whole round" and the unit', () => {
+        const html = sampleChipsHtml(0, 60, t);
+        expect(html).toContain('aria-label="Whole round"');
+        expect(html).toContain('aria-label="10 seconds"');
+        expect(html).toContain('aria-pressed="true"');
     });
 
     it('selects "Whole round" by default and nothing is disabled on a 45s round', () => {
@@ -88,14 +95,16 @@ describe('the "Song plays for" chips (#3152)', () => {
         expect(row.filter((c) => c.active).map((c) => c.value)).toEqual([0]);
     });
 
-    it('labels "Whole round" in every locale', () => {
+    it('labels the whole-round segment in every locale', () => {
         const expected = {
-            en: 'Whole round', de: 'Ganze Runde', es: 'Toda la ronda',
-            fr: 'Toute la manche', it: 'Tutto il turno', nl: 'Hele ronde',
+            en: 'All', de: 'Ganz', es: 'Entera',
+            fr: 'Entière', it: 'Intera', nl: 'Heel',
         };
         for (const lang of LOCALES) {
             const row = chips(sampleChipsHtml(0, 45, lookup(locale(lang))));
             expect(row[0].label, lang).toBe(expected[lang]);
+            expect(sampleChipsHtml(0, 45, lookup(locale(lang))), lang)
+                .toContain(`aria-label="${locale(lang).wizard.step4.sampleWholeRound}"`);
         }
     });
 });
@@ -119,7 +128,7 @@ describe('the hint under the chips (#3152)', () => {
     it('has both placeholders and the field label in every locale', () => {
         for (const lang of LOCALES) {
             const step4 = locale(lang).wizard.step4;
-            expect(step4.sample, lang).toBeTruthy();
+            expect(step4.songPlays, lang).toBeTruthy();
             expect(step4.sampleHint, lang).toContain('{song}');
             expect(step4.sampleHint, lang).toContain('{round}');
             expect(sampleHintText(10, 45, lookup(locale(lang))), lang).not.toMatch(/[{}]/);
@@ -242,15 +251,15 @@ describe('the wizard markup and persistence (#3152)', () => {
     const html = readSource('../admin.html');
     const WIZARD = readSource('wizard.js');
 
-    it('puts the new field directly under "Time per round", in the same pattern', () => {
+    it('puts the new field directly under "Time to guess", in the same pattern', () => {
         const timer = html.indexOf('id="wiz-timer"');
         const sample = html.indexOf('id="wiz-sample"');
         const rounds = html.indexOf('id="wiz-rounds"');
         expect(timer).toBeGreaterThan(-1);
         expect(sample).toBeGreaterThan(timer);
         expect(rounds).toBeGreaterThan(sample);
-        expect(html).toContain('<label class="wiz-field-label" data-i18n="wizard.step4.sample">');
-        expect(html).toContain('<div id="wiz-sample" class="wiz-chip-group"></div>');
+        expect(html).toContain('data-i18n="wizard.step4.songPlays">Song plays</span>');
+        expect(html).toContain('<div id="wiz-sample" class="wiz-chip-group wiz-seg" role="group" aria-labelledby="wiz-sample-label"></div>');
         expect(html).toContain('<div id="wiz-sample-hint" class="wiz-difficulty-hint hidden"></div>');
     });
 

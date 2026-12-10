@@ -63,6 +63,9 @@ PAGES = {
         "admin.html",
         [
             "wizard-root",
+            # The step 4 "More settings" bottom sheet, measured on its own: in
+            # the wizard-root case it would lie over every revealed frame.
+            "wiz-more-sheet",
             "home-view",
             "admin-playing-section",
             "admin-reveal-section",
@@ -100,7 +103,6 @@ SIZE_EXEMPT: dict[str, tuple[int, str]] = {
     "paused-admin-link": (16, "host-only link in the pause view"),
     "admin-star-hint-dismiss": (24, "x of a one-time hint"),
     "next-playlist-search-input": (36, "search field on the guest end screen"),
-    "wiz-rounds-custom input": (32, "number field in the setup wizard"),
 }
 
 # Pairs (sorted keys) allowed closer than MIN_GAP, with the reason.
@@ -140,6 +142,14 @@ INJECT = r"""
    + vis('media_player.c','Living Room',true) + vis('media_player.d','Kitchen',false)
    + `<div class="wiz-vis-actions"><button type="button" class="btn btn-primary wiz-vis-save">Save</button>`
    + `<button type="button" class="btn btn-ghost wiz-vis-cancel">Cancel</button></div></div>`);
+ // KISS sheet option B: one theme of the switch list in "More settings", as
+ // _renderGameModes builds it (name button opens the description, switch flips).
+ const mode=(k,n,l,on)=>`<div class="wiz-mode-card wiz-mode-row${on?' on':''}" data-mode="${k}">`
+   + `<div class="wiz-mode-icon">*</div><div class="wiz-mode-body"><button type="button" class="wiz-mode-name" aria-expanded="false">`
+   + `<span class="wiz-mode-title">${n}</span><span class="wiz-mode-line">${l}</span></button></div>`
+   + `<button type="button" class="wiz-mode-switch" role="switch" aria-checked="${on}" aria-label="${n}"><span class="wiz-lvl-toggle"></span></button></div>`;
+ put('wiz-modes', `<div class="wiz-mode-group"><div class="wiz-mode-group-label">Bonus questions</div>`
+   + mode('artist','Artist Challenge','+5 for the artist',true) + mode('movie','Movie Quiz','soundtracks only',false) + `</div>`);
  put('admin-playing-leaderboard-list', lb);
  put('admin-reveal-leaderboard', lb);
 })();
@@ -152,13 +162,15 @@ MEASURE = r"""
    'connection-lost-view','session-takeover-view','wizard-root','home-view','admin-playing-section',
    'admin-reveal-section','admin-end-section','admin-control-bar','admin-join-modal','round-settings-sheet',
    'round-end-modal','end-game-modal','rematch-modal','new-game-modal','start-anyway-modal','sit-out-modal',
-   'kick-player-modal','reset-modal','qr-modal','request-modal','request-success-modal','pwa-ios-hint'];
+   'kick-player-modal','reset-modal','qr-modal','request-modal','request-success-modal','pwa-ios-hint',
+   'wiz-more-sheet'];
  let roots = target === '__page' ? [document.body] : [document.getElementById(target)];
  if (target === 'admin-playing-section') roots.push(document.getElementById('admin-control-bar'));
  roots = roots.filter(Boolean);
  if (target !== '__page') all.forEach(id => {
    const e = document.getElementById(id);
-   if (e && !roots.includes(e)) e.style.setProperty('display', 'none', 'important');
+   // An ancestor of a root stays (the sheet lives inside wizard-root).
+   if (e && !roots.includes(e) && !roots.some(r => e.contains(r))) e.style.setProperty('display', 'none', 'important');
  });
  roots.forEach(r => {
    let a = r;

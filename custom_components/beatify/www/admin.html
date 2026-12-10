@@ -195,48 +195,56 @@
                     <h3 class="sheet-title" id="wiz-more-title" data-i18n="wizard.step4.moreTitle">More settings</h3>
                     <button type="button" class="sheet-close wiz-more-x" data-wiz-more-close aria-label="Close" data-i18n-aria-label="common.close">&times;</button>
                 </div>
+                <!-- KISS (option B for the sheet): three groups, Scoring / Timing /
+                     Extras. The groups keep the ids wizard.js renders into. -->
                 <div class="wiz-more-body">
-                    <div class="wiz-field">
-                        <label class="wiz-field-label" data-i18n="wizard.step4.difficulty">Difficulty</label>
-                        <div id="wiz-difficulty" class="wiz-chip-group"></div>
-                        <div id="wiz-difficulty-hint" class="wiz-difficulty-hint"></div>
+                    <section class="wiz-set-group" aria-labelledby="wiz-set-scoring">
+                        <h4 class="wiz-set-eyebrow" id="wiz-set-scoring" data-i18n="wizard.step4.groupScoring">Scoring</h4>
+                        <div id="wiz-difficulty" class="wiz-pick-row wiz-set-diff" role="group" aria-labelledby="wiz-set-scoring" aria-describedby="wiz-difficulty-hint"></div>
+                        <div id="wiz-difficulty-hint" class="wiz-difficulty-hint sr-only"></div>
                         <div id="wiz-difficulty-summary" class="wiz-difficulty-hint hidden"></div>
-                    </div>
-                    <div class="wiz-field">
-                        <label class="wiz-field-label" data-i18n="wizard.step4.timer">Time per round</label>
-                        <div id="wiz-timer" class="wiz-chip-group"></div>
-                    </div>
-                    <div class="wiz-field">
-                        <label class="wiz-field-label" data-i18n="wizard.step4.sample">Song plays for</label>
-                        <div id="wiz-sample" class="wiz-chip-group"></div>
-                        <div id="wiz-sample-hint" class="wiz-difficulty-hint hidden"></div>
-                    </div>
-                    <div class="wiz-field">
-                        <label class="wiz-field-label" data-i18n="wizard.step4.rounds">Number of rounds</label>
-                        <div id="wiz-rounds" class="wiz-chip-group"></div>
-                        <div id="wiz-rounds-custom" class="wiz-rounds-custom hidden">
-                            <input type="number" min="10" step="1" inputmode="numeric"
-                                   aria-labelledby="wiz-rounds-custom-label">
-                            <span id="wiz-rounds-custom-label" data-i18n="wizard.step4.roundsCustomLabel">rounds (min. 10)</span>
+                    </section>
+                    <section class="wiz-set-group" aria-labelledby="wiz-set-timing">
+                        <h4 class="wiz-set-eyebrow" id="wiz-set-timing" data-i18n="wizard.step4.groupTiming">Timing</h4>
+                        <div class="wiz-set-row">
+                            <span class="wiz-set-label" id="wiz-timer-label" data-i18n="wizard.step4.timeToGuess">Time to guess</span>
+                            <div id="wiz-timer" class="wiz-chip-group wiz-seg" role="group" aria-labelledby="wiz-timer-label"></div>
                         </div>
-                        <div id="wiz-rounds-hint" class="wiz-difficulty-hint"></div>
-                    </div>
-                    <div class="wiz-field">
-                        <label class="wiz-field-label" data-i18n="wizard.step4.autoAdvance">Auto-advance reveal</label>
-                        <div id="wiz-autoadvance" class="wiz-chip-group"></div>
-                    </div>
-                    <div class="wiz-field">
-                        <label class="wiz-field-label" data-i18n="wizard.step4.language">Announcement language</label>
-                        <div id="wiz-language" class="wiz-chip-group"></div>
-                    </div>
-                    <div class="wiz-field">
-                        <label class="wiz-field-label" data-i18n="wizard.step4.modes">Game modes</label>
-                        <button type="button" id="wiz-modes-toggle" class="wiz-manual-line" aria-expanded="false" aria-controls="wiz-modes">
-                            <span data-i18n="wizard.step4.setIndividually">Set individually</span>
-                            <span id="wiz-modes-toggle-count" class="wiz-manual-count"></span>
-                        </button>
-                        <div id="wiz-modes" class="wiz-mode-cards" hidden></div>
-                    </div>
+                        <div class="wiz-set-row">
+                            <span class="wiz-set-label" id="wiz-sample-label" data-i18n="wizard.step4.songPlays">Song plays</span>
+                            <div id="wiz-sample" class="wiz-chip-group wiz-seg" role="group" aria-labelledby="wiz-sample-label"></div>
+                        </div>
+                        <div id="wiz-sample-hint" class="wiz-difficulty-hint hidden"></div>
+                        <div class="wiz-set-row">
+                            <span class="wiz-set-label" id="wiz-autoadvance-label" data-i18n="wizard.step4.nextRound">Next round</span>
+                            <div id="wiz-autoadvance" class="wiz-chip-group wiz-seg" role="group" aria-labelledby="wiz-autoadvance-label"></div>
+                        </div>
+                        <div class="wiz-set-row">
+                            <span class="wiz-set-label">
+                                <span id="wiz-rounds-label" data-i18n="wizard.step4.customRounds">Custom rounds</span>
+                                <span id="wiz-rounds-hint" class="wiz-set-sub"></span>
+                            </span>
+                            <div id="wiz-rounds" class="wiz-stepper" role="group" aria-labelledby="wiz-rounds-label">
+                                <button type="button" class="wiz-step-btn" data-rounds-step="-1" aria-label="Fewer rounds" data-i18n-aria-label="wizard.step4.roundsFewer">&minus;</button>
+                                <div id="wiz-rounds-custom" class="wiz-rounds-custom">
+                                    <input type="number" min="10" step="1" inputmode="numeric"
+                                           aria-labelledby="wiz-rounds-label wiz-rounds-custom-label">
+                                    <span id="wiz-rounds-custom-label" class="sr-only" data-i18n="wizard.step4.roundsCustomLabel">rounds (min. 10)</span>
+                                </div>
+                                <button type="button" class="wiz-step-btn" data-rounds-step="1" aria-label="More rounds" data-i18n-aria-label="wizard.step4.roundsMore">+</button>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="wiz-set-group" aria-labelledby="wiz-set-extras">
+                        <h4 class="wiz-set-eyebrow" id="wiz-set-extras" data-i18n="wizard.step4.groupExtras">Extras</h4>
+                        <div class="wiz-set-row">
+                            <label class="wiz-set-label" for="wiz-language-select"><span aria-hidden="true">🔊 </span><span data-i18n="wizard.step4.announcements">Announcements</span></label>
+                            <div id="wiz-language" class="wiz-set-picker">
+                                <select id="wiz-language-select" class="wiz-set-select"></select>
+                            </div>
+                        </div>
+                        <div id="wiz-modes" class="wiz-mode-groups"></div>
+                    </section>
                 </div>
                 <button type="button" class="btn btn-primary wiz-more-done" data-wiz-more-close data-i18n="wizard.step4.moreDone">Done</button>
             </div>
