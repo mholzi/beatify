@@ -1,6 +1,6 @@
 /**
- * KISS option B for wizard step 3: three suggestions (your most-played, in
- * season, editor's pick) with the full hub behind "Browse all" and the mixer
+ * KISS option B for wizard step 3: five suggestions (in season, your
+ * most-played, editor's picks) with the full hub behind "Browse all" and the mixer
  * behind "Mix for me". The browse view is the simplified option A: no title,
  * no List/Mix tab bar, no source segment; Mine and Community are chips in the
  * genre row, and "Request a playlist" is one entry at the end of the list.
@@ -11,7 +11,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-    pickSuggestions, coversProvider, EDITORS_PICKS,
+    pickSuggestions, preselectedSuggestion, coversProvider, EDITORS_PICKS,
     _picksHtml, _chipsHtml, _requestEntryHtml,
 } from '../playlist-hub.js';
 import { JS_DIR } from './helpers/js-source.js';
@@ -26,6 +26,8 @@ const catalogue = [
     pl('christmas', { song_count: 80, tidal_count: 80 }),
     pl('schlager', { song_count: 300, tidal_count: 0 }),
     pl('rock', { song_count: 90, tidal_count: 90 }),
+    pl('pop', { song_count: 60, tidal_count: 60 }),
+    pl('disco', { song_count: 40, tidal_count: 40 }),
     pl('broken', { song_count: 50, tidal_count: 50, is_valid: false }),
 ];
 
@@ -43,36 +45,44 @@ describe('coversProvider', () => {
 });
 
 describe('pickSuggestions', () => {
-    it('orders most-played, in season, editor\'s pick, each covered by the service', () => {
+    const xmas = (cands) => cands.find((p) => p.name === 'christmas') || null;
+
+    it('fills five: in season, two most-played, then editor\'s picks, each covered by the service', () => {
         const out = pickSuggestions({
             playlists: catalogue,
-            topUsage: [{ name: 'schlager' }, { name: 'rock' }],
+            topUsage: [{ name: 'schlager' }, { name: 'rock' }, { name: 'pop' }],
             provider: 'tidal',
-            seasonal: (cands) => cands.find((p) => p.name === 'christmas') || null,
+            seasonal: xmas,
         });
         expect(out.map((s) => [s.playlist.name, s.kind])).toEqual([
-            ['rock', 'mostPlayed'],           // schlager has no Tidal songs: skipped
             ['christmas', 'inSeason'],
+            ['rock', 'mostPlayed'],           // schlager has no Tidal songs: skipped
+            ['pop', 'mostPlayed'],
             ['greatest-hits-of-all-time', 'editorsPick'],
+            ['80er-hits', 'editorsPick'],
         ]);
-        expect(out[0].count).toBe(90);
+        expect(out[1].count).toBe(90);
     });
 
-    it('gives a first run with no history and no season three cards', () => {
-        const out = pickSuggestions({ playlists: catalogue, topUsage: [], provider: 'tidal' });
-        expect(out).toHaveLength(3);
-        expect(out.every((s) => s.kind === 'editorsPick')).toBe(true);
-        expect(out[0].playlist.filename).toBe(EDITORS_PICKS[0]);
-        expect(out.map((s) => s.playlist.name)).not.toContain('schlager');
-        expect(out.map((s) => s.playlist.name)).not.toContain('broken');
-    });
-
-    it('preselects in season when there is no history', () => {
+    it('takes at most two from history', () => {
         const out = pickSuggestions({
-            playlists: catalogue, topUsage: [], provider: 'tidal',
-            seasonal: (cands) => cands.find((p) => p.name === 'christmas') || null,
+            playlists: catalogue,
+            topUsage: [{ name: 'rock' }, { name: 'pop' }, { name: 'disco' }],
+            provider: 'tidal',
         });
+        expect(out.filter((s) => s.kind === 'mostPlayed').map((s) => s.playlist.name)).toEqual(['rock', 'pop']);
+        expect(out).toHaveLength(5);
+    });
+
+    it('gives a first run season + editor\'s picks = five', () => {
+        const out = pickSuggestions({ playlists: catalogue, topUsage: [], provider: 'tidal', seasonal: xmas });
+        expect(out).toHaveLength(5);
         expect(out[0].kind).toBe('inSeason');
+        expect(out.slice(1).every((s) => s.kind === 'editorsPick')).toBe(true);
+        expect(out[1].playlist.filename).toBe(EDITORS_PICKS[0]);
+        const names = out.map((s) => s.playlist.name);
+        expect(names).not.toContain('schlager');
+        expect(names).not.toContain('broken');
     });
 
     it('never suggests the same playlist twice', () => {
@@ -84,13 +94,39 @@ describe('pickSuggestions', () => {
         });
         const names = out.map((s) => s.playlist.name);
         expect(new Set(names).size).toBe(names.length);
-        expect(out.filter((s) => s.kind === 'inSeason')).toHaveLength(0);
+        expect(out.filter((s) => s.kind === 'mostPlayed')).toHaveLength(0);
     });
 
     it('survives a throwing seasonal lookup and an empty catalogue', () => {
-        expect(pickSuggestions({ playlists: catalogue, provider: 'tidal', seasonal: () => { throw new Error('x'); } })).toHaveLength(3);
+        expect(pickSuggestions({ playlists: catalogue, provider: 'tidal', seasonal: () => { throw new Error('x'); } })).toHaveLength(5);
         expect(pickSuggestions({ playlists: [], provider: 'tidal' })).toEqual([]);
         expect(pickSuggestions()).toEqual([]);
+    });
+});
+
+describe('preselectedSuggestion', () => {
+    it('prefers most-played, then in season, then the editor\'s pick', () => {
+        const s = (kind, name) => ({ kind, playlist: { name } });
+        expect(preselectedSuggestion([s('inSeason', 'x'), s('mostPlayed', 'r'), s('editorsPick', 'e')]).playlist.name).toBe('r');
+        expect(preselectedSuggestion([s('inSeason', 'x'), s('editorsPick', 'e')]).playlist.name).toBe('x');
+        expect(preselectedSuggestion([s('editorsPick', 'e')]).playlist.name).toBe('e');
+        expect(preselectedSuggestion([])).toBeNull();
+    });
+});
+
+describe('a December date puts Christmas in the step-3 cards', () => {
+    it('uses the real seasonal calendar with the community christmas-hits.json', async () => {
+        vi.stubGlobal('localStorage', { getItem: () => null, setItem() {}, removeItem() {} });
+        const { pickSeasonalSuggestion } = await import('../admin/sections/seasonal-suggestion.js');
+        const community = pl('christmas-hits', { source: 'community', tidal_count: 70 });
+        const seasonal = (cands) => {
+            const pick = pickSeasonalSuggestion(cands, new Date('2026-12-10T12:00:00'));
+            return pick ? pick.playlist : null;
+        };
+        const out = pickSuggestions({ playlists: [...catalogue, community], topUsage: [{ name: 'rock' }], provider: 'tidal', seasonal });
+        expect(out[0]).toMatchObject({ kind: 'inSeason', playlist: community });
+        expect(preselectedSuggestion(out).playlist.name).toBe('rock');
+        vi.unstubAllGlobals();
     });
 });
 

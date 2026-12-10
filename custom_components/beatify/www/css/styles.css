@@ -14543,30 +14543,32 @@ body.theme-dark .your-result-stats .stat-value {
     flex-direction: column;
 }
 
-/* KISS option B: step 3 opens on three large suggestions. The selected card
-   takes the cyan ring of a selected answer (DESIGN.md: arcade tiles). */
+/* KISS option B: step 3 opens on five compact suggestions, sized so all five
+   plus "Browse all" / "Mix for me" fit a 390x844 phone without scrolling.
+   The selected card takes the cyan ring of a selected answer (DESIGN.md:
+   arcade tiles). */
 .plh-body.plh-picks-body {
     padding: 4px 14px 110px;
 }
 
 .plh-picks-title {
-    margin: 0 0 var(--space-md);
+    margin: 0 0 12px;
 }
 
 .plh-picks {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
 
 .plh-pick {
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 14px;
+    gap: 12px;
     width: 100%;
-    min-height: 76px;
-    padding: 12px 14px;
+    min-height: 60px;
+    padding: 8px 12px;
     text-align: left;
     background: var(--color-dark-surface);
     border: 2px solid var(--color-border-neon);
@@ -14583,10 +14585,10 @@ body.theme-dark .your-result-stats .stat-value {
 }
 
 .plh-pick-orb {
-    flex: 0 0 52px;
-    width: 52px;
-    height: 52px;
-    border-radius: 10px;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -14596,7 +14598,7 @@ body.theme-dark .your-result-stats .stat-value {
 .plh-pick-glyph {
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: var(--font-size-lg);
+    font-size: var(--font-size-md);
     color: var(--color-text-white);
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
     line-height: 1;
@@ -14646,12 +14648,12 @@ body.theme-dark .your-result-stats .stat-value {
 .plh-picks-more {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: var(--space-md);
+    gap: 8px;
+    margin-top: 12px;
 }
 
 .plh-picks-more .plh-btn {
-    min-height: 48px;
+    min-height: 44px;
     font-weight: 700;
 }
 

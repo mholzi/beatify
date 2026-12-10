@@ -1,8 +1,8 @@
 /**
  * Beatify Playlist Hub — wizard step 3 ("What should play?").
  *
- * KISS option B: the step opens on three large suggestions (your most-played,
- * in season, editor's pick), one of them preselected. Everything else sits one
+ * KISS option B: the step opens on five compact suggestions (in season, your
+ * most-played, editor's picks), one of them preselected. Everything else sits one
  * tap behind it: "Browse all" opens the full hub (search, one chip row for
  * source and genre, shelves), "Mix for me" opens the Smart Playlist Mixer.
  * Owns its own state (view, selection, source + genre filter, search query,
@@ -278,7 +278,8 @@ export const EDITORS_PICKS = [
     'one-hit-wonders.json',
 ];
 
-const SUGGESTION_COUNT = 3;
+const SUGGESTION_COUNT = 5;
+const MOST_PLAYED_COUNT = 2;
 
 /** Can this playlist be played with the configured music service? */
 export function coversProvider(playlist, provider) {
@@ -293,13 +294,13 @@ export function coversProvider(playlist, provider) {
 }
 
 /**
- * The three step-3 suggestions (KISS option B). Pure, exported for the tests.
+ * The five step-3 suggestions (KISS option B). Pure, exported for the tests.
  *
- * One of each kind, in this order: your most-played (the top usage entry that
- * the service can play), the in-season playlist, an editor's pick. A kind with
- * nothing to offer leaves its slot to the next editor's pick, so a first run
- * with no history and no season still gets three cards. Only playlists with
- * coverage for `provider` are ever suggested.
+ * Filled in this order, deterministically: the in-season playlist (if any),
+ * up to two of your most-played (top usage entries), then editor's picks until
+ * there are five. A first run with no history gets season + editor's picks.
+ * Only playlists with coverage for `provider` are ever suggested, never twice.
+ * The order on screen is not the preselection order: see preselectedSuggestion.
  *
  * @param {object} args
  * @param {Array} args.playlists  every playlist the hub knows
@@ -320,23 +321,43 @@ export function pickSuggestions({ playlists, topUsage, provider, seasonal } = {}
         out.push({ playlist, kind, count: providerCountForPlaylist(playlist, provider) });
     };
 
-    const top = rankLocalShelf(covered, topUsage || []);
-    if (top.length) add(top[0].playlist, 'mostPlayed');
-
     if (typeof seasonal === 'function') {
         let season;
-        try { season = seasonal(covered.filter((p) => !used.has(keyOf(p)))); }
+        try { season = seasonal(covered); }
         catch { season = null; }
         if (season && covered.includes(season)) add(season, 'inSeason');
     }
 
-    const byFile = new Map(covered.map((p) => [p.filename, p]));
+    let played = 0;
+    for (const { playlist } of rankLocalShelf(covered, topUsage || [])) {
+        if (played >= MOST_PLAYED_COUNT) break;
+        const before = out.length;
+        add(playlist, 'mostPlayed');
+        if (out.length > before) played += 1;
+    }
+
+    // Editor's picks are bundled sets: a community file with the same name
+    // must not stand in for one.
+    const byFile = new Map(covered.filter((p) => p.source !== 'community').map((p) => [p.filename, p]));
     const editors = EDITORS_PICKS.map((f) => byFile.get(f)).filter(Boolean);
     const rest = covered
         .filter((p) => !editors.includes(p))
         .sort((a, b) => providerCountForPlaylist(b, provider) - providerCountForPlaylist(a, provider));
     for (const p of editors.concat(rest)) add(p, 'editorsPick');
     return out;
+}
+
+/**
+ * The card to preselect: your most-played if there is history, else the
+ * in-season one, else the first editor's pick. Pure, exported for the tests.
+ */
+export function preselectedSuggestion(suggestions) {
+    const list = suggestions || [];
+    for (const kind of ['mostPlayed', 'inSeason', 'editorsPick']) {
+        const hit = list.find((s) => s.kind === kind);
+        if (hit) return hit;
+    }
+    return null;
 }
 
 // ------------------------------------------------------------------
@@ -352,7 +373,7 @@ const state = {
     recentPlaylists: [],
     requests: [],
     currentTab: 'bundled',     // source filter: 'bundled' (all), 'community', 'mine'
-    view: 'picks',             // 'picks' = three suggestions, 'browse' = full hub, 'mix' = mixer
+    view: 'picks',             // 'picks' = five suggestions, 'browse' = full hub, 'mix' = mixer
     preselectDone: false,      // the first suggestion is preselected once, never again
     genreFilter: 'all',
     searchQuery: '',
@@ -382,7 +403,7 @@ export function mount(rootEl, options = {}) {
         locale: null,
     }, options);
     state.mounted = true;
-    state.view = 'picks';             // always open on the three suggestions
+    state.view = 'picks';             // always open on the five suggestions
     state.selectedPaths = new Set(state.options.initialSelected || []);
     // A selection the host brings along (a returning host) is kept as it is;
     // only an empty step gets a suggestion preselected.
@@ -506,13 +527,13 @@ function _suggestions() {
 /**
  * KISS option B: one suggestion starts selected, so a first run needs one tap
  * or none. Most-played if there is history, else in season, else the editor's
- * pick: the first card, by construction of pickSuggestions. Once per mount,
+ * pick (preselectedSuggestion). Once per mount,
  * and never over a selection the host already has.
  */
 function _preselectSuggestion() {
     if (state.preselectDone || state.error) return;
     if (state.selectedPaths.size > 0) { state.preselectDone = true; return; }
-    const first = _suggestions()[0];
+    const first = preselectedSuggestion(_suggestions());
     if (!first) return;
     state.preselectDone = true;
     const p = first.playlist;
@@ -780,7 +801,7 @@ function _emitSelectionChange() {
 
 function _renderAll() {
     if (!state.root) return;
-    // KISS option B: three views under one eyebrow. "picks" (the three
+    // KISS option B: three views under one eyebrow. "picks" (the five
     // suggestions) is where step 3 opens; "browse" is the full hub and "mix"
     // the Smart Playlist Mixer (#1568), each one tap behind the suggestions.
     // The CTA bar and the sheets belong to the root, so picks and browse share
@@ -855,7 +876,7 @@ const PICK_REASONS = {
 };
 
 /**
- * The suggestions view (KISS option B): title, up to three cards, then
+ * The suggestions view (KISS option B): title, up to five cards, then
  * "Browse all N" and "🎚️ Mix for me". Pure, exported for the tests.
  *
  * @param {Array} suggestions  from pickSuggestions
