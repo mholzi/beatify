@@ -419,8 +419,6 @@
     "supportedPlayersHint": "Fonctionne avec les enceintes Music Assistant, Sonos et Alexa.",
     "supportedPlayersLink": "Chromecast ou Nest ? Utilise Music Assistant.",
     "playlists": "Playlists",
-    "playlistTabList": "Playlists",
-    "playlistTabMix": "Mix",
     "mixTitle": "Mixeur intelligent de playlists",
     "mixSubtitle": "Choisis des tags — Beatify compose à la volée un ensemble dédupliqué à partir de ton catalogue.",
     "mixTargetCount": "Nombre de titres visé",

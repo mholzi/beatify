@@ -419,8 +419,6 @@
     "supportedPlayersHint": "Geht mit Music Assistant, Sonos und Alexa.",
     "supportedPlayersLink": "Chromecast oder Nest? Nimm Music Assistant.",
     "playlists": "Playlisten",
-    "playlistTabList": "Playlisten",
-    "playlistTabMix": "Mix",
     "mixTitle": "Smart Playlist Mixer",
     "mixSubtitle": "Tags wählen — Beatify baut on-the-fly ein dedupliziertes Set aus deinem Katalog.",
     "mixTargetCount": "Ziel-Songzahl",
