@@ -1,25 +1,29 @@
 /**
- * Beatify Playlist Hub — v3.3 wizard step 3 replacement.
+ * Beatify Playlist Hub — wizard step 3 ("What should play?").
  *
- * Renders the segmented Bundled / Community / Mine hub inside a host element.
- * Owns its own state (selection, active tab, search query, genre filter,
- * detail-sheet target, request-modal open flag) and re-renders the relevant
- * subtree on change. Host wizard gets a `selectionChange` callback + can
- * query `getSelection()` to persist the same way the old wiz-row picker did.
+ * KISS option B: the step opens on three large suggestions (your most-played,
+ * in season, editor's pick), one of them preselected. Everything else sits one
+ * tap behind it: "Browse all" opens the full hub (search, one chip row for
+ * source and genre, shelves), "Mix for me" opens the Smart Playlist Mixer.
+ * Owns its own state (view, selection, source + genre filter, search query,
+ * detail-sheet target) and re-renders the relevant subtree on change. The host
+ * wizard gets a `selectionChange` callback + can query `getSelection()`.
  *
  * Data sources (all local, no global stats):
  *   GET /beatify/api/status           → playlists + source tag
- *   GET /beatify/api/usage?kind=top   → Your most-played shelf
+ *   GET /beatify/api/usage?kind=top   → Your most-played (card + shelf)
  *   GET /beatify/api/usage?kind=recent→ Recently played shelf
- *   window.PlaylistRequests           → Mine tab (existing module)
+ *   window.PlaylistRequests           → Mine filter (existing module)
+ *   window.BeatifySeasonal            → In-season suggestion
  *
  * Styling lives in css/styles.css under the .plh-* namespace.
  *
- * ES module. Loaded via <script type="module"> in admin.html.
+ * ES module, part of the admin bundle (imported by wizard.js).
  */
 
 import { PROVIDERS } from './providers.generated.js';
 import { tr as _t } from './translate.js';  // #3582
+import { providerCountForPlaylist } from './admin/provider-counts.js';
 
 const API_STATUS = '/beatify/api/status';
 const API_USAGE = '/beatify/api/usage';
@@ -258,6 +262,77 @@ export function rankLocalShelf(playlists, usageItems) {
     return out;
 }
 
+/**
+ * Editor's picks for the step-3 suggestions, best first: broad, all-ages party
+ * sets that work for any group. Matched by `filename`, the field that is the
+ * same on every install. A file missing here (renamed, removed) is skipped,
+ * and when none of them can play, the playlist with the most playable songs
+ * stands in.
+ */
+export const EDITORS_PICKS = [
+    'greatest-hits-of-all-time.json',
+    '80er-hits.json',
+    'hits-2010s-2020s.json',
+    '90er-hits.json',
+    '2000s-pop-anthems.json',
+    'one-hit-wonders.json',
+];
+
+const SUGGESTION_COUNT = 3;
+
+/** Can this playlist be played with the configured music service? */
+export function coversProvider(playlist, provider) {
+    if (!playlist || playlist.is_valid === false) return false;
+    return providerCountForPlaylist(playlist, provider) > 0;
+}
+
+/**
+ * The three step-3 suggestions (KISS option B). Pure, exported for the tests.
+ *
+ * One of each kind, in this order: your most-played (the top usage entry that
+ * the service can play), the in-season playlist, an editor's pick. A kind with
+ * nothing to offer leaves its slot to the next editor's pick, so a first run
+ * with no history and no season still gets three cards. Only playlists with
+ * coverage for `provider` are ever suggested.
+ *
+ * @param {object} args
+ * @param {Array} args.playlists  every playlist the hub knows
+ * @param {Array} args.topUsage   /api/usage?kind=top items, most-played first
+ * @param {string|null} args.provider  the music service picked in step 2
+ * @param {(candidates: Array) => (object|null)} [args.seasonal]  returns the
+ *        in-season playlist among the candidates, or null
+ * @returns {Array<{playlist: object, kind: 'mostPlayed'|'inSeason'|'editorsPick', count: number}>}
+ */
+export function pickSuggestions({ playlists, topUsage, provider, seasonal } = {}) {
+    const covered = (playlists || []).filter((p) => coversProvider(p, provider));
+    const out = [];
+    const used = new Set();
+    const keyOf = (p) => p.path || p.filename || p.name;
+    const add = (playlist, kind) => {
+        if (!playlist || used.has(keyOf(playlist)) || out.length >= SUGGESTION_COUNT) return;
+        used.add(keyOf(playlist));
+        out.push({ playlist, kind, count: providerCountForPlaylist(playlist, provider) });
+    };
+
+    const top = rankLocalShelf(covered, topUsage || []);
+    if (top.length) add(top[0].playlist, 'mostPlayed');
+
+    if (typeof seasonal === 'function') {
+        let season = null;
+        try { season = seasonal(covered.filter((p) => !used.has(keyOf(p)))); }
+        catch (e) { season = null; }
+        if (season && covered.includes(season)) add(season, 'inSeason');
+    }
+
+    const byFile = new Map(covered.map((p) => [p.filename, p]));
+    const editors = EDITORS_PICKS.map((f) => byFile.get(f)).filter(Boolean);
+    const rest = covered
+        .filter((p) => !editors.includes(p))
+        .sort((a, b) => providerCountForPlaylist(b, provider) - providerCountForPlaylist(a, provider));
+    for (const p of editors.concat(rest)) add(p, 'editorsPick');
+    return out;
+}
+
 // ------------------------------------------------------------------
 // Module state + lifecycle
 // ------------------------------------------------------------------
@@ -270,8 +345,9 @@ const state = {
     topPlaylists: [],
     recentPlaylists: [],
     requests: [],
-    currentTab: 'bundled',
-    topTab: 'list',            // #1568: 'list' = playlist picker, 'mix' = Smart Playlist Mixer
+    currentTab: 'bundled',     // source filter: 'bundled' (all), 'community', 'mine'
+    view: 'picks',             // 'picks' = three suggestions, 'browse' = full hub, 'mix' = mixer
+    preselectDone: false,      // the first suggestion is preselected once, never again
     genreFilter: 'all',
     searchQuery: '',
     selectedPaths: new Set(),
@@ -296,11 +372,15 @@ export function mount(rootEl, options = {}) {
         showBack: false,                  // render a Back button in the CTA bar
         backLabel: null,                  // override label (otherwise falls back to i18n)
         eyebrow: null,                    // #2987: step label above the hub (wizard only)
+        getProvider: null,                // () => provider id, for the suggestions' coverage
         locale: null,
     }, options);
     state.mounted = true;
-    state.topTab = 'list';            // #1568: always open on the playlist picker
+    state.view = 'picks';             // always open on the three suggestions
     state.selectedPaths = new Set(state.options.initialSelected || []);
+    // A selection the host brings along (a returning host) is kept as it is;
+    // only an empty step gets a suggestion preselected.
+    state.preselectDone = state.selectedPaths.size > 0;
     if (Array.isArray(state.options.initialPlaylists)) {
         state.playlists = state.options.initialPlaylists;
     }
@@ -323,6 +403,7 @@ export function getSelection() {
 
 export function setSelection(paths) {
     state.selectedPaths = new Set(paths || []);
+    _renderPicks();
     _renderTabBody();
     _renderCtaBar();
     _emitSelectionChange();
@@ -344,6 +425,7 @@ export function getPlaylistByPath(path) {
 async function _loadData() {
     state.loading = state.playlists.length === 0;
     state.error = null;
+    _renderPicks();
     _renderTabBody();
     try {
         // Skip the /api/status fetch when the host (wizard) already has the
@@ -385,10 +467,51 @@ async function _loadData() {
         state.error = e && e.message ? e.message : 'Failed to load';
     } finally {
         state.loading = false;
+        _preselectSuggestion();
         _renderHeader();
+        _renderPicks();
         _renderTabBody();
         _renderCtaBar();
     }
+}
+
+function _provider() {
+    const get = state.options && state.options.getProvider;
+    try { return typeof get === 'function' ? get() : null; }
+    catch (e) { return null; }
+}
+
+function _seasonalPick(candidates) {
+    const api = (typeof window !== 'undefined') ? window.BeatifySeasonal : null;
+    if (!api || typeof api.pickSeasonalSuggestion !== 'function') return null;
+    const pick = api.pickSeasonalSuggestion(candidates);
+    return pick ? pick.playlist : null;
+}
+
+function _suggestions() {
+    return pickSuggestions({
+        playlists: state.playlists,
+        topUsage: state.topPlaylists,
+        provider: _provider(),
+        seasonal: _seasonalPick,
+    });
+}
+
+/**
+ * KISS option B: one suggestion starts selected, so a first run needs one tap
+ * or none. Most-played if there is history, else in season, else the editor's
+ * pick: the first card, by construction of pickSuggestions. Once per mount,
+ * and never over a selection the host already has.
+ */
+function _preselectSuggestion() {
+    if (state.preselectDone || state.error) return;
+    if (state.selectedPaths.size > 0) { state.preselectDone = true; return; }
+    const first = _suggestions()[0];
+    if (!first) return;
+    state.preselectDone = true;
+    const p = first.playlist;
+    state.selectedPaths.add(p.path || p.filename || p.name);
+    _emitSelectionChange();
 }
 
 // ------------------------------------------------------------------
@@ -402,28 +525,44 @@ function _attachDelegates(rootEl) {
 }
 
 function _onClick(e) {
-    // #1568: top-level Playlists / Mix tab strip.
-    const topTab = e.target.closest('[data-plh-toptab]');
-    if (topTab) {
-        const next = topTab.dataset.plhToptab;
-        if (next && next !== state.topTab) {
-            state.topTab = next;
-            _applyTopTab();
-        }
+    // KISS option B: a suggestion card toggles its playlist, like "+ Add".
+    const pick = e.target.closest('[data-plh-pick]');
+    if (pick) {
+        const path = pick.dataset.plhPick;
+        const wasSelected = state.selectedPaths.has(path);
+        _toggleSelected(path);
+        _renderPicks();
+        _renderCtaBar();
+        if (!wasSelected) _answerSuggestionPick(path);
         return;
     }
-    const tab = e.target.closest('[data-plh-tab]');
-    if (tab) {
-        state.currentTab = tab.dataset.plhTab;
+    const goView = e.target.closest('[data-plh-action="browse"], [data-plh-action="mix"]');
+    if (goView) {
+        _showView(goView.dataset.plhAction);
+        return;
+    }
+    // The source (Mine, Community) is a filter chip in the genre row now. A
+    // second tap on the active one, or "All", goes back to everything.
+    const source = e.target.closest('[data-plh-source]');
+    if (source) {
+        const next = source.dataset.plhSource;
+        state.currentTab = state.currentTab === next ? 'bundled' : next;
         state.detailFor = null;
-        _renderHeader();
+        _renderChips();
         _renderTabBody();
-        _renderCtaBar();
         return;
     }
     const chip = e.target.closest('[data-plh-chip]');
     if (chip) {
-        state.genreFilter = chip.dataset.plhChip;
+        const id = chip.dataset.plhChip;
+        if (id === 'all') {
+            state.currentTab = 'bundled';
+            state.genreFilter = 'all';
+        } else {
+            // Genres filter the catalogue; the Mine list has none.
+            if (state.currentTab === 'mine') state.currentTab = 'bundled';
+            state.genreFilter = state.genreFilter === id ? 'all' : id;
+        }
         _renderChips();
         _renderTabBody();
         return;
@@ -526,10 +665,9 @@ function _onClick(e) {
     if (retry) { _loadData(); return; }
     const switchTab = e.target.closest('[data-plh-action="switch-tab"]');
     if (switchTab) {
-        state.currentTab = switchTab.dataset.plhTab;
-        _renderHeader();
+        state.currentTab = switchTab.dataset.plhTarget;
+        _renderChips();
         _renderTabBody();
-        _renderCtaBar();
         return;
     }
     const start = e.target.closest('[data-plh-action="start"]');
@@ -559,6 +697,8 @@ function _onClick(e) {
     }
     const back = e.target.closest('[data-plh-action="back"]');
     if (back) {
+        // Browse and Mix sit behind the suggestions: Back returns there first.
+        if (state.view !== 'picks') { _showView('picks'); return; }
         const opts = state.options || {};
         if (typeof opts.onBack === 'function') {
             try { opts.onBack(); }
@@ -597,6 +737,15 @@ function _tappedCardPosition(path, check) {
     return _cardsFor(state.root, path).indexOf(check.closest('[data-plh-card]'));
 }
 
+/** #3367 selection feedback for a suggestion card: its orb glows, the check springs. */
+function _answerSuggestionPick(path) {
+    const feedback = window.BeatifyUtils?.pickFeedback;
+    if (!feedback) return;
+    const card = Array.from(state.root.querySelectorAll('[data-plh-pick]')).find((c) => c.dataset.plhPick === path);
+    if (card) feedback(card, card.querySelector('.plh-pick-check svg'));
+    feedback(null, state.root.querySelector('.plh-cta-count'));
+}
+
 function _answerPick(path, position) {
     const feedback = window.BeatifyUtils?.pickFeedback;
     if (!feedback || position < 0) return;
@@ -625,35 +774,39 @@ function _emitSelectionChange() {
 
 function _renderAll() {
     if (!state.root) return;
-    // #1568: a top-level "Playlists / 🎚️ Mix" tab strip wraps the hub so the
-    // Smart Playlist Mixer is reachable in EVERY hub mount (incl. the wizard
-    // step-3 picker — the live first-run surface). "Playlists" = the existing
-    // Bundled/Community/Mine picker; "Mix" = the component-owned Mix panel.
-    // Reuses the global .playlist-tabs/.playlist-tab/.playlist-panel styles.
+    // KISS option B: three views under one eyebrow. "picks" (the three
+    // suggestions) is where step 3 opens; "browse" is the full hub and "mix"
+    // the Smart Playlist Mixer (#1568), each one tap behind the suggestions.
+    // The CTA bar and the sheets belong to the root, so picks and browse share
+    // one "N ✓ · Continue" bar and the "selected" sheet opens from either.
     // #1625: in the wizard the hub gets an `onContinue` callback (it owns the
-    // "advance" step). The Mix tab must then offer the same "Weiter →" CTA — and
+    // "advance" step). The Mix view must then offer the same "Weiter →" CTA — and
     // hide its standalone "Start mix" button, which launches the game directly.
     const inWizard = !!(state.options && state.options.onContinue);
     // #2987: the wizard's other steps open with a "STEP n · …" eyebrow; the
     // hub fills step 3 edge to edge, so it carries the label itself. Only the
-    // wizard passes one — the admin page's hub has no steps.
+    // wizard passes one.
     const eyebrow = state.options && state.options.eyebrow;
+    const view = state.view;
     state.root.innerHTML = `
         ${eyebrow ? `<div class="wiz-eyebrow plh-eyebrow">${_escape(eyebrow)}</div>` : ''}
-        ${_topTabsHtml(state.topTab)}
-        <div class="playlist-panel plh-list-view ${state.topTab === 'mix' ? 'hidden' : ''}" data-plh-list-view role="tabpanel">
+        <div class="playlist-panel plh-picks-view ${view === 'picks' ? '' : 'hidden'}" data-plh-picks-view>
+            <div class="plh-body plh-picks-body" data-plh-picks></div>
+        </div>
+        <div class="playlist-panel plh-list-view ${view === 'browse' ? '' : 'hidden'}" data-plh-list-view>
             <div class="plh-header" data-plh-header></div>
             <div class="plh-body" data-plh-body></div>
-            <div class="plh-cta-bar" data-plh-cta></div>
-            <div class="plh-sheet-host" data-plh-sheet></div>
         </div>
-        <div class="playlist-panel plh-mix-view ${state.topTab === 'mix' ? '' : 'hidden'}" data-plh-mix-view role="tabpanel">
+        <div class="playlist-panel plh-mix-view ${view === 'mix' ? '' : 'hidden'}" data-plh-mix-view>
             <div class="plh-body plh-mix-body">
                 ${_mixPanelHtml(inWizard)}
             </div>
             <div class="plh-cta-bar plh-mix-cta" data-plh-mix-cta></div>
         </div>
+        <div class="plh-cta-bar ${view === 'mix' ? 'hidden' : ''}" data-plh-cta></div>
+        <div class="plh-sheet-host" data-plh-sheet></div>
     `;
+    _renderPicks();
     _renderHeader();
     _renderChips();
     _renderTabBody();
@@ -663,18 +816,84 @@ function _renderAll() {
     _applyI18n();
 }
 
+/** Switch between the suggestions, the full hub and the mixer. */
+function _showView(next) {
+    const root = state.root;
+    if (!root || !['picks', 'browse', 'mix'].includes(next)) return;
+    state.view = next;
+    state.detailFor = null;
+    state.showSelectedSheet = false;
+    _renderDetailSheet();
+    const toggle = (sel, on) => { const el = root.querySelector(sel); if (el) el.classList.toggle('hidden', !on); };
+    toggle('[data-plh-picks-view]', next === 'picks');
+    toggle('[data-plh-list-view]', next === 'browse');
+    toggle('[data-plh-mix-view]', next === 'mix');
+    toggle('[data-plh-cta]', next !== 'mix');
+    if (next === 'picks') _renderPicks();
+    if (next === 'browse') { _renderChips(); _renderTabBody(); }
+    // Refresh the chip cloud from the live catalogue whenever the mixer shows.
+    if (next === 'mix') {
+        try {
+            if (window.BeatifyMixPanel && typeof window.BeatifyMixPanel.renderChips === 'function') {
+                window.BeatifyMixPanel.renderChips();
+            }
+        } catch (e) { /* noop */ }
+    }
+    _renderCtaBar();
+}
+
+const PICK_REASONS = {
+    mostPlayed: ['playlistHub.picks.mostPlayed', 'Your most-played'],
+    inSeason: ['playlistHub.picks.inSeason', 'In season'],
+    editorsPick: ['playlistHub.picks.editorsPick', "Editor's pick"],
+};
+
 /**
- * #1568: top-level tab strip. Pure (no DOM) — exported for unit tests.
- * @param {string} activeTab - 'list' | 'mix'
+ * The suggestions view (KISS option B): title, up to three cards, then
+ * "Browse all N" and "🎚️ Mix for me". Pure, exported for the tests.
+ *
+ * @param {Array} suggestions  from pickSuggestions
+ * @param {Set<string>} selected  selected playlist paths
+ * @param {number} total  how many playlists "Browse all" leads to
  */
-export function _topTabsHtml(activeTab) {
-    const listActive = activeTab !== 'mix';
+export function _picksHtml(suggestions, selected, total) {
+    const cards = (suggestions || []).map(({ playlist, kind, count }) => {
+        const path = playlist.path || playlist.filename || playlist.name;
+        const on = !!(selected && selected.has(path));
+        const [key, fallback] = PICK_REASONS[kind] || PICK_REASONS.editorsPick;
+        const reason = `${_t(key, fallback)} · ${count} ${_t('playlistHub.songs', 'songs')}`;
+        return `
+            <button type="button" class="plh-pick ${on ? 'is-selected' : ''}" data-plh-pick="${_escape(path)}" data-plh-kind="${_escape(kind)}" aria-pressed="${on}">
+                <span class="plh-pick-orb ${_coverTint(playlist)}" aria-hidden="true"><span class="plh-pick-glyph">${_escape(_coverGlyph(playlist))}</span></span>
+                <span class="plh-pick-text">
+                    <span class="plh-pick-name">${_escape(playlist.name)}</span>
+                    <span class="plh-pick-reason">${_escape(reason)}</span>
+                </span>
+                <span class="plh-pick-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+            </button>`;
+    }).join('');
+    const browse = _t('playlistHub.picks.browseAll', 'Browse all {n}').replace('{n}', String(total || 0));
     return `
-        <div class="playlist-tabs plh-toptabs" role="tablist" aria-label="${_escape(_t('playlistHub.topTabs.label', 'Playlist source'))}">
-            <button type="button" class="playlist-tab ${listActive ? 'active' : ''}" role="tab" aria-selected="${listActive}" data-plh-toptab="list" data-i18n="admin.playlistTabList">Playlists</button>
-            <button type="button" class="playlist-tab ${listActive ? '' : 'active'}" role="tab" aria-selected="${!listActive}" data-plh-toptab="mix"><span aria-hidden="true">🎚️</span> <span data-i18n="admin.playlistTabMix">Mix</span></button>
-        </div>
-    `;
+        <h2 class="wiz-title plh-picks-title">${_escape(_t('playlistHub.picks.title', 'What should play?'))}</h2>
+        <div class="plh-picks">${cards}</div>
+        <div class="plh-picks-more">
+            <button type="button" class="plh-btn plh-btn-ghost" data-plh-action="browse">${_escape(browse)}</button>
+            <button type="button" class="plh-btn plh-btn-ghost" data-plh-action="mix"><span aria-hidden="true">🎚️</span> ${_escape(_t('playlistHub.picks.mix', 'Mix for me'))}</button>
+        </div>`;
+}
+
+function _renderPicks() {
+    const host = state.root && state.root.querySelector('[data-plh-picks]');
+    if (!host) return;
+    if (state.loading) {
+        host.innerHTML = `<div class="plh-loading">${_escape(_t('playlistHub.loading', 'Loading…'))}</div>`;
+        return;
+    }
+    if (state.error) {
+        host.innerHTML = _loadErrorCardHtml('playlistHub.error.title', 'Could not load playlists');
+        return;
+    }
+    host.innerHTML = _picksHtml(_suggestions(), state.selectedPaths, (state.playlists || []).length);
 }
 
 /**
@@ -763,69 +982,47 @@ function _applyI18n() {
     });
 }
 
-/** #1568: show/hide the list vs mix panel + sync the top-tab active state. */
-function _applyTopTab() {
-    const root = state.root;
-    if (!root) return;
-    root.querySelectorAll('[data-plh-toptab]').forEach((btn) => {
-        const active = btn.dataset.plhToptab === state.topTab;
-        btn.classList.toggle('active', active);
-        btn.setAttribute('aria-selected', active ? 'true' : 'false');
-    });
-    const listView = root.querySelector('[data-plh-list-view]');
-    const mixView = root.querySelector('[data-plh-mix-view]');
-    if (listView) listView.classList.toggle('hidden', state.topTab === 'mix');
-    if (mixView) mixView.classList.toggle('hidden', state.topTab !== 'mix');
-    // Refresh chips from the live catalogue whenever the Mix tab is shown.
-    if (state.topTab === 'mix') {
-        try {
-            if (window.BeatifyMixPanel && typeof window.BeatifyMixPanel.renderChips === 'function') {
-                window.BeatifyMixPanel.renderChips();
-            }
-        } catch (e) { /* noop */ }
-    }
-}
-
 function _renderHeader() {
     const host = state.root && state.root.querySelector('[data-plh-header]');
     if (!host) return;
-    const counts = _counts();
+    // KISS option A inside "Browse all": no "Playlist Hub" title, no source
+    // segment with counters. Search, then one chip row for source and genre.
     host.innerHTML = `
-        <div class="plh-titlebar">
-            <div class="plh-wordmark">${_escape(_t('playlistHub.title', 'Playlist Hub'))}</div>
-        </div>
         <div class="plh-search" role="search">
             <svg class="plh-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input type="search" data-plh-search value="${_escape(state.searchQuery)}" placeholder="${_escape(_t('playlistHub.search.placeholder', 'Search playlists, artists, years…'))}" aria-label="${_escape(_t('playlistHub.search.placeholder', 'Search'))}" />
             ${state.searchQuery ? `<button class="plh-search-clear" data-plh-action="clear-search" aria-label="Clear search">×</button>` : ''}
-        </div>
-        <div class="plh-segmented" role="tablist">
-            <button class="plh-seg ${state.currentTab === 'bundled' ? 'active' : ''}" role="tab" aria-selected="${state.currentTab === 'bundled'}" data-plh-tab="bundled">
-                <span class="plh-seg-num">${counts.bundled}</span>
-                <span class="plh-seg-label">${_escape(_t('playlistHub.tabs.bundled', 'Bundled'))}</span>
-            </button>
-            <button class="plh-seg plh-seg-community ${state.currentTab === 'community' ? 'active' : ''}" role="tab" aria-selected="${state.currentTab === 'community'}" data-plh-tab="community">
-                <span class="plh-seg-num">${counts.community}</span>
-                <span class="plh-seg-label">${_escape(_t('playlistHub.tabs.community', 'Community'))}</span>
-            </button>
-            <button class="plh-seg plh-seg-mine ${state.currentTab === 'mine' ? 'active' : ''}" role="tab" aria-selected="${state.currentTab === 'mine'}" data-plh-tab="mine">
-                <span class="plh-seg-num">${counts.mine}</span>
-                <span class="plh-seg-label">${_escape(_t('playlistHub.tabs.mine', 'Mine'))}</span>
-            </button>
         </div>
         <div class="plh-chips" data-plh-chips></div>
     `;
     _renderChips();
 }
 
+/**
+ * The browse view's one filter row: All, then the sources (Mine, Community),
+ * then the genres. Pure, exported for the tests.
+ * @param {string} source  'bundled' (everything), 'community' or 'mine'
+ * @param {string} genre   a GENRE_TAXONOMY id, 'all' for none
+ */
+export function _chipsHtml(source, genre) {
+    const chip = (attr, id, label, active) =>
+        `<button type="button" class="plh-chip ${active ? 'active' : ''}" ${attr}="${_escape(id)}" aria-pressed="${active}">${_escape(label)}</button>`;
+    const everything = source === 'bundled' && genre === 'all';
+    const sources = [
+        chip('data-plh-chip', 'all', _t('playlistHub.filter.all', 'All'), everything),
+        chip('data-plh-source', 'mine', _t('playlistHub.tabs.mine', 'Mine'), source === 'mine'),
+        chip('data-plh-source', 'community', _t('playlistHub.tabs.community', 'Community'), source === 'community'),
+    ];
+    const genres = GENRE_TAXONOMY
+        .filter((g) => g.id !== 'all')
+        .map((g) => chip('data-plh-chip', g.id, _t(g.key, g.fallback), source !== 'mine' && genre === g.id));
+    return sources.concat(genres).join('');
+}
+
 function _renderChips() {
     const host = state.root && state.root.querySelector('[data-plh-chips]');
     if (!host) return;
-    if (state.currentTab === 'mine') { host.innerHTML = ''; host.style.display = 'none'; return; }
-    host.style.display = '';
-    host.innerHTML = GENRE_TAXONOMY.map((g) => `
-        <button class="plh-chip ${state.genreFilter === g.id ? 'active' : ''}" data-plh-chip="${_escape(g.id)}">${_escape(_t(g.key, g.fallback))}</button>
-    `).join('');
+    host.innerHTML = _chipsHtml(state.currentTab, state.genreFilter);
 }
 
 function _counts() {
@@ -988,7 +1185,7 @@ function _renderBundled(host) {
                     <div class="plh-shelf-meta">${filtered.length}</div>
                 </div>
                 <div class="plh-cards">${filtered.map((p) => _cardHtml(p)).join('')}</div>
-            </div>`;
+            </div>${_requestEntryHtml()}`;
         return;
     }
 
@@ -1049,7 +1246,7 @@ function _renderBundled(host) {
     if (html.length === 0) {
         host.innerHTML = _renderNoFilterResults();
     } else {
-        host.innerHTML = html.join('');
+        host.innerHTML = html.join('') + _requestEntryHtml();
     }
 }
 
@@ -1078,17 +1275,6 @@ function _renderCommunity(host) {
     }
 
     const html = [];
-    // Request banner
-    html.push(`
-        <div class="plh-banner plh-banner-community" data-plh-action="request-new" role="button" tabindex="0">
-            <div class="plh-banner-icon">✉</div>
-            <div class="plh-banner-body">
-                <div class="plh-banner-title">${_escape(_t('playlistHub.community.banner.title', 'Nothing here for you? Request a playlist.'))}</div>
-                <div class="plh-banner-sub">${_escape(_t('playlistHub.community.banner.sub', 'Describe the genre, era, vibe. A maintainer ships it in 24–48h.'))}</div>
-            </div>
-            <div class="plh-banner-arrow">›</div>
-        </div>
-    `);
 
     if (state.searchQuery || state.genreFilter !== 'all') {
         html.push(_shelfHtml({
@@ -1206,7 +1392,25 @@ function _renderCommunity(host) {
         }
     }
 
+    html.push(_requestEntryHtml());
     host.innerHTML = html.join('');
+}
+
+/**
+ * KISS: the hub's one "Request a playlist" entry, at the end of the list (the
+ * empty-search state has its own). It replaces the request FAB in the bottom
+ * bar and the banner on top of the Community list. Pure, exported for tests.
+ */
+export function _requestEntryHtml() {
+    return `
+        <div class="plh-banner plh-banner-request" data-plh-action="request-new" role="button" tabindex="0">
+            <div class="plh-banner-icon" aria-hidden="true">✉</div>
+            <div class="plh-banner-body">
+                <div class="plh-banner-title">${_escape(_t('playlistHub.community.banner.title', 'Nothing here for you? Request a playlist.'))}</div>
+                <div class="plh-banner-sub">${_escape(_t('playlistHub.community.banner.sub', 'Describe the genre, era, vibe. A maintainer ships it in 24–48h.'))}</div>
+            </div>
+            <div class="plh-banner-arrow" aria-hidden="true">›</div>
+        </div>`;
 }
 
 function _languageName(code) {
@@ -1249,7 +1453,7 @@ function _renderMine(host) {
                     </div>
                     <div class="plh-meanwhile-arrow">›</div>
                 </div>
-                <div class="plh-meanwhile" data-plh-action="switch-tab" data-plh-tab="community">
+                <div class="plh-meanwhile" data-plh-action="switch-tab" data-plh-target="community">
                     <div class="plh-meanwhile-icon">✨</div>
                     <div class="plh-meanwhile-body">
                         <div class="plh-meanwhile-t1">${_escape(_t('playlistHub.mine.meanwhile.title', 'Meanwhile, browse community playlists'))}</div>
@@ -1334,7 +1538,7 @@ function _shelfHtml({ title, see, seeTab, cards, featured, local }) {
     if (local) cls.push('plh-local');
     const seeHtml = see
         ? (seeTab
-            ? `<button class="plh-shelf-see" data-plh-action="switch-tab" data-plh-tab="${_escape(seeTab)}">${_escape(see)}</button>`
+            ? `<button class="plh-shelf-see" data-plh-action="switch-tab" data-plh-target="${_escape(seeTab)}">${_escape(see)}</button>`
             : `<span class="plh-shelf-see">${_escape(see)}</span>`)
         : '';
     const localBadge = local ? `<span class="plh-local-badge">${_escape(_t('playlistHub.local', 'Local'))}</span>` : '';
@@ -1417,7 +1621,7 @@ function _renderNoSearchResults(tabHint) {
             <h2 class="plh-empty-title">${_escape(_t('playlistHub.empty.noSearch.title', 'No matches for'))}<br><span class="plh-cyan">"${_escape(state.searchQuery)}"</span></h2>
             <p class="plh-empty-body">${_escape(_t('playlistHub.empty.noSearch.body', 'Nothing here matches. Try a different query, or check the other tab.'))}</p>
             <div class="plh-action-stack">
-                <button class="plh-btn plh-btn-primary" data-plh-action="switch-tab" data-plh-tab="${otherTab}">${_escape(_t('playlistHub.empty.noSearch.searchOther', 'Search'))} ${_escape(otherLabel)} (${otherCount})</button>
+                <button class="plh-btn plh-btn-primary" data-plh-action="switch-tab" data-plh-target="${otherTab}">${_escape(_t('playlistHub.empty.noSearch.searchOther', 'Search'))} ${_escape(otherLabel)} (${otherCount})</button>
                 <button class="plh-btn plh-btn-cyan" data-plh-action="request-new">${_escape(_t('playlistHub.empty.noSearch.request', 'Request this playlist'))}</button>
                 <button class="plh-btn plh-btn-ghost" data-plh-action="clear-search">${_escape(_t('playlistHub.empty.noSearch.clear', 'Clear search'))}</button>
             </div>
@@ -1607,14 +1811,8 @@ function _renderCtaBar() {
     if (!host) return;
     const count = state.selectedPaths.size;
     const opts = state.options || {};
-    // Request FAB — solid cyan fill with a dark envelope glyph so it's
-    // legible against the dark sticky bar. rc2 had a near-transparent
-    // fill that made the icon disappear.
-    const fab = `
-        <button class="plh-cta-fab" data-plh-action="request-new" aria-label="${_escape(_t('playlistHub.mine.newRequest.title', 'Request a playlist'))}">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2z"/><polyline points="22,7 12,14 2,7"/></svg>
-        </button>
-    `;
+    // KISS: the request FAB that sat here is gone; "Request a playlist" is
+    // one entry at the end of the browse list (and on an empty search).
     const backBtn = opts.showBack
         ? `<button class="plh-cta-back" data-plh-action="back" aria-label="${_escape(opts.backLabel || _t('playlistHub.cta.back', 'Back'))}">
                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
@@ -1623,7 +1821,6 @@ function _renderCtaBar() {
         : '';
     if (count === 0) {
         host.innerHTML = `
-            ${fab}
             ${backBtn}
             <div class="plh-cta-count plh-cta-count-empty">0 ✓</div>
             <button class="plh-cta-start plh-cta-start-disabled" disabled>${_escape(_t('playlistHub.cta.pickSome', 'Pick some →'))}</button>
@@ -1632,7 +1829,6 @@ function _renderCtaBar() {
     }
     const openSelectedAria = _t('playlistHub.selected.openAria', 'Show selected playlists');
     host.innerHTML = `
-        ${fab}
         ${backBtn}
         <button class="plh-cta-count plh-cta-count-btn" data-plh-action="open-selected" aria-label="${_escape(openSelectedAria)}">${count} ✓</button>
         <button class="plh-cta-start" data-plh-action="start">
