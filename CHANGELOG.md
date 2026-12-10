@@ -4,6 +4,17 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.2-rc9] - 2026-12-10
+
+Ninth candidate for 5.1.2: a simpler setup wizard and a share-text fix.
+
+### Changed
+- **Wizard playlist step** (#3785): opens on three suggestions, the full hub sits behind Browse all.
+- **Wizard step 4** (#3786): shrinks to three questions and a summary line.
+
+### Fixed
+- **Share crown** (#3783, #3784): only rank 1 and tied winners get the crown in the share text.
+
 ## [5.1.2-rc8] - 2026-12-09
 
 Eighth candidate for 5.1.2: fixes from the rc7 night test and playlist repairs.
