@@ -14437,29 +14437,6 @@ body.theme-dark .your-result-stats .stat-value {
     border-bottom: 1px solid rgba(255, 255, 255, 0.04);
 }
 
-.plh-titlebar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    /* #821: was 10px — tightened so chrome compresses and cards get more
-       breathing room. */
-    margin-bottom: 6px;
-}
-
-.plh-wordmark {
-    font-family: var(--font-display);
-    font-weight: 900;
-    /* #821: was 24px — small reduction shifts visual focus to the cards
-       below without losing branding presence. */
-    font-size: 20px;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    background: linear-gradient(90deg, var(--color-accent-primary) 0%, var(--color-accent-secondary) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
 .plh-search {
     position: relative;
     margin-bottom: 10px;
@@ -14519,71 +14496,6 @@ body.theme-dark .your-result-stats .stat-value {
     justify-content: center;
 }
 
-.plh-segmented {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 4px;
-    padding: 4px;
-    background: var(--color-bg-surface);
-    border: 1px solid var(--color-border-neon);
-    border-radius: 10px;
-    margin-bottom: 10px;
-}
-
-.plh-seg {
-    background: transparent;
-    border: none;
-    padding: 8px 4px;
-    cursor: pointer;
-    border-radius: 7px;
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    align-items: center;
-    line-height: 1.1;
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 12px;
-    color: var(--color-text-neon-muted);
-    letter-spacing: 0.04em;
-    transition: background 0.15s, color 0.15s;
-}
-
-.plh-seg .plh-seg-num {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 15px;
-    color: var(--color-text-neon-muted);
-}
-
-.plh-seg .plh-seg-label {
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-.plh-seg.active {
-    background: linear-gradient(135deg, rgba(255, 45, 106, 0.22), rgba(0, 245, 255, 0.14));
-    color: var(--color-text-white);
-    box-shadow: inset 0 0 0 1px rgba(255, 45, 106, 0.35), 0 0 18px rgba(255, 45, 106, 0.18);
-}
-
-.plh-seg.active .plh-seg-num { color: var(--color-accent-primary); }
-
-.plh-seg-community.active {
-    background: linear-gradient(135deg, rgba(157, 78, 221, 0.25), rgba(255, 45, 106, 0.15));
-    box-shadow: inset 0 0 0 1px rgba(157, 78, 221, 0.45), 0 0 18px rgba(157, 78, 221, 0.22);
-}
-
-.plh-seg-community.active .plh-seg-num { color: #c89af5; }
-
-.plh-seg-mine.active {
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.18), rgba(255, 45, 106, 0.1));
-    box-shadow: inset 0 0 0 1px rgba(0, 245, 255, 0.4), 0 0 18px rgba(0, 245, 255, 0.18);
-}
-
-.plh-seg-mine.active .plh-seg-num { color: var(--color-accent-secondary); }
-
 .plh-chips {
     display: flex;
     gap: 7px;
@@ -14622,12 +14534,132 @@ body.theme-dark .your-result-stats .stat-value {
    remaining height (under the sticky tab strip) so their inner .plh-body can
    scroll. Without this they size to content and overflow .plh-root
    (height:100%; overflow:hidden), clipping everything below the fold. */
+.plh-picks-view,
 .plh-list-view,
 .plh-mix-view {
     flex: 1 1 0;
     min-height: 0;
     display: flex;
     flex-direction: column;
+}
+
+/* KISS option B: step 3 opens on five compact suggestions, sized so all five
+   plus "Browse all" / "Mix for me" fit a 390x844 phone without scrolling.
+   The selected card takes the cyan ring of a selected answer (DESIGN.md:
+   arcade tiles). */
+.plh-body.plh-picks-body {
+    padding: 4px 14px 110px;
+}
+
+.plh-picks-title {
+    margin: 0 0 12px;
+}
+
+.plh-picks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.plh-pick {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 60px;
+    padding: 8px 12px;
+    text-align: left;
+    background: var(--color-dark-surface);
+    border: 2px solid var(--color-border-neon);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-white);
+    cursor: pointer;
+    transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.plh-pick.is-selected {
+    border-color: var(--color-accent-secondary);
+    background: rgba(0, 245, 255, 0.06);
+    box-shadow: 0 0 16px rgba(0, 245, 255, 0.25);
+}
+
+.plh-pick-orb {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.plh-pick-glyph {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--font-size-md);
+    color: var(--color-text-white);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    line-height: 1;
+}
+
+.plh-pick-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.plh-pick-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--font-size-md);
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.plh-pick-reason {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-neon-muted);
+}
+
+.plh-pick-check {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-full);
+    border: 2px solid var(--color-border-neon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent;
+}
+
+.plh-pick.is-selected .plh-pick-check {
+    border-color: var(--color-accent-secondary);
+    background: var(--color-accent-secondary);
+    color: var(--color-bg-primary);
+}
+
+.plh-picks-more {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.plh-picks-more .plh-btn {
+    min-height: 44px;
+    font-weight: 700;
+}
+
+/* The one "Request a playlist" entry closes the browse list. */
+.plh-banner-request {
+    margin-top: 8px;
 }
 
 .plh-body {
@@ -15747,45 +15779,6 @@ body.theme-dark .your-result-stats .stat-value {
     z-index: 10;
 }
 
-/* Request-a-playlist FAB inside the CTA bar. rc1/rc2 used a
-   near-transparent fill which made the envelope icon invisible against
-   the dark sticky bar. rc3: solid cyan button with a dark icon so the
-   affordance reads at a glance. */
-.plh-cta-fab {
-    width: 44px;
-    height: 44px;
-    /* #2971: the generic button rule pads every button 8px 24px. With
-       border-box sizing that left 44 - 48 = no content box at all, the
-       20 px envelope was shrunk to 0 px wide, and the FAB showed as an empty
-       cyan square. The FAB centres its icon itself. */
-    padding: 0;
-    border-radius: 12px;
-    background: linear-gradient(135deg, var(--color-accent-secondary) 0%, #0ea5c4 100%);
-    border: none;
-    color: var(--color-bg-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 0 18px rgba(0, 245, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    flex-shrink: 0;
-    transition: filter 0.15s;
-}
-
-.plh-cta-fab:hover { filter: brightness(1.1); }
-
-/* #1054: pin the FAB SVG stroke to a literal hex white. The earlier
-   rc3 fix used var(--color-bg-primary), but some Safari/Webkit versions
-   also fail to resolve CSS variables into the SVG `stroke` property,
-   not just into inherited `currentColor`. A literal hex value bypasses
-   the variable resolver entirely; white on cyan gives max contrast. */
-.plh-cta-fab svg {
-    stroke: #ffffff;
-    fill: none;
-    /* #2971: never let the flex row squeeze the icon away. */
-    flex-shrink: 0;
-}
-
 .plh-cta-back {
     flex-shrink: 0;
     display: inline-flex;
@@ -15987,6 +15980,7 @@ body.theme-dark .your-result-stats .stat-value {
     .plh-eyebrow { padding: 18px 24px 4px; }
     .plh-shelf-head { padding: 0 24px 10px; }
     .plh-banner, .plh-new-request { margin-left: 24px; margin-right: 24px; }
+    .plh-body.plh-picks-body { padding-left: 24px; padding-right: 24px; }
     .plh-req-list { padding: 0 24px; }
     .plh-mine-head { padding: 14px 24px 6px; }
 }

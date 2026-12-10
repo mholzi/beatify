@@ -96,6 +96,29 @@ export const SEASONAL_OCCASIONS = [
         reasonKey: 'admin.seasonalReasonSummer',
         reason: 'Summer is on — 100 anthems for the garden party.',
     },
+    {
+        id: 'christmas',
+        // A community playlist: the server reports `filename` without its
+        // folder (game/playlist.py), so `source` pins it to the community set
+        // and a host's own christmas-hits.json can't stand in for it.
+        filename: 'christmas-hits.json',
+        source: 'community',
+        emoji: '🎄',
+        start: '12-01',
+        end: '12-26',
+        reasonKey: 'admin.seasonalReasonChristmas',
+        reason: 'Christmas is coming — the festive hits for your holiday party.',
+    },
+    {
+        id: 'newyearseve',
+        filename: 'new-years-eve.json',
+        emoji: '🎆',
+        // Wraps across New Year: 27 Dec to 1 Jan, anchored to the December year.
+        start: '12-27',
+        end: '01-01',
+        reasonKey: 'admin.seasonalReasonNewYearsEve',
+        reason: "New Year's Eve — count down with the party anthems.",
+    },
 ];
 
 /** @returns {string} "MM-DD" for the given Date (local time). */
@@ -160,7 +183,8 @@ export function pickSeasonalSuggestion(filteredPlaylists, now = new Date()) {
         if (occasion.years && !occasion.years.includes(now.getFullYear())) continue;
         if (isDismissed(occasion, now)) continue;
         const playlist = filteredPlaylists.find(
-            (p) => p && p.filename === occasion.filename && p.is_valid,
+            (p) => p && p.filename === occasion.filename && p.is_valid
+                && (!occasion.source || p.source === occasion.source),
         );
         if (!playlist) continue;
         // Skip if the host already selected it — nothing to suggest.
