@@ -573,6 +573,30 @@ export function handleGameStopped() {
     showView('game-stopped-view');
 }
 
+/**
+ * The host removed this guest from the lobby (#3795). The server sends this
+ * frame to the removed socket and closes it; the guest's session is gone, so
+ * stop reconnecting and say so, with a way back in (the join form via a fresh
+ * status check). Exported for the #3795 tests.
+ */
+export function handlePlayerRemoved() {
+    stopEndedViewPoll();
+    state.isReconnecting = false;
+    state.joinPending = false;
+    reconnectOverlay.stop();
+    stopHeartbeat();
+    clearSessionCookie();
+    clearStoredPlayerName();
+    // No name → the foreground/visibility handler stops reconnecting.
+    state.playerName = null;
+    if (state.ws) {
+        state.intentionalLeave = true;
+        try { state.ws.close(); } catch (e) { /* already closed */ }
+        state.ws = null;
+    }
+    showView('removed-view');
+}
+
 // ============================================
 // Ended-view status poll (#2947)
 // ============================================
@@ -1226,6 +1250,10 @@ function handleServerMessage(data) {
             failJoin(joinRejectionMessage(data.code, data.message, utils.t, data));
             return;
         }
+        if (data.code === 'PLAYER_REMOVED') {
+            handlePlayerRemoved();  // #3795
+            return;
+        }
         if (data.code === 'GAME_ENDED') {
             showView('end-view');
             return;
@@ -1792,6 +1820,8 @@ document.getElementById('refresh-btn')?.addEventListener('click', function() {
 });
 // #3794: after a stop the game has a new id, so this one asks for the open game.
 document.getElementById('game-stopped-rejoin-btn')?.addEventListener('click', rejoinOpenGame);
+// #3795: same road back in; the session is already cleared by handlePlayerRemoved.
+document.getElementById('removed-rejoin-btn')?.addEventListener('click', rejoinOpenGame);
 // Back from the settings app, or the Wi-Fi came back: try again by itself.
 if (typeof window.addEventListener === 'function') {
     window.addEventListener('online', recheckIfUnreachable);

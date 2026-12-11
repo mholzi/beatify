@@ -19,6 +19,7 @@ from custom_components.beatify.const import (
     ERR_INVALID_ACTION,
     ERR_NO_PLAYABLE_SONGS,
     ERR_NOT_ADMIN,
+    ERR_PLAYER_REMOVED,
     ERR_UNAUTHORIZED,
     HOST_PAUSE_REASON,
     HOST_PAUSE_REASONS,
@@ -1002,8 +1003,24 @@ async def admin_kick_player(
         # Nothing has been played, so there is nothing to preserve. Deleting
         # frees the MAX_PLAYERS slot too, which option D was right about and
         # which costs nothing before a game starts.
+        removed_ws = target.ws
         game_state.remove_player(target.name)
         _LOGGER.info("Host removed %s from the lobby", target.name)
+        # #3795: tell the removed phone, then let go of its socket. Without
+        # this it stayed in handler.connections, saw no player of its own in
+        # the frames and kept rendering a lobby/game it no longer belonged to.
+        if removed_ws is not None and not removed_ws.closed:
+            try:
+                await removed_ws.send_json(
+                    {
+                        "type": "error",
+                        "code": ERR_PLAYER_REMOVED,
+                        "message": "Removed by the host",
+                    }
+                )
+                await removed_ws.close()
+            except (ConnectionError, RuntimeError):
+                pass
         await handler.broadcast_state()
         return
 

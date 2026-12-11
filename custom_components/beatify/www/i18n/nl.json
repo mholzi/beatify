@@ -1327,6 +1327,8 @@
     "gameStoppedTitle": "Dit spel is afgelopen",
     "gameStoppedHint": "Het spel is gestopt in Home Assistant, bijvoorbeeld na een herstart. Start de host een nieuw spel, tik dan op ‘Opnieuw meedoen’.",
     "gameStoppedRejoin": "Opnieuw meedoen",
+    "removedTitle": "De host heeft je verwijderd",
+    "removedHint": "Je zit niet meer in dit spel. Tik op ‘Opnieuw meedoen’ om terug te komen.",
     "GUESS_TOO_FAST": "Eén gok tegelijk"
   },
   "highlights": {
