@@ -1810,4 +1810,8 @@ class GameStatusView(HomeAssistantView):
         game_id = request.query.get("game")
         game_state = get_game_state(self.hass)
 
-        return web.json_response(build_game_status_response(game_state, game_id))
+        # #3794: set by the "Join again" button after the game stopped.
+        rejoin = request.query.get("rejoin") == "1"
+        return web.json_response(
+            build_game_status_response(game_state, game_id, rejoin=rejoin)
+        )

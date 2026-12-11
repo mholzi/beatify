@@ -137,6 +137,28 @@ class TestStatusAfterRematch:
         assert payload["game_id"] == gs.game_id
         assert payload["game_id"] != old_id
 
+    def test_rejoin_follows_the_open_game_3794(self):
+        """A fresh game after a restart has an unrelated id (#3794)."""
+        gs = _make_game(["Alice"])
+
+        payload = build_game_status_response(gs, "deadgame1", rejoin=True)
+
+        assert payload["exists"] is True
+        assert payload["can_join"] is True
+        assert payload["game_id"] == gs.game_id
+
+    def test_unknown_id_without_rejoin_stays_unknown_3794(self):
+        gs = _make_game(["Alice"])
+
+        payload = build_game_status_response(gs, "deadgame1")
+
+        assert payload["exists"] is False
+
+    def test_rejoin_without_any_game_is_still_unknown_3794(self):
+        payload = build_game_status_response(None, "deadgame1", rejoin=True)
+
+        assert payload["exists"] is False
+
     def test_current_id_carries_no_redirect(self):
         gs = _make_game(["Alice"])
         gs.phase = GamePhase.END

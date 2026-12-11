@@ -48,7 +48,7 @@ function makeServerError(message) {
 }
 
 /** One game-status request with a timeout. Throws on any failure. */
-async function fetchGameStatusOnce(gameId, timeoutMs) {
+async function fetchGameStatusOnce(gameId, timeoutMs, rejoin) {
     var controller = typeof AbortController === 'function' ? new AbortController() : null;
     var timer = null;
     var timedOut = new Promise(function(resolve, reject) {
@@ -62,7 +62,8 @@ async function fetchGameStatusOnce(gameId, timeoutMs) {
     try {
         var request = (async function() {
             var response = await fetch(
-                '/beatify/api/game-status?game=' + encodeURIComponent(gameId),
+                '/beatify/api/game-status?game=' + encodeURIComponent(gameId)
+                    + (rejoin ? '&rejoin=1' : ''),
                 controller ? { signal: controller.signal } : undefined
             );
             if (!response.ok) {
@@ -92,7 +93,8 @@ async function fetchGameStatusOnce(gameId, timeoutMs) {
  * (loading) view stays put with no flash.
  *
  * @param {string} gameId
- * @param {{maxAttempts?: number, baseDelayMs?: number, timeoutMs?: number}} [opts]
+ * @param {{maxAttempts?: number, baseDelayMs?: number, timeoutMs?: number, rejoin?: boolean}} [opts]
+ *   `rejoin` (#3794): ask for whatever game is open now, not only this id.
  * @returns {Promise<{ok: true, data: object} | {ok: false, reason: string}>}
  *   `data` is the parsed answer (including a valid `{exists:false}`); `reason`
  *   is STATUS_FAIL_OFFLINE or STATUS_FAIL_SERVER from the LAST attempt.
@@ -108,7 +110,7 @@ export async function fetchGameStatusResult(gameId, opts) {
         try {
             // A parsed body — including a legitimate {exists:false} — is a real
             // server answer. Return immediately; never retry a valid response.
-            var data = await fetchGameStatusOnce(gameId, timeoutMs);
+            var data = await fetchGameStatusOnce(gameId, timeoutMs, !!opts.rejoin);
             return { ok: true, data: data };
         } catch (err) {
             reason = (err && err.statusFail) || STATUS_FAIL_OFFLINE;

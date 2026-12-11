@@ -438,6 +438,16 @@ export function recheckGameStatus() {
     return checkGameStatus();
 }
 
+/**
+ * "Join again" on the game-stopped screen (#3794). The game this phone played
+ * has a new id after a restart, so ask for the game that is open now and
+ * follow it, instead of re-asking for the dead id (-> "Game Not Found").
+ */
+export function rejoinOpenGame() {
+    showView('loading-view');
+    return checkGameStatus({ rejoin: true });
+}
+
 function recheckIfUnreachable() {
     if (isUnreachableViewShowing()) recheckGameStatus();
 }
@@ -450,7 +460,7 @@ function recheckIfUnreachable() {
  * Check game status with the server.
  * Exported for #1664 retry coverage in __tests__/player-check-game-status.test.js.
  */
-export async function checkGameStatus() {
+export async function checkGameStatus(opts) {
     if (!state.gameId) {
         showView('not-found-view');
         return;
@@ -469,7 +479,7 @@ export async function checkGameStatus() {
     startSlowStatusHint();
     var result;
     try {
-        result = await fetchGameStatusResult(state.gameId);
+        result = await fetchGameStatusResult(state.gameId, { rejoin: !!(opts && opts.rejoin) });
     } finally {
         stopSlowStatusHint();
     }
@@ -1777,9 +1787,11 @@ document.getElementById('refresh-btn')?.addEventListener('click', function() {
 });
 
 // #3390: the three "could not join" screens all ask the server again.
-['offline-retry-btn', 'ha-error-retry-btn', 'game-stopped-rejoin-btn'].forEach(function(id) {
+['offline-retry-btn', 'ha-error-retry-btn'].forEach(function(id) {
     document.getElementById(id)?.addEventListener('click', recheckGameStatus);
 });
+// #3794: after a stop the game has a new id, so this one asks for the open game.
+document.getElementById('game-stopped-rejoin-btn')?.addEventListener('click', rejoinOpenGame);
 // Back from the settings app, or the Wi-Fi came back: try again by itself.
 if (typeof window.addEventListener === 'function') {
     window.addEventListener('online', recheckIfUnreachable);
