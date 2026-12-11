@@ -307,30 +307,6 @@ body.theme-dark main.admin-content {
     padding: var(--space-md, 16px);
 }
 
-/* Analytics Icon Link (Story 19.13) */
-.analytics-icon-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    text-decoration: none;
-    font-size: 1.5rem;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-body.theme-dark .analytics-icon-link {
-    background: rgba(0, 245, 255, 0.1);
-}
-
-body.theme-dark .analytics-icon-link:hover,
-body.theme-dark .analytics-icon-link:focus {
-    background: rgba(0, 245, 255, 0.2);
-    transform: scale(1.1);
-    outline: none;
-}
-
 /* Admin Header Actions wrapper (#226) */
 .admin-header-actions {
     display: flex;
@@ -340,53 +316,71 @@ body.theme-dark .analytics-icon-link:focus {
     margin-left: auto;
 }
 
-/* PWA Install Button (#226) */
-.pwa-install-btn {
+/* #3800 (KISS option A): the ⋯ menu in the admin header. Stats, Install app,
+   End game and Reset Beatify live here instead of a row of icons. */
+.host-menu {
+    position: relative;
+}
+.host-menu-btn {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    border: none;
-    background: rgba(0, 245, 255, 0.1);
-    font-size: 1.5rem;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-    padding: 0;
-}
-
-.pwa-install-btn:hover,
-.pwa-install-btn:focus {
-    background: rgba(0, 245, 255, 0.2);
-    transform: scale(1.1);
-    outline: none;
-}
-
-/* Reset button (#777 follow-up — emergency escape hatch).
-   Same 44px icon-button shape as the analytics + PWA install buttons,
-   but neon-pink to signal "destructive, last resort". Stays subtle at
-   rest so it doesn't read as a primary action. */
-.reset-icon-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: none;
-    background: rgba(255, 45, 106, 0.1);
+    border: 1px solid var(--color-border-neon);
+    background: var(--color-dark-surface);
     color: var(--color-text-white);
-    font-size: 1.5rem;
+    font-size: var(--font-size-2xl);
+    line-height: 1;
     cursor: pointer;
     padding: 0;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    transition: background-color var(--transition-fast);
 }
-.reset-icon-btn:hover,
-.reset-icon-btn:focus {
-    background: rgba(255, 45, 106, 0.25);
-    transform: scale(1.1);
+.host-menu-btn:hover,
+.host-menu-btn[aria-expanded="true"] {
+    background: var(--color-dark-surface-hover);
+}
+.host-menu-btn:focus-visible {
+    outline: 2px solid var(--color-accent-secondary);
+    outline-offset: 2px;
+}
+.host-menu-list {
+    position: absolute;
+    top: calc(100% + var(--space-xs));
+    right: 0;
+    z-index: var(--z-overlay);
+    min-width: 240px;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-xs);
+    background: var(--color-surface-dark);
+    border: 1px solid var(--color-border-neon);
+    border-radius: var(--radius-lg);
+}
+.host-menu-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 48px;
+    padding: 0 var(--space-md);
+    border: none;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-white);
+    font-family: var(--font-body);
+    font-size: var(--font-size-md);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+.host-menu-item:hover,
+.host-menu-item:focus-visible {
+    background: var(--color-dark-surface-hover);
     outline: none;
+}
+.host-menu-item--danger {
+    color: var(--color-error-neon);
 }
 
 /* PWA iOS Hint Modal (#226) */
@@ -10871,8 +10865,11 @@ body.wizard-active > .pwa-ios-hint {
     display: none;
 }
 
-/* Finish-setup pill in admin header */
+/* Finish-setup pill — on the home view in place of the setup line (#3800) */
 .finish-setup-pill {
+    position: relative;
+    z-index: 1;
+    min-height: 44px;
     font-family: var(--font-display);
     font-weight: 700;
     font-size: var(--font-size-sm);
@@ -11142,27 +11139,6 @@ body.home-mode .home-view {
     color: var(--color-accent-secondary);
 }
 
-.home-headline {
-    position: relative;
-    z-index: 1;
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: var(--font-size-4xl);
-    line-height: 0.95;
-    letter-spacing: -0.02em;
-    margin: 0;
-    text-shadow: 0 0 40px rgba(255, 45, 106, 0.35);
-}
-.home-headline-sub {
-    display: block;
-    font-weight: 600;
-    font-size: var(--font-size-xl);
-    letter-spacing: 0.02em;
-    text-shadow: none;
-    color: var(--color-text-white);
-    margin-top: 4px;
-}
-
 /* Hero card — visual placeholder for the QR that appears after Start */
 .home-hero-card {
     position: relative;
@@ -11326,6 +11302,38 @@ body.home-mode .home-view {
     text-align: center;
 }
 
+/* #3800: the setup line is the tappable way into setup. */
+.home-meta-edit {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    max-width: 320px;
+    padding: var(--space-xs) var(--space-md);
+    background: transparent;
+    border: 1px solid var(--color-border-neon);
+    border-radius: var(--radius-lg);
+    color: inherit;
+    cursor: pointer;
+    transition: border-color var(--transition-fast);
+}
+.home-meta-edit:hover,
+.home-meta-edit:focus-visible {
+    border-color: var(--color-accent-secondary);
+    outline: none;
+}
+.home-meta-change {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-accent-secondary);
+}
+/* #3800: after an aborted wizard, "Finish setup" takes the setup line's place. */
+.finish-setup-pill:not(.hidden) + .home-meta-edit {
+    display: none;
+}
 .home-meta {
     position: relative;
     z-index: 1;
@@ -11350,41 +11358,24 @@ body.home-mode .home-view {
     background: rgba(0, 0, 0, 0.3);
     border-top: 1px solid var(--color-border-neon);
 }
-.home-cta-edit {
-    padding: var(--space-sm) var(--space-md);
-    font-size: var(--font-size-sm);
-}
 .home-cta-start {
     flex: 1;
     padding: var(--space-md);
     font-size: var(--font-size-base);
     box-shadow: var(--glow-primary), 0 0 40px rgba(255, 45, 106, 0.25);
 }
-/* When Start game is demoted (admin hasn't joined yet), drop its glow so the eye
-   lands on the prominent "Join as player" CTA instead. */
-.home-cta-start.btn-ghost { box-shadow: none; flex: 0 0 auto; }
-
-/* Prominent Join-as-player CTA — lives above the Back/Start row inside the
-   home-stage column. Full-width + oversized so the admin's next step is
-   unmissable (it's the single most important action on the home-view). */
+/* Join-as-player — secondary since #3800 (ghost outline, no glow): Start game
+   is the one pink button on the page. */
 .home-cta-join {
     width: 100%;
-    margin-top: var(--space-md);
-    padding: var(--space-lg) var(--space-md);
-    font-size: var(--font-size-xl);
+    min-height: 48px;
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--font-size-base);
     font-weight: 700;
-    letter-spacing: 0.02em;
-    border-radius: var(--radius-xl);
-    box-shadow: var(--glow-primary), 0 0 48px rgba(255, 45, 106, 0.3);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--space-sm);
-}
-.home-cta-join svg {
-    width: 26px;
-    height: 26px;
-    stroke-width: 2.25;
 }
 .home-cta-join.hidden { display: none; }
 
@@ -11901,17 +11892,6 @@ body.home-mode .home-view {
     border-color: var(--color-accent-secondary);
 }
 .home-utility-btn.hidden { display: none; }
-
-/* End game button — only visible when a LOBBY session exists. Red-neon tint. */
-.home-cta-end {
-    border-color: rgba(255, 0, 64, 0.4);
-    color: var(--color-error-neon);
-}
-.home-cta-end:hover {
-    background: rgba(255, 0, 64, 0.1);
-    box-shadow: 0 0 12px rgba(255, 0, 64, 0.3);
-}
-.home-cta-end.hidden { display: none; }
 
 /* Home-view unconfigured state — setup prompt hero */
 .home-hero-card--setup {

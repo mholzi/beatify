@@ -453,6 +453,7 @@
     "rematchConfirmTitle": "Iniziare la rivincita?",
     "rematchConfirmMessage": "Tutti i punteggi si azzerano. I giocatori restano collegati.",
     "rematchConfirm": "Inizia la rivincita",
+    "moreActions": "Altre azioni",
     "reset": {
       "tooltip": "Azzera la sessione di Beatify",
       "title": "Azzerare Beatify?",

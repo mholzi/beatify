@@ -453,6 +453,7 @@
     "rematchConfirmTitle": "Rematch starten?",
     "rematchConfirmMessage": "Alle scores worden gereset. Spelers blijven verbonden.",
     "rematchConfirm": "Rematch starten",
+    "moreActions": "Meer acties",
     "reset": {
       "tooltip": "Beatify-sessie resetten",
       "title": "Beatify resetten?",
