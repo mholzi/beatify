@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.3-rc2] - 2026-12-12
+
+Second candidate for 5.1.3, with one fix from testing rc1.
+
+### Fixed
+- **Next and Skip while a song loads** (#3811): the host buttons stay locked until the song has started, instead of unlocking again after about four seconds.
+
 ## [5.1.3-rc1] - 2026-12-11
 
 First candidate for 5.1.3: fewer taps, no dead ends.
