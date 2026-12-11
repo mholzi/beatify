@@ -1404,6 +1404,12 @@
                     <span class="idle-halt-icon" aria-hidden="true">👋</span>
                     <span id="admin-reveal-returned-text"></span>
                 </div>
+                <!-- #3796: the host's copy of the TV/phone "next song is
+                     loading" hint (#3604). Same strings, set by admin.js. -->
+                <div id="admin-reveal-song-hint" class="idle-halt-banner hidden" role="status" aria-live="polite">
+                    <span class="idle-halt-icon" aria-hidden="true">⏳</span>
+                    <span id="admin-reveal-song-hint-text"></span>
+                </div>
                 <div id="admin-reveal-voided" class="idle-halt-banner hidden" role="status">
                     <span class="idle-halt-icon" aria-hidden="true">🚫</span>
                     <span data-i18n="reveal.roundVoidedBanner">This round does not count — no points, no broken streaks.</span>
