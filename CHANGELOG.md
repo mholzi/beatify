@@ -4,6 +4,18 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.2] - 2026-12-11
+
+A shorter setup and a fairer finish.
+
+### 🧭 Setup in fewer taps
+
+The playlist step opens on a few suggestions, Christmas and New Year's Eve included, with the full library behind "Browse all". Step four asks three questions. Everything else sits in a "More settings" sheet.
+
+### 🏆 Fair ends, quiet speakers
+
+Only the winner wears the crown on the share card. A song that starts too late stays off the speaker. Steals show up on the TV, and Crate Digger keeps its round limit on a rematch. Only Home Assistant admins can host by default. Thanks to **@andriyor** for spotting the wrong "Guess the year" line in Title & Artist.
+
 ## [5.1.2-rc10] - 2026-12-10
 
 Tenth candidate for 5.1.2: the setup wizard's More settings sheet is simpler.
