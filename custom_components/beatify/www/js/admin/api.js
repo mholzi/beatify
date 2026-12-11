@@ -97,6 +97,10 @@ let deps = {
     // consumed; `onAdminConnected` runs once the socket is authenticated.
     onPlaybackFrame: () => false,
     onAdminConnected: () => {},
+    // #3796: the host's view of the song start (`song_starting`,
+    // `song_start_failed`) and of Stop (`song_stopped`).
+    onSongStartNotice: () => {},
+    onSongStopped: () => {},
 };
 
 /**
@@ -534,8 +538,18 @@ export function handleAdminWsMessage(data) {
             }
             break;
 
+        case 'song_starting':
+        case 'song_start_failed':
+            // #3796: TV and phones show this (#3604); the host did not.
+            deps.onSongStartNotice(data.type === 'song_start_failed' ? 'failed' : 'loading');
+            break;
+
+        case 'song_stopped':
+            deps.onSongStopped();
+            break;
+
         default:
-            // Ignore other message types (player_reaction, song_stopped, etc.)
+            // Ignore other message types (player_reaction, etc.)
             break;
     }
 }

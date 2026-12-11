@@ -54,6 +54,7 @@ import {
 // #1715: in-flight guard for in-game Next/Skip/Stop/Volume controls (debounce
 // double-taps that would otherwise skip a whole round).
 import { createControlGuard } from './admin/control-guard.js';
+import { createSongNotice } from './admin/song-notice.js';
 // GitHub star hint under "Start New Game" on the host end screen.
 import { updateStarHint, setupStarHint } from './admin/star-hint.js';
 
@@ -407,6 +408,9 @@ if (typeof document !== 'undefined') phonePlayback.armUnlockOnTap(document);
 initAdminApi({
     onPlaybackFrame: (data) => phonePlayback.handle(data),
     onAdminConnected: () => { phonePlayback.onConnected(); },
+    // #3796: say what the room already hears.
+    onSongStartNotice: (mode) => _songNotice.showStart(mode),
+    onSongStopped: () => _songNotice.showStopped(),
     debug: (...args) => debug(...args),
     getCurrentGame: () => adminState.currentGame,
     getCurrentView: () => adminState.currentView,
@@ -3075,6 +3079,9 @@ function handleAdminStateUpdate(data) {
     // #1715: a fresh state broadcast means the last in-game control command was
     // processed — release the in-flight guard so Next/Stop/Volume are live again.
     releaseAllAdminControls();
+    // #3796: the release above re-enables Next; keep it off while a song start
+    // is pending and mirror a stopped song on the Stop key.
+    _songNotice.sync(data);
     _scheduleAdminRender(data);
 }
 
@@ -4094,6 +4101,18 @@ function showAdminPausedView(data) {
 // handleAdminStateUpdate) or a safety timeout — mirroring the start
 // (_startInFlight) / rematch (rematchInProgress) guards.
 const _controlGuard = createControlGuard();
+// #3796: the host's song-start / stopped notice (reuses the TV/phone strings).
+const _songNotice = createSongNotice({
+    t: function (key) {
+        var fallbacks = {
+            'game.songLoading': 'Next song is loading…',
+            'game.songStartFailed': "That song didn't start. Trying another one…",
+            'game.stopped': 'Stopped',
+            'admin.stopSong': 'Stop Song',
+        };
+        return tr(key, fallbacks[key] || key);
+    },
+});
 var ADMIN_CONTROL_GUARD_MS = 4000; // Next/Stop: cleared far sooner by the WS state broadcast
 var ADMIN_VOLUME_GUARD_MS = 300;   // Volume: short debounce so repeat presses still ramp
 
