@@ -531,6 +531,7 @@ def _is_setup_complete(saved_setup: dict[str, Any] | None) -> bool:
 def build_game_status_response(
     game_state: GameState | None,
     game_id: str | None,
+    rejoin: bool = False,
 ) -> dict[str, Any]:
     """Build the ``/api/game-status`` JSON payload.
 
@@ -540,12 +541,21 @@ def build_game_status_response(
     answers for the current game and adds its ``game_id``, so a guest who
     arrived during the podium can follow the host into the rematch lobby. The
     id is not a secret — the QR code on the TV shows it to the whole room.
+
+    #3794: ``rejoin`` is sent by the "Join again" button on the "This game has
+    ended" screen. The game that phone played is gone (restart or reset), the
+    new one has a fresh id, so the same redirect applies to whatever game is
+    open now. Only on that explicit tap: a stale link opened by hand still
+    answers ``exists: false``.
     """
     redirected = (
         bool(game_id)
         and game_state is not None
         and bool(game_state.game_id)
-        and getattr(game_state, "rematched_from_game_id", None) == game_id
+        and (
+            getattr(game_state, "rematched_from_game_id", None) == game_id
+            or (rejoin and game_state.game_id != game_id)
+        )
     )
     if redirected:
         game_id = game_state.game_id

@@ -83,7 +83,7 @@ vi.mock('../player-tour.js', () => mockNamespace(
      'updateReadyCount']));
 vi.mock('../notify.js', () => mockNamespace(['showToast']));
 
-const { checkGameStatus, recheckGameStatus, handleGameStopped, SLOW_STATUS_HINT_MS } =
+const { checkGameStatus, recheckGameStatus, rejoinOpenGame, handleGameStopped, SLOW_STATUS_HINT_MS } =
     await import('../player-core.js');
 const {
     GAME_STATUS_MAX_ATTEMPTS, GAME_STATUS_TIMEOUT_MS, statusFailureView,
@@ -333,5 +333,26 @@ describe('#3390 after a Home Assistant restart', () => {
 
         expect(showView.mock.calls.map((c) => c[0]))
             .toEqual(['game-stopped-view', 'loading-view', 'not-found-view']);
+    });
+
+    it('#3794 "Join again" asks for the open game and follows its new id', async () => {
+        global.fetch = vi.fn().mockResolvedValue(
+            okJson({ exists: true, phase: 'LOBBY', can_join: true, game_id: 'newgame99' }));
+
+        handleGameStopped();
+        await rejoinOpenGame();
+
+        expect(global.fetch.mock.calls[0][0]).toContain('rejoin=1');
+        expect(state.gameId).toBe('newgame99');
+        expect(showView).toHaveBeenLastCalledWith('join-view');
+        expect(showView).not.toHaveBeenCalledWith('not-found-view');
+    });
+
+    it('#3794 the plain recheck never asks for another game', async () => {
+        global.fetch = vi.fn().mockResolvedValue(okJson({ exists: false }));
+
+        await recheckGameStatus();
+
+        expect(global.fetch.mock.calls[0][0]).not.toContain('rejoin');
     });
 });
