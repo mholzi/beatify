@@ -1327,6 +1327,8 @@
     "gameStoppedTitle": "Esta partida ha terminado",
     "gameStoppedHint": "La partida se detuvo en Home Assistant, por ejemplo tras un reinicio. Cuando el anfitrión empiece una nueva, toca «Volver a unirse».",
     "gameStoppedRejoin": "Volver a unirse",
+    "removedTitle": "El anfitrión te ha eliminado",
+    "removedHint": "Ya no estás en esta partida. Toca «Volver a unirse» para regresar.",
     "GUESS_TOO_FAST": "Un intento cada vez"
   },
   "highlights": {

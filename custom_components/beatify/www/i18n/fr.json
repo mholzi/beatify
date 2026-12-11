@@ -1327,6 +1327,8 @@
     "gameStoppedTitle": "Cette partie est terminée",
     "gameStoppedHint": "La partie s'est arrêtée dans Home Assistant, par exemple après un redémarrage. Quand l'hôte en lance une nouvelle, touche « Rejoindre ».",
     "gameStoppedRejoin": "Rejoindre",
+    "removedTitle": "L'hôte t'a retiré",
+    "removedHint": "Tu n'es plus dans cette partie. Touche « Rejoindre » pour revenir.",
     "GUESS_TOO_FAST": "Une proposition à la fois"
   },
   "highlights": {

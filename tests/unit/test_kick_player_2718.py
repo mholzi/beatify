@@ -362,3 +362,43 @@ class TestTheAwayClock:
 
         assert game_state.get_player("Kirsten") is None
         assert _last_error(admin_ws) is None
+
+
+class TestRemovedGuestIsTold3795:
+    """#3795: the removed phone gets a frame and its socket is let go."""
+
+    async def test_lobby_removal_sends_the_frame_and_closes_the_socket(self):
+        handler, game_state = _handler_and_game()
+        admin_ws = _seat_host(handler, game_state)
+        guest_ws = _seat_guest(game_state, "Kirsten")
+
+        await _kick(handler, admin_ws, "Kirsten")
+
+        msg = _last_error(guest_ws)
+        assert msg is not None
+        assert msg["code"] == "PLAYER_REMOVED"
+        guest_ws.close.assert_awaited_once()
+        # The host is not told anything went wrong.
+        assert _last_error(admin_ws) is None
+
+    async def test_non_admin_cannot_trigger_the_frame(self):
+        handler, game_state = _handler_and_game()
+        _seat_host(handler, game_state)
+        guest_ws = _seat_guest(game_state, "Kirsten")
+        other_ws = _seat_guest(game_state, "Bob")
+
+        await _kick(handler, other_ws, "Kirsten")
+
+        assert game_state.get_player("Kirsten") is not None
+        assert _last_error(guest_ws) is None
+        guest_ws.close.assert_not_awaited()
+        assert _last_error(other_ws) is not None
+
+    async def test_away_guest_without_socket_is_still_removed(self):
+        handler, game_state = _handler_and_game()
+        admin_ws = _seat_host(handler, game_state)
+        _seat_guest(game_state, "Kirsten", away=True)
+
+        await _kick(handler, admin_ws, "Kirsten")
+
+        assert game_state.get_player("Kirsten") is None

@@ -131,6 +131,14 @@
             <button id="game-stopped-rejoin-btn" class="btn btn-primary btn-glow" data-i18n="errors.gameStoppedRejoin">Join again</button>
         </div>
 
+        <!-- #3795: the host removed this guest from the lobby. -->
+        <div id="removed-view" class="view hidden">
+            <div class="error-icon">👋</div>
+            <h1 data-i18n="errors.removedTitle">The host removed you</h1>
+            <p data-i18n="errors.removedHint">You are no longer in this game. Tap Join again to come back.</p>
+            <button id="removed-rejoin-btn" class="btn btn-primary btn-glow" data-i18n="errors.gameStoppedRejoin">Join again</button>
+        </div>
+
         <!-- Error: Game ended -->
         <div id="ended-view" class="view hidden">
             <div class="error-icon">🎉</div>

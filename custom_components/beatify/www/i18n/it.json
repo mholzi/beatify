@@ -1327,6 +1327,8 @@
     "gameStoppedTitle": "Questa partita è finita",
     "gameStoppedHint": "La partita si è fermata in Home Assistant, ad esempio dopo un riavvio. Quando l'host ne avvia una nuova, tocca «Partecipa di nuovo».",
     "gameStoppedRejoin": "Partecipa di nuovo",
+    "removedTitle": "L'host ti ha rimosso",
+    "removedHint": "Non fai più parte di questa partita. Tocca «Partecipa di nuovo» per tornare.",
     "GUESS_TOO_FAST": "Un tentativo alla volta"
   },
   "highlights": {

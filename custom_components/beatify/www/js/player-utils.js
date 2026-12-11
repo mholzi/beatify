@@ -70,8 +70,10 @@ var sessionTakeoverView = document.getElementById('session-takeover-view');
 var offlineView = document.getElementById('offline-view');
 var haErrorView = document.getElementById('ha-error-view');
 var gameStoppedView = document.getElementById('game-stopped-view');
+// #3795: the host removed this guest from the lobby.
+var removedView = document.getElementById('removed-view');
 
-var allViews = [loadingView, startingView, notFoundView, endedView, inProgressView, joinView, tourView, readyView, lobbyView, gameView, revealView, pausedView, endView, connectionLostView, sessionTakeoverView, offlineView, haErrorView, gameStoppedView];
+var allViews = [loadingView, startingView, notFoundView, endedView, inProgressView, joinView, tourView, readyView, lobbyView, gameView, revealView, pausedView, endView, connectionLostView, sessionTakeoverView, offlineView, haErrorView, gameStoppedView, removedView];
 
 /**
  * Show a specific view and hide all others
@@ -100,7 +102,8 @@ export function showView(viewId) {
         viewId === 'not-found-view' || viewId === 'ended-view' ||
         viewId === 'in-progress-view' || viewId === 'connection-lost-view' ||
         viewId === 'session-takeover-view' || viewId === 'offline-view' ||
-        viewId === 'ha-error-view' || viewId === 'game-stopped-view') {
+        viewId === 'ha-error-view' || viewId === 'game-stopped-view' ||
+        viewId === 'removed-view') {
         setEnergyLevel('calm');
     }
 

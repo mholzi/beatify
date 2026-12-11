@@ -1327,6 +1327,8 @@
     "gameStoppedTitle": "Dieses Spiel ist beendet",
     "gameStoppedHint": "Das Spiel wurde in Home Assistant beendet, zum Beispiel durch einen Neustart. Sobald der Gastgeber ein neues startet, tippe auf „Wieder beitreten“.",
     "gameStoppedRejoin": "Wieder beitreten",
+    "removedTitle": "Der Gastgeber hat dich entfernt",
+    "removedHint": "Du bist nicht mehr im Spiel. Tippe auf „Wieder beitreten“, um zurückzukommen.",
     "GUESS_TOO_FAST": "Ein Tipp nach dem anderen"
   },
   "highlights": {
