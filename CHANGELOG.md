@@ -4,6 +4,21 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.3-rc1] - 2026-12-11
+
+First candidate for 5.1.3: fewer taps, no dead ends.
+
+### Changed
+- **Round view on the phone** (#3799): no ±5 buttons, no leaderboard during the round, no chips that repeat a button.
+- **Host start page** (#3800): one pink Start button; Stats, Install app, End game and Reset sit in a ⋯ menu.
+- **One word for the ranking** (#3798) in every language, and no German fallbacks in English screens.
+
+### Fixed
+- **Join again** (#3794) after a stopped game leads into the open game instead of "Game Not Found".
+- **Removed guests** (#3795) are told the host removed them instead of staying in the lobby as a ghost.
+- **Host page while a song loads** (#3796) shows "Song loading" or "Couldn't start" and holds Next until it is ready.
+- **Onboarding tour** (#3797) no longer flips the phone back to "waiting for host" after the game starts.
+
 ## [5.1.2] - 2026-12-11
 
 A shorter setup and a fairer finish.
