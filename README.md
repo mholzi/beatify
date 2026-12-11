@@ -896,6 +896,10 @@ The neon dark theme is built-in and looks stunning. Custom theming is on the roa
 
 ## What's New
 
+### v5.1.2 — Quiet After the Song 🧭
+- **Setup in fewer taps**: the playlist step opens on a few suggestions with the full library behind "Browse all", step four asks three questions, and everything else sits in a "More settings" sheet (#3785, #3786, #3788)
+- **Fair ends, quiet speakers**: only the winner wears the crown on the share card, a song that starts too late stays off the speaker, steals show on the TV, Crate Digger keeps its round limit on a rematch, and only Home Assistant admins can host by default (#3783, #3748, #3772, #3722, #3711, #3723)
+
 ### v5.1.1 — Said Out Loud 🔓
 - **Public means public**: requesting a playlist or flagging a wrong year creates a public GitHub issue, and the dialogs now say so before you submit (#3685)
 - **Calmer under throttling**: the first song gets more time, a skipped song can no longer take over the speaker, the warning names rate limiting, the music stays quiet after the podium, and on phones the loading hint and the "Wrong year?" buttons stay in view (#3640, #3639, #3693, #3641, #3638, #3626, #3664, #3691)
