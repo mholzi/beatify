@@ -4100,7 +4100,10 @@ function showAdminPausedView(data) {
 // send; re-enable it on the next WS state broadcast (releaseAll() in
 // handleAdminStateUpdate) or a safety timeout — mirroring the start
 // (_startInFlight) / rematch (rematchInProgress) guards.
-const _controlGuard = createControlGuard();
+// #3811: a pending song start keeps Next/Skip disabled through the 4 s release.
+const _controlGuard = createControlGuard({
+    isHeld: function (id) { return _songNotice.isHeld(id); },
+});
 // #3796: the host's song-start / stopped notice (reuses the TV/phone strings).
 const _songNotice = createSongNotice({
     t: function (key) {

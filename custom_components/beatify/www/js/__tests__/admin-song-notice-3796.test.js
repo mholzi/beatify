@@ -5,7 +5,7 @@
  * The fake DOM reproduces refusals too: a disabled button swallows a click, and
  * the control guard re-enables Next on every state frame (the bug).
  */
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createSongNotice } from '../admin/song-notice.js';
@@ -171,5 +171,33 @@ describe('wiring (#3796)', () => {
             }
             expect(typeof j.admin.stopSong).toBe('string');
         }
+    });
+});
+
+describe('pending start survives the timed control release (#3811)', () => {
+    afterEach(() => vi.useRealTimers());
+
+    it('keeps Next and Skip disabled past the guard timeout, End Game stays', () => {
+        vi.useFakeTimers();
+        const doc = makeDoc();
+        doc.els['admin-end-game'] = makeEl('admin-end-game');
+        const notice = createSongNotice({ doc, t: (k) => k });
+        const guard = createControlGuard({
+            doc, isHeld: (id) => notice.isHeld(id),
+        });
+        const click = (id) => { const b = doc.els[id]; if (b.disabled) return false; b.clicked = true; return true; };
+
+        expect(guard.run('next_round', ['admin-next-round', 'admin-skip-round'], () => true, 4000)).toBe(true);
+        notice.showStart('loading');
+        vi.advanceTimersByTime(5000);
+
+        expect(doc.els['admin-next-round'].disabled).toBe(true);
+        expect(doc.els['admin-skip-round'].disabled).toBe(true);
+        expect(click('admin-next-round')).toBe(false);
+        expect(click('admin-skip-round')).toBe(false);
+        expect(click('admin-end-game')).toBe(true);
+
+        notice.sync({ phase: 'PLAYING' });
+        expect(doc.els['admin-next-round'].disabled).toBe(false);
     });
 });
