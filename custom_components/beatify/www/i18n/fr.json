@@ -178,7 +178,6 @@
     "returnedLine": "{name} est de retour"
   },
   "steal": {
-    "available": "Vol disponible !",
     "button": "Voler une réponse",
     "selectTarget": "Choisis une cible",
     "selectTargetHint": "Copie sa réponse pour cette manche",
@@ -186,12 +185,9 @@
     "success": "Tu as volé la réponse de {name} : {year}",
     "stolenFrom": "Volé à {name}",
     "stolenBy": "Réponse volée par {name}",
-    "comebackChip": "Vol de remontée",
-    "comebackWhy": "Attribué à mi-parcours aux derniers du classement. Fonctionne comme tout vol.",
     "pending": "Tu voles {name}…"
   },
   "sabotage": {
-    "available": "Sabotage prêt !",
     "button": "Sabotage",
     "selectTarget": "Choisis qui saboter",
     "selectTargetHint": "L'effet est aléatoire — temps réduit, pari forcé ou gel.",

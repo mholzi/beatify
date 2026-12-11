@@ -178,7 +178,6 @@
     "returnedLine": "{name} ha vuelto"
   },
   "steal": {
-    "available": "¡Robo disponible!",
     "button": "Robar respuesta",
     "selectTarget": "Selecciona un objetivo",
     "selectTargetHint": "Copia su respuesta para esta ronda",
@@ -186,12 +185,9 @@
     "success": "Robaste la respuesta de {name}: {year}",
     "stolenFrom": "Robado de {name}",
     "stolenBy": "Respuesta robada por {name}",
-    "comebackChip": "Robo de remontada",
-    "comebackWhy": "Entregado a mitad de partida a los últimos puestos. Funciona como cualquier robo.",
     "pending": "Robando a {name}…"
   },
   "sabotage": {
-    "available": "¡Sabotaje listo!",
     "button": "Sabotaje",
     "selectTarget": "Elige a quién sabotear",
     "selectTargetHint": "El efecto es aleatorio: recorte de tiempo, apuesta forzada o congelación.",

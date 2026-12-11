@@ -178,7 +178,6 @@
     "returnedLine": "{name} ist wieder dabei"
   },
   "steal": {
-    "available": "Klauen verfügbar!",
     "button": "Tipp klauen",
     "selectTarget": "Wähle ein Ziel",
     "selectTargetHint": "Kopiere deren Tipp für diese Runde",
@@ -186,12 +185,9 @@
     "success": "{name}s Tipp geklaut: {year}",
     "stolenFrom": "Geklaut von {name}",
     "stolenBy": "Tipp geklaut von {name}",
-    "comebackChip": "Aufhol-Steal",
-    "comebackWhy": "Zur Halbzeit an die hinteren Plätze vergeben. Funktioniert wie jeder Steal.",
     "pending": "Du klaust bei {name}…"
   },
   "sabotage": {
-    "available": "Sabotage bereit!",
     "button": "Sabotage",
     "selectTarget": "Wen sabotieren?",
     "selectTargetHint": "Der Effekt ist zufällig — Zeit-Cut, Zwangswette oder Freeze.",

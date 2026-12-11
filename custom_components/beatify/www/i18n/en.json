@@ -178,7 +178,6 @@
     "returnedLine": "{name} is back in"
   },
   "steal": {
-    "available": "Steal Available!",
     "button": "Steal Answer",
     "selectTarget": "Select a target",
     "selectTargetHint": "Copy their answer for this round",
@@ -186,12 +185,9 @@
     "success": "Stole {name}'s answer: {year}",
     "stolenFrom": "Stolen from {name}",
     "stolenBy": "Answer stolen by {name}",
-    "comebackChip": "Catch-up steal",
-    "comebackWhy": "Given at halftime to the trailing players. Works like any steal.",
     "pending": "Stealing from {name}…"
   },
   "sabotage": {
-    "available": "Sabotage Ready!",
     "button": "Sabotage",
     "selectTarget": "Pick who to sabotage",
     "selectTargetHint": "The effect is random — timer cut, forced bet or freeze.",
