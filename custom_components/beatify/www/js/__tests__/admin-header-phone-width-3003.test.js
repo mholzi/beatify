@@ -61,7 +61,7 @@ describe('#3003 admin header fits a phone', () => {
     it.each([360, 390])('the width budget holds at %ipx', (vw) => {
         // Outfit 900 "Beatify" is 245px wide at 72px (measured) → 3.4px per px.
         const wordmark = Math.min(72, Math.max(40, 0.14 * vw)) * (245 / 72);
-        const actions = 3 * 44 + 2 * 8; // 📲 📊 ⟲, 8px apart
+        const actions = 44; // #3800: one ⋯ menu (was 📲 📊 ⟲, 3 × 44 + 2 × 8)
         const gap = 8;
         const bodyMargin = 2 * 8;
         expect(wordmark + gap + actions).toBeLessThanOrEqual(vw - bodyMargin);

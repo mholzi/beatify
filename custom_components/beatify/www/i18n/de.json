@@ -453,6 +453,7 @@
     "rematchConfirmTitle": "Revanche starten?",
     "rematchConfirmMessage": "Alle Punkte werden zurückgesetzt. Spieler bleiben verbunden.",
     "rematchConfirm": "Revanche starten",
+    "moreActions": "Weitere Aktionen",
     "reset": {
       "tooltip": "Beatify zurücksetzen",
       "title": "Beatify zurücksetzen?",

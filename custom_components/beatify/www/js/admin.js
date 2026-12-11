@@ -57,6 +57,8 @@ import { createControlGuard } from './admin/control-guard.js';
 import { createSongNotice } from './admin/song-notice.js';
 // GitHub star hint under "Start New Game" on the host end screen.
 import { updateStarHint, setupStarHint } from './admin/star-hint.js';
+// #3800: the ⋯ menu in the header (Stats, Install app, End game, Reset).
+import { setupHostMenu } from './admin/host-menu.js';
 
 // #2645: the host's pause and its announcement — shared with the player page's
 // drawer so a reason added once shows up on every surface.
@@ -700,9 +702,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // Share the cached URL with the existing openQRModal() so tap-to-enlarge works
                 adminState.cachedQRUrl = gameData.join_url;
             }
-            const urlEl = document.getElementById('home-join-url');
-            if (urlEl && gameData.join_url) urlEl.textContent = gameData.join_url;
-
             // "Open TV Dashboard" link — point at the spectator dashboard.
             // Prefer a server-provided URL; otherwise derive it from join_url:
             // the dashboard lives at /beatify/dashboard on the same host and
@@ -744,12 +743,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             // answers "did the admin join THIS game" from the server's list.
             const adminInPlayers = (gameData.players || []).some((p) => p.is_admin);
             const canJoin = hasLobby && !adminInPlayers && !adminState.isPlaying;
+            // #3800: Join stays secondary; Start game is always the one pink button.
             document.getElementById('home-join-player')?.classList.toggle('hidden', !canJoin);
-            const startBtn = document.getElementById('home-start-game');
-            if (startBtn) {
-                startBtn.classList.toggle('btn-primary', !canJoin);
-                startBtn.classList.toggle('btn-ghost', canJoin);
-            }
 
             this.renderPlayers(gameData.players || []);
         },
@@ -814,6 +809,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         },
         exit() {
             document.body.classList.remove('home-mode');
+            // #3800: End game sits in the header menu, which outlives home-view;
+            // the in-game views carry their own End game control.
+            document.getElementById('home-end-game')?.classList.add('hidden');
             const v = document.getElementById('home-view');
             if (v) v.classList.add('hidden');
         },
@@ -873,7 +871,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             return adminState.setupComplete === true;
         },
     };
-    // Home-view: End game delegates to existing endGame()
+    // Home-view: End game (in the header ⋯ menu since #3800) delegates to existing endGame()
     document.getElementById('home-end-game')?.addEventListener('click', () => {
         if (typeof endGame === 'function') endGame();
     });
@@ -894,7 +892,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     document.getElementById('home-edit-setup')?.addEventListener('click', () => {
-        // "Edit setup" re-opens the wizard at Step 1 (not the legacy admin sections).
+        // #3800: the setup line itself is the way in. It re-opens the wizard at
+        // Step 1 (not the legacy admin sections).
         // The wizard re-hydrates all picks from localStorage, so the user sees
         // their current choices pre-selected and can change anything.
         openSetupStepOne(window);
@@ -1063,6 +1062,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // #777 follow-up: emergency reset button + modal
     setupResetModal();
+    setupHostMenu();
 
     // Collapsible sections setup
     setupCollapsibleSections();
@@ -2848,7 +2848,7 @@ async function renderRequestsList() {
 // ============================================
 
 /**
- * Explicit PWA install prompt — shows 📲 button in admin header.
+ * Explicit PWA install prompt — shows the 📲 item in the header ⋯ menu (#3800).
  * Android: captures beforeinstallprompt → native install dialog.
  * iOS Safari: shows manual "Add to Home Screen" hint.
  * Hidden when already installed (standalone mode).

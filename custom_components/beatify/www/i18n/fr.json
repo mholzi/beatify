@@ -453,6 +453,7 @@
     "rematchConfirmTitle": "Commencer la revanche ?",
     "rematchConfirmMessage": "Tous les scores seront remis à zéro. Les joueurs restent connectés.",
     "rematchConfirm": "Commencer la revanche",
+    "moreActions": "Plus d'actions",
     "reset": {
       "tooltip": "Réinitialiser la session Beatify",
       "title": "Réinitialiser Beatify ?",

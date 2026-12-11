@@ -453,6 +453,7 @@
     "rematchConfirmTitle": "Start Rematch?",
     "rematchConfirmMessage": "All scores will reset. Players stay connected.",
     "rematchConfirm": "Start Rematch",
+    "moreActions": "More actions",
     "reset": {
       "tooltip": "Reset Beatify session",
       "title": "Reset Beatify?",
