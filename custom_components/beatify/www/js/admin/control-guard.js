@@ -21,18 +21,22 @@
  * @param {Document} [opts.doc]            defaults to the global document
  * @param {function} [opts.setTimeout]     defaults to global setTimeout
  * @param {function} [opts.clearTimeout]   defaults to global clearTimeout
+ * @param {function(string):boolean} [opts.isHeld] ids that stay disabled on release
  */
 export function createControlGuard(opts) {
     opts = opts || {};
     const doc = opts.doc || document;
     const setTimer = opts.setTimeout || setTimeout;
     const clearTimer = opts.clearTimeout || clearTimeout;
+    // Ids another module keeps disabled (e.g. a pending song start, #3811):
+    // a release never re-enables those.
+    const isHeld = opts.isHeld || function () { return false; };
     const guards = Object.create(null); // guardKey -> { buttonIds, timer }
 
     function setDisabled(buttonIds, disabled) {
         buttonIds.forEach(function (id) {
             const btn = doc.getElementById(id);
-            if (btn) btn.disabled = disabled;
+            if (btn) btn.disabled = disabled || isHeld(id);
         });
     }
 

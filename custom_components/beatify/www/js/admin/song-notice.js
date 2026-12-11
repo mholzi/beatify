@@ -96,5 +96,10 @@ export function createSongNotice(opts) {
         setStopped(!!(data && data.song_stopped && phase === 'PLAYING'));
     }
 
-    return { showStart, showStopped, sync };
+    /** True while a pending song start keeps this button disabled (#3811). */
+    function isHeld(id) {
+        return pending && NEXT_IDS.indexOf(id) !== -1;
+    }
+
+    return { showStart, showStopped, sync, isHeld };
 }
