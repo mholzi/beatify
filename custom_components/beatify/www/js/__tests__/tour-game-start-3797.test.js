@@ -1,0 +1,70 @@
+/**
+ * #3797: the tour must end when the game starts (game_starting, REVEAL, PAUSED,
+ * END), or its auto-advance flips the phone back to "waiting for host".
+ */
+import { describe, it, expect, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const core = readFileSync(join(here, '..', 'player-core.js'), 'utf8');
+
+function branch(startMarker, endMarker) {
+    const a = core.indexOf(startMarker);
+    expect(a).toBeGreaterThan(-1);
+    const b = core.indexOf(endMarker, a + startMarker.length);
+    return core.slice(a, b);
+}
+
+describe('player-core ends the tour on game phases (#3797)', () => {
+    it('game_starting exits the tour before showing the starting view', () => {
+        const b = branch("data.type === 'game_starting'", "data.type === 'song_starting'");
+        expect(b).toContain('exitTour()');
+        expect(b.indexOf('exitTour()')).toBeLessThan(b.indexOf("showView('starting-view')"));
+    });
+    it.each([
+        ["data.phase === 'REVEAL') {\n            if", "data.phase === 'PAUSED') {"],
+        ["data.phase === 'PAUSED') {\n            if", "data.phase === 'END') {\n            if"],
+        ["data.phase === 'END') {\n            if", "showView('end-view')"],
+    ])('phase branch %#: starts with exitTour guard', (start, end) => {
+        const b = branch(start, end);
+        expect(b.slice(0, 120)).toContain('exitTour()');
+    });
+});
+
+describe('forceExit clears the ready-hold timer (#3797)', () => {
+    it('does not swap ready-view for lobby after a force exit', async () => {
+        vi.useFakeTimers();
+        const handlers = {};
+        const el = (id) => ({
+            id,
+            classList: { contains: () => false, add() {}, remove() {}, toggle() {} },
+            addEventListener: (ev, fn) => { handlers[id + ':' + ev] = fn; },
+            querySelector: () => null,
+        });
+        const els = {};
+        global.window = { BeatifyUtils: { t: (k) => k }, matchMedia: () => ({ matches: true }) };
+        global.document = {
+            getElementById: (id) => (els[id] = els[id] || el(id)),
+            querySelector: () => null,
+            querySelectorAll: () => [],
+            addEventListener: () => {},
+        };
+        global.localStorage = { getItem: () => null, setItem: () => {} };
+        global.WebSocket = class { static OPEN = 1; };
+        vi.resetModules();
+        const showView = vi.fn();
+        vi.doMock('../player-utils.js', () => ({ state: { ws: null, playerName: 'A' }, showView }));
+        const tour = await import('../player-tour.js');
+        tour.setupTour();
+        tour.startTour();
+        handlers['tour-skip-btn:click']();          // finishTour -> ready-view + hold timer
+        expect(showView).toHaveBeenCalledWith('ready-view');
+        expect(tour.isActive()).toBe(false);
+        tour.forceExit();                           // the game started during the hold
+        vi.advanceTimersByTime(10000);
+        expect(showView).not.toHaveBeenCalledWith('lobby-view');
+        vi.useRealTimers();
+    });
+});

@@ -374,12 +374,14 @@ export function replayTour() {
  * Force-exit the tour (e.g. game started while user was touring).
  */
 export function forceExit() {
-    if (!tour.active) return;
-    clearAutoAdvance();
+    // #3797: the ready-hold timer outlives the tour (finishTour clears
+    // tour.active), so drop it even when the tour itself is already over.
     if (tour.readyTimer) {
         clearTimeout(tour.readyTimer);
         tour.readyTimer = null;
     }
+    if (!tour.active) return;
+    clearAutoAdvance();
     tour.active = false;
     tour.replay = false;
     // Don't flag as onboarded on force-exit; next lobby visit resumes the tour.
