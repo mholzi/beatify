@@ -934,6 +934,9 @@ function handleServerMessage(data) {
     // already past the join screen (i.e. who saw the lobby) should see it — a
     // visitor still on the join form keeps their form.
     if (data.type === 'game_starting') {
+        // #3797: the game is starting, so the tour is over. Its 4 s auto-advance
+        // would otherwise reach "waiting for host" on top of the starting view.
+        if (isTourActive()) exitTour();
         var loadingEl = document.getElementById('loading-view');
         var lobbyEl = document.getElementById('lobby-view');
         var joinEl = document.getElementById('join-view');
@@ -1138,6 +1141,7 @@ function handleServerMessage(data) {
             // inside the coalesced game render owns it. Hiding it here as well
             // would flip it off and on again on every state broadcast.
         } else if (data.phase === 'REVEAL') {
+            if (isTourActive()) exitTour();  // #3797: a game phase ends the tour
             stopCountdown();
             cancelPendingPowerup();  // #3391: an unsent steal/sabotage dies with the round
             hideIntroSplashModal();  // #3093: the splash can only live in PLAYING
@@ -1168,6 +1172,7 @@ function handleServerMessage(data) {
             // server is still going to swallow.
             showReactionBar();
         } else if (data.phase === 'PAUSED') {
+            if (isTourActive()) exitTour();  // #3797: a game phase ends the tour
             stopCountdown();
             cancelPendingPowerup();  // #3391
             // #3093: a pause during a pending splash keeps the flag on the server,
@@ -1186,6 +1191,7 @@ function handleServerMessage(data) {
             // #2645: and, for a pause the host set, the announcement list.
             renderPausedAdminActions(data);
         } else if (data.phase === 'END') {
+            if (isTourActive()) exitTour();  // #3797: a game phase ends the tour
             stopCountdown();
             cancelPendingPowerup();  // #3391
             stopRevealCountdown();
