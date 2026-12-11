@@ -147,15 +147,14 @@ afterEach(() => {
 describe('sabotage button visibility (#1665)', () => {
     beforeEach(() => {
         els['sabotage-btn'] = makeEl('sabotage-btn');
-        els['sabotage-indicator'] = makeEl('sabotage-indicator');
         els['sabotage-btn'].classList.add('hidden');
-        els['sabotage-indicator'].classList.add('hidden');
     });
 
+    // #3799: the button is the only sabotage UI; the "Sabotage ready" chip
+    // that repeated it is gone (pinned in kiss-round-3799.test.js).
     it('shows the button when the token is in hand and not submitted', () => {
         updateGameView({ players: [{ name: ME, sabotage_available: true }, { name: 'Other' }] });
         expect(els['sabotage-btn'].classList.contains('hidden')).toBe(false);
-        expect(els['sabotage-indicator'].classList.contains('hidden')).toBe(false);
     });
 
     // #3491: a solo game has nobody to hit, so the chip stays hidden.
@@ -219,7 +218,6 @@ describe('sabotage target picker (#1665)', () => {
 describe('sabotage acknowledgment for the saboteur (#1665)', () => {
     beforeEach(() => {
         els['sabotage-btn'] = makeEl('sabotage-btn');
-        els['sabotage-indicator'] = makeEl('sabotage-indicator');
         els['sabotage-confirmation'] = makeEl('sabotage-confirmation');
         els['sabotage-confirmation'].classList.add('hidden');
         els['sabotage-confirmation-text'] = makeEl('sabotage-confirmation-text');

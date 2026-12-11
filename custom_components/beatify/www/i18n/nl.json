@@ -178,7 +178,6 @@
     "returnedLine": "{name} is terug"
   },
   "steal": {
-    "available": "Stelen beschikbaar!",
     "button": "Antwoord stelen",
     "selectTarget": "Kies een doelwit",
     "selectTargetHint": "Kopieer hun antwoord voor deze ronde",
@@ -186,12 +185,9 @@
     "success": "Antwoord van {name} gestolen: {year}",
     "stolenFrom": "Gestolen van {name}",
     "stolenBy": "Antwoord gestolen door {name}",
-    "comebackChip": "Inhaal-jatkans",
-    "comebackWhy": "In de rust gegeven aan de achterhoede. Werkt als elke jatkans.",
     "pending": "Je steelt van {name}…"
   },
   "sabotage": {
-    "available": "Sabotage klaar!",
     "button": "Sabotage",
     "selectTarget": "Kies wie je saboteert",
     "selectTargetHint": "Het effect is willekeurig — tijdverlies, gedwongen weddenschap of freeze.",

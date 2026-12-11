@@ -52,7 +52,7 @@ describe('#3391 name fields work with the phone keyboard', () => {
 });
 
 describe('#3391 year slider: the track spans the full width', () => {
-    it('the row wraps and the track is lifted above the four steppers', () => {
+    it('the row wraps and the track is lifted above the steppers', () => {
         const wrap = rule(CSS, '.slider-arcade');
         expect(wrap).toMatch(/flex-wrap:\s*wrap/);
         const track = rule(CSS, '.slider-arcade-track');
@@ -67,10 +67,11 @@ describe('#3391 year slider: the track spans the full width', () => {
         expect(rule(CSS, '.slider-arcade')).toMatch(/gap:\s*12px var\(--space-sm\)/);
     });
 
-    it('keeps the markup order (−5 · − · track · + · +5) for the keyboard', () => {
-        const ids = [...PLAYER.matchAll(/id="(year-decrement-5|year-decrement|year-slider|year-increment|year-increment-5)"/g)]
+    // #3799: the ±5 pair is gone; − · track · + keeps its keyboard order.
+    it('keeps the markup order (− · track · +) for the keyboard', () => {
+        const ids = [...PLAYER.matchAll(/id="(year-decrement(?:-5)?|year-slider|year-increment(?:-5)?)"/g)]
             .map((m) => m[1]);
-        expect(ids).toEqual(['year-decrement-5', 'year-decrement', 'year-slider', 'year-increment', 'year-increment-5']);
+        expect(ids).toEqual(['year-decrement', 'year-slider', 'year-increment']);
     });
 
     it('ships in the minified stylesheet', () => {

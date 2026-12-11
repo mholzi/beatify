@@ -71,10 +71,12 @@ describe('#2630 the dead score-animation helpers stay gone', () => {
     });
 
     it('the helper that IS used survived', () => {
-        // animateValue lives in the same block and has a real caller
-        // (player-game.js score paint) — the deletion must not have taken it.
+        // animateValue lives in the same block and has a real caller — the
+        // deletion must not have taken it. #3799 removed the in-round
+        // leaderboard, its old player-game.js caller; the reveal's standings
+        // count-up (player-reveal.js) is the caller now.
         expect(PLAYER_UTILS).toContain('export function animateValue');
-        expect(PLAYER_GAME).toContain('animateValue(');
+        expect(PLAYER_REVEAL).toContain('animateValue(');
     });
 
     it('their stylesheet rules went with them', () => {

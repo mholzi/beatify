@@ -515,22 +515,10 @@
                     <span class="party-lights-line__chev" aria-hidden="true">›</span>
                 </button>
 
-                <!-- Chip row: steal unlocked · closest-wins · intro · final round (conditional) -->
+                <!-- Chip row: round type and round notices (conditional). #3799: no
+                     "Steal available" / "Sabotage ready" chips, the buttons below say it. -->
                 <div id="arc-chip-row" class="arc-chip-row hidden" aria-live="polite">
                     <span id="game-difficulty-badge" class="stat-badge stat-badge--difficulty hidden"></span>
-                    <!-- #2721: the label carries an id because a Comeback
-                         Token retargets it. Same chip, different sentence: a
-                         gifted steal that reads "Steal Available!" is exactly
-                         what makes the streak counter look broken. -->
-                    <span id="steal-indicator" class="arc-chip arc-chip--steal hidden">
-                        <span aria-hidden="true">🥷</span>
-                        <span id="steal-indicator-label" data-i18n="steal.available">Steal Available!</span>
-                    </span>
-                    <!-- #1665: sabotage token available, twin of steal-indicator -->
-                    <span id="sabotage-indicator" class="arc-chip arc-chip--sabotage hidden">
-                        <span aria-hidden="true">💣</span>
-                        <span data-i18n="sabotage.available">Sabotage Ready!</span>
-                    </span>
                     <span id="closest-wins-badge" class="arc-chip arc-chip--closest-wins hidden">
                         <span aria-hidden="true">🎯</span>
                         <span data-i18n="game.closestWins">CLOSEST WINS</span>
@@ -576,10 +564,9 @@
                     </div>
                 </div>
 
-                <!-- Year slider (−5 · − · track · + · +5) — #851 -->
+                <!-- Year slider (− · track · +). #3799: no ±5, the slider does the big jumps. -->
                 <div id="year-selector-container" class="slider-arcade-wrap">
                     <div id="year-selector" class="slider-arcade">
-                        <button type="button" id="year-decrement-5" class="slider-btn-year slider-btn-year--coarse" aria-label="Decrease year by 5">&minus;5</button>
                         <button type="button" id="year-decrement" class="slider-btn-year" aria-label="Decrease year">&minus;</button>
                         <div class="slider-arcade-track">
                             <!-- #2337: these are the fallback bounds only.
@@ -601,7 +588,6 @@
                             <div id="year-scale" class="year-scale" aria-hidden="true"></div>
                         </div>
                         <button type="button" id="year-increment" class="slider-btn-year" aria-label="Increase year">+</button>
-                        <button type="button" id="year-increment-5" class="slider-btn-year slider-btn-year--coarse" aria-label="Increase year by 5">+5</button>
                     </div>
                 </div>
 
@@ -737,20 +723,6 @@
                     <span id="arc-submission-count" class="arc-submission-count"></span>
                 </div>
 
-                <!-- Leaderboard (Story 5.5) - Collapsible section pattern -->
-                <section id="game-leaderboard" class="section-collapsible leaderboard-section collapsed">
-                    <button type="button" class="section-header-collapsible" id="leaderboard-toggle" aria-expanded="false" aria-controls="leaderboard-content">
-                        <span class="section-icon" aria-hidden="true">🏆</span>
-                        <span data-i18n="leaderboard.title">Leaderboard</span>
-                        <span class="section-summary" id="leaderboard-summary">--</span>
-                        <span class="section-toggle" aria-hidden="true">▼</span>
-                    </button>
-                    <div class="section-content" id="leaderboard-content">
-                        <div id="leaderboard-list" class="leaderboard-list">
-                            <!-- Populated by JavaScript -->
-                        </div>
-                    </div>
-                </section>
             </div>
         </div>
 
