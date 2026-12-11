@@ -5,12 +5,8 @@
 
 import {
     state, escapeHtml, showConfirmModal,
-    prefersReducedMotion, animateValue,
-    previousState, isPreviousStateInitialized, detectRankChanges,
+    prefersReducedMotion,
     updatePreviousState, AnimationUtils, AnimationQueue,
-    LEADERBOARD_LAZY_CONFIG, lazyLeaderboardState,
-    initLeaderboardObserver, renderLazyLeaderboardRange,
-    renderLeaderboardEntry, calculateInitialVisibleRange,
     setupLeaderboardResizeHandler, setEnergyLevel,
     triggerConfetti, stopConfetti, isTitleArtistMode, isTitleArtistRaceMode,
     createModalFocusTrap
@@ -454,7 +450,10 @@ export function updateGameView(data) {
     if (data.leaderboard) {
         // #1663 item 2: remember standings so the steal modal can show rank+score.
         lastLeaderboard = data.leaderboard;
-        updateLeaderboard(data, 'leaderboard-list');
+        // #3799: the round shows no leaderboard any more (the reveal and the
+        // TV do). Keep the bookkeeping the old in-round list did, so the
+        // reveal still counts scores up from where this round began.
+        updatePreviousState(data.players || [], data.leaderboard);
     }
 
     updateStealUI(data.players);
@@ -534,7 +533,7 @@ function getInitials(name) {
 /**
  * Toggle the arcade chip row visibility based on whether any chip has content.
  * Chip ids live inside #arc-chip-row and toggle their own .hidden class from
- * elsewhere (difficulty badge, steal indicator, closest-wins badge, intro,
+ * elsewhere (difficulty badge, closest-wins badge, intro,
  * last-round). We just hide the wrapper when everyone is hidden to avoid an
  * empty margin eating vertical space.
  */
@@ -543,8 +542,6 @@ function syncArcChipRow() {
     if (!row) return;
     var childIds = [
         'game-difficulty-badge',
-        'steal-indicator',
-        'sabotage-indicator',  // #1665
         'closest-wins-badge',
         'intro-badge',
         'last-round-banner',
@@ -967,167 +964,6 @@ function renderSubmissionTracker(players, raceMode) {
 // ============================================
 
 /**
- * Update leaderboard display (Story 18.1: Lazy loading for 10+ players)
- * @param {Object} data - State data containing leaderboard
- * @param {string} targetListId - ID of list container (for different views)
- * @param {boolean} isRevealPhase - True if rendering during REVEAL phase (animate scores)
- */
-export function updateLeaderboard(data, targetListId, isRevealPhase) {
-    var leaderboard = data.leaderboard || [];
-    var listEl = document.getElementById(targetListId || 'leaderboard-list');
-    if (!listEl) return;
-
-    var shouldAnimate = isRevealPhase && isPreviousStateInitialized();
-
-    var rankChanges = shouldAnimate ? detectRankChanges(leaderboard) : {};
-
-    leaderboard.forEach(function(entry) {
-        entry.is_current = (entry.name === state.playerName);
-
-        var rankChange = rankChanges[entry.name];
-        if (rankChange) {
-            entry._rankChange = rankChange;
-        }
-
-        var prevPlayer = previousState.players[entry.name];
-        var prevScore = prevPlayer ? prevPlayer.score : entry.score;
-        entry._prevScore = prevScore;
-        entry._displayScore = isRevealPhase ? prevScore : entry.score;
-    });
-
-    var displayList = compressLeaderboard(leaderboard, state.playerName);
-
-    var useLazyLoading = leaderboard.length >= LEADERBOARD_LAZY_CONFIG.MIN_PLAYERS_FOR_LAZY;
-
-    if (useLazyLoading) {
-        if (!lazyLeaderboardState.observer) {
-            initLeaderboardObserver(listEl);
-        }
-
-        lazyLeaderboardState.fullData = displayList;
-        lazyLeaderboardState.isLazyEnabled = true;
-        lazyLeaderboardState.listEl = listEl;
-
-        lazyLeaderboardState.visibleRange = calculateInitialVisibleRange(displayList, state.playerName);
-
-        renderLazyLeaderboardRange();
-    } else {
-        lazyLeaderboardState.isLazyEnabled = false;
-
-        var html = '';
-        displayList.forEach(function(entry) {
-            html += renderLeaderboardEntry(entry);
-        });
-
-        listEl.innerHTML = html;
-    }
-
-    var scoreAnimations = [];
-    if (shouldAnimate) {
-        displayList.forEach(function(entry) {
-            if (!entry.separator && entry._prevScore !== entry.score) {
-                scoreAnimations.push({
-                    name: entry.name,
-                    prevScore: entry._prevScore,
-                    newScore: entry.score
-                });
-            }
-        });
-    }
-
-    if (shouldAnimate && scoreAnimations.length > 0) {
-        requestAnimationFrame(function() {
-            var entryMap = {};
-            var entries = listEl.querySelectorAll('.leaderboard-entry[data-name]');
-            for (var i = 0; i < entries.length; i++) {
-                var entry = entries[i];
-                var name = entry.getAttribute('data-name');
-                if (name) {
-                    entryMap[name] = entry;
-                }
-            }
-
-            scoreAnimations.forEach(function(anim) {
-                var entryEl = entryMap[anim.name];
-                if (entryEl) {
-                    var scoreEl = entryEl.querySelector('.entry-score');
-                    if (scoreEl) {
-                        animateValue(scoreEl, anim.prevScore, anim.newScore, 500);
-                    }
-                }
-            });
-        });
-    }
-
-    if (leaderboard.length > 8) {
-        scrollToCurrentPlayer(listEl);
-    }
-
-    updateLeaderboardSummary(leaderboard);
-
-    updatePreviousState(data.players || [], leaderboard);
-}
-
-/**
- * Compress leaderboard for display when >10 players (Story 9.5)
- * @param {Array} players - Full leaderboard
- * @param {string} currentPlayerName - Name of current player
- * @returns {Array} Compressed display list
- */
-function compressLeaderboard(players, currentPlayerName) {
-    if (players.length <= 10) return players;
-
-    var top5 = players.slice(0, 5);
-    var bottom3 = players.slice(-3);
-    var currentIdx = -1;
-
-    for (var i = 0; i < players.length; i++) {
-        if (players[i].name === currentPlayerName) {
-            currentIdx = i;
-            break;
-        }
-    }
-
-    if (currentIdx < 5 || currentIdx >= players.length - 3) {
-        return [].concat(top5, [{ separator: true }], bottom3);
-    }
-
-    return [].concat(
-        top5,
-        [{ separator: true }],
-        [players[currentIdx]],
-        [{ separator: true }],
-        bottom3
-    );
-}
-
-/**
- * Scroll leaderboard to show current player
- * @param {Element} listEl - Leaderboard list element
- */
-function scrollToCurrentPlayer(listEl) {
-    var currentEntry = listEl.querySelector('.leaderboard-entry.is-current');
-    if (currentEntry) {
-        currentEntry.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-}
-
-/**
- * Setup leaderboard toggle behavior (collapsible section pattern)
- */
-export function setupLeaderboardToggle() {
-    var toggle = document.getElementById('leaderboard-toggle');
-    var leaderboard = document.getElementById('game-leaderboard');
-    if (toggle && leaderboard && !toggle.hasAttribute('data-initialized')) {
-        toggle.setAttribute('data-initialized', 'true');
-        toggle.addEventListener('click', function() {
-            var isCollapsed = leaderboard.classList.toggle('collapsed');
-            toggle.setAttribute('aria-expanded', !isCollapsed);
-        });
-    }
-}
-
-/**
  * Update leaderboard summary badge with leader info
  * @param {Array} leaderboard - Leaderboard array
  * @param {string} summaryId - Optional specific summary element ID
@@ -1318,8 +1154,6 @@ export function initYearSelector() {
 
     setupYearButton(document.getElementById('year-decrement'), -1);
     setupYearButton(document.getElementById('year-increment'), 1);
-    setupYearButton(document.getElementById('year-decrement-5'), -5);
-    setupYearButton(document.getElementById('year-increment-5'), 5);
 
     var betToggle = document.getElementById('bet-toggle');
     if (betToggle) {
@@ -1520,8 +1354,8 @@ export function handleSubmitAck() {
         submittedBanner.classList.remove('hidden');
     }
 
-    // Disable ±1 / ±5 buttons (Issues #662, #851)
-    ['year-decrement', 'year-increment', 'year-decrement-5', 'year-increment-5'].forEach(function(id) {
+    // Disable the −/+ buttons (Issues #662, #851; ±5 gone with #3799)
+    ['year-decrement', 'year-increment'].forEach(function(id) {
         var b = document.getElementById(id);
         if (b) b.disabled = true;
     });
@@ -1653,8 +1487,8 @@ export function resetSubmissionState() {
         if (yearDisplay) yearDisplay.textContent = String(start);
     }
 
-    // Re-enable ±1 / ±5 buttons (Issues #662, #851)
-    ['year-decrement', 'year-increment', 'year-decrement-5', 'year-increment-5'].forEach(function(id) {
+    // Re-enable the −/+ buttons (Issues #662, #851; ±5 gone with #3799)
+    ['year-decrement', 'year-increment'].forEach(function(id) {
         var b = document.getElementById(id);
         if (b) b.disabled = false;
     });
@@ -1961,47 +1795,14 @@ function updateStealUI(players) {
     // token either; this keeps a stale flag from showing a chip with no target.
     hasStealAvailable = currentPlayer.steal_available && !hasSubmitted && players.length > 1;
 
-    var stealIndicator = document.getElementById('steal-indicator');
+    // #3799: the button is the only steal UI in the round; the "Steal
+    // available" chip said the same thing a second time.
     var stealBtn = document.getElementById('steal-btn');
 
     if (hasStealAvailable) {
-        if (stealIndicator) stealIndicator.classList.remove('hidden');
         if (stealBtn) stealBtn.classList.remove('hidden');
-        // #2721: a gifted steal is not a streak unlock, and saying so is the
-        // whole issue. The chip is the resting state after the halftime beat —
-        // it is what the player still sees in rounds 6, 7, 8 while the steal
-        // sits unspent, long after the takeover is gone.
-        labelStealChip(stealIndicator, !!currentPlayer.comeback_token_granted);
     } else {
         hideStealUI();
-    }
-    syncArcChipRow();
-}
-
-/**
- * #2721: point the steal chip at the right sentence and colour.
- *
- * Kept in one place because the two states have to stay mutually exclusive:
- * a chip left purple after a streak unlock claims a reason that is not there,
- * which is the same class of bug in the other direction.
- *
- * @param {Element|null} chip - the #steal-indicator element
- * @param {boolean} isComeback - true when this steal was a Comeback Token
- */
-function labelStealChip(chip, isComeback) {
-    if (!chip) return;
-    var label = document.getElementById('steal-indicator-label');
-    chip.classList.toggle('arc-chip--comeback', isComeback);
-    if (!label) return;
-    if (isComeback) {
-        label.textContent = utils.t('steal.comebackChip') || 'Catch-up steal';
-        // The tooltip carries the reason for anyone who wonders, without
-        // spending a line of a 270 px screen on it.
-        chip.title = utils.t('steal.comebackWhy')
-            || 'Given at halftime to the trailing players. Works like any steal.';
-    } else {
-        label.textContent = utils.t('steal.available') || 'Steal Available!';
-        chip.removeAttribute('title');
     }
 }
 
@@ -2009,12 +1810,8 @@ function labelStealChip(chip, isComeback) {
  * Hide all steal UI elements
  */
 function hideStealUI() {
-    var stealIndicator = document.getElementById('steal-indicator');
     var stealBtn = document.getElementById('steal-btn');
-
-    if (stealIndicator) stealIndicator.classList.add('hidden');
     if (stealBtn) stealBtn.classList.add('hidden');
-    syncArcChipRow();
 }
 
 /**
@@ -2378,28 +2175,22 @@ function updateSabotageUI(players) {
 
     hasSabotageAvailable = currentPlayer.sabotage_available && !hasSubmitted && players.length > 1;
 
-    var sabotageIndicator = document.getElementById('sabotage-indicator');
+    // #3799: the button alone; the "Sabotage ready" chip repeated it.
     var sabotageBtn = document.getElementById('sabotage-btn');
 
     if (hasSabotageAvailable) {
-        if (sabotageIndicator) sabotageIndicator.classList.remove('hidden');
         if (sabotageBtn) sabotageBtn.classList.remove('hidden');
     } else {
         hideSabotageUI();
     }
-    syncArcChipRow();
 }
 
 /**
  * Hide all sabotage UI elements (#1665).
  */
 function hideSabotageUI() {
-    var sabotageIndicator = document.getElementById('sabotage-indicator');
     var sabotageBtn = document.getElementById('sabotage-btn');
-
-    if (sabotageIndicator) sabotageIndicator.classList.add('hidden');
     if (sabotageBtn) sabotageBtn.classList.add('hidden');
-    syncArcChipRow();
 }
 
 /**

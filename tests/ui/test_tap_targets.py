@@ -86,9 +86,8 @@ PAGES = {
 # key -> (minimum size it must still keep, reason). The key is the element's
 # id, or its first class when it has none.
 SIZE_EXEMPT: dict[str, tuple[int, str]] = {
-    # The range input is as tall as its 32 px thumb; what matters for dragging
-    # is the length of the track, checked in test_year_track_is_wide_enough.
-    "year-slider": (32, "range input: 32 px thumb on a full-width track"),
+    # #3799: no "year-slider" entry any more. The range input is as tall as its
+    # thumb, and the thumb is a full 44 px since the ±5 buttons went.
     # Text links in running text may stay small (WCAG 2.2, 2.5.8 inline
     # exception), but not below one line of text.
     "wizard.step1.hintLink": (12, "help link in running text"),

@@ -13751,11 +13751,6 @@ body.is-ingame .player-header { display: none; }
     font-weight: 700;
     letter-spacing: 0.04em;
 }
-.arc-chip--steal {
-    color: var(--color-accent-secondary);
-    background: rgba(0, 245, 255, 0.08);
-    border: 1px solid rgba(0, 245, 255, 0.4);
-}
 .arc-chip--closest-wins {
     color: var(--color-success-neon);
     background: rgba(57, 255, 20, 0.08);
@@ -13846,6 +13841,9 @@ body.is-ingame .player-header { display: none; }
     padding: 0 var(--space-md);
     margin-bottom: var(--space-md);
     position: relative;
+    /* #3799: the game column centres its children, and without the ±5 pair
+       the steppers no longer push this box out to full width on their own. */
+    align-self: stretch;
 }
 .slider-arcade {
     padding: 10px;
@@ -13882,32 +13880,12 @@ body.is-ingame .player-header { display: none; }
 .slider-btn-year:disabled {
     opacity: 0.4; cursor: not-allowed;
 }
-/* #851 coarse-step variant: smaller +5/-5 buttons next to the main +/-. */
-.slider-btn-year--coarse {
-    position: relative;
-    width: 36px; height: 36px;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-}
-/* #1759: mid-round +/-5 buttons sit next to 44px fine-step siblings under time
-   pressure; expand the hit target to 44px (visual stays 36px) so a mis-tap
-   doesn't land on the fine button and cost points. */
-.slider-btn-year--coarse::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 44px;
-    height: 44px;
-    transform: translate(-50%, -50%);
-}
-/* #3391: the track gets the full width, the four steppers sit in a row
-   underneath it. With all five in one row the track was 81 px wide at 375 px
+/* #3391: the track gets the full width, the steppers sit in a row
+   underneath it. With all of them in one row the track was 81 px wide at 375 px
    (66 px at 360 px), about 1.6 years per pixel, and dragging was a lottery.
-   No new elements: the markup order stays −5 · − · track · + · +5 (which is
-   also the keyboard order), `order` lifts the track above the buttons and
-   `flex-wrap` breaks the row. */
+   The markup order stays − · track · + (which is also the keyboard order),
+   `order` lifts the track above the buttons and `flex-wrap` breaks the row.
+   #3799: the ±5 pair is gone, the slider does the big jumps. */
 .slider-arcade {
     flex-wrap: wrap;
     gap: 12px var(--space-sm);
@@ -13921,7 +13899,7 @@ body.is-ingame .player-header { display: none; }
     min-width: 0;
     display: flex; flex-direction: column; align-items: stretch; gap: 4px;
 }
-/* #3391: the steppers share the row below evenly — four 44 px-high pills,
+/* #3391: the steppers share the row below evenly — 44 px-high pills,
    8 px apart, so a thumb that misses one still lands on nothing but itself. */
 .slider-arcade .slider-btn-year {
     flex: 1 1 0;
@@ -13929,14 +13907,6 @@ body.is-ingame .player-header { display: none; }
     min-width: 44px;
     height: 44px;
     border-radius: var(--radius-md);
-}
-.slider-arcade .slider-btn-year--coarse {
-    font-size: 15px;
-}
-/* The 36 px visual of the coarse buttons is gone, and with it the invisible
-   44 px hit area #1759 put around them: the button itself is the target now. */
-.slider-arcade .slider-btn-year--coarse::after {
-    content: none;
 }
 .year-scale {
     position: relative;
@@ -13979,7 +13949,9 @@ body.is-ingame .player-header { display: none; }
 .year-slider-arcade::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 32px; height: 32px;
+    /* #3799: with the ±5 buttons gone the slider carries the big jumps, so
+       the grip is a full 44 px touch target. */
+    width: 44px; height: 44px;
     border-radius: 50%;
     background: var(--color-accent-primary);
     border: 3px solid var(--color-bg-primary);
@@ -13989,7 +13961,7 @@ body.is-ingame .player-header { display: none; }
 }
 .year-slider-arcade::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.05); }
 .year-slider-arcade::-moz-range-thumb {
-    width: 32px; height: 32px;
+    width: 44px; height: 44px;
     border-radius: 50%;
     background: var(--color-accent-primary);
     border: 3px solid var(--color-bg-primary);
@@ -14276,12 +14248,7 @@ body.is-ingame .player-header { display: none; }
 .sabotage-btn-full.hidden { display: none; }
 .sabotage-btn-full:active { transform: translateY(2px); box-shadow: 0 0 16px rgba(255, 45, 85, 0.3), 0 2px 0 rgba(0, 0, 0, 0.3); }
 .sabotage-btn-full .sabotage-btn-icon { font-size: 18px; }
-/* #1665: sabotage arc-chip + leaderboard badge + toasts + effect locks */
-.arc-chip--sabotage {
-    color: #ff2d55;
-    background: rgba(255, 45, 85, 0.08);
-    border: 1px solid rgba(255, 45, 85, 0.4);
-}
+/* #1665: sabotage leaderboard badge + toasts + effect locks */
 .player-badge--sabotage {
     top: -2px;
     left: 2px;
@@ -18742,14 +18709,6 @@ body.theme-dark .your-result-stats .stat-value {
 @keyframes comeback-in {
     from { opacity: 0; transform: scale(0.9); }
     to { opacity: 1; transform: scale(1); }
-}
-
-/* #2721: a gifted steal is not a streak unlock, so the chip does not read like
-   one. Purple is the reserved steal colour; cyan stays the streak unlock. */
-.arc-chip--steal.arc-chip--comeback {
-    color: var(--color-neon-purple);
-    border-color: rgba(157, 78, 221, 0.55);
-    background: rgba(157, 78, 221, 0.10);
 }
 
 /* --- Spectator TV: FINAL banner (S5-C arena) --- */
