@@ -35,8 +35,9 @@ _MIN_SHARED_TOKEN_LEN = 4
 
 # Leading article ("the", "a", "an") followed by whitespace.
 _LEADING_ARTICLE_RE = re.compile(r"^(?:the|a|an)\s+")
-# A trailing parenthetical qualifier, e.g. "(Remastered)" / "(Album Version)".
-_PARENTHETICAL_RE = re.compile(r"\s*\([^)]*\)\s*$")
+# A trailing bracketed qualifier, e.g. "(Remastered)" / "[feat. X]" / "[Movie
+# Version]". Applied repeatedly so stacked qualifiers ("X (A) [B]") all go.
+_PARENTHETICAL_RE = re.compile(r"\s*(?:\([^)]*\)|\[[^\]]*\])\s*$")
 # A trailing dash-suffix, e.g. " - 2009 Remaster".
 _DASH_SUFFIX_RE = re.compile(r"\s+-\s+.*$")
 # A featured-artist segment, e.g. "feat. X" / "ft. X" (matches to end).
@@ -53,6 +54,21 @@ def _strip_diacritics(text: str) -> str:
     return "".join(ch for ch in decomposed if not unicodedata.combining(ch))
 
 
+def _strip_trailing_qualifiers(text: str) -> str:
+    """Repeatedly strip trailing ``(...)`` / ``[...]`` qualifiers (#3834).
+
+    Falls back to ``text`` unchanged if stripping would leave nothing (a title
+    that is only a bracketed phrase).
+    """
+    stripped = text
+    while True:
+        shorter = _PARENTHETICAL_RE.sub("", stripped)
+        if shorter == stripped:
+            break
+        stripped = shorter
+    return stripped if stripped.strip() else text
+
+
 def normalize(text: str) -> str:
     """Normalize a title or artist string for matching.
 
@@ -60,7 +76,7 @@ def normalize(text: str) -> str:
     1. lowercase
     2. Unicode NFD + strip diacritics (é -> e)
     3. strip featured-artist segments (feat. / ft.)
-    4. strip trailing qualifiers: dash-suffixes and parentheticals
+    4. strip trailing qualifiers: dash-suffixes and ()/[] groups (stacked)
     5. strip punctuation
     6. collapse whitespace
     7. strip a single leading article ("the" / "a" / "an")
@@ -74,7 +90,7 @@ def normalize(text: str) -> str:
     # the dash / parenthesis anchors still exist.
     result = _FEAT_RE.sub("", result)
     result = _DASH_SUFFIX_RE.sub("", result)
-    result = _PARENTHETICAL_RE.sub("", result)
+    result = _strip_trailing_qualifiers(result)
     result = _PUNCT_RE.sub("", result)
     result = _WHITESPACE_RE.sub(" ", result).strip()
     result = _LEADING_ARTICLE_RE.sub("", result)
