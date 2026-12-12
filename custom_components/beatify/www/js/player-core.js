@@ -937,6 +937,7 @@ function handleServerMessage(data) {
         // #3797: the game is starting, so the tour is over. Its 4 s auto-advance
         // would otherwise reach "waiting for host" on top of the starting view.
         if (isTourActive()) exitTour();
+        state.gameStartingAt = Date.now();
         var loadingEl = document.getElementById('loading-view');
         var lobbyEl = document.getElementById('lobby-view');
         var joinEl = document.getElementById('join-view');
@@ -1080,7 +1081,13 @@ function handleServerMessage(data) {
                 // Show lobby unless the ready screen is mid-hold (brief dwell after tour)
                 var readyView = document.getElementById('ready-view');
                 var readyVisible = readyView && !readyView.classList.contains('hidden');
-                if (!readyVisible && !isTourActive()) {
+                // #3825: a LOBBY frame right behind game_starting (the guest's
+                // forced tour exit sends player_onboarded, the server answers
+                // with one) must not pull the phone off the starting view.
+                var startingEl = document.getElementById('starting-view');
+                var startingUp = startingEl && !startingEl.classList.contains('hidden')
+                    && state.gameStartingAt && (Date.now() - state.gameStartingAt) < 5000;
+                if (!readyVisible && !isTourActive() && !startingUp) {
                     showView('lobby-view');
                 }
                 // Keep the ready count line fresh while the ready screen is up

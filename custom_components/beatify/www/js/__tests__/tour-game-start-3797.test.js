@@ -114,3 +114,17 @@ describe('forceExit marks the tour as seen (#3815)', () => {
         expect(Object.keys(store)).toHaveLength(0);
     });
 });
+
+describe('LOBBY frame behind game_starting keeps the starting view (#3825)', () => {
+    it('game_starting stamps the start time before showing the starting view', () => {
+        const b = branch("data.type === 'game_starting'", "data.type === 'song_starting'");
+        expect(b).toContain('state.gameStartingAt = Date.now()');
+        expect(b.indexOf('gameStartingAt')).toBeLessThan(b.indexOf("showView('starting-view')"));
+    });
+    it('the LOBBY branch skips lobby-view while the starting view is up', () => {
+        const b = branch("data.phase === 'LOBBY') {\n            stopCountdown", "renderPlayerList(players);\n            if (data.difficulty) {\n                renderDifficultyBadge(data.difficulty, data.title_artist_mode);\n            }\n            renderLobbyBriefLine(data);  // #2647\n            updateAdminControls");
+        expect(b).toContain("getElementById('starting-view')");
+        expect(b).toContain('gameStartingAt');
+        expect(b).toMatch(/!readyVisible && !isTourActive\(\) && !startingUp/);
+    });
+});
