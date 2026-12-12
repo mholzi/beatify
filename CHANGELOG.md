@@ -4,6 +4,15 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.3-rc5] - 2026-12-12
+
+Fifth candidate for 5.1.3, with the fixes from testing rc4.
+
+### Fixed
+- **Bracketed titles** (#3834): a correct Title & Artist guess counts as exact when the title ends in a note like "[feat. …]" or "[Movie Version]".
+- **Late joiners at the reveal** (#3831): guests who join during a reveal no longer see "Missed it" for that round.
+- **Clearer log** (#3830): a slow first speaker start is logged with a hint about throttling instead of blaming a cold speaker.
+
 ## [5.1.3-rc4] - 2026-12-12
 
 Fourth candidate for 5.1.3, with the fixes from testing rc3.
