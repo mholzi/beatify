@@ -541,3 +541,52 @@ def test_title_only_match_needs_a_library_alias_and_not_the_current_title_3772(r
     # matches the title of an abandoned start by a different artist.
     rig.abandon("spotify:track:other", "other|the riddle")
     assert rig.guard.stale_start_in(LIBRARY_ALIAS, own, "The Riddle") is None
+
+
+# -- #3814: the abandoned song lands under another id AND another title ------
+
+SPOTIFY_RELINKED = "spotify--UcpG62CQ://track/12dU3vAh6AFoJkisorfoUl"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("abandoned_key", "title", "artist"),
+    [
+        # Game 1: stored "Don't Look Back In Anger", MA reports the remaster.
+        (
+            "oasis|don t look back in anger",
+            "Don't Look Back In Anger (Remastered)",
+            "Oasis",
+        ),
+        # Game 2: stored "Bad", MA reports "Bad (Edit)".
+        ("u2|bad", "Bad (Edit)", "U2"),
+    ],
+)
+async def test_relinked_edition_of_an_abandoned_song_is_corrected_3814(
+    rig, abandoned_key, title, artist
+):
+    rig.abandon(key=abandoned_key)
+    rig.confirm()
+    rig.fire(rig.subs[0].cb, "playing", SPOTIFY_RELINKED, title, artist)
+    await rig.drain()
+    assert len(rig.calls("correct")) == 1
+    assert rig.guard.state is GuardState.CORRECTING
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("title", "artist"),
+    [
+        ("The Riddle (Remastered 2011)", "Someone"),  # edition of the round's song
+        ("Different Title", "Else"),  # unrelated track: not an abandoned one
+        ("Bello e impossibile Reprise", "Someone"),  # not an edition suffix
+    ],
+)
+async def test_only_the_abandoned_song_is_matched_across_editions_3814(
+    rig, title, artist
+):
+    rig.abandon()
+    rig.confirm()
+    rig.fire(rig.subs[0].cb, "playing", SPOTIFY_RELINKED, title, artist)
+    await rig.drain()
+    assert rig.calls("correct") == []

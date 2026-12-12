@@ -35,6 +35,7 @@ from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from enum import Enum
 import logging
+import re
 import time
 from typing import Any
 
@@ -71,6 +72,25 @@ MA_STALE_START_MAX_CORRECTIONS = 3
 # #3628: at most this many stops by the post-game watch, so a speaker that
 # keeps flipping cannot turn it into a media_stop loop.
 MA_ENDGAME_MAX_STOPS = 10
+
+
+_EDITION_RE = re.compile(r"[(\[].*?[)\]]")
+
+
+def _base_title(text: str, normalize: Callable[[str], str]) -> str:
+    """Title without edition suffixes ("(Remastered)", "- Radio Edit", "[Live]").
+
+    #3814: Music Assistant reports "Don't Look Back In Anger (Remastered)" or
+    "Bad (Edit)" for a track Beatify stored as "Don't Look Back In Anger" /
+    "Bad", so the exact title + artist key never matched the abandoned start.
+    """
+    text = _EDITION_RE.sub(" ", text).split(" - ", 1)[0]
+    return normalize(text).strip()
+
+
+def _artists_overlap(a: str, b: str) -> bool:
+    """Normalised artists equal, or one lists the other ("A, B" vs "A")."""
+    return bool(a) and bool(b) and (a == b or a in b or b in a)
 
 
 class GuardState(Enum):
@@ -239,11 +259,22 @@ class LateStartGuard:
                 continue
             if any(token in content_id for token in uri_match_tokens(uri)):
                 return uri
-            if played_key is not None and played_key == key:
+            if played_key is not None and (
+                played_key == key or self._same_song(title, artist, key)
+            ):
                 return uri
             if title_only and title_only == key.partition("|")[2]:
                 return uri
         return None
+
+    def _same_song(self, title: str, artist: str, key: str) -> bool:
+        """#3814: ``title`` / ``artist`` is the song stored in ``key``, edition aside."""
+        if not title or not artist:
+            return False
+        key_artist, _, key_title = key.partition("|")
+        return _base_title(title, self._normalize) == _base_title(
+            key_title, self._normalize
+        ) and _artists_overlap(self._normalize(artist).strip(), key_artist)
 
     # -- transitions --------------------------------------------------------
 
@@ -329,12 +360,9 @@ class LateStartGuard:
                 if position >= 1:
                     self._hooks.schedule(self._hooks.seek_entity(position))
                 return
-            stale = self.stale_start_in(
-                content_id,
-                own_tokens,
-                new_state.attributes.get("media_title") or "",
-                new_state.attributes.get("media_artist") or "",
-            )
+            title = new_state.attributes.get("media_title") or ""
+            artist = new_state.attributes.get("media_artist") or ""
+            stale = self.stale_start_in(content_id, own_tokens, title, artist)
             if stale is None:
                 return
             self.forget(stale)
