@@ -1189,6 +1189,13 @@ function handleServerMessage(data) {
             // their own resume/end inside the paused view itself.
             // #2645: and, for a pause the host set, the announcement list.
             renderPausedAdminActions(data);
+        } else if (data.phase === 'END' && data.game_stats && data.game_stats.total_rounds === 0) {
+            // #3816: the host ended a lobby that never played a round. There is
+            // no podium to show (only "---" and "#?"), so say the game ended
+            // via the existing game-stopped view (#3390) with its "Join again".
+            if (isTourActive()) exitTour();
+            releaseWakeLock();
+            handleGameStopped();
         } else if (data.phase === 'END') {
             if (isTourActive()) exitTour();  // #3797: a game phase ends the tour
             stopCountdown();

@@ -71,7 +71,7 @@ vi.mock('../player-game.js', () => mockNamespace(
      'showReactionBar', 'hideReactionBar', 'setupReactionBar', 'showFloatingReaction',
      'updateControlBarState', 'handleSongStopped', 'handleVolumeChanged', 'handleNextRound',
      'resetNextRoundPending', 'setupAdminControlBar', 'setupRevealControls',
-     'resetSongStoppedState', 'showIntroSplashModal',
+     'resetSongStoppedState', 'showIntroSplashModal', 'cancelPendingPowerup',
      'hideIntroSplashModal']));
 vi.mock('../player-reveal.js', () => mockNamespace(
     ['updateRevealView', 'setupRevealSheets', 'setupRevealReportBtn', 'setupTitleArtistVoting',
@@ -301,6 +301,35 @@ describe('#3390 after a Home Assistant restart', () => {
         expect(ws.closed).toBe(true);
         // The session belonged to the old game.
         expect(global.document.cookie).not.toContain('sess-123');
+    });
+
+    async function connectAndGet(endFrame) {
+        global.document.cookie = 'beatify_session=sess-123';
+        global.fetch = vi.fn().mockResolvedValue(okJson({ exists: true, phase: 'LOBBY', can_join: true }));
+        await checkGameStatus();
+        const ws = sockets[0];
+        ws.readyState = 1;
+        ws.onopen();
+        ws.onmessage({ data: JSON.stringify(endFrame) });
+        return ws;
+    }
+
+    it('#3816 a lobby ended with no rounds played shows game-stopped, not an empty podium', async () => {
+        const ws = await connectAndGet({
+            type: 'state', phase: 'END', players: [],
+            game_stats: { total_rounds: 0, total_players: 1 },
+        });
+        expect(showView).toHaveBeenLastCalledWith('game-stopped-view');
+        expect(showView).not.toHaveBeenCalledWith('end-view');
+        expect(ws.closed).toBe(true);
+    });
+
+    it('#3816 an END after played rounds still shows the podium', async () => {
+        await connectAndGet({
+            type: 'state', phase: 'END', players: [],
+            game_stats: { total_rounds: 3, total_players: 1 },
+        });
+        expect(showView).toHaveBeenLastCalledWith('end-view');
     });
 
     it('does not reconnect or jump into a new game on its own', async () => {
