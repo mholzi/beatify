@@ -332,6 +332,35 @@ describe('#3390 after a Home Assistant restart', () => {
         expect(showView).toHaveBeenLastCalledWith('end-view');
     });
 
+    it('#3823 game_ended in a lobby (REST end-game / force-reset) shows game-stopped, not a podium', async () => {
+        const ws = await connectAndGet({ type: 'state', phase: 'LOBBY', players: [] });
+        ws.onmessage({ data: JSON.stringify({ type: 'game_ended' }) });
+        expect(showView).toHaveBeenLastCalledWith('game-stopped-view');
+        expect(showView).not.toHaveBeenCalledWith('end-view');
+        expect(ws.closed).toBe(true);
+    });
+
+    it('#3823 game_ended after a played round still takes the end-view path', async () => {
+        const ws = await connectAndGet({ type: 'state', phase: 'LOBBY', players: [] });
+        // A round was played: the last phase the phone saw was not the lobby.
+        state.currentPhase = 'REVEAL';
+        const orig = global.document.getElementById;
+        const el = { classList: { contains: () => true, add: () => {}, remove: () => {} }, appendChild: () => {}, innerHTML: '', textContent: '' };
+        global.document.getElementById = () => el;
+        global.document.createElement = () => ({ ...el, className: '', appendChild: () => {} });
+        const { AnimationQueue } = await import('../player-utils.js');
+        AnimationQueue.clear = () => {};
+        try {
+            ws.onmessage({ data: JSON.stringify({ type: 'game_ended' }) });
+        } finally {
+            delete AnimationQueue.clear;
+            global.document.getElementById = orig;
+            delete global.document.createElement;
+        }
+        expect(showView).not.toHaveBeenCalledWith('game-stopped-view');
+        expect(showView).toHaveBeenLastCalledWith('end-view');
+    });
+
     it('does not reconnect or jump into a new game on its own', async () => {
         state.playerName = 'Anna';
         const ws = new FakeWebSocket('ws://x');
