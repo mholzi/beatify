@@ -172,6 +172,12 @@ class PlayerSession:
     # for the round they join, since they never played it.
     joined_round: int | None = None
 
+    # #3831: True when the player joined while the round was already in REVEAL,
+    # i.e. after its guessing phase. They never had a round to guess in, so the
+    # client hides the "missed it" verdict for that round. Display-only: scoring
+    # still records the round as missed.
+    joined_in_reveal: bool = False
+
     # Final stats tracking (Story 5.6) - CUMULATIVE, NOT reset in reset_round()
     best_streak: int = 0  # Highest streak achieved during game
     rounds_played: int = 0  # Rounds the player participated in
@@ -394,6 +400,7 @@ class PlayerSession:
         # #1752: clear late-join grace tracking so a rematch/new game never
         # grants a carried-over player Sudden Death grace on a stale round number.
         self.joined_round = None
+        self.joined_in_reveal = False
 
         # Reset movie bonus cumulative tracking (Issue #28)
         self.movie_bonus_total = 0
