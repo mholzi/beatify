@@ -4,6 +4,15 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.3-rc4] - 2026-12-12
+
+Fourth candidate for 5.1.3, with the fixes from testing rc3.
+
+### Fixed
+- **Ended lobby, second path** (#3823): guests also see the game-stopped view with "Join again" when the lobby ends via game_ended.
+- **Start screen stays put** (#3825): a lobby update right after the game starts no longer throws phones back to the lobby view.
+- **Quieter log** (#3824): a slow speaker start is logged as a warning that names throttling, not as an error.
+
 ## [5.1.3-rc3] - 2026-12-12
 
 Third candidate for 5.1.3, with the fixes from testing rc2.
