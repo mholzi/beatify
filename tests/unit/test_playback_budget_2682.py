@@ -218,16 +218,17 @@ class TestIdleTimeoutIsClassified:
         assert "re-authenticating" in caplog.text  # ...as the thing NOT to do
 
     @pytest.mark.asyncio
-    async def test_without_evidence_it_stays_the_old_systemic_error(self, caplog):
+    async def test_without_evidence_it_counts_as_error_but_logs_warning(self, caplog):
         svc = _service([_make_state("idle"), _make_state("idle")])
         svc._strategy._first_play_pending = False  # #3627: first play logs WARNING
 
-        with caplog.at_level(logging.ERROR):
+        with caplog.at_level(logging.WARNING):
             assert await _play_and_time_out(svc) is False
 
+        # #3824: behaviour unchanged (still counted), log is no longer ERROR
         assert svc.last_failure_reason == "error"
-        assert "Rate Limiter" not in caplog.text
-        assert "cannot see whether Music Assistant is throttling" in caplog.text
+        assert "Rate Limiter" in caplog.text
+        assert "speaker is offline" not in caplog.text
 
     @pytest.mark.asyncio
     async def test_rate_limited_behaves_exactly_as_error_did(self):
@@ -353,14 +354,35 @@ class TestTimedOutStartIsThrottlingEvidence:
         assert svc.last_failure_reason == "error"  # unchanged behaviour
 
     @pytest.mark.asyncio
-    async def test_later_idle_timeout_without_evidence_stays_error(self, caplog):
+    async def test_later_idle_timeout_without_evidence_logs_warning_3824(self, caplog):
+        """#3824: idle after Stop song under throttling is not "offline"."""
         svc = _service([_make_state("idle"), _make_state("idle")])
         svc._strategy._first_play_pending = False
         with caplog.at_level(logging.WARNING):
             assert await _play_and_time_out(svc) is False
         records = [r for r in caplog.records if "MA playback failed" in r.message]
         assert records
+        assert all(r.levelno == logging.WARNING for r in records)
+        text = " ".join(r.getMessage() for r in records)
+        assert "Rate Limiter" in text
+        assert "speaker is offline" not in text
+        assert svc.last_failure_reason == "error"  # still counted
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("state", ["unavailable", "off"])
+    async def test_unavailable_or_off_speaker_still_logs_error_3824(
+        self, caplog, state
+    ):
+        """Real offline failures keep their ERROR and offline advice."""
+        svc = _service([_make_state(state), _make_state(state)])
+        svc._strategy._first_play_pending = False
+        with caplog.at_level(logging.WARNING):
+            assert await _play_and_time_out(svc) is False
+        records = [r for r in caplog.records if "MA playback failed" in r.message]
+        assert records
         assert all(r.levelno == logging.ERROR for r in records)
+        assert "offline" in records[0].getMessage()
+        assert svc.last_failure_reason == "error"
 
     @pytest.mark.asyncio
     async def test_idle_timeout_with_evidence_logs_warning(self, caplog):

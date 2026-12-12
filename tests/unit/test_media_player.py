@@ -365,7 +365,7 @@ class TestMANonBlockingPlayback:
     async def test_ma_cancels_pending_start_when_budget_runs_out(self, caplog):
         """#3101: when Beatify gives up on a song, MA must not start it later.
         The idle-after-timeout path stops the player and clears its queue, and
-        the ERROR text no longer claims the failure is not rate limiting.
+        the log text no longer claims the failure is not rate limiting.
         """
         hass = _make_hass("idle", media_title="Old Song")
         svc = MediaPlayerService(hass, "media_player.test", platform="music_assistant")
@@ -389,7 +389,7 @@ class TestMANonBlockingPlayback:
         names = [c[0][1] for c in hass.services.async_call.call_args_list]
         assert names.index("play_media") < names.index("media_stop")
         assert "not about rate limiting" not in caplog.text
-        assert "cannot see whether Music Assistant is throttling" in caplog.text
+        assert "Rate Limiter" in caplog.text  # #3824: idle logs the throttling wording
 
     @pytest.mark.asyncio
     async def test_ma_cancel_failure_does_not_break_the_round(self):
