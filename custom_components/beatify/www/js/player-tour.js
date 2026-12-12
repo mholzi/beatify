@@ -382,9 +382,16 @@ export function forceExit() {
     }
     if (!tour.active) return;
     clearAutoAdvance();
+    var wasReplay = tour.replay;
     tour.active = false;
     tour.replay = false;
-    // Don't flag as onboarded on force-exit; next lobby visit resumes the tour.
+    // #3815: a tour cut short by the game start counts as seen, same as a
+    // skipped tour. Otherwise the rematch lobby replays the full tour and the
+    // host is blocked by "still learning". Replay mode never writes the flag.
+    if (!wasReplay) {
+        setOnboardedFlag();
+        sendOnboardedToServer();
+    }
 }
 
 /**
