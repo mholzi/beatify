@@ -8,7 +8,7 @@
  * the string at all.
  *
  * The fix moves the icon out of the string on both surfaces: the translation is
- * plain text (like `leaderboard.fullRankings`), and each page renders the icon in
+ * plain text (like `leaderboard.title`), and each page renders the icon in
  * its own span. There is no DOM translation here, so the invariant is pinned on the
  * sources: after i18n runs, each title holds exactly one 🎬.
  */
