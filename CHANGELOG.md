@@ -4,6 +4,16 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.3-rc3] - 2026-12-12
+
+Third candidate for 5.1.3, with the fixes from testing rc2.
+
+### Fixed
+- **Right song at the reveal** (#3814): after a dropped start, a late "Remastered" or "Edit" version of the dropped song no longer takes over the speaker; the guard re-plays the scored song.
+- **Onboarding tour after Rematch** (#3815): a tour cut short by the game start counts as seen, so it doesn't come back and hold up the host.
+- **Ended empty lobby** (#3816): guests see the game-stopped view with "Join again" instead of an empty podium.
+- **Leaderboard on the game-over screens** (#3817), like everywhere else.
+
 ## [5.1.3-rc2] - 2026-12-12
 
 Second candidate for 5.1.3, with one fix from testing rc1.
