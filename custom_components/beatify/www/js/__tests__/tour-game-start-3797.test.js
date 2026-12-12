@@ -68,3 +68,49 @@ describe('forceExit clears the ready-hold timer (#3797)', () => {
         vi.useRealTimers();
     });
 });
+
+describe('forceExit marks the tour as seen (#3815)', () => {
+    async function load(replayMode) {
+        const handlers = {};
+        const store = {};
+        const el = (id) => ({
+            id,
+            classList: { contains: () => false, add() {}, remove() {}, toggle() {} },
+            addEventListener: (ev, fn) => { handlers[id + ':' + ev] = fn; },
+            querySelector: () => null,
+        });
+        const els = {};
+        global.window = { BeatifyUtils: { t: (k) => k }, matchMedia: () => ({ matches: true }) };
+        global.document = {
+            getElementById: (id) => (els[id] = els[id] || el(id)),
+            querySelector: () => null,
+            querySelectorAll: () => [],
+            addEventListener: () => {},
+        };
+        global.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
+        global.WebSocket = class { static OPEN = 1; };
+        vi.resetModules();
+        const send = vi.fn();
+        vi.doMock('../player-utils.js', () => ({
+            state: { ws: { readyState: 1, send }, playerName: 'A' },
+            showView: vi.fn(),
+        }));
+        const tour = await import('../player-tour.js');
+        tour.setupTour();
+        replayMode ? tour.replayTour() : tour.startTour();
+        return { tour, send, store };
+    }
+
+    it('sends player_onboarded and sets the local flag when the game cuts the tour short', async () => {
+        const { tour, send, store } = await load(false);
+        tour.forceExit();
+        expect(send).toHaveBeenCalledWith(JSON.stringify({ type: 'player_onboarded' }));
+        expect(Object.values(store)).toContain('1');
+    });
+    it('does not write anything for a replayed tour', async () => {
+        const { tour, send, store } = await load(true);
+        tour.forceExit();
+        expect(send).not.toHaveBeenCalled();
+        expect(Object.keys(store)).toHaveLength(0);
+    });
+});
