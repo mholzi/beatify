@@ -1,6 +1,6 @@
 {
   "name": "60s Classics 🎸",
-  "version": "1.23",
+  "version": "1.24",
   "source": "https://open.spotify.com/playlist/6rtsNFUv2UK3j78PRVMpSd",
   "tags": [
     "1960s",
@@ -1490,12 +1490,12 @@
       "isrc": "GBBBA6760792",
       "uri_apple_music_by_region": {
         "us": "applemusic://track/1688434926",
-        "de": "applemusic://track/1688024397",
-        "gb": "applemusic://track/1688024397",
-        "fr": "applemusic://track/1688024397",
-        "es": "applemusic://track/1688024397",
-        "nl": "applemusic://track/1688024397",
-        "it": "applemusic://track/1688024397"
+        "de": "applemusic://track/1688434926",
+        "gb": "applemusic://track/1688434926",
+        "fr": "applemusic://track/1688434926",
+        "es": "applemusic://track/1688434926",
+        "nl": "applemusic://track/1688434926",
+        "it": "applemusic://track/1688434926"
       },
       "uri_deezer": "deezer://track/427230152"
     },
