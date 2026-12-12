@@ -230,6 +230,7 @@ class PlayerRegistry:
             streak=0,
             joined_late=joined_late,
             joined_round=current_round if joined_late else None,
+            joined_in_reveal=phase == GamePhase.REVEAL,
         )
         # #1664 PR-2: key by player_id (== session_id), not the display name.
         self._players[player.player_id] = player

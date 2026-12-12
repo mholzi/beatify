@@ -584,6 +584,8 @@ class GameStateSerializer:
                 "round_score": p.round_score,
                 "years_off": p.years_off,
                 "missed_round": p.missed_round,
+                # #3831: joined after this round's guessing phase (display only).
+                "joined_after_round": p.joined_in_reveal and p.joined_round == gs.round,
                 # Speed bonus data (Story 5.1)
                 "base_score": p.base_score,
                 "speed_multiplier": round(p.speed_multiplier, 2),

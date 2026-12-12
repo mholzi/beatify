@@ -1640,6 +1640,9 @@ function showRevealEmotion(player, correctYear, difficulty) {
 
     stopConfetti();
 
+    // #3831: joined after this round's guessing phase: no "missed it" verdict.
+    if (player && player.joined_after_round) return;
+
     var emotions = utils.t('reveal.emotions');
 
     function randomFrom(arr) {
@@ -2012,6 +2015,11 @@ function renderScoreRow(player, data) {
     var ptsEl = document.getElementById('reveal-total-pts');
     var subEl = document.getElementById('score-row-subtitle');
     if (!ptsEl) return;
+
+    // #3831: a guest who joined after this round's guessing phase gets no
+    // "No guess submitted +0" row for a round they could not play.
+    var scoreRowEl = ptsEl.closest ? ptsEl.closest('.score-row') : null;
+    if (scoreRowEl) scoreRowEl.classList.toggle('hidden', !!(player && player.joined_after_round));
 
     var total = computeTotalPoints(player);
     // #3379: while the points count up, a repeated frame moves where they land.
