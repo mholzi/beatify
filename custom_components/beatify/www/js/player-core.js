@@ -1387,7 +1387,17 @@ function handleServerMessage(data) {
     } else if (data.type === 'volume_changed') {
         handleVolumeChanged(data.level);
     } else if (data.type === 'game_ended') {
-        handleGameEnded();
+        if (state.currentPhase === 'LOBBY') {
+            // #3823: the host ended or reset a lobby over REST (end-game /
+            // force-reset) — no END state frame comes, only game_ended. No
+            // round was played, so there is no podium: same game-stopped view
+            // as the #3816 END frame with total_rounds 0.
+            if (isTourActive()) exitTour();
+            releaseWakeLock();
+            handleGameStopped();
+        } else {
+            handleGameEnded();
+        }
     } else if (data.type === 'rematch_started') {
         debug('[Player] Rematch started - transitioning to lobby');
         AnimationQueue.clear();
