@@ -134,6 +134,10 @@ MA_FIRST_PLAY_TIMEOUT_FACTOR = 1.8
 # throttled one does (the run that produced the ticket sat at 14.6s).
 MA_SLOW_START_SECONDS = 8.0
 
+# #3830: a first start longer than this is too slow to blame on a cold speaker
+# (measured ~10s in #1936) and is logged at WARNING pointing at rate limiting.
+MA_COLD_SPEAKER_MAX_SECONDS = 15.0
+
 # #2682: how long a slow start stays evidence that the provider is throttling.
 #
 # Throttling is a property of the minute, not of the track — Apple was leaning
@@ -586,11 +590,24 @@ class MusicAssistantStrategy(PlaybackStrategy):
         if elapsed < MA_SLOW_START_SECONDS:
             return
         if first_play:
+            if elapsed > MA_COLD_SPEAKER_MAX_SECONDS:
+                # #3830: far past the ~10s cold-speaker figure, so a cold
+                # speaker does not explain it. Still not stored as evidence.
+                _LOGGER.warning(
+                    "MA playback confirmed after %.1fs for %s — first start of "
+                    "the game, but well past the ~10s a cold speaker needs on "
+                    "its own (#1936). May be provider rate limiting: check the "
+                    "Music Assistant add-on log for 'Rate Limiter'. (#3830)",
+                    elapsed,
+                    uri,
+                )
+                return
             _LOGGER.info(
                 "MA playback confirmed after %.1fs for %s — slow, but this is "
                 "the first start of the game and a cold speaker was measured "
-                "at ~10s on its own (#1936). Not counting it as evidence that "
-                "the provider is throttling.",
+                "at ~10s on its own (#1936). Throttling is not ruled out; "
+                "check the Music Assistant add-on log for 'Rate Limiter' if "
+                "it repeats.",
                 elapsed,
                 uri,
             )
