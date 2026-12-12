@@ -193,6 +193,35 @@ class TestSlowStartEvidence:
         assert svc._strategy._recent_slow_start() is None
 
     @pytest.mark.asyncio
+    async def test_a_cold_speaker_first_play_logs_info_without_denying_throttling(
+        self, caplog
+    ):
+        svc = _service([_make_state("idle"), _make_state("idle")])
+        with caplog.at_level(logging.INFO):
+            svc._strategy._note_start_duration(
+                11.0, "spotify:track:1", 33.3, first_play=True
+            )
+        rec = [r for r in caplog.records if "MA playback confirmed" in r.message]
+        assert rec and rec[0].levelno == logging.INFO
+        assert "Not counting it as evidence" not in rec[0].message
+        assert "Rate Limiter" in rec[0].message
+
+    @pytest.mark.asyncio
+    async def test_a_very_slow_first_play_warns_about_rate_limiting_3830(self, caplog):
+        """34.4s on a first start is the limiter's back-off, not a cold speaker."""
+        svc = _service([_make_state("idle"), _make_state("idle")])
+        with caplog.at_level(logging.INFO):
+            svc._strategy._note_start_duration(
+                34.4, "spotify:track:1", 33.3, first_play=True
+            )
+        rec = [r for r in caplog.records if "MA playback confirmed" in r.message]
+        assert rec and rec[0].levelno == logging.WARNING
+        assert "rate limiting" in rec[0].message
+        assert "Rate Limiter" in rec[0].message
+        assert "Not counting" not in rec[0].message
+        assert svc._strategy._recent_slow_start() is None
+
+    @pytest.mark.asyncio
     async def test_the_evidence_expires(self):
         """Throttling is a property of the minute; an hour-old slow start says
         nothing about now."""
