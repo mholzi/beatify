@@ -3693,27 +3693,34 @@
         series.forEach(function(s) { if (s.rank === 1 && !winner) winner = s; });
         if (!winner) return null;
 
-        // Leader at a point in time. Ties break by name so the same game
-        // always yields the same moment.
+        // Strict leader at a point in time: null while two or more players
+        // share the top score. A tie is not a lead, so it can neither be
+        // overtaken nor overtake (#3859).
         function leaderAt(i) {
             var best = null;
+            var tied = false;
             series.forEach(function(s) {
-                if (!best) { best = s; return; }
-                if (s.cum[i] > best.cum[i]) { best = s; return; }
-                if (s.cum[i] === best.cum[i] && s.name < best.name) best = s;
+                if (!best || s.cum[i] > best.cum[i]) { best = s; tied = false; return; }
+                if (s.cum[i] === best.cum[i]) tied = true;
             });
-            return best;
+            return tied ? null : best;
         }
 
+        // A game that finishes level has no closing overtake to show.
+        var finalLeader = leaderAt(rounds);
+        if (!finalLeader || finalLeader.name !== winner.name) return null;
+
         var found = null;
+        var lastLeader = null;
         for (var r = 1; r <= rounds; r++) {
-            var before = leaderAt(r - 1);
             var after = leaderAt(r);
+            if (!after) continue;
             // Nobody had scored yet, so nobody was overtaken.
-            if (!before || before.cum[r - 1] <= 0) continue;
-            if (!after || after.name === before.name) continue;
-            if (after.name !== winner.name) continue;
-            found = { round: r, winner: after, loser: before };
+            if (lastLeader && lastLeader.cum[r - 1] > 0 && after.name !== lastLeader.name
+                && after.name === winner.name) {
+                found = { round: r, winner: after, loser: lastLeader };
+            }
+            lastLeader = after;
         }
         return found;
     }
