@@ -413,6 +413,8 @@ initAdminApi({
     // #3796: say what the room already hears.
     onSongStartNotice: (mode) => _songNotice.showStart(mode),
     onSongStopped: () => _songNotice.showStopped(),
+    // #3843: same landing as a successful REST end-game.
+    onGameEnded: () => { adminState.cachedQRUrl = null; showSetupView(); },
     debug: (...args) => debug(...args),
     getCurrentGame: () => adminState.currentGame,
     getCurrentView: () => adminState.currentView,
