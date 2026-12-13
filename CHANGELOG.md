@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.3-rc8] - 2026-12-13
+
+Eighth candidate for 5.1.3, with the fix from testing rc7.
+
+### Fixed
+- **No false overtake** (#3859): when two players finish level, the TV end card no longer claims one overtook the other; a tie at the top never counts as a lead.
+
 ## [5.1.3-rc7] - 2026-12-13
 
 Seventh candidate for 5.1.3, with the fixes from testing rc6.
