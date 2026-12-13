@@ -119,16 +119,14 @@ describe('#2563 — when there is no moment to show', () => {
 });
 
 describe('#2563 — the same game always yields the same moment', () => {
-    it('breaks a tied lead by name rather than by payload order', () => {
+    it('ignores a tied lead, whatever the payload order (#3859)', () => {
+        // Level after rounds 1 and 2, Dana pulls ahead: nobody was overtaken.
         const rows = [
             player(1, 'Dana', [10, 0, 40]),
             player(2, 'Ben', [10, 0, 0]),
         ];
-        const forwards = findClosingMoment(rows);
-        const backwards = findClosingMoment(rows.slice().reverse());
-        expect(forwards.round).toBe(backwards.round);
-        expect(forwards.winner.name).toBe(backwards.winner.name);
-        expect(forwards.loser.name).toBe(backwards.loser.name);
+        expect(findClosingMoment(rows)).toBeNull();
+        expect(findClosingMoment(rows.slice().reverse())).toBeNull();
     });
 });
 
@@ -150,5 +148,24 @@ describe('#2563 — the overlay can actually be hidden', () => {
         // which ties with `.hidden` on specificity. Without the explicit
         // combined rule the prologue would sit on the end screen all evening.
         expect(CSS).toContain('.end-moment.hidden');
+    });
+});
+
+describe('#3859 — a tie is not an overtake', () => {
+    it('shows no closing moment when the game ends level', () => {
+        // Level from round 5 and finished 447/447: both carry rank 1.
+        const moment = findClosingMoment([
+            player(1, 'Alice', [100, 50, 100, 97, 100]),
+            player(1, 'Bob', [120, 80, 100, 47, 100]),
+        ]);
+        expect(moment).toBeNull();
+    });
+
+    it('still finds a strict overtake that ends in a clear win', () => {
+        const moment = findClosingMoment([
+            player(1, 'Dana', [5, 5, 5, 40, 10]),
+            player(2, 'Ben', [20, 10, 10, 0, 5]),
+        ]);
+        expect(moment.round).toBe(4);
     });
 });
