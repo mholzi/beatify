@@ -101,6 +101,9 @@ let deps = {
     // `song_start_failed`) and of Stop (`song_stopped`).
     onSongStartNotice: () => {},
     onSongStopped: () => {},
+    // #3843: the game was ended (REST end-game, force-reset, service, another
+    // client). No `state` frame follows, so the page must leave the old view.
+    onGameEnded: () => {},
 };
 
 /**
@@ -368,6 +371,11 @@ export function handleAdminWsMessage(data) {
             // disarms the pending kick exactly as it disarms a pending start.
             kickPending = null;
             deps.handleAdminStateUpdate(data);
+            break;
+
+        case 'game_ended':
+            // #3843: ended from elsewhere — back to the no-game start view.
+            deps.onGameEnded();
             break;
 
         case 'join_ack':
