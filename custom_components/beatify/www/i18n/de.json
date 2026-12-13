@@ -1322,6 +1322,7 @@
     "haErrorHint": "Das Spiel ließ sich nicht laden. Warte kurz und versuch es dann noch einmal. Passiert es wieder, sag dem Gastgeber Bescheid.",
     "gameStoppedTitle": "Dieses Spiel ist beendet",
     "gameStoppedHint": "Das Spiel wurde in Home Assistant beendet, zum Beispiel durch einen Neustart. Sobald der Gastgeber ein neues startet, tippe auf „Wieder beitreten“.",
+    "gameStoppedHintHost": "Der Gastgeber hat dieses Spiel beendet. Sobald er ein neues startet, tippe auf „Wieder beitreten“.",
     "gameStoppedRejoin": "Wieder beitreten",
     "removedTitle": "Der Gastgeber hat dich entfernt",
     "removedHint": "Du bist nicht mehr im Spiel. Tippe auf „Wieder beitreten“, um zurückzukommen.",

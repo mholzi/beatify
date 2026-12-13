@@ -553,9 +553,11 @@ export async function checkGameStatus(opts) {
  * Close the socket for good and say so. The phone does NOT follow into a new
  * game on its own: after a restart the new game has a new id, and joining it
  * is the guest's call (button on the view → a fresh status check).
+ * #3842: `reason === 'host'` (the host ended the lobby) swaps the hint for a
+ * line that does not blame a restart; any other call keeps the restart wording.
  * Exported for the #3390 tests.
  */
-export function handleGameStopped() {
+export function handleGameStopped(reason) {
     stopEndedViewPoll();
     state.isReconnecting = false;
     state.joinPending = false;
@@ -569,6 +571,12 @@ export function handleGameStopped() {
         state.intentionalLeave = true;
         try { state.ws.close(); } catch (e) { /* already closed */ }
         state.ws = null;
+    }
+    const hint = document.getElementById('game-stopped-hint');
+    if (hint) {
+        const key = reason === 'host' ? 'errors.gameStoppedHintHost' : 'errors.gameStoppedHint';
+        hint.setAttribute('data-i18n', key);
+        if (utils.t) hint.textContent = utils.t(key);
     }
     showView('game-stopped-view');
 }
@@ -1202,7 +1210,7 @@ function handleServerMessage(data) {
             // via the existing game-stopped view (#3390) with its "Join again".
             if (isTourActive()) exitTour();
             releaseWakeLock();
-            handleGameStopped();
+            handleGameStopped('host');
         } else if (data.phase === 'END') {
             if (isTourActive()) exitTour();  // #3797: a game phase ends the tour
             stopCountdown();
@@ -1394,7 +1402,7 @@ function handleServerMessage(data) {
             // as the #3816 END frame with total_rounds 0.
             if (isTourActive()) exitTour();
             releaseWakeLock();
-            handleGameStopped();
+            handleGameStopped('host');
         } else {
             handleGameEnded();
         }

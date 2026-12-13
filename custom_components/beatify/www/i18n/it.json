@@ -1322,6 +1322,7 @@
     "haErrorHint": "Non è stato possibile caricare la partita. Aspetta un attimo e riprova. Se succede ancora, avvisa l'host.",
     "gameStoppedTitle": "Questa partita è finita",
     "gameStoppedHint": "La partita si è fermata in Home Assistant, ad esempio dopo un riavvio. Quando l'host ne avvia una nuova, tocca «Partecipa di nuovo».",
+    "gameStoppedHintHost": "L'host ha terminato questa partita. Quando ne avvia una nuova, tocca «Partecipa di nuovo».",
     "gameStoppedRejoin": "Partecipa di nuovo",
     "removedTitle": "L'host ti ha rimosso",
     "removedHint": "Non fai più parte di questa partita. Tocca «Partecipa di nuovo» per tornare.",
