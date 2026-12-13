@@ -4,6 +4,18 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.3-rc6] - 2026-12-13
+
+Sixth candidate for 5.1.3, with the fixes from testing rc5.
+
+### Fixed
+- **No silent rounds** (#3839, #3849): the late-start guard no longer stops a song that is only loaded, and a speaker that stays idle after a confirmed start gets the round's song once more.
+- **Reveal keeps its time** (#3850): a speaker that never played this round no longer counts as "song finished", so the reveal is not cut to 2 s.
+- **Late joiners at the reveal** (#3840): no green "0 years" badge for a guess they never made.
+- **Ties** (#3841): "Your Result" no longer flashes #2 when you share first place.
+- **Honest goodbye** (#3842): when the host ends the lobby, guests are told so instead of "after a restart".
+- **Admin page** (#3843): after a game is ended elsewhere, the admin page returns to its start view.
+
 ## [5.1.3-rc5] - 2026-12-12
 
 Fifth candidate for 5.1.3, with the fixes from testing rc4.
