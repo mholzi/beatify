@@ -1489,6 +1489,22 @@ window.BeatifyUtils = (function() {
     }
 
     /**
+     * Competition ranks (1,1,3) for a list already sorted best-first, the same
+     * tie rule the server applies to the leaderboard (#3855): equal scores share
+     * the number, the next distinct score skips the tied places.
+     * @param {Array} sorted - entries sorted by score descending
+     * @param {function} scoreOf - entry -> comparable score
+     * @returns {number[]} one rank per entry
+     */
+    function competitionRanks(sorted, scoreOf) {
+        var ranks = [];
+        for (var i = 0; i < sorted.length; i++) {
+            ranks.push(i > 0 && scoreOf(sorted[i]) === scoreOf(sorted[i - 1]) ? ranks[i - 1] : i + 1);
+        }
+        return ranks;
+    }
+
+    /**
      * The medal for a rank, so a co-winner on stand 2 wears gold (#2835).
      * @param {number} rank
      * @returns {string}
@@ -1581,6 +1597,7 @@ window.BeatifyUtils = (function() {
         // Podium (#2835)
         podiumStands: podiumStands,
         podiumMedal: podiumMedal,
+        competitionRanks: competitionRanks,
 
         // i18n
         waitForI18n: waitForI18n,

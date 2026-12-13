@@ -3143,6 +3143,7 @@
             heading.classList.toggle('hidden', taMode && sorted.length === 0);
         }
 
+        var ranks = utils.competitionRanks(sorted, function(p) { return p.round_score || 0; });
         var html = '';
         sorted.forEach(function(player, index) {
             // Show guessed year in brackets
@@ -3158,7 +3159,7 @@
             }
 
             html += '<div class="top-guess-entry">' +
-                '<span class="top-guess-rank">#' + (index + 1) + '</span>' +
+                '<span class="top-guess-rank">#' + ranks[index] + '</span>' +
                 '<span class="top-guess-name">' + utils.escapeHtml(player.name) + yearDisplay + '</span>' +
                 '<span class="top-guess-points">+' + (player.round_score || 0) + betBadge + '</span>' +
             '</div>';

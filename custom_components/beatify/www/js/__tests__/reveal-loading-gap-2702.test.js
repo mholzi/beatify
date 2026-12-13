@@ -215,6 +215,19 @@ describe('#2702 beat two: who got it right', () => {
         expect(html).toContain('whogot-row--you');
     });
 
+    it('#3855: an exact tie shares the number (1,1,3)', () => {
+        renderRoundWinners({
+            players: [
+                { name: 'Jonas', round_score: 50, guess: 1973 },
+                { name: 'Sarah', round_score: 50, guess: 1973 },
+                { name: 'Tom', round_score: 10, guess: 1980 },
+            ],
+        });
+        const html = dom.elements['reveal-whogot-list'].innerHTML;
+        const ranks = [...html.matchAll(/whogot-rank num">(\d+)</g)].map((m) => m[1]);
+        expect(ranks).toEqual(['1', '1', '3']);
+    });
+
     it('stays hidden when nobody scored', () => {
         renderRoundWinners({ players: [{ name: 'Jonas', round_score: 0 }] });
         expect(dom.elements['reveal-whogot'].classList.contains('hidden')).toBe(true);

@@ -11,6 +11,7 @@
  * parser; `querySelector` is a lookup table you fill in. That is enough for the
  * renderers under test, which build strings and set properties.
  */
+import { declaration, evaluate, readSource } from './js-source.js';
 
 /** One element. `children` maps a selector to the element `querySelector` returns. */
 export function el(id, { children = {}, closest = null } = {}) {
@@ -91,6 +92,11 @@ export function translator(dict, { escapeHtml = (s) => String(s) } = {}) {
     }
     return {
         escapeHtml,
+        // The real shared tie rule (#3855), read from utils.js.
+        competitionRanks: evaluate(
+            [declaration(readSource('utils.js'), 'competitionRanks')],
+            'competitionRanks'
+        ),
         t(key, params) {
             const value = lookup(key);
             if (typeof value !== 'string') {
