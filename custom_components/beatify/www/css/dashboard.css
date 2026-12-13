@@ -2758,6 +2758,35 @@ body.theme-dark .end-stage-layout .podium-place.podium-1 .podium-name {
     border-color: rgba(214, 130, 78, 0.32);
 }
 
+/* #3862: a tie for first is drawn as a tie. A rank-1 player standing on stand 2
+   or 3 gets the first-place treatment (pedestal height, glow, crown), so joint
+   winners stand level. Specificity beats the .podium-2/.podium-3 rules above. */
+.end-stage-layout .podium-place.podium-place--first .podium-place-lbl { font-size: calc(4.2 * var(--u)); }
+.end-stage-layout .podium-place.podium-place--first .podium-avatar {
+    width: calc(8.5 * var(--u)); height: calc(8.5 * var(--u)); font-size: calc(3.6 * var(--u));
+    background: linear-gradient(140deg, #ffe07a, #ffd34d, #ff9d2e);
+    border: calc(0.3 * var(--u)) solid #d4a93a;
+    box-shadow: 0 0 calc(2.5 * var(--u)) rgba(255, 210, 63, 0.5);
+}
+.end-stage-layout .podium-place.podium-place--first .podium-name {
+    font-size: calc(3 * var(--u));
+    background: linear-gradient(90deg, #ff2d6a, #00f5ff);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+}
+.end-stage-layout .podium-place.podium-place--first .podium-score { font-size: calc(2.2 * var(--u)); }
+.end-stage-layout .podium-place.podium-place--first .podium-stand {
+    height: calc(11 * var(--u));
+    background: linear-gradient(180deg, rgba(255, 211, 77, 0.3), rgba(255, 211, 77, 0.06));
+    border-color: rgba(255, 211, 77, 0.5); box-shadow: 0 0 50px rgba(255, 211, 77, 0.2);
+}
+/* The crown element exists on every stand; only rank 1 shows it. */
+.end-stage-layout .podium-place:not(.podium-1):not(.podium-place--first) .podium-crown { display: none; }
+.end-stage-layout .end-podium-wrap:has(.end-rest--dense) .podium-place.podium-place--first .podium-stand { height: calc(8 * var(--u)); }
+#dashboard-end .end-stage-layout .podium-place.podium-place--first .podium-name { font-size: calc(3 * var(--u)); color: transparent; }
+#dashboard-end .end-stage-layout .podium-place.podium-place--first .podium-score { font-size: calc(2.2 * var(--u)); }
+#dashboard-end .end-stage-layout .podium-place.podium-place--first .podium-pts { display: inline; }
+
 /* #2960: dashboard.html runs under body.theme-dark, whose End-of-Game
    Podium v2 (styles.css, built for the phone) turns #1 into a poster card and
    #2/#3 into chips, at (0,3,1)-(0,4,1). On the TV that squeezed the three
