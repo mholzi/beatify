@@ -144,3 +144,22 @@ describe('#3865 — the tied winner on stand 2/3 is drawn at first-place size', 
         expect(first(part)).toBeGreaterThan(side(n, part));
     });
 });
+
+describe('#3872 — tied winners get the same stand width', () => {
+    // Slot 1 sits in the 1.15fr middle column, slots 2/3 in 1fr side columns, so a
+    // tied #1 on a side slot was narrower. The grid must widen those columns.
+    const rule = (sel) => CSS.split('\n').find((l) => l.startsWith(`.end-stage-layout .dashboard-podium:has(${sel}) {`));
+
+    it('widens the left column when slot 2 holds a winner', () => {
+        expect(rule('> .podium-2.podium-place--first')).toContain('grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 1fr)');
+    });
+
+    it('widens the right column when slot 3 holds a winner', () => {
+        expect(rule('> .podium-3.podium-place--first')).toContain('grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr)');
+    });
+
+    it('makes all three columns equal for a three-way tie', () => {
+        expect(rule('> .podium-2.podium-place--first):has(> .podium-3.podium-place--first'))
+            .toContain('grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 1.15fr)');
+    });
+});
