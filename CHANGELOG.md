@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.3-rc9] - 2026-12-13
+
+Ninth candidate for 5.1.3, with the fix from testing rc8.
+
+### Fixed
+- **Shared podium** (#3862): players tied for first stand on the top step of the TV end podium, each with the winner crown.
+
 ## [5.1.3-rc8] - 2026-12-13
 
 Eighth candidate for 5.1.3, with the fix from testing rc7.
