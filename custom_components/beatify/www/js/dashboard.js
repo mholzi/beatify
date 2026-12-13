@@ -3908,6 +3908,10 @@
             var placeEl = (nameEl || scoreEl || avatarEl);
             placeEl = placeEl && placeEl.closest ? placeEl.closest('.podium-place') : null;
             if (placeEl) placeEl.classList.toggle('podium-place--empty', !player);
+            // #3862: a tie for first is drawn as a tie. Whoever holds rank 1 gets
+            // the first-place treatment (pedestal height, glow, crown), whichever
+            // stand they were placed on.
+            if (placeEl) placeEl.classList.toggle('podium-place--first', !!player && player.rank === 1);
             // #2835: a co-winner on stand 2 is still first — the stand's label
             // and medal follow the rank of whoever stands on it.
             var lblEl = placeEl && placeEl.querySelector ? placeEl.querySelector('.podium-place-lbl') : null;
