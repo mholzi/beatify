@@ -98,6 +98,7 @@ global.window = {
         t: translate,
         escapeHtml: (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
         debug: () => {},
+        competitionRanks: (list, f) => list.map((_, i) => i + 1),
         waitForI18n: async () => false,
         getLocalizedSongField: (song, field) => (song ? song[field] : undefined),
         hydrateLeaderboard: (lb) => lb || [],

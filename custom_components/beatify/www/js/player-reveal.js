@@ -2083,6 +2083,7 @@ export function renderRoundWinners(data) {
     }
 
     var youLabel = (utils.t('analytics.youMarker') || 'YOU').replace(/[()]/g, '');
+    var ranks = utils.competitionRanks(scored, computeTotalPoints);
     var html = '';
     scored.forEach(function(p, i) {
         var isMe = p.name === state.playerName;
@@ -2091,7 +2092,7 @@ export function renderRoundWinners(data) {
         var guess = (p.guess != null && p.guess !== '') ? String(p.guess) : '';
         html +=
             '<div class="whogot-row' + (isMe ? ' whogot-row--you' : '') + '">' +
-                '<span class="whogot-rank num">' + (i + 1) + '</span>' +
+                '<span class="whogot-rank num">' + ranks[i] + '</span>' +
                 '<span class="whogot-name">' + escapeHtml(p.name || '?') +
                     (isMe ? ' <span class="whogot-you">' + escapeHtml(youLabel) + '</span>' : '') +
                 '</span>' +

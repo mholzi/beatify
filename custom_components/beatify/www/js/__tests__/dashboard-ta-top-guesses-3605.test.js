@@ -17,7 +17,10 @@ function run(players, taMode) {
     const d = doc({ 'reveal-top-guesses-list': list });
     const fn = evaluate([declaration(SRC, 'renderTopGuesses')], 'renderTopGuesses', {
         document: d,
-        utils: { escapeHtml: (s) => String(s) },
+        utils: {
+            escapeHtml: (s) => String(s),
+            competitionRanks: evaluate([declaration(readSource('utils.js'), 'competitionRanks')], 'competitionRanks'),
+        },
     });
     fn(players, taMode);
     return { heading, list };
@@ -42,5 +45,17 @@ describe('#3605 renderTopGuesses', () => {
         const { list, heading } = run(zero, false);
         expect(list.innerHTML).toContain('A');
         expect(heading.classList.contains('hidden')).toBe(false);
+    });
+});
+
+describe('#3855 tie-aware rank on the TV', () => {
+    it('numbers an exact tie 1,1,3', () => {
+        const { list } = run([
+            { name: 'A', round_score: 50 },
+            { name: 'B', round_score: 50 },
+            { name: 'C', round_score: 10 },
+        ], false);
+        const ranks = [...list.innerHTML.matchAll(/top-guess-rank">#(\d+)</g)].map((m) => m[1]);
+        expect(ranks).toEqual(['1', '1', '3']);
     });
 });
