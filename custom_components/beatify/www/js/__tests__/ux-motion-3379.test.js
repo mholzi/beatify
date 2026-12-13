@@ -448,6 +448,22 @@ describe('#3379 phone end: your rank counts down to yours', () => {
             expect(card.anims).toHaveLength(1);
         });
 
+        it('#3841: two tied for #1 never flash "#2" in Your Result', () => {
+            state.motionGate.enter('REVEAL', 1);
+            state.motionGate.enter('END', 1);
+            end.updateEndView({
+                phase: 'END', game_id: 'g1', round: 1,
+                leaderboard: [
+                    { name: 'Lena', rank: 1, score: 0, is_current: true },
+                    { name: 'Max', rank: 1, score: 0 },
+                ],
+            });
+            const rank = els['your-final-rank'];
+            expect(rank.textContent).toBe('#1');
+            vi.advanceTimersByTime(3000);
+            expect(rank.textContent).toBe('#1');
+        });
+
         it('a reload onto the end screen shows the final picture', () => {
             state.motionGate.enter('END', 10);
             end.updateEndView(data());

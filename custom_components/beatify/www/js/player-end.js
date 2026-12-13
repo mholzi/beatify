@@ -181,9 +181,11 @@ function setCountedText(el, text) {
 
 /**
  * #3379: the ranks shown before your own, from at most four places behind,
- * never further back than the last place in the game.
+ * never further back than the last rank in the game. #3841: callers pass the
+ * lowest rank on the leaderboard, not the head count, so with ties the countdown
+ * never shows a place the leaderboard does not list (two tied for #1 -> no "#2").
  * @param {number} rank - your final rank
- * @param {number} playerCount - players in the final standings
+ * @param {number} playerCount - the last (highest) rank in the final standings
  * @returns {number[]} e.g. rank 4 of 8 -> [8, 7, 6, 5]; empty when nothing lies behind
  */
 export function endRankCountdown(rank, playerCount) {
@@ -320,7 +322,9 @@ export function updateEndView(data) {
         if (betsEl) betsEl.textContent = currentPlayer.bets_won || 0;
         // Once per END this phone reached from a round; never on a reload.
         if (state.motionGate && state.motionGate.once('end-result')) {
-            playEndResult(currentPlayer, leaderboard.length);
+            playEndResult(currentPlayer, leaderboard.reduce(function(m, p) {
+                return Math.max(m, parseInt(p.rank, 10) || 0);
+            }, 0));
         }
     }
 
