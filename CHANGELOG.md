@@ -4,6 +4,14 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.3-rc7] - 2026-12-13
+
+Seventh candidate for 5.1.3, with the fixes from testing rc6.
+
+### Fixed
+- **Admin lobby** (#3854): the "still learning the rules" note disappears when the lobby is ended from outside, instead of staying until a reload.
+- **Ties at the reveal** (#3855): "Top Guesses This Round" numbers an exact tie the same way as the leaderboard (1, 1, 3).
+
 ## [5.1.3-rc6] - 2026-12-13
 
 Sixth candidate for 5.1.3, with the fixes from testing rc5.
