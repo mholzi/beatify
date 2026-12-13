@@ -1774,10 +1774,15 @@ function renderDuel(player, correctYear, difficulty) {
     var gapUnitEl = document.getElementById('duel-gap-unit');
     if (!yourEl || !gapCountEl || !gapUnitEl) return;
 
-    if (!player || player.missed_round) {
+    // #3840: a guest who joined during the REVEAL never guessed; the server
+    // sends years_off 0 / missed_round false for them, which read as a green
+    // "0 years" exact hit. Treat them like a no-guess row.
+    if (!player || player.missed_round || player.joined_after_round) {
         yourEl.textContent = utils.t('reveal.duel.noGuess') || '—';
         gapCountEl.textContent = '—';
         gapUnitEl.textContent = '';
+        var noGuessGap = gapCountEl.closest ? gapCountEl.closest('.duel-gap') : null;
+        if (noGuessGap) noGuessGap.classList.remove('duel-gap--exact', 'duel-gap--close', 'duel-gap--wrong');
         return;
     }
 
