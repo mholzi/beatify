@@ -757,6 +757,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // #815: was hard-coded English; now i18n with English fallback.
                 const waitingText = (window.BeatifyI18n && BeatifyI18n.t('admin.home.waitingForGuests')) || 'Waiting for guests…';
                 el.innerHTML = '<div class="home-players-waiting">' + waitingText + '</div>';
+                // #3854: an emptied lobby has nobody left to learn the rules; clear the stale banner.
+                document.getElementById('home-learning-warning')?.classList.add('hidden');
                 return;
             }
             // Jackbox-style tile grid. Host always wears the pink-primary
