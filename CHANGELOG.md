@@ -4,6 +4,14 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.3-rc10] - 2026-12-13
+
+Tenth candidate for 5.1.3, with the fixes from testing rc9.
+
+### Fixed
+- **Shared podium, same size** (#3865): a joint winner on the TV podium gets the full first-place name, score and crown, not the runner-up size.
+- **Clearer logs** (#3866, #3867): a throttled start is no longer blamed on the catalog, and the silent-round note says what was actually measured.
+
 ## [5.1.3-rc9] - 2026-12-13
 
 Ninth candidate for 5.1.3, with the fix from testing rc8.
