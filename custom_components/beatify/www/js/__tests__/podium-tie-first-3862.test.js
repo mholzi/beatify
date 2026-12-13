@@ -124,3 +124,23 @@ describe('#3862 — the stylesheet and markup back the class', () => {
         expect((html.match(/class="podium-crown"/g) || []).length).toBeGreaterThanOrEqual(3);
     });
 });
+
+describe('#3865 — the tied winner on stand 2/3 is drawn at first-place size', () => {
+    // The #dashboard-end reset sets .podium-2/.podium-3 name/score/pts at the
+    // same specificity as the --first rules, so source order decides: the --first
+    // rules must come last.
+    const at = (re) => {
+        const m = re.exec(CSS);
+        expect(m, String(re)).not.toBeNull();
+        return m.index;
+    };
+    const first = (part) => at(new RegExp(`#dashboard-end \\.end-stage-layout \\.podium-place\\.podium-place--first \\.podium-${part} \\{`));
+    const side = (n, part) => CSS.lastIndexOf(`#dashboard-end .end-stage-layout .podium-place.podium-${n} .podium-${part}`);
+
+    it.each([
+        ['name', 2], ['name', 3], ['score', 2], ['score', 3], ['pts', 2], ['pts', 3],
+    ])('--first %s rule comes after the stand-%i rule', (part, n) => {
+        expect(side(n, part)).toBeGreaterThan(-1);
+        expect(first(part)).toBeGreaterThan(side(n, part));
+    });
+});

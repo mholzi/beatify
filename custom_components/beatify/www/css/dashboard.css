@@ -2783,9 +2783,6 @@ body.theme-dark .end-stage-layout .podium-place.podium-1 .podium-name {
 /* The crown element exists on every stand; only rank 1 shows it. */
 .end-stage-layout .podium-place:not(.podium-1):not(.podium-place--first) .podium-crown { display: none; }
 .end-stage-layout .end-podium-wrap:has(.end-rest--dense) .podium-place.podium-place--first .podium-stand { height: calc(8 * var(--u)); }
-#dashboard-end .end-stage-layout .podium-place.podium-place--first .podium-name { font-size: calc(3 * var(--u)); color: transparent; }
-#dashboard-end .end-stage-layout .podium-place.podium-place--first .podium-score { font-size: calc(2.2 * var(--u)); }
-#dashboard-end .end-stage-layout .podium-place.podium-place--first .podium-pts { display: inline; }
 
 /* #2960: dashboard.html runs under body.theme-dark, whose End-of-Game
    Podium v2 (styles.css, built for the phone) turns #1 into a poster card and
@@ -2823,6 +2820,12 @@ body.theme-dark .end-stage-layout .podium-place.podium-1 .podium-name {
 /* Only the winner says "pts" — on the side steps the number is enough. */
 #dashboard-end .end-stage-layout .podium-place.podium-2 .podium-pts,
 #dashboard-end .end-stage-layout .podium-place.podium-3 .podium-pts { display: none; }
+/* #3865: a tied #1 sitting on stand 2/3 must get the first-place text. These
+   rules have to come AFTER the .podium-2/.podium-3 ones above: same specificity,
+   so source order decides. */
+#dashboard-end .end-stage-layout .podium-place.podium-place--first .podium-name { font-size: calc(3 * var(--u)); color: transparent; }
+#dashboard-end .end-stage-layout .podium-place.podium-place--first .podium-score { font-size: calc(2.2 * var(--u)); }
+#dashboard-end .end-stage-layout .podium-place.podium-place--first .podium-pts { display: inline; }
 
 /* Places 4+ as chips directly under the podium (#2960). They wrap into a
    second row past ~10 players; the podium above gives way (min-height: 0). */
