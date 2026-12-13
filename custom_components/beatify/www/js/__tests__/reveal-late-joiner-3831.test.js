@@ -140,4 +140,18 @@ describe('#3831 late joiner reveal', () => {
         expect(els['reveal-emotion'].className).toContain('reveal-emotion--missed');
         expect(scoreRow.classList.contains('hidden')).toBe(false);
     });
+
+    it('#3840: shows no green "0 years" gap badge for a late joiner who never guessed', () => {
+        reveal({ joined_after_round: true, missed_round: false, years_off: 0, guess: null });
+        expect(els['duel-gap-count'].textContent).toBe('—');
+        expect(els['duel-gap-unit'].textContent).toBe('');
+        expect(els._gap.classList.contains('duel-gap--exact')).toBe(false);
+        expect(els._gap.classList.contains('duel-gap--close')).toBe(false);
+    });
+
+    it('#3840: a real exact guess still shows the green 0 gap', () => {
+        reveal({ joined_after_round: false, missed_round: false, years_off: 0, guess: 1978 });
+        expect(els['duel-gap-count'].textContent).toBe('0');
+        expect(els._gap.classList.contains('duel-gap--exact')).toBe(true);
+    });
 });
