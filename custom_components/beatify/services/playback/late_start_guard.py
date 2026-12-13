@@ -405,12 +405,21 @@ class LateStartGuard:
         still in flight and will replace it, so nothing is re-issued: the
         stray track is stopped at once, within the same correction cap as the
         confirmed-start watcher.
+
+        #3839: only a landing that is audible (``playing``) is stopped. An
+        abandoned track that is merely loaded (``idle`` / ``buffering``) makes
+        no sound, and the stop would be delivered to a speaker that by then
+        holds the round's own song, leaving it loaded but never started (a
+        silent round, the reveal auto-advancing after 2 s). The entry is kept,
+        so the same track reaching ``playing`` is still stopped.
         """
         if (
             self.game_over
             or new_state is None
             or new_state.state not in _LANDING_STATES
         ):
+            return
+        if new_state.state != "playing":
             return
         attrs = new_state.attributes
         stale = self.stale_start_in(

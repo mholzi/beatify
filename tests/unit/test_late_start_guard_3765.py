@@ -346,6 +346,35 @@ async def test_starting_phase_landing_is_stopped_not_reissued(rig):
 
 
 @pytest.mark.asyncio
+async def test_starting_phase_does_not_stop_a_silent_landing_3839(rig):
+    """An abandoned track that is only loaded (idle) is not stopped.
+
+    The stop would reach the speaker after the round's own play_media loaded
+    its song and leave it idle for the whole round. If the same track starts
+    playing later it is still stopped.
+    """
+    rig.abandon()
+    rig.guard.on_play_requested()
+    for state in ("idle", "buffering"):
+        loading = SimpleNamespace(
+            state=state,
+            attributes={
+                "media_content_id": SKIPPED,
+                "media_title": "",
+                "media_artist": "",
+            },
+        )
+        rig.guard.on_state_while_starting(loading, ["q2h9Au8V"])
+    await rig.drain()
+    assert rig.calls("stop") == []
+    assert rig.guard.corrections == 0
+    playing = SimpleNamespace(state="playing", attributes=loading.attributes)
+    rig.guard.on_state_while_starting(playing, ["q2h9Au8V"])
+    await rig.drain()
+    assert rig.calls("stop") == [(ENTITY,)]
+
+
+@pytest.mark.asyncio
 async def test_starting_phase_ignores_game_over_none_and_other_states(rig):
     rig.abandon()
     rig.guard.on_play_requested()
