@@ -104,6 +104,11 @@ _ANNOUNCE_RESUME_GRACE = 6.0
 # Bounded so a speaker that never resumes still reaches the song-end / dwell.
 _SAMPLE_RESUME_GRACE = 10.0
 
+# #3850: reveal dwell used in "advance at song end" mode when the speaker was
+# never seen playing this round. An ``idle`` read then says nothing about a
+# song ending, so the guests get a normal reveal instead of the 2 s poll tick.
+_SILENT_ROUND_DWELL = 15.0
+
 
 class RevealAutoAdvanceMixin(GameStateBase):
     """REVEAL auto-advance behavior for :class:`GameState`.
@@ -144,6 +149,31 @@ class RevealAutoAdvanceMixin(GameStateBase):
             self._sample_resume_until = 0.0
             return False
         return True
+
+    def _note_audio_seen(self) -> bool:
+        """Record and return whether the speaker played during this round (#3850).
+
+        An ``idle`` read only means "the song ended" if the speaker was
+        ``playing`` for this round's track before. A speaker that never started
+        (round 4 of the rc5 live test) is idle for the whole round, and reading
+        that as a song end advanced the reveal after 2 s. Sampled when the
+        auto-advance arms and on every poll; remembered per round number.
+        Returns True when no media player is wired, so the guard stays off.
+        """
+        service = getattr(self, "_media_player_service", None)
+        if service is None:
+            return True
+        rnd = getattr(self, "round", 0)
+        if getattr(self, "_audio_seen_round", None) == rnd:
+            return True
+        try:
+            pstate = service.get_playback_state()
+        except Exception:  # noqa: BLE001 — a poll error must not stall
+            return False
+        if pstate in ("playing", "buffering"):
+            self._audio_seen_round = rnd
+            return True
+        return False
 
     def _song_finished(self) -> bool:
         """True once the round's song is no longer playing (#1012).
@@ -283,12 +313,25 @@ class RevealAutoAdvanceMixin(GameStateBase):
         hard_cap = timer_seconds if timer_seconds > 0 else 360
         try:
             elapsed = 0.0
+            self._note_audio_seen()
             while True:
                 await asyncio.sleep(poll)
                 elapsed += poll
                 if self.phase != GamePhase.REVEAL:
                     return  # advanced / paused / ended elsewhere
-                if self._song_finished() or elapsed >= hard_cap:
+                finished = self._song_finished()
+                # #3850: idle is only "song finished" if the speaker played
+                # this round; a silent round keeps the normal reveal dwell.
+                if finished and not self._note_audio_seen():
+                    if elapsed < min(hard_cap, _SILENT_ROUND_DWELL):
+                        finished = False
+                    else:
+                        _LOGGER.warning(
+                            "REVEAL auto-advance: speaker never played this "
+                            "round — advancing after the normal reveal dwell "
+                            "(#3850)"
+                        )
+                if finished or elapsed >= hard_cap:
                     break
             # Clear the handle before advancing so start_round's own
             # _cancel_auto_advance() doesn't cancel this running task.

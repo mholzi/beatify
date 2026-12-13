@@ -147,6 +147,8 @@ class TestTheRevealSurvivesAStop:
     async def test_an_unstopped_song_end_still_advances_immediately(self):
         """The counterpart: a track that really ran out must not be delayed."""
         state = _game_in_reveal(reveal_auto_advance=0)
+        # #3850: the speaker played this round, so idle really is a song end.
+        state._audio_seen_round = state.round
         sleep = _TickingSleep()
 
         with patch("asyncio.sleep", new=sleep):
