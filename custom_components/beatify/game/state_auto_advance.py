@@ -327,9 +327,10 @@ class RevealAutoAdvanceMixin(GameStateBase):
                         finished = False
                     else:
                         _LOGGER.warning(
-                            "REVEAL auto-advance: speaker never played this "
-                            "round — advancing after the normal reveal dwell "
-                            "(#3850)"
+                            "REVEAL auto-advance: speaker not seen playing since "
+                            "the reveal began (it may have played earlier in "
+                            "the round) — advancing after the normal reveal "
+                            "dwell (#3850, #3867)"
                         )
                 if finished or elapsed >= hard_cap:
                     break

@@ -78,3 +78,17 @@ class TestSilentRound:
         assert state._note_audio_seen() is True
         state.round = 3
         assert state._note_audio_seen() is False
+
+
+class TestSilentRoundLogWording:
+    async def test_warning_states_what_is_measured_3867(self, monkeypatch, caplog):
+        """#3867: the flag is sampled only during REVEAL, so the log must not
+        claim the speaker "never played this round"."""
+        import logging
+
+        state = _state(monkeypatch, ["idle"])
+        with caplog.at_level(logging.WARNING, logger=mod.__name__):
+            await state._reveal_auto_advance(0)
+        msgs = [r.getMessage() for r in caplog.records]
+        assert any("not seen playing since the reveal began" in m for m in msgs)
+        assert not any("never played this round" in m for m in msgs)
