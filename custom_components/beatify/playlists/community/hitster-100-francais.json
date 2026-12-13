@@ -1,6 +1,6 @@
 {
   "name": "100% Français 🇫🇷",
-  "version": "0.19",
+  "version": "0.20",
   "tags": [
     "french",
     "francais",
@@ -2206,7 +2206,7 @@
       "uri_apple_music_by_region": {
         "us": "applemusic://track/1444211723",
         "de": "applemusic://track/1444211723",
-        "gb": "applemusic://track/1621581469",
+        "gb": null,
         "fr": "applemusic://track/1444211723",
         "es": "applemusic://track/1444211723",
         "nl": "applemusic://track/1444211723",
