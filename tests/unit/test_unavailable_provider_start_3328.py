@@ -297,3 +297,24 @@ async def test_a_pause_after_plain_errors_still_logs_speaker_unreachable_3674(ca
         r.levelno == logging.ERROR and "speaker unreachable" in r.getMessage()
         for r in caplog.records
     )
+
+
+@pytest.mark.asyncio
+async def test_skip_hint_does_not_blame_the_catalog_alone_3866(caplog):
+    """#3866: the INFO line after a throttled start must not claim a catalog gap.
+
+    "unavailable" covers both a storefront gap and a start the MA playback
+    warning already classified as rate limiting, so the hint names both.
+    """
+    service = _refusing_speaker()
+    service.last_failure_reason = "unavailable"
+    gs = _lobby_with(service)
+
+    with caplog.at_level(logging.DEBUG):
+        assert await gs._skip_failed_start(dict(_SONG)) is True
+
+    line = next(
+        r for r in caplog.records if "Skipping unavailable song" in r.getMessage()
+    )
+    assert "likely not in your provider's storefront" not in line.getMessage()
+    assert "rate-limiting" in line.getMessage()

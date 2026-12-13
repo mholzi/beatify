@@ -315,8 +315,10 @@ class RoundLifecycleMixin(GameStateBase):
 
         if failure_reason == "unavailable":
             _LOGGER.info(
-                "Skipping unavailable song silently: %s (likely not in "
-                "your provider's storefront/catalog) — trying next song",
+                "Skipping unavailable song silently: %s (the track did not "
+                "start: not in your provider's storefront/catalog, or the "
+                "provider is rate-limiting — see the MA playback warning "
+                "above for which one) — trying next song (#3866)",
                 song.get("title") or song.get("uri"),
             )
             await asyncio.sleep(0.2)
