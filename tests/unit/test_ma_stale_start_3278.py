@@ -70,8 +70,10 @@ class _Harness:
         return unsub
 
     async def run_tasks(self) -> None:
-        while self.tasks:
-            await self.tasks.pop(0)
+        # #3849: the scheduled idle check sleeps before it looks; no real wait.
+        with patch.object(ma, "MA_PLAYING_CHECK_DELAY", 0):
+            while self.tasks:
+                await self.tasks.pop(0)
 
     def calls(self, domain, service):
         return [

@@ -29,6 +29,7 @@ from .late_start_guard import (  # noqa: F401  (re-exported: tests and docs use 
     MA_STALE_START_MAX_CORRECTIONS,
     MA_STALE_START_WINDOW,
     GuardHooks,
+    GuardState,
     LateStartGuard,
 )
 from .late_start_guard import song_key as _guard_song_key
@@ -133,6 +134,12 @@ MA_FIRST_PLAY_TIMEOUT_FACTOR = 1.8
 # measured 4s median is a threshold no healthy warm start reaches and every
 # throttled one does (the run that produced the ticket sat at 14.6s).
 MA_SLOW_START_SECONDS = 8.0
+
+# #3849: how long after a confirmed start the speaker is checked once more. A
+# start is confirmed on `playing`, so a healthy one never reaches the check's
+# action; this only has to be long enough that a normal buffering hiccup has
+# passed and short enough that the room has not sat in silence for the round.
+MA_PLAYING_CHECK_DELAY = 5.0
 
 # #3830: a first start longer than this is too slow to blame on a cold speaker
 # (measured ~10s in #1936) and is logged at WARNING pointing at rate limiting.
@@ -431,6 +438,9 @@ class MusicAssistantStrategy(PlaybackStrategy):
         # #3278: the service data of the most recent play_media request, so
         # the guard can repeat it exactly (name fallback included).
         self._last_play_request: dict[str, Any] | None = None
+        # #3849: the pending "is it still playing?" check of the current start.
+        self._playing_check: asyncio.Task | asyncio.Future | None = None
+        self._playing_check_gen = 0
 
     # -- #3278: abandoned starts that land late ------------------------------
 
@@ -441,7 +451,64 @@ class MusicAssistantStrategy(PlaybackStrategy):
 
     def forget_pending_starts(self) -> None:
         """Game over or speaker retired: watch nothing any more (#3278, #3638)."""
+        self._cancel_playing_check()
         self._guard.on_game_over()
+
+    # -- #3849: a start that is accepted but never sounds --------------------
+
+    def _cancel_playing_check(self) -> None:
+        self._playing_check_gen += 1
+        check, self._playing_check = self._playing_check, None
+        if check is not None and not check.done():
+            check.cancel()
+
+    def _watch_playing(self, expected_title: str) -> None:
+        """Look once, a few seconds after a start, whether it is sounding (#3849).
+
+        Off the hot path: a background task that only reads state. Nothing is
+        awaited by the round start.
+        """
+        self._cancel_playing_check()
+        if self._guard.game_over or self._last_play_request is None:
+            return
+        request = self._last_play_request
+        self._playing_check = self._hass.async_create_task(
+            self._recover_if_idle(expected_title, request, self._playing_check_gen)
+        )
+
+    async def _recover_if_idle(
+        self, expected_title: str, request: dict[str, Any], generation: int
+    ) -> None:
+        """Re-issue the round's play request once if the speaker sits idle.
+
+        Only acts when the round's own content is loaded (so a speaker that was
+        stopped, or never took the song, is left alone), the room is meant to
+        hear it, and the late-start guard is not already correcting something.
+        """
+        await asyncio.sleep(MA_PLAYING_CHECK_DELAY)
+        if generation != self._playing_check_gen or self._guard.game_over:
+            return
+        if not self.context.audio_wanted or self._guard.state is GuardState.CORRECTING:
+            return
+        state = self.context.state()
+        if state is None or state.state != "idle":
+            return
+        title = state.attributes.get("media_title", "") or ""
+        loaded = (
+            _titles_plausibly_match(expected_title, title)
+            if expected_title
+            else bool(title)
+        )
+        if not loaded:
+            return
+        _LOGGER.warning(
+            "MA: %s stayed idle %.0fs after the start of %r with the round's "
+            "track loaded — re-issuing play once (#3849)",
+            self._entity_id,
+            MA_PLAYING_CHECK_DELAY,
+            expected_title,
+        )
+        await self._reissue_play(request)
 
     def _arm_stale_guard(self, uri: str, song_key: str) -> None:
         """Watch a confirmed start for an abandoned one taking it over (#3278)."""
@@ -822,6 +889,8 @@ class MusicAssistantStrategy(PlaybackStrategy):
         # #1363: clear the cascade-stop flag at the start of each song so a
         # stop from a PRIOR song never leaks into this song's classification.
         self._stopped_for_cascade = False
+        # #3849: the previous song's idle check has no business in this start.
+        self._cancel_playing_check()
 
         candidates = self.uri_candidates(song)
         song_key = self._song_key(song)
@@ -880,6 +949,7 @@ class MusicAssistantStrategy(PlaybackStrategy):
                     self._ma_preferred_uri_field = field
                 self.last_failure_reason = None
                 self._arm_stale_guard(uri, song_key)
+                self._watch_playing(expected_title)
                 return True
             if self.last_failure_reason == "provider_unavailable":
                 # #3328: Music Assistant refused the request, so nothing is
@@ -947,6 +1017,7 @@ class MusicAssistantStrategy(PlaybackStrategy):
                     return False
                 self.last_failure_reason = None
                 self._arm_stale_guard(expected_title, song_key)
+                self._watch_playing(expected_title)
                 return True
 
         # WARNING, not ERROR (#3297): this line is also the normal outcome of a
