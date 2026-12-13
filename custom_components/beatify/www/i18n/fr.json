@@ -1322,6 +1322,7 @@
     "haErrorHint": "La partie n'a pas pu être chargée. Attends un instant, puis réessaie. Si ça continue, préviens l'hôte.",
     "gameStoppedTitle": "Cette partie est terminée",
     "gameStoppedHint": "La partie s'est arrêtée dans Home Assistant, par exemple après un redémarrage. Quand l'hôte en lance une nouvelle, touche « Rejoindre ».",
+    "gameStoppedHintHost": "L'hôte a terminé cette partie. Quand il en lance une nouvelle, touche « Rejoindre ».",
     "gameStoppedRejoin": "Rejoindre",
     "removedTitle": "L'hôte t'a retiré",
     "removedHint": "Tu n'es plus dans cette partie. Touche « Rejoindre » pour revenir.",

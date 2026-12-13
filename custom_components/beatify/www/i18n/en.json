@@ -1322,6 +1322,7 @@
     "haErrorHint": "The game couldn't be loaded. Wait a moment, then try again. If it keeps happening, tell the host.",
     "gameStoppedTitle": "This game has ended",
     "gameStoppedHint": "The game stopped in Home Assistant, for example after a restart. Once the host starts a new game, tap Join again.",
+    "gameStoppedHintHost": "The host ended this game. Once the host starts a new game, tap Join again.",
     "gameStoppedRejoin": "Join again",
     "removedTitle": "The host removed you",
     "removedHint": "You are no longer in this game. Tap Join again to come back.",

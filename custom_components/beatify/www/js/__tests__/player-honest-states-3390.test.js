@@ -340,6 +340,16 @@ describe('#3390 after a Home Assistant restart', () => {
         expect(ws.closed).toBe(true);
     });
 
+    it('#3842 a host-ended lobby gets the host hint, a lost game keeps the restart hint', async () => {
+        const hint = { setAttribute: vi.fn(), textContent: '' };
+        global.document.getElementById = (id) => (id === 'game-stopped-hint' ? hint : null);
+        const ws = await connectAndGet({ type: 'state', phase: 'LOBBY', players: [] });
+        ws.onmessage({ data: JSON.stringify({ type: 'game_ended' }) });
+        expect(hint.setAttribute).toHaveBeenLastCalledWith('data-i18n', 'errors.gameStoppedHintHost');
+        handleGameStopped();
+        expect(hint.setAttribute).toHaveBeenLastCalledWith('data-i18n', 'errors.gameStoppedHint');
+    });
+
     it('#3823 game_ended after a played round still takes the end-view path', async () => {
         const ws = await connectAndGet({ type: 'state', phase: 'LOBBY', players: [] });
         // A round was played: the last phase the phone saw was not the lobby.
