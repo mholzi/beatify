@@ -2783,6 +2783,13 @@ body.theme-dark .end-stage-layout .podium-place.podium-1 .podium-name {
 /* The crown element exists on every stand; only rank 1 shows it. */
 .end-stage-layout .podium-place:not(.podium-1):not(.podium-place--first) .podium-crown { display: none; }
 .end-stage-layout .end-podium-wrap:has(.end-rest--dense) .podium-place.podium-place--first .podium-stand { height: calc(8 * var(--u)); }
+/* #3872: the grid gives the middle column (slot 1) 1.15fr and the side columns
+   1fr, so a tied #1 on slot 2 or 3 got a narrower stand than the one on slot 1.
+   Every column that holds a first-place stand takes the winner width, so tied
+   winners are equally wide (two or three of them). */
+.end-stage-layout .dashboard-podium:has(> .podium-2.podium-place--first) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 1fr); }
+.end-stage-layout .dashboard-podium:has(> .podium-3.podium-place--first) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr); }
+.end-stage-layout .dashboard-podium:has(> .podium-2.podium-place--first):has(> .podium-3.podium-place--first) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 1.15fr); }
 
 /* #2960: dashboard.html runs under body.theme-dark, whose End-of-Game
    Podium v2 (styles.css, built for the phone) turns #1 into a poster card and
