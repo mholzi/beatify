@@ -20,6 +20,7 @@ from custom_components.beatify.const import (
     DIFFICULTY_SCORING,
     INTRO_BONUS_TIERS,
     INTRO_DURATION_SECONDS,
+    MAX_AWARD_HOLDERS_SHOWN,
     MAX_SUPERLATIVES,
     MIN_BETS_FOR_AWARD,
     MIN_CLOSE_CALLS,
@@ -559,15 +560,42 @@ def _update_bet_tracking(
 # ---------------------------------------------------------------------------
 
 
+def _top_holders(
+    candidates: list[tuple[PlayerSession, Any]], *, lowest: bool = False
+) -> tuple[list[str], Any]:
+    """Everyone who shares the best value (#3889), in player order.
+
+    Returns ``(names, value)``. A tie is a joint award, not a coin toss on
+    list order: the first player by order used to take it alone.
+    """
+    pick = min if lowest else max
+    best = pick(c[1] for c in candidates)
+    return [c[0].name for c in candidates if c[1] == best], best
+
+
 def _award(
-    id_: str, emoji: str, player_name: str, value: Any, value_label: str
+    id_: str,
+    emoji: str,
+    player_name: str | list[str],
+    value: Any,
+    value_label: str,
 ) -> dict[str, Any]:
-    """Build a superlative award dict."""
+    """Build a superlative award dict.
+
+    ``player_name`` may be a list of joint holders (#3889). The display string
+    names at most ``MAX_AWARD_HOLDERS_SHOWN`` of them ("A, B, C +2"); the
+    full list rides along as ``player_names``.
+    """
+    names = [player_name] if isinstance(player_name, str) else list(player_name)
+    shown = ", ".join(names[:MAX_AWARD_HOLDERS_SHOWN])
+    if len(names) > MAX_AWARD_HOLDERS_SHOWN:
+        shown += f" +{len(names) - MAX_AWARD_HOLDERS_SHOWN}"
     return {
         "id": id_,
         "emoji": emoji,
         "title": id_,
-        "player_name": player_name,
+        "player_name": shown,
+        "player_names": names,
         "value": value,
         "value_label": value_label,
     }
@@ -601,8 +629,10 @@ def _superlative_best_ghost(players: list[PlayerSession]) -> dict[str, Any] | No
         return None
     # Bei Gleichstand im Schnitt gewinnt die groessere Summe: gleicher Schnitt
     # ueber mehr Runden ist die haerter erarbeitete Zahl.
-    best = max(candidates, key=lambda x: (x[1], x[0].ghost_score))
-    return _award("best_ghost", "👻", best[0].name, round(best[1], 1), "ghost_avg")
+    # Only an identical average AND an identical sum is a tie (#3889).
+    top = max((c[1], c[0].ghost_score) for c in candidates)
+    holders = [c[0].name for c in candidates if (c[1], c[0].ghost_score) == top]
+    return _award("best_ghost", "👻", holders, round(top[0], 1), "ghost_avg")
 
 
 def _superlative_speed_demon(players: list[PlayerSession]) -> dict[str, Any] | None:
@@ -614,10 +644,8 @@ def _superlative_speed_demon(players: list[PlayerSession]) -> dict[str, Any] | N
     ]
     if not candidates:
         return None
-    fastest = min(candidates, key=lambda x: x[1])
-    return _award(
-        "speed_demon", "⚡", fastest[0].name, round(fastest[1], 1), "avg_time"
-    )
+    fastest = _top_holders(candidates, lowest=True)
+    return _award("speed_demon", "⚡", fastest[0], round(fastest[1], 1), "avg_time")
 
 
 def _superlative_lucky_streak(players: list[PlayerSession]) -> dict[str, Any] | None:
@@ -626,8 +654,8 @@ def _superlative_lucky_streak(players: list[PlayerSession]) -> dict[str, Any] | 
     ]
     if not candidates:
         return None
-    best = max(candidates, key=lambda x: x[1])
-    return _award("lucky_streak", "🔥", best[0].name, best[1], "streak")
+    best = _top_holders(candidates)
+    return _award("lucky_streak", "🔥", best[0], best[1], "streak")
 
 
 def _superlative_risk_taker(players: list[PlayerSession]) -> dict[str, Any] | None:
@@ -636,8 +664,8 @@ def _superlative_risk_taker(players: list[PlayerSession]) -> dict[str, Any] | No
     ]
     if not candidates:
         return None
-    most = max(candidates, key=lambda x: x[1])
-    return _award("risk_taker", "🎲", most[0].name, most[1], "bets")
+    most = _top_holders(candidates)
+    return _award("risk_taker", "🎲", most[0], most[1], "bets")
 
 
 def _superlative_last_one_standing(
@@ -670,10 +698,10 @@ def _superlative_clutch_player(
     ]
     if not candidates:
         return None
-    clutch = max(candidates, key=lambda x: x[1])
+    clutch = _top_holders(candidates)
     if clutch[1] <= 0:
         return None
-    return _award("clutch_player", "🌟", clutch[0].name, clutch[1], "points")
+    return _award("clutch_player", "🌟", clutch[0], clutch[1], "points")
 
 
 def _superlative_close_calls(players: list[PlayerSession]) -> dict[str, Any] | None:
@@ -682,8 +710,8 @@ def _superlative_close_calls(players: list[PlayerSession]) -> dict[str, Any] | N
     ]
     if not candidates:
         return None
-    closest = max(candidates, key=lambda x: x[1])
-    return _award("close_calls", "🎯", closest[0].name, closest[1], "close_guesses")
+    closest = _top_holders(candidates)
+    return _award("close_calls", "🎯", closest[0], closest[1], "close_guesses")
 
 
 def _superlative_film_buff(players: list[PlayerSession]) -> dict[str, Any] | None:
@@ -694,8 +722,8 @@ def _superlative_film_buff(players: list[PlayerSession]) -> dict[str, Any] | Non
     ]
     if not candidates:
         return None
-    film_buff = max(candidates, key=lambda x: x[1])
-    return _award("film_buff", "🎬", film_buff[0].name, film_buff[1], "movie_bonus")
+    film_buff = _top_holders(candidates)
+    return _award("film_buff", "🎬", film_buff[0], film_buff[1], "movie_bonus")
 
 
 def _superlative_intro_master(players: list[PlayerSession]) -> dict[str, Any] | None:
@@ -706,9 +734,9 @@ def _superlative_intro_master(players: list[PlayerSession]) -> dict[str, Any] | 
     ]
     if not candidates:
         return None
-    intro_master = max(candidates, key=lambda x: x[1])
+    intro_master = _top_holders(candidates)
     return _award(
-        "intro_master", "🎧", intro_master[0].name, intro_master[1], "intro_bonuses"
+        "intro_master", "🎧", intro_master[0], intro_master[1], "intro_bonuses"
     )
 
 
@@ -728,8 +756,8 @@ def _superlative_comeback_king(
                 candidates.append((p, round(improvement, 1)))
     if not candidates:
         return None
-    comeback = max(candidates, key=lambda x: x[1])
-    return _award("comeback_king", "👑", comeback[0].name, comeback[1], "improvement")
+    comeback = _top_holders(candidates)
+    return _award("comeback_king", "👑", comeback[0], comeback[1], "improvement")
 
 
 # ---------------------------------------------------------------------------
@@ -746,8 +774,8 @@ def _superlative_perfect_pair(players: list[PlayerSession]) -> dict[str, Any] | 
     ]
     if not candidates:
         return None
-    best = max(candidates, key=lambda x: x[1])
-    return _award("perfect_pair", "💯", best[0].name, best[1], "perfect_rounds")
+    best = _top_holders(candidates)
+    return _award("perfect_pair", "💯", best[0], best[1], "perfect_rounds")
 
 
 def _superlative_name_dropper(players: list[PlayerSession]) -> dict[str, Any] | None:
@@ -758,8 +786,8 @@ def _superlative_name_dropper(players: list[PlayerSession]) -> dict[str, Any] | 
     ]
     if not candidates:
         return None
-    best = max(candidates, key=lambda x: x[1])
-    return _award("name_dropper", "🧠", best[0].name, best[1], "exact_titles")
+    best = _top_holders(candidates)
+    return _award("name_dropper", "🧠", best[0], best[1], "exact_titles")
 
 
 def _superlative_artist_whisperer(
@@ -772,8 +800,8 @@ def _superlative_artist_whisperer(
     ]
     if not candidates:
         return None
-    best = max(candidates, key=lambda x: x[1])
-    return _award("artist_whisperer", "🎤", best[0].name, best[1], "artists")
+    best = _top_holders(candidates)
+    return _award("artist_whisperer", "🎤", best[0], best[1], "artists")
 
 
 def _superlative_so_close(players: list[PlayerSession]) -> dict[str, Any] | None:
@@ -784,8 +812,8 @@ def _superlative_so_close(players: list[PlayerSession]) -> dict[str, Any] | None
     ]
     if not candidates:
         return None
-    best = max(candidates, key=lambda x: x[1])
-    return _award("so_close", "🤏", best[0].name, best[1], "near_misses")
+    best = _top_holders(candidates)
+    return _award("so_close", "🤏", best[0], best[1], "near_misses")
 
 
 # ---------------------------------------------------------------------------

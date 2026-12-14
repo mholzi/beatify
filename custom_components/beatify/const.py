@@ -428,6 +428,8 @@ MIN_PERFECT_PAIRS_FOR_AWARD = (
 )
 MIN_NEAR_MISSES_FOR_AWARD = 2  # Minimum near misses to qualify for So Close
 MAX_SUPERLATIVES = 6  # Maximum number of superlatives to display
+#: #3889: joint holders named on one award tile; the rest collapse to "+N".
+MAX_AWARD_HOLDERS_SHOWN = 3
 
 # External URLs
 # #3757: the one URL a share card (text and image) points to. The frontend

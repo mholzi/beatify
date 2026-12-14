@@ -2934,6 +2934,12 @@ body.theme-dark .end-stage-layout .podium-place.podium-1 .podium-name {
     text-align: left; margin: 0;
     min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+/* #3889: an award held jointly names up to three players ("A, B, C +2").
+   The names wrap onto two lines at a smaller size instead of being cut. */
+.end-stage-layout .superlative-player--joint {
+    font-size: 22px; white-space: normal; overflow: hidden;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
 /* Der Wert ist die einzige Angabe, die von Spiel zu Spiel beliebig lang wird
    ("17 Pkt in letzten 3"). Er darf umbrechen statt zu kuerzen — gekuerzt
    waere er wertlos, umgebrochen bleibt er lesbar. */

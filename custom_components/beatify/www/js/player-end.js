@@ -465,7 +465,7 @@ function renderSuperlatives(superlatives) {
         html += '<div class="superlative-card superlative-card--' + award.id + '" style="animation-delay: ' + (index * 0.2) + 's">' +
             '<div class="superlative-emoji">' + award.emoji + '</div>' +
             '<div class="superlative-title">' + utils.t('superlatives.' + award.title) + '</div>' +
-            '<div class="superlative-player">' + escapeHtml(award.player_name) + '</div>' +
+            '<div class="superlative-player' + (award.player_names && award.player_names.length > 1 ? ' superlative-player--joint' : '') + '">' + escapeHtml(award.player_name) + '</div>' +
             '<div class="superlative-value">' + valueText + '</div>' +
         '</div>';
     });

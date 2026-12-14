@@ -5680,6 +5680,12 @@ body.theme-dark .movie-reveal-section {
     margin-bottom: var(--space-xs);
 }
 
+/* #3889: joint holders ("A, B, C +2") may wrap; never clip a name. */
+.superlative-player--joint {
+    font-size: var(--font-size-sm);
+    overflow-wrap: anywhere;
+}
+
 .superlative-value {
     font-size: var(--font-size-sm);
     color: var(--color-text-neon-muted);

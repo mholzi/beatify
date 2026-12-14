@@ -192,7 +192,7 @@ def play_game(
         final_scores=[p.score for p in players],
         score_history=history,
         round_deltas=deltas,
-        award_winner_seats={names[a["player_name"]] for a in awards},
+        award_winner_seats={names[n] for a in awards for n in a["player_names"]},
     )
 
 
