@@ -40,7 +40,6 @@ class TestRoundManagerInit:
         assert rm.metadata_pending is False
         assert rm._early_reveal is False
         assert rm._intro_splash_pending is False
-        assert rm._intro_splash_shown is False
         assert rm.round_analytics is None
 
 
@@ -128,7 +127,6 @@ class TestRoundManagerReset:
         rm.is_intro_round = True
         rm.intro_stopped = True
         rm._intro_round_start_time = 500.0
-        rm._intro_splash_shown = True
         rm._intro_splash_pending = True
         rm._intro_splash_deferred_song = {"uri": "test"}
 
@@ -148,7 +146,6 @@ class TestRoundManagerReset:
         assert rm.is_intro_round is False
         assert rm.intro_stopped is False
         assert rm._intro_round_start_time is None
-        assert rm._intro_splash_shown is False
         assert rm._intro_splash_pending is False
         assert rm._intro_splash_deferred_song is None
 

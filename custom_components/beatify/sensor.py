@@ -77,12 +77,6 @@ class BeatifySensorBase(SensorEntity):
         """Handle game state change."""
         self.async_write_ha_state()
 
-    @property
-    def _game_active(self) -> bool:
-        return self._game_state.game_id is not None and self._game_state.phase not in (
-            GamePhase.LOBBY,
-        )
-
 
 class BeatifyCurrentRoundSensor(BeatifySensorBase):
     """Sensor for the current round number."""

@@ -40,6 +40,7 @@ from custom_components.beatify.const import (
     DIFFICULTY_HARD,
     DIFFICULTY_NORMAL,
     DOMAIN,
+    ERR_GAME_ALREADY_STARTED,
     ERR_INTERNAL,
     ERR_MEDIA_PLAYER_UNAVAILABLE,
     ERR_NO_PLAYABLE_SONGS,
@@ -247,7 +248,7 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
                 )
             else:
                 return _json_error(
-                    "End current game first", 409, code="GAME_ALREADY_STARTED"
+                    "End current game first", 409, code=ERR_GAME_ALREADY_STARTED
                 )
 
         try:

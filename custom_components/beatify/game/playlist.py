@@ -265,7 +265,6 @@ class PlaylistManager:
         # #1726: pre-compute the ramp-up difficulty arc once, up-front. Left as
         # None for the default uniform-random mode (or when no difficulty is
         # known), so get_next_song falls through to the historic random path.
-        self._song_order = song_order
         self._difficulty_lookup = difficulty_lookup
         self._use_metadata_prior = use_metadata_prior
         self._rampup_order: list[dict[str, Any]] | None = None
