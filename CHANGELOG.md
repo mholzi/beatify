@@ -4,6 +4,14 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.3-rc11] - 2026-12-14
+
+Eleventh candidate for 5.1.3, with the fix from testing rc10.
+
+### Fixed
+- **Equal winner stands** (#3872): players tied for first get stands of the same width on the TV end podium, wherever they sit.
+- **Playlist data** (#3874): one dead Apple Music region link in Hitster 100 Français replaced.
+
 ## [5.1.3-rc10] - 2026-12-13
 
 Tenth candidate for 5.1.3, with the fixes from testing rc9.
