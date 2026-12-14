@@ -80,6 +80,7 @@
         "difficultyEasy": "hasta una estimación amplia puntúa",
         "difficultyHard": "solo puntúa un acierto muy ajustado",
         "sabotage": "cada uno puede sabotear una vez",
+        "sabotageRefill": "cada uno tiene un sabotaje y recibe uno nuevo cada 7 canciones",
         "comeback": "quien va por detrás roba a mitad de partida",
         "finaleDouble": "la última ronda cuenta doble",
         "finaleTiebreaker": "un empate arriba se decide en un desempate",

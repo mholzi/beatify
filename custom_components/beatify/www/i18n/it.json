@@ -80,6 +80,7 @@
         "difficultyEasy": "anche una stima approssimativa fa punti",
         "difficultyHard": "fanno punti solo le risposte quasi esatte",
         "sabotage": "ognuno può sabotare una volta",
+        "sabotageRefill": "ognuno ha un sabotaggio e ne riceve uno nuovo ogni 7 canzoni",
         "comeback": "chi è indietro ruba a metà partita",
         "finaleDouble": "l'ultimo turno vale doppio",
         "finaleTiebreaker": "un pari in testa si decide allo spareggio",

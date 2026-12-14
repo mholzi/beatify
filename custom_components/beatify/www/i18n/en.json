@@ -80,6 +80,7 @@
         "difficultyEasy": "even a rough guess still scores",
         "difficultyHard": "only a near-perfect guess scores",
         "sabotage": "everyone gets one sabotage to spend",
+        "sabotageRefill": "everyone gets a sabotage, and a new one every 7 songs",
         "comeback": "whoever trails gets a steal at halftime",
         "finaleDouble": "the last round counts double",
         "finaleTiebreaker": "a tie at the top goes to a playoff",

@@ -1337,6 +1337,12 @@ window.BeatifyUtils = (function() {
                 found.push({ key: 'lobby.brief.dev.titleArtistRace', params: null });
                 return;
             }
+            // #3891: with refill on, "once" is wrong, tokens come back every
+            // 7 songs. The refill flag only counts while sabotage is on.
+            if (rule.field === 'sabotage_enabled' && data.sabotage_refill_enabled === true) {
+                found.push({ key: 'lobby.brief.dev.sabotageRefill', params: null });
+                return;
+            }
             found.push({ key: 'lobby.brief.dev.' + rule.clause, params: null });
         });
 
