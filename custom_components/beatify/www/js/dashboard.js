@@ -114,15 +114,15 @@
 
     // #1705: dirty-check that strips the volatile countdown-only fields. A
     // broadcast that differs ONLY by a re-stamped `deadline` / `seconds_remaining`
-    // / `reveal_started_at` (the values the local 1Hz tickers already animate
-    // from the client clock) must NOT force a repaint. Mirrors admin's
-    // adminStateEqual (#1659).
+    // / `reveal_started_at` / `reveal_remaining_ms` (the values the local 1Hz
+    // tickers already animate from the client clock) must NOT force a repaint.
+    // Mirrors admin's adminStateEqual (#1659).
     function _stateRenderKey(data) {
         if (!data) return '';
         var clone = {};
         for (var k in data) {
             if (!Object.prototype.hasOwnProperty.call(data, k)) continue;
-            if (k === 'deadline' || k === 'seconds_remaining' || k === 'reveal_started_at') continue;
+            if (k === 'deadline' || k === 'seconds_remaining' || k === 'reveal_started_at' || k === 'reveal_remaining_ms') continue;
             clone[k] = data[k];
         }
         // Also drop the live-vote re-anchor field nested in the TA challenge.
@@ -2877,10 +2877,12 @@
 
     /**
      * #1185: Drive the auto-advance countdown ring in the reveal chip strip.
-     * Backend sends reveal_auto_advance (seconds, 0 = off) and reveal_started_at
-     * (ms epoch). We render: remaining = max(0, started + duration*1000 - now).
-     * Hidden when auto-advance is off OR when the round is idle-halted (no
-     * submissions, game holds on REVEAL until manual advance).
+     * Backend sends reveal_auto_advance (seconds, 0 = off), reveal_started_at
+     * (ms epoch) and #3904 reveal_remaining_ms (skew-immune relative time).
+     * We anchor a client-local deadline via utils.revealDeadline and render
+     * remaining = max(0, deadline - Date.now()). Hidden when auto-advance is
+     * off OR when the round is idle-halted (no submissions, game holds on
+     * REVEAL until manual advance).
      */
     var _countdownTick = null;
 
@@ -2950,6 +2952,10 @@
             return;
         }
 
+        // #3904: client-local deadline (skew-immune), not the server's wall clock.
+        var deadline = (typeof utils.revealDeadline === 'function') ? utils.revealDeadline(data) : null;
+        if (deadline === null) deadline = startedAt + duration * 1000;
+
         chip.classList.remove('hidden');
         // SVG circle r=25 → circumference 2πr ≈ 157.08
         var circumference = 157.08;
@@ -2961,7 +2967,7 @@
         var waiting = false;
 
         function paint() {
-            var remainingMs = Math.max(0, startedAt + duration * 1000 - Date.now());
+            var remainingMs = Math.max(0, deadline - Date.now());
             if (remainingMs <= 0) {
                 waiting = true;
                 if (_countdownTick !== null) {

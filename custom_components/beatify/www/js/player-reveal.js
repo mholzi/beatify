@@ -998,9 +998,11 @@ export function stopRevealCountdown() {
 
 /**
  * Drive the reveal auto-advance countdown ring on the player's phone.
- * Server sends reveal_auto_advance (seconds, 0 = off) and reveal_started_at
- * (ms epoch); remaining = max(0, started + duration*1000 - now). Hidden when
- * auto-advance is off OR the round is idle-halted (server holds REVEAL).
+ * Server sends reveal_auto_advance (seconds, 0 = off), reveal_started_at
+ * (ms epoch) and #3904 reveal_remaining_ms. Anchors a client-local deadline
+ * via utils.revealDeadline so a skewed device clock cannot move the ring.
+ * Hidden when auto-advance is off OR the round is idle-halted (server holds
+ * REVEAL).
  */
 export function updateRevealCountdown(data) {
     var chip = document.getElementById('player-reveal-countdown');
@@ -1023,6 +1025,10 @@ export function updateRevealCountdown(data) {
         return;
     }
 
+    // #3904: client-local deadline (skew-immune), not the server's wall clock.
+    var deadline = (typeof utils.revealDeadline === 'function') ? utils.revealDeadline(data) : null;
+    if (deadline === null) deadline = startedAt + duration * 1000;
+
     chip.classList.remove('hidden');
     // SVG circle r=25 -> circumference 2*pi*r ~= 157.08
     var circumference = 157.08;
@@ -1037,7 +1043,7 @@ export function updateRevealCountdown(data) {
     var waiting = false;
 
     function paint() {
-        var remainingMs = Math.max(0, startedAt + duration * 1000 - Date.now());
+        var remainingMs = Math.max(0, deadline - Date.now());
         if (remainingMs <= 0) {
             // #2702: out of time, still on REVEAL — the ring stops counting and
             // starts turning. Derived here, not signalled by the server: the

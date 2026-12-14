@@ -47,15 +47,24 @@ export function roundSettingsAction(field, value) {
 }
 
 /**
- * Whole seconds until the reveal auto-advances, from the same three fields the
+ * Whole seconds until the reveal auto-advances, from the same fields the
  * admin's Next button and the phone's ring read. Null when nothing is counting:
  * auto-advance off, or the server holding the reveal (`idle_halt`).
+ * #3904: when the server sends the relative `reveal_remaining_ms`, anchor the
+ * deadline to the client clock via BeatifyUtils.revealDeadline (skew-immune).
  */
 export function revealSecondsLeft(data, now) {
     var advance = (data && data.reveal_auto_advance) || 0;
     var startedAt = data && data.reveal_started_at;
     if (advance <= 0 || !startedAt || data.idle_halt) return null;
-    return Math.max(0, Math.ceil((startedAt + advance * 1000 - now) / 1000));
+    var deadline = null;
+    var U = (typeof window !== 'undefined') ? window.BeatifyUtils : null;
+    if (U && typeof U.revealDeadline === 'function') {
+        deadline = U.revealDeadline(data);
+    }
+    if (deadline === null) deadline = startedAt + advance * 1000;
+    var at = (typeof now === 'number') ? now : Date.now();
+    return Math.max(0, Math.ceil((deadline - at) / 1000));
 }
 
 var _doc = null;

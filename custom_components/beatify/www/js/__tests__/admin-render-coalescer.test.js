@@ -167,6 +167,13 @@ describe('adminStateEqual (#1659 volatile-key projection)', () => {
     it('lists the server timestamp keys as volatile', () => {
         expect(ADMIN_STATE_VOLATILE_KEYS).toContain('deadline');
         expect(ADMIN_STATE_VOLATILE_KEYS).toContain('reveal_started_at');
+        expect(ADMIN_STATE_VOLATILE_KEYS).toContain('reveal_remaining_ms');
+    });
+
+    it('#3904: treats two payloads that differ ONLY in reveal_remaining_ms as equal', () => {
+        const a = { phase: 'REVEAL', round: 2, reveal_remaining_ms: 17000 };
+        const b = { phase: 'REVEAL', round: 2, reveal_remaining_ms: 7000 };
+        expect(adminStateEqual(a, b)).toBe(true);
     });
 
     it('treats two payloads that differ ONLY in volatile fields as equal (PLAYING deadline)', () => {

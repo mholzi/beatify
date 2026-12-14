@@ -23,6 +23,8 @@ function makeEl(extra) {
     }, extra || {});
 }
 global.window = { BeatifyUtils: { t: (k) => k } };
+await import('../utils.js'); // #3904: real revealDeadline helper
+global.window.BeatifyUtils.t = (k) => k;
 global.document = {
     getElementById: (id) => {
         if (id === 'player-reveal-countdown') return chipEl;
@@ -85,5 +87,18 @@ describe('player reveal auto-advance countdown', () => {
         updateRevealCountdown({ reveal_auto_advance: 10, reveal_started_at: Date.now(), idle_halt: false });
         stopRevealCountdown();
         expect(chipEl.classList.contains('hidden')).toBe(true);
+    });
+
+    it('#3904: a device clock that is 20 minutes off does not move the countdown', () => {
+        // Server stamp is 20 minutes in the past by this device's clock; the
+        // server says 8s are left.
+        updateRevealCountdown({
+            reveal_auto_advance: 10,
+            reveal_started_at: Date.now() - 20 * 60 * 1000,
+            reveal_remaining_ms: 8000,
+            idle_halt: false,
+        });
+        expect(chipEl.classList.contains('hidden')).toBe(false);
+        expect(Number(numEl.textContent)).toBe(8);
     });
 });

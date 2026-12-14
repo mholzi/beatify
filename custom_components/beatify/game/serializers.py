@@ -529,6 +529,18 @@ class GameStateSerializer:
         state["reveal_auto_advance"] = gs.reveal_auto_advance
         if gs.reveal_started_at is not None:
             state["reveal_started_at"] = gs.reveal_started_at
+            # #3904: ``reveal_started_at`` is a server wall-clock epoch, so a
+            # phone or TV with a skewed clock drew a countdown that jumped,
+            # ended early or never ran. Also send the *relative* time left (as
+            # ``seconds_remaining`` does for the round timer, #1662) so clients
+            # anchor it to their own clock.
+            if gs.reveal_auto_advance and gs.reveal_auto_advance > 0:
+                state["reveal_remaining_ms"] = max(
+                    0,
+                    gs.reveal_started_at
+                    + gs.reveal_auto_advance * 1000
+                    - int(gs._now() * 1000),
+                )
 
     @staticmethod
     def _add_end_state(gs: GameState, state: dict[str, Any]) -> None:

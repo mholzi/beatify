@@ -459,8 +459,9 @@ export function applyStoredGameSettings(adminState, s) {
 /**
  * Keys the server re-stamps with wall-clock timestamps rather than logical
  * state. Both are in the server's `_now()` units:
- *   - `deadline`          — PLAYING round timer end (serializers.py L96)
- *   - `reveal_started_at` — REVEAL entry epoch-ms (serializers.py L203, #1048)
+ *   - `deadline`            — PLAYING round timer end (serializers.py L96)
+ *   - `reveal_started_at`   — REVEAL entry epoch-ms (serializers.py L203, #1048)
+ *   - `reveal_remaining_ms` — REVEAL relative time left (#3904)
  *
  * They can differ between two otherwise-identical broadcasts (e.g. a resume
  * re-stamp) and are consumed only by CLIENT-side 1-Hz countdown timers that
@@ -471,7 +472,7 @@ export function applyStoredGameSettings(adminState, s) {
  * projection can never mask a genuine change into a false "equal".
  * @type {string[]}
  */
-export const ADMIN_STATE_VOLATILE_KEYS = ['deadline', 'reveal_started_at'];
+export const ADMIN_STATE_VOLATILE_KEYS = ['deadline', 'reveal_started_at', 'reveal_remaining_ms'];
 
 /**
  * Shallow projection of an admin-state payload with the known-volatile keys

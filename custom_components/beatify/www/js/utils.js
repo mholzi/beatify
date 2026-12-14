@@ -1447,6 +1447,51 @@ window.BeatifyUtils = (function() {
     }
 
     /**
+     * Client-local deadline for the REVEAL auto-advance countdown (#3904).
+     *
+     * The server's `reveal_started_at` is a wall-clock epoch, so subtracting it
+     * from a phone/TV's possibly-skewed `Date.now()` produced a countdown that
+     * jumped, ended early or never ran. When the server sends the relative
+     * `reveal_remaining_ms` (mirroring `seconds_remaining` for the round timer,
+     * #1662), anchor it to THIS device's clock and cache the deadline on the
+     * payload so repeated reads of the same state object stay on one anchor.
+     * The absolute `reveal_started_at + advance * 1000` fallback is kept for
+     * older servers/tests that do not send the relative field.
+     *
+     * @param {Object} data - REVEAL state payload
+     * @returns {number|null} local epoch-ms deadline, or null when nothing counts
+     */
+    function revealDeadline(data) {
+        if (!data || typeof data !== 'object') return null;
+        var advance = data.reveal_auto_advance || 0;
+        var startedAt = data.reveal_started_at;
+        if (advance <= 0 || !startedAt || data.idle_halt) return null;
+
+        if (typeof data.reveal_remaining_ms !== 'number' || !isFinite(data.reveal_remaining_ms)) {
+            return startedAt + advance * 1000;
+        }
+
+        if (Object.prototype.hasOwnProperty.call(data, '_revealDeadline')
+            && typeof data._revealDeadline === 'number'
+            && isFinite(data._revealDeadline)) {
+            return data._revealDeadline;
+        }
+
+        var deadline = Date.now() + Math.max(0, data.reveal_remaining_ms);
+        try {
+            Object.defineProperty(data, '_revealDeadline', {
+                value: deadline,
+                enumerable: false,
+                configurable: true,
+                writable: true
+            });
+        } catch {
+            // Frozen payload: recompute from the relative time each read.
+        }
+        return deadline;
+    }
+
+    /**
      * Toggle the "no total" look on round indicators (#2958).
      *
      * Every "Round X of Y" in the markup keeps its separator and total in
@@ -1616,6 +1661,9 @@ window.BeatifyUtils = (function() {
         // Open-ended games (#2958)
         isOpenEnded: isOpenEnded,
         applyRoundTotal: applyRoundTotal,
+
+        // Reveal auto-advance countdown (#3904)
+        revealDeadline: revealDeadline,
 
         // End-screen awards (#3158)
         awardValueText: awardValueText,
