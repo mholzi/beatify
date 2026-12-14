@@ -1793,7 +1793,9 @@ function updateStealUI(players) {
 
     // #3491: a solo game hides the duel chips silently. The server grants no
     // token either; this keeps a stale flag from showing a chip with no target.
-    hasStealAvailable = currentPlayer.steal_available && !hasSubmitted && players.length > 1;
+    // #3881: a Live-Race round has no one-shot answer to copy, so no button.
+    hasStealAvailable = currentPlayer.steal_available && !hasSubmitted && players.length > 1
+        && !titleArtistRaceMode;
 
     // #3799: the button is the only steal UI in the round; the "Steal
     // available" chip said the same thing a second time.
@@ -2093,6 +2095,22 @@ export function handleStealAck(data) {
         // un-hid the dead button again on the next broadcast.
         handleSubmitAck();
 
+        if (data.title != null || data.artist != null) {
+            // #3881: Title & Artist — the steal copied the whole answer. Show
+            // it in the (now locked) inputs, like a typed guess.
+            showStealConfirmation(data.target, data.title, data.artist);
+            var titleInput = document.getElementById('ta-title-input');
+            var artistInput = document.getElementById('ta-artist-input');
+            if (titleInput) { titleInput.value = data.title || ''; titleInput.disabled = true; }
+            if (artistInput) { artistInput.value = data.artist || ''; artistInput.disabled = true; }
+            var ackEl = document.getElementById('ta-input-ack');
+            if (ackEl) {
+                ackEl.textContent = utils.t('titleArtist.submitted') || 'Submitted — see how you did at the reveal!';
+                ackEl.classList.remove('hidden');
+            }
+            return;
+        }
+
         showStealConfirmation(data.target, data.year);
 
         var yearDisplay = document.getElementById('selected-year');
@@ -2100,6 +2118,28 @@ export function handleStealAck(data) {
         if (yearDisplay) yearDisplay.textContent = data.year;
         if (slider) slider.value = data.year;
     }
+}
+
+/**
+ * The confirmation line for a successful steal. Pure, exported for vitest.
+ * Year mode shows the stolen year; Title & Artist (#3881) shows the stolen
+ * "title — artist" pair, leaving out a field the target left empty.
+ * @param {Function} t - translate function
+ * @param {string} target - name of the player stolen from
+ * @param {number|string} yearOrTitle - the year, or the title in Title & Artist
+ * @param {string} [artist] - the artist (Title & Artist only)
+ * @returns {string}
+ */
+export function stealConfirmationText(t, target, yearOrTitle, artist) {
+    if (artist !== undefined) {
+        var parts = [yearOrTitle, artist].filter(function(x) { return x && String(x).trim(); });
+        return t('steal.successTitleArtist')
+            .replace('{name}', target)
+            .replace('{answer}', parts.join(' — '));
+    }
+    return t('steal.success')
+        .replace('{name}', target)
+        .replace('{year}', yearOrTitle);
 }
 
 /**
@@ -2114,18 +2154,16 @@ export function handleStealTargets(data) {
 /**
  * Show steal confirmation toast
  * @param {string} target - Name of player stolen from
- * @param {number} year - The stolen year guess
+ * @param {number|string} year - The stolen year guess (or the stolen title)
+ * @param {string} [artist] - The stolen artist (Title & Artist, #3881)
  */
-function showStealConfirmation(target, year) {
+function showStealConfirmation(target, year, artist) {
     var toast = document.getElementById('steal-confirmation');
     var text = document.getElementById('steal-confirmation-text');
 
     if (!toast || !text) return;
 
-    var msg = utils.t('steal.success')
-        .replace('{name}', target)
-        .replace('{year}', year);
-    text.textContent = msg;
+    text.textContent = stealConfirmationText(utils.t, target, year, artist);
 
     toast.classList.remove('hidden');
 
