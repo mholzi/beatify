@@ -14499,6 +14499,61 @@ body.theme-dark .podium-place.podium-2.hidden ~ .podium-place.podium-3:not(.hidd
     grid-area: second;
 }
 
+/* #3888: joint winners. A rank-1 player on stand 2 or 3 gets the hero card
+   too (JS adds .podium-place--first), so a tie for first reads as a tie, like
+   the TV podium (#3862). Two winners sit side by side on the top row; three
+   keep the 2 + 1 grid, all in hero styling. */
+body.theme-dark .podium:has(> .podium-2.podium-place--first):not(:has(> .podium-3.podium-place--first)) {
+    grid-template-areas:
+        "hero second"
+        "third third";
+}
+
+body.theme-dark .podium-place.podium-place--first.podium-2,
+body.theme-dark .podium-place.podium-place--first.podium-3 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-lg) var(--space-sm) var(--space-md);
+    background: linear-gradient(135deg, rgba(255, 45, 106, 0.14), rgba(0, 245, 255, 0.06));
+    border: 1px solid rgba(255, 45, 106, 0.35);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 0 40px rgba(255, 45, 106, 0.18);
+    text-align: center;
+}
+
+body.theme-dark .podium-place.podium-place--first.podium-2 .podium-medal,
+body.theme-dark .podium-place.podium-place--first.podium-3 .podium-medal {
+    font-size: 38px;
+    margin-bottom: var(--space-xs);
+    filter: drop-shadow(0 0 16px rgba(255, 45, 106, 0.6));
+}
+
+body.theme-dark .podium-place.podium-place--first.podium-2 .podium-name,
+body.theme-dark .podium-place.podium-place--first.podium-3 .podium-name {
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    margin: 0 0 var(--space-sm);
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+    overflow: visible;
+    text-overflow: clip;
+    background: linear-gradient(90deg, var(--color-accent-primary), var(--color-accent-secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 24px rgba(255, 45, 106, 0.3));
+    font-size: clamp(28px, 9vw, 44px);
+}
+
+body.theme-dark .podium-place.podium-place--first.podium-2 .podium-score,
+body.theme-dark .podium-place.podium-place--first.podium-3 .podium-score {
+    font-size: var(--font-size-2xl);
+    margin-bottom: 0;
+}
+
 /* "Your Result" card — celebratory pink-leaning treatment, larger rank. */
 body.theme-dark .your-result {
     background: linear-gradient(135deg, rgba(255, 45, 106, 0.10), rgba(0, 245, 255, 0.04));
