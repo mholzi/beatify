@@ -1448,7 +1448,8 @@ async def async_load_songs_from_paths(
     stale — so the loop lives here and both callers share it.
 
     Each returned song is tagged with ``_playlist_source`` (the relative path
-    the caller sent), exactly as the game has always tagged them. Returns
+    the caller sent), exactly as the game has always tagged them, and with
+    ``_playlist_name`` (the playlist's display name, #3906) when it has one. Returns
     ``(songs, warnings)``; the warnings name every path or song that was
     skipped, and the caller decides whether an empty song list is an error.
     """
@@ -1459,7 +1460,14 @@ async def async_load_songs_from_paths(
     # #1766: discovery already read + parsed every playlist file (memoised and
     # off-loop). Reuse that parse instead of re-reading each ~600-song document
     # on the event loop at this latency-sensitive moment.
-    _metas, songs_by_path = await async_discover_playlists_detailed(hass)
+    metas, songs_by_path = await async_discover_playlists_detailed(hass)
+    # #3906: the playlist's own display name travels with its songs, so the
+    # share card can say "80s Hits" instead of title-casing the file name.
+    names_by_path = {
+        str(m.get("path")): m["name"]
+        for m in metas
+        if isinstance(m.get("name"), str) and m["name"].strip()
+    }
 
     for playlist_path in playlist_paths:
         try:
@@ -1474,6 +1482,7 @@ async def async_load_songs_from_paths(
                 continue
 
             playlist_songs = songs_by_path.get(str(full_path))
+            display_name = names_by_path.get(str(full_path))
             if playlist_songs is None:
                 # Cache miss (added since the last discovery walk) — fall back
                 # to the executor read + parse so the loop stays unblocked.
@@ -1484,13 +1493,19 @@ async def async_load_songs_from_paths(
                 file_content = await hass.async_add_executor_job(
                     _read_playlist_text, resolved
                 )
-                playlist_songs = json.loads(file_content).get("songs", [])
+                parsed = json.loads(file_content)
+                playlist_songs = parsed.get("songs", [])
+                raw_name = parsed.get("name")
+                if isinstance(raw_name, str) and raw_name.strip():
+                    display_name = raw_name
 
             for song in playlist_songs:
                 has_uri = any(song.get(k) for k in _SONG_URI_FIELDS)
                 if "year" in song and has_uri:
                     tagged = dict(song)
                     tagged["_playlist_source"] = playlist_path
+                    if display_name:
+                        tagged["_playlist_name"] = display_name
                     songs.append(tagged)
                 else:
                     warnings.append(

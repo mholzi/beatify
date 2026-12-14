@@ -77,6 +77,30 @@ def build_emoji_grid(
     return "\n".join(lines)
 
 
+def _fallback_playlist_name(playlist_path: str) -> str:
+    """Readable name from a playlist file name (no display name available)."""
+    stem = playlist_path.split("/")[-1].replace(".json", "").replace("-", " ")
+    return stem.title()
+
+
+def _playlist_display_name(game_state: Any, playlist_path: str) -> str:
+    """The playlist's own display name (#3906).
+
+    Songs carry it as ``_playlist_name`` (set when the playlist is loaded). A
+    game whose songs do not (Crate Digger mixes, older state) falls back to the
+    title-cased file name.
+    """
+    for song in getattr(game_state, "songs", None) or []:
+        if (
+            isinstance(song, dict)
+            and song.get("_playlist_source") == playlist_path
+            and isinstance(song.get("_playlist_name"), str)
+            and song["_playlist_name"].strip()
+        ):
+            return song["_playlist_name"].strip()
+    return _fallback_playlist_name(playlist_path)
+
+
 def build_share_data(game_state: Any) -> dict[str, Any]:
     """Build complete share data for all players.
 
@@ -90,16 +114,7 @@ def build_share_data(game_state: Any) -> dict[str, Any]:
     # Extract playlist name
     playlist_name = "Unknown Playlist"
     if game_state.playlists:
-        playlist_path = game_state.playlists[0]
-        if "/" in playlist_path:
-            playlist_name = (
-                playlist_path.split("/")[-1]
-                .replace(".json", "")
-                .replace("-", " ")
-                .title()
-            )
-        else:
-            playlist_name = playlist_path.replace(".json", "").replace("-", " ").title()
+        playlist_name = _playlist_display_name(game_state, game_state.playlists[0])
         # #3749: a mixed game must not read as a single-playlist game on a
         # card that gets shared. Keep the first name readable and count the
         # rest: "70S Hits + 1" stays one short line on the card.
