@@ -357,6 +357,9 @@ async def handle_steal(
                 "success": True,
                 "target": result["target"],
                 "year": result["year"],
+                # #3881: Title & Artist steals copy the whole answer.
+                "title": result.get("title"),
+                "artist": result.get("artist"),
             }
         )
         # Issue #842 Phase 4: announce the steal (use case 23).

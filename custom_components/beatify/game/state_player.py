@@ -156,12 +156,20 @@ class PlayerLifecycleMixin(GameStateBase):
 
     def get_steal_targets(self, stealer_name: str) -> list[str]:
         """Get list of players who can be stolen from (Story 15.3). Delegates to PowerUpManager."""
-        return self._powerup_manager.get_steal_targets(stealer_name, self.players)
+        return self._powerup_manager.get_steal_targets(
+            stealer_name, self.players, self.title_artist_challenge
+        )
 
     def use_steal(self, stealer_name: str, target_name: str) -> dict[str, Any]:
         """Execute steal power-up (Story 15.3). Delegates to PowerUpManager."""
         return self._powerup_manager.use_steal(
-            stealer_name, target_name, self.players, self.phase, self._now()
+            stealer_name,
+            target_name,
+            self.players,
+            self.phase,
+            self._now(),
+            # #3881: in Title & Artist the steal copies title + artist.
+            self.title_artist_challenge,
         )
 
     def get_sabotage_targets(self, saboteur_name: str) -> list[str]:

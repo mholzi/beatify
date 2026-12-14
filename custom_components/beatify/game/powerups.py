@@ -33,6 +33,30 @@ if TYPE_CHECKING:
 _LOGGER = logging.getLogger(__name__)
 
 
+def _stealable_title_artist_answer(
+    challenge: Any, player_name: str
+) -> dict[str, Any] | None:
+    """The answer a Title & Artist steal would copy, or None (#3881).
+
+    None when the player has no recorded guess or left both fields empty: a
+    steal that copies nothing would burn the token for no answer.
+    """
+    guess = challenge.guesses.get(player_name)
+    if not guess:
+        return None
+    if (
+        not (guess.get("title") or "").strip()
+        and not (guess.get("artist") or "").strip()
+    ):
+        return None
+    return {
+        "title": guess["title"],
+        "artist": guess["artist"],
+        "title_status": guess["title_status"],
+        "artist_status": guess["artist_status"],
+    }
+
+
 class PowerUpManager:
     """Manages power-up system: steals, bet tracking, and streak achievements."""
 
@@ -57,12 +81,18 @@ class PowerUpManager:
         self,
         stealer_name: str,
         players: dict[str, PlayerSession],
+        title_artist_challenge: Any | None = None,
     ) -> list[str]:
         """Get list of players who have submitted and can be stolen from (Story 15.3).
 
         Args:
             stealer_name: Name of the player attempting to steal
             players: Current player dict
+            title_artist_challenge: The round's Title & Artist challenge, or
+                None in year mode (#3881). In Title & Artist the answer is the
+                title + artist text, so a target is only stealable when they
+                actually typed something; a Live-Race round has no stealable
+                one-shot answer at all, so nobody is a target.
 
         Returns:
             List of player names who have submitted this round, excluding self
@@ -72,12 +102,19 @@ class PowerUpManager:
         # display name attribute rather than the dict key.
         # #1748: an eliminated player (Sudden Death) is out of the game — their
         # guess must not be a steal target.
+        if title_artist_challenge is not None and title_artist_challenge.race_mode:
+            return []
         return [
             player.name
             for player in players.values()
             if player.name != stealer_name
             and player.submitted
             and not player.out_of_play  # #2578: Zuschauer im Stechen ebenso
+            and (
+                title_artist_challenge is None
+                or _stealable_title_artist_answer(title_artist_challenge, player.name)
+                is not None
+            )
         ]
 
     def use_steal(
@@ -87,6 +124,7 @@ class PowerUpManager:
         players: dict[str, PlayerSession],
         phase: Any,
         now: float,
+        title_artist_challenge: Any | None = None,
     ) -> dict[str, Any]:
         """Execute steal: copy target's guess to stealer (Story 15.3).
 
@@ -96,6 +134,9 @@ class PowerUpManager:
             players: Current player dict
             phase: Current game phase (compared against PLAYING)
             now: Current timestamp
+            title_artist_challenge: The round's Title & Artist challenge, or
+                None in year mode. When set (#3881) the steal copies the
+                target's whole title + artist answer instead of a year.
 
         Returns:
             dict with success status, or error code on failure
@@ -135,6 +176,11 @@ class PowerUpManager:
         if not target:
             return {"success": False, "error": ERR_NOT_IN_GAME}
 
+        if title_artist_challenge is not None:
+            return self._steal_title_artist(
+                stealer, target, title_artist_challenge, now
+            )
+
         if not target.submitted or target.current_guess is None:
             return {"success": False, "error": ERR_TARGET_NOT_SUBMITTED}
 
@@ -161,6 +207,56 @@ class PowerUpManager:
             "success": True,
             "target": target_name,
             "year": stolen_year,
+        }
+
+    def _steal_title_artist(
+        self,
+        stealer: PlayerSession,
+        target: PlayerSession,
+        challenge: Any,
+        now: float,
+    ) -> dict[str, Any]:
+        """Copy the target's whole title + artist answer to the stealer (#3881).
+
+        The copy is stored as the stealer's own guess (same text, same
+        per-field classification), so scoring, near-miss voting and the reveal
+        treat it exactly like a typed answer. A Live-Race round has no one-shot
+        answer to copy (attempts are unlimited and the first correct one
+        claims the field), so it refuses.
+        """
+        if challenge.race_mode:
+            return {"success": False, "error": ERR_INVALID_ACTION}
+
+        answer = (
+            _stealable_title_artist_answer(challenge, target.name)
+            if target.submitted
+            else None
+        )
+        if answer is None:
+            return {"success": False, "error": ERR_TARGET_NOT_SUBMITTED}
+
+        challenge.guesses[stealer.name] = {**answer, "ts": now}
+        stealer.has_title_artist_guess = True
+        stealer.submitted = True
+        stealer.submission_time = now
+
+        stealer.consume_steal(target.name)
+        target.was_stolen_by.append(stealer.name)
+
+        _LOGGER.info(
+            "Player %s stole answer from %s (title: %r, artist: %r)",
+            stealer.name,
+            target.name,
+            answer["title"],
+            answer["artist"],
+        )
+
+        return {
+            "success": True,
+            "target": target.name,
+            "year": None,
+            "title": answer["title"],
+            "artist": answer["artist"],
         }
 
     # ------------------------------------------------------------------
