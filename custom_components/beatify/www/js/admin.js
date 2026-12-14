@@ -3896,7 +3896,9 @@ function _updateRevealAdvanceCountdown(data) {
         revealAdvanceOrigIcon = iconEl.textContent;
     }
 
-    var deadline = startedAt + advance * 1000;
+    // #3904: client-local deadline (skew-immune), not the server's wall clock.
+    var deadline = utils.revealDeadline ? utils.revealDeadline(data) : null;
+    if (deadline === null) deadline = startedAt + advance * 1000;
 
     function tick() {
         var remainingMs = deadline - Date.now();

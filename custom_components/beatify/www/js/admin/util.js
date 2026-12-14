@@ -471,7 +471,7 @@ export function applyStoredGameSettings(adminState, s) {
  * projection can never mask a genuine change into a false "equal".
  * @type {string[]}
  */
-export const ADMIN_STATE_VOLATILE_KEYS = ['deadline', 'reveal_started_at'];
+export const ADMIN_STATE_VOLATILE_KEYS = ['deadline', 'reveal_started_at', 'reveal_remaining_ms'];
 
 /**
  * Shallow projection of an admin-state payload with the known-volatile keys

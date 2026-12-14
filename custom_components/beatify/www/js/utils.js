@@ -1573,6 +1573,42 @@ window.BeatifyUtils = (function() {
     }
 
     // ==========================================================================
+    // Reveal auto-advance deadline (#3904)
+    // ==========================================================================
+
+    /**
+     * Client-local epoch-ms at which the reveal auto-advances, or null when
+     * nothing is counting (auto-advance off, idle-halt, no start stamp).
+     *
+     * `reveal_started_at` is the SERVER's wall clock; subtracting it from a
+     * skewed device clock made the countdown jump, end early or never run. The
+     * server also sends `reveal_remaining_ms` (relative), so anchor that to this
+     * device's own `Date.now()` — once per payload, cached on the payload so a
+     * repaint from the same state cannot drift the deadline. Without the
+     * relative field (older server) it falls back to the absolute stamp.
+     *
+     * @param {Object} data - game state payload
+     * @returns {number|null}
+     */
+    function revealDeadline(data) {
+        if (!data || typeof data !== 'object') return null;
+        var advance = data.reveal_auto_advance || 0;
+        if (advance <= 0 || data.idle_halt || !data.reveal_started_at) return null;
+        if (typeof data._revealDeadline === 'number') return data._revealDeadline;
+        var deadline;
+        if (typeof data.reveal_remaining_ms === 'number' && isFinite(data.reveal_remaining_ms)) {
+            deadline = Date.now() + Math.max(0, data.reveal_remaining_ms);
+            try {
+                // Non-enumerable: state equality checks must not see it.
+                Object.defineProperty(data, '_revealDeadline', { value: deadline });
+            } catch (e) { /* frozen payload: recompute next time */ }
+        } else {
+            deadline = data.reveal_started_at + advance * 1000;
+        }
+        return deadline;
+    }
+
+    // ==========================================================================
     // Public API
     // ==========================================================================
 
@@ -1582,6 +1618,9 @@ window.BeatifyUtils = (function() {
 
         // Round settings room notice (#2586)
         roundSettingsNoticeText: roundSettingsNoticeText,
+
+        // Reveal auto-advance deadline (#3904)
+        revealDeadline: revealDeadline,
 
         // Reveal motion (#3365)
         createMotionGate: createMotionGate,

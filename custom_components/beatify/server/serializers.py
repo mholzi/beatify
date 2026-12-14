@@ -197,6 +197,7 @@ _PLAYER_VISIBLE_REVEAL = frozenset(
         "returned_players",
         "reveal_auto_advance",
         "reveal_started_at",
+        "reveal_remaining_ms",  # #3904
     }
 )
 

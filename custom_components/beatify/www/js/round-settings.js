@@ -55,7 +55,12 @@ export function revealSecondsLeft(data, now) {
     var advance = (data && data.reveal_auto_advance) || 0;
     var startedAt = data && data.reveal_started_at;
     if (advance <= 0 || !startedAt || data.idle_halt) return null;
-    return Math.max(0, Math.ceil((startedAt + advance * 1000 - now) / 1000));
+    // #3904: prefer the device-local deadline (the server's relative
+    // remaining time anchored to this clock) over the server's wall-clock stamp.
+    var u = typeof window !== 'undefined' && window.BeatifyUtils;
+    var deadline = u && u.revealDeadline ? u.revealDeadline(data) : null;
+    if (deadline === null) deadline = startedAt + advance * 1000;
+    return Math.max(0, Math.ceil((deadline - now) / 1000));
 }
 
 var _doc = null;
