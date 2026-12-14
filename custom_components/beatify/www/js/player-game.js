@@ -58,7 +58,7 @@ import { showToast, showUndoToast } from './notify.js';
 // running, and the ask/no-ask rule behind it. Shared with admin.js.
 import { shouldAskBeforeEnding, askBeforeEndingRound as askRoundEnd, makeRoundEndT } from './round-end-choice.js';
 // #3304: the host's guest list (sit out / bring back) behind a drawer row.
-import { renderHostGuests, hideHostGuests } from './player-game/host-guests.js';
+import { renderHostGuests, hideHostGuests, insertDrawerRow } from './player-game/host-guests.js';
 
 var utils = window.BeatifyUtils || {};
 var debug = utils.debug || function() {};
@@ -2616,10 +2616,8 @@ export function renderHostDrawer(data) {
 
     drawer.classList.remove('hidden');
     _wireHostDrawerGrip();
-    // #2645: Pause is the first row on purpose. It is the one the host reaches
-    // for while carrying a pizza box, and the control bar above has no space
-    // left for it — six elements on 270 px is what created this drawer.
-    _renderPauseRow();
+    // #3900 (KISS 6A): Pause left the drawer for the control bar, where
+    // admin.html has it too; Stop and End came down here instead.
     _renderSuddenDeathRow(data);
     _renderPartyLightsRow(data);   // #2649
     renderHostGuests(data);        // #3304
@@ -2654,7 +2652,7 @@ function _renderPartyLightsRow(data) {
         row = document.createElement('div');
         row.id = 'host-drawer-party-lights';
         row.className = 'host-drawer__row host-drawer__row--static';
-        body.appendChild(row);
+        insertDrawerRow(body, row);
     }
 
     var current = !lights.active ? 'off' : (lights.intensity === 'subtle' ? 'subtle' : 'party');
@@ -2823,43 +2821,6 @@ function _wireHostDrawerGrip() {
 }
 
 /**
- * The drawer's Pause row (#2645).
- *
- * The tap pauses immediately — it does not open a reason picker first. A host
- * with a doorbell going has one thing to do, and making them choose a label
- * before the music stops would be the second-worst version of a pause button.
- * The reasons are offered afterwards, on the pause screen, as the announcement.
- *
- * The subtitle is the sentence that separates this from Stop, which is the
- * button sitting three centimetres above it in the control bar.
- */
-function _renderPauseRow() {
-    var body = document.getElementById('host-drawer-body');
-    if (!body) return;
-
-    var row = document.getElementById('host-drawer-pause');
-    if (!row) {
-        row = document.createElement('button');
-        row.id = 'host-drawer-pause';
-        row.type = 'button';
-        row.className = 'host-drawer__row';
-        row.addEventListener('click', function() {
-            sendHostPause(HOST_PAUSE_GENERIC);
-        });
-        body.appendChild(row);
-    }
-
-    row.innerHTML =
-        '<span class="host-drawer__row-icon">⏸️</span>' +
-        '<span class="host-drawer__row-text">' +
-            '<span class="host-drawer__row-title">' +
-                escapeHtml(utils.t('admin.pauseGame')) + '</span>' +
-            '<span class="host-drawer__row-sub">' +
-                escapeHtml(utils.t('admin.pauseGameSub')) + '</span>' +
-        '</span>';
-}
-
-/**
  * Send the host's pause / re-label (#2645).
  *
  * The same action does both: the server pauses when the game is running and
@@ -2921,7 +2882,7 @@ function _renderSuddenDeathRow(data) {
                 row.disabled = false;   // let the host retry
             });
         });
-        body.appendChild(row);
+        insertDrawerRow(body, row);
     }
 
     var isOn = !!data.sudden_death_mode;
@@ -3701,6 +3662,12 @@ export function setupAdminControlBar() {
     var nextBtn = document.getElementById('next-round-admin-btn');
     var endBtn = document.getElementById('end-game-btn');
 
+    // #3900: Pause sits in the bar again, first, as on admin.html. The tap
+    // pauses at once; the reasons come afterwards on the pause screen (#2645).
+    var pauseBtn = document.getElementById('pause-game-btn');
+    if (pauseBtn) pauseBtn.addEventListener('click', function() {
+        sendHostPause(HOST_PAUSE_GENERIC);
+    });
     if (stopBtn) stopBtn.addEventListener('click', handleStopSong);
     if (volUpBtn) volUpBtn.addEventListener('click', handleVolumeUp);
     if (volDownBtn) volDownBtn.addEventListener('click', handleVolumeDown);

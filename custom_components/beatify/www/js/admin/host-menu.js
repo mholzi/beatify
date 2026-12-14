@@ -46,3 +46,19 @@ export function setupHostMenu(doc = document) {
     });
     return { isOpen, close: () => setOpen(false) };
 }
+
+/**
+ * #3900 (KISS 6A): the in-game items of the ⋯ menu.
+ *
+ * Stop and End left the control bar so it carries the same four keys as the
+ * host's phone (Pause, Down, Up, Next). The menu is where they went: Stop
+ * while there is a song to stop (PLAYING, REVEAL), End game whenever a game is
+ * in flight (PLAYING, REVEAL, PAUSED). Called on every state frame.
+ */
+export const MENU_STOP_PHASES = ['PLAYING', 'REVEAL'];
+export const MENU_END_PHASES = ['PLAYING', 'REVEAL', 'PAUSED'];
+
+export function syncHostMenuGameItems(phase, doc = document) {
+    doc.getElementById('admin-stop-song')?.classList.toggle('hidden', !MENU_STOP_PHASES.includes(phase));
+    doc.getElementById('home-end-game')?.classList.toggle('hidden', !MENU_END_PHASES.includes(phase));
+}

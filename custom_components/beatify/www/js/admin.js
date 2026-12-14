@@ -58,7 +58,7 @@ import { createSongNotice } from './admin/song-notice.js';
 // GitHub star hint under "Start New Game" on the host end screen.
 import { updateStarHint, setupStarHint } from './admin/star-hint.js';
 // #3800: the ⋯ menu in the header (Stats, Install app, End game, Reset).
-import { setupHostMenu } from './admin/host-menu.js';
+import { setupHostMenu, syncHostMenuGameItems } from './admin/host-menu.js';
 
 // #2645: the host's pause and its announcement — shared with the player page's
 // drawer so a reason added once shows up on every surface.
@@ -813,8 +813,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         },
         exit() {
             document.body.classList.remove('home-mode');
-            // #3800: End game sits in the header menu, which outlives home-view;
-            // the in-game views carry their own End game control.
+            // #3800: End game sits in the header menu, which outlives home-view.
+            // #3900: the state handler shows it again for a game in flight
+            // (syncHostMenuGameItems), since the bar's own End moved there.
             document.getElementById('home-end-game')?.classList.add('hidden');
             const v = document.getElementById('home-view');
             if (v) v.classList.add('hidden');
@@ -1023,7 +1024,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('admin-pause-game')?.addEventListener('click', adminTogglePause);
     document.getElementById('admin-vol-down')?.addEventListener('click', adminVolumeDown);
     document.getElementById('admin-vol-up')?.addEventListener('click', adminVolumeUp);
-    document.getElementById('admin-end-game-playing')?.addEventListener('click', endGame);
     document.getElementById('admin-next-round')?.addEventListener('click', adminNextRound);
     document.getElementById('admin-skip-round')?.addEventListener('click', adminNextRound);
     document.getElementById('admin-confirm-intro')?.addEventListener('click', function() {
@@ -3025,6 +3025,9 @@ function renderAdminState(data) {
     // below can return early (handing over to the player view), so it is set
     // before the switch rather than inside it.
     _renderPauseControl(data);
+    // #3900: Stop and End moved from the bar into the ⋯ menu; set before the
+    // switch for the same reason as the Pause key above.
+    syncHostMenuGameItems(data.phase);
 
     switch (data.phase) {
         case 'LOBBY':

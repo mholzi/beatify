@@ -272,7 +272,15 @@
                         <span aria-hidden="true">📲</span>
                         <span data-i18n="admin.pwa.installTitle">Install Beatify</span>
                     </button>
-                    <!-- End game — only while home-view shows a game already in flight -->
+                    <!-- #3900: Stop moved here from the control bar; shown in PLAYING
+                         and REVEAL only. Keeps its id and its .control-icon /
+                         .control-label hooks for the control guard and song-notice.js. -->
+                    <button type="button" class="host-menu-item hidden" id="admin-stop-song" role="menuitem">
+                        <span class="control-icon" aria-hidden="true">⏹️</span>
+                        <span class="control-label" data-i18n="admin.stopSong">Stop Song</span>
+                    </button>
+                    <!-- End game — whenever a game is in flight (#3900: also the
+                         in-game End, which left the control bar) -->
                     <button type="button" class="host-menu-item host-menu-item--danger hidden" id="home-end-game" role="menuitem">
                         <span aria-hidden="true">■</span>
                         <span data-i18n="admin.home.endGame">End game</span>
@@ -1350,20 +1358,20 @@
         </div>
 
         <!-- Admin control bar (fixed bottom, matches player.html admin-control-bar) -->
+        <!-- #3900 (KISS 6A): one host control bar. The same keys in the same
+             order as player.html: Pause, Down, Up, Next. Stop and End live in
+             the header ⋯ menu (the host's "more"), so the red End no longer
+             sits next to Next. -->
         <div id="admin-control-bar" class="admin-control-bar hidden">
-            <!-- #2645: Pause sits to the LEFT of Stop, and that order is the
-                 point. Stop was the leftmost control and reads like the way to
-                 halt a game, while it actually takes the music away and lets
-                 the clock keep scoring the room as "missed". The button a host
-                 grabs first should be the one that does what they mean.
+            <!-- #2645: Pause comes first, and that is the point. Stop used to be
+                 the leftmost control and reads like the way to halt a game,
+                 while it actually takes the music away and lets the clock keep
+                 scoring the room as "missed". The button a host grabs first
+                 should be the one that does what they mean.
                  Doubles as Resume while a host pause stands (admin.js). -->
             <button id="admin-pause-game" class="control-btn" type="button">
                 <span class="control-icon">⏸️</span>
                 <span class="control-label" data-i18n="admin.pauseGame">Pause</span>
-            </button>
-            <button id="admin-stop-song" class="control-btn" type="button">
-                <span class="control-icon">⏹️</span>
-                <span class="control-label" data-i18n="admin.stopSong">Stop</span>
             </button>
             <button id="admin-vol-down" class="control-btn" type="button">
                 <span class="control-icon">🔉</span>
@@ -1384,10 +1392,6 @@
             <button id="admin-skip-round" class="control-btn" type="button">
                 <span class="control-icon">⏭️</span>
                 <span class="control-label" data-i18n="admin.next">Next</span>
-            </button>
-            <button id="admin-end-game-playing" class="control-btn control-btn--danger" type="button">
-                <span class="control-icon">🛑</span>
-                <span class="control-label" data-i18n="admin.end">End</span>
             </button>
         </div>
 

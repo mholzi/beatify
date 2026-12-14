@@ -136,7 +136,8 @@ describe('#2649 the line and the row', () => {
         expect(fn).not.toBeNull();
         expect(fn[0]).toContain("getElementById('host-drawer-body')");
         // The drawer was built as a container precisely so this costs a row.
-        expect(fn[0]).toContain('body.appendChild(row)');
+        // #3900: rendered rows go above the fixed End row at the bottom.
+        expect(fn[0]).toContain('insertDrawerRow(body, row)');
     });
 
     it('names the rooms only while they still fit on a line', () => {

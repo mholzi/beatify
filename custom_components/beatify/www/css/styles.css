@@ -382,6 +382,17 @@ body.theme-dark main.admin-content {
 .host-menu-item--danger {
     color: var(--color-error-neon);
 }
+/* #3900: Stop moved into this menu from the control bar and keeps the
+   bar's .control-icon / .control-label hooks; undo the bar's label style. */
+.host-menu-item .control-icon {
+    font-size: inherit;
+}
+.host-menu-item .control-label {
+    margin-top: 0;
+    font-size: inherit;
+    text-transform: none;
+    letter-spacing: normal;
+}
 
 /* PWA iOS Hint Modal (#226) */
 .pwa-ios-hint {
@@ -8001,6 +8012,26 @@ body.theme-dark .card-score {
 .host-drawer__seg-btn.is-on {
     background: var(--color-warning-alt);
     color: #180a00;
+}
+
+/* #3900 (KISS 6A): Stop and End moved from the control bar into the drawer.
+   They keep their .control-icon / .control-label hooks for the state
+   handlers, so the bar's small-caps label style is undone here. End stays
+   red, as it was in the bar, and sits last. */
+.host-drawer__row .control-icon {
+    font-size: var(--font-size-lg);
+}
+
+.host-drawer__row .control-label {
+    margin-top: 0;
+    font-size: var(--font-size-base);
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.host-drawer__row--danger {
+    border-color: rgba(255, 0, 64, 0.45);
+    color: var(--color-error-neon);
 }
 
 /* #3304: the "Guests" row opens a screen, so it carries a chevron. */

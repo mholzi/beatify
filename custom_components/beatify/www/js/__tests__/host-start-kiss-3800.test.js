@@ -40,7 +40,8 @@ describe('#3800 header: one ⋯ menu', () => {
     });
 
     it('holds Stats, Install app, End game and Reset in the menu, ids unchanged', () => {
-        expect(targets(menuList).map(idOf)).toEqual(['analytics-link', 'pwa-install-btn', 'home-end-game', 'reset-btn']);
+        // #3900: plus the in-game Stop, moved here from the control bar.
+        expect(targets(menuList).map(idOf)).toEqual(['analytics-link', 'pwa-install-btn', 'admin-stop-song', 'home-end-game', 'reset-btn']);
         for (const tag of targets(menuList)) expect(tag).toContain('role="menuitem"');
     });
 

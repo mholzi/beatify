@@ -131,6 +131,22 @@ function groupsFor(data) {
 // ============================================
 
 /**
+ * Put a rendered row into the host drawer body (#3900).
+ *
+ * The body ships with two fixed rows: Stop at the top and End at the bottom,
+ * moved there from the control bar. Rendered rows go between them, so the red
+ * End stays the last thing in the drawer.
+ */
+export function insertDrawerRow(body, row) {
+    var end = document.getElementById('end-game-btn');
+    if (end && end.parentNode === body && typeof body.insertBefore === 'function') {
+        body.insertBefore(row, end);
+    } else {
+        body.appendChild(row);
+    }
+}
+
+/**
  * Render the "Guests" row into the host drawer, and keep an open guests screen
  * current. Called from renderHostDrawer on every broadcast.
  *
@@ -154,7 +170,7 @@ export function renderHostGuests(data) {
         row.type = 'button';
         row.className = 'host-drawer__row';
         row.addEventListener('click', openGuestsScreen);
-        body.appendChild(row);
+        insertDrawerRow(body, row);
     }
 
     var groups = groupsFor(data);

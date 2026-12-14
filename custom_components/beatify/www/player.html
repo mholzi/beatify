@@ -1179,12 +1179,16 @@
         </div>
 
         <!-- Admin Control Bar (Story 6.1) - visible across PLAYING/REVEAL for admin -->
+        <!-- #3900 (KISS 6A): one host control bar. The same keys in the same
+             order as admin.html: Pause, Down, Up, Next. Stop and End moved
+             into the drawer below (the host's "more"), so the red End no
+             longer sits next to Next, and Pause is back in reach. -->
         <div id="admin-control-bar" class="admin-control-bar hidden">
             <!-- Volume feedback indicator (Story 6.4) -->
             <div id="volume-indicator" class="volume-indicator hidden">🔊 50%</div>
-            <button id="stop-song-btn" class="control-btn" type="button">
-                <span class="control-icon">⏹️</span>
-                <span class="control-label" data-i18n="admin.stop">Stop</span>
+            <button id="pause-game-btn" class="control-btn" type="button">
+                <span class="control-icon">⏸️</span>
+                <span class="control-label" data-i18n="admin.pauseGame">Pause</span>
             </button>
             <button id="volume-down-btn" class="control-btn" type="button">
                 <span class="control-icon">🔉</span>
@@ -1200,24 +1204,33 @@
                 <span class="control-icon">⏭️</span>
                 <span class="control-label" data-i18n="admin.next">Next</span>
             </button>
-            <button id="end-game-btn" class="control-btn control-btn--danger" type="button">
-                <span class="control-icon">🛑</span>
-                <span class="control-label" data-i18n="admin.end">End</span>
-            </button>
         </div>
 
         <!-- #2723: host drawer. The control bar carries what is needed every
              second (transport + volume); anything that changes the *course* of
              the game lives one grip below it. Built as a container, not as a
              Sudden Death control — #2649 (party lights) and #2646 (drop a song)
-             are meant to land here as further rows. -->
+             are meant to land here as further rows.
+             #3900: Stop opens the drawer and End closes it. Both keep their ids
+             and their .control-icon / .control-label children, so the state
+             handlers in player-game.js drive them as before; the rendered rows
+             go between them (insertDrawerRow). -->
         <div id="host-drawer" class="host-drawer hidden">
             <button id="host-drawer-grip" class="host-drawer__grip" type="button"
                     aria-expanded="false" aria-controls="host-drawer-body">
                 <span class="host-drawer__grip-bar"></span>
                 <span class="host-drawer__grip-label" data-i18n="admin.drawerTitle">Game flow</span>
             </button>
-            <div id="host-drawer-body" class="host-drawer__body" hidden></div>
+            <div id="host-drawer-body" class="host-drawer__body" hidden>
+                <button id="stop-song-btn" class="host-drawer__row" type="button">
+                    <span class="host-drawer__row-icon control-icon">⏹️</span>
+                    <span class="host-drawer__row-text"><span class="host-drawer__row-title control-label" data-i18n="admin.stop">Stop</span></span>
+                </button>
+                <button id="end-game-btn" class="host-drawer__row host-drawer__row--danger" type="button">
+                    <span class="host-drawer__row-icon control-icon">🛑</span>
+                    <span class="host-drawer__row-text"><span class="host-drawer__row-title control-label" data-i18n="admin.end">End</span></span>
+                </button>
+            </div>
         </div>
 
         <!-- Reaction Bar (Story 18.9) — at the reveal for everyone, and during

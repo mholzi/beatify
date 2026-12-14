@@ -71,7 +71,7 @@ const {
 } = await import('../host-pause.js');
 const {
     pauseReasonTileModel, PAUSE_TILE_MUSIC_OFF,
-    renderHostDrawer, renderPausedAdminActions,
+    renderHostDrawer, renderPausedAdminActions, setupAdminControlBar,
 } = await import('../player-game.js');
 const { state } = await import('../player-utils.js');
 
@@ -236,19 +236,18 @@ describe('#2645 the TV keeps a second copy of the list', () => {
 });
 
 describe('#2645 the surfaces the host taps', () => {
-    it('gives the phone its pause on the drawer, not a seventh bar button', () => {
-        // The control bar already carried six elements on 270 px — that is why
-        // #2723 built the drawer in the first place.
-        expect(PLAYER_HTML).not.toContain('id="pause-game-btn"');
-        expect(PLAYER_HTML).toContain('id="host-drawer-body"');
+    it('gives the phone its pause as the first bar key, as on admin.html (#3900)', () => {
+        // KISS 6A: Stop and End went down into the drawer, which made room
+        // for Pause in the bar, in the same place as on the admin page.
+        const bar = PLAYER_HTML.split('id="admin-control-bar"', 2)[1]
+            .split('</div>\n\n', 1)[0];
+        expect(bar).toContain('id="pause-game-btn"');
+        expect(bar.indexOf('id="pause-game-btn"'))
+            .toBeLessThan(bar.indexOf('id="volume-down-btn"'));
     });
 
-    it('still ships the drawer body EMPTY — the rows are rendered (#2723)', () => {
-        const body = PLAYER_HTML.match(
-            /<div id="host-drawer-body"[^>]*>([\s\S]*?)<\/div>/
-        );
-        expect(body).not.toBeNull();
-        expect(body[1].trim()).toBe('');
+    it('ships no pause row in the drawer markup (#3900)', () => {
+        expect(PLAYER_HTML).not.toContain('id="host-drawer-pause"');
     });
 
     it('gives the phone an empty announcement block to render into', () => {
@@ -266,15 +265,15 @@ describe('#2645 the surfaces the host taps', () => {
         expect(title[0]).not.toContain('data-i18n');
     });
 
-    it('puts Pause to the LEFT of Stop on the admin bar', () => {
+    it('puts Pause first on the admin bar', () => {
         // Stop was the leftmost control and reads like the way to halt a game
         // while doing something else entirely. The button a host grabs first
-        // should be the one that does what they mean.
+        // should be the one that does what they mean. (#3900: Stop has since
+        // left the bar for the ⋯ menu.)
         const bar = ADMIN_HTML.split('id="admin-control-bar"', 2)[1]
             .split('</div>\n\n', 1)[0];
-        expect(bar.indexOf('id="admin-pause-game"')).toBeGreaterThan(-1);
-        expect(bar.indexOf('id="admin-pause-game"'))
-            .toBeLessThan(bar.indexOf('id="admin-stop-song"'));
+        const first = bar.match(/<button id="([^"]+)"/);
+        expect(first && first[1]).toBe('admin-pause-game');
     });
 
     it('gives the admin page the same announcement panel, empty', () => {
@@ -344,39 +343,18 @@ beforeEach(() => {
     };
 });
 
-describe('#2645 the host drawer carries the pause', () => {
+describe('#2645 / #3900 the control bar carries the pause', () => {
     const IDS = [
-        'host-drawer', 'host-drawer-body', 'host-drawer-grip',
+        'host-drawer', 'host-drawer-body', 'host-drawer-grip', 'pause-game-btn',
     ];
 
-    it('renders a pause row into the drawer body', () => {
+    it('no longer renders a pause row into the drawer', () => {
         global.document = page(IDS);
 
         renderHostDrawer({ players: [] });
 
         const rows = global.document.elements['host-drawer-body'].appended;
-        expect(rows.map((r) => r.id)).toContain('host-drawer-pause');
-    });
-
-    it('puts it FIRST, above Sudden Death', () => {
-        // It is the row a host reaches for while carrying a pizza box; the
-        // arming switch below it is not.
-        global.document = page(IDS);
-
-        renderHostDrawer({ players: [] });
-
-        const rows = global.document.elements['host-drawer-body'].appended;
-        expect(rows[0].id).toBe('host-drawer-pause');
-    });
-
-    it('says what the pause does, not just what it is called', () => {
-        global.document = page(IDS);
-
-        renderHostDrawer({ players: [] });
-
-        const row = global.document.elements['host-drawer-body'].appended[0];
-        expect(row.innerHTML).toContain('admin.pauseGame');
-        expect(row.innerHTML).toContain('admin.pauseGameSub');
+        expect(rows.map((r) => r.id)).not.toContain('host-drawer-pause');
     });
 
     it('pauses on the tap — it does not open a reason picker first', () => {
@@ -384,10 +362,9 @@ describe('#2645 the host drawer carries the pause', () => {
         // the pause before the music stops would be the second-worst pause
         // button available.
         global.document = page(IDS);
-        renderHostDrawer({ players: [] });
-        const row = global.document.elements['host-drawer-body'].appended[0];
+        setupAdminControlBar();
 
-        row.fire('click');
+        global.document.elements['pause-game-btn'].fire('click');
 
         expect(sentMessages()).toEqual([
             { type: 'admin', action: 'pause_game', reason: HOST_PAUSE_GENERIC },

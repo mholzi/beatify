@@ -74,14 +74,17 @@ describe('#2723 host drawer — built as a container, not a lid on one switch', 
         expect(PLAYER_HTML).toContain('id="host-drawer-body"');
     });
 
-    it('ships the body EMPTY in the markup — rows are rendered, not hard-coded', () => {
-        // The moment a row is baked into the HTML, the drawer stops being a
-        // container and #2649/#2646 are back to needing their own home.
+    it('ships only Stop and End in the body markup — the other rows are rendered', () => {
+        // The moment a game-flow row is baked into the HTML, the drawer stops
+        // being a container and #2649/#2646 are back to needing their own home.
+        // #3900: Stop and End are the exception: they moved here from the
+        // control bar as they were, ids and all.
         const body = PLAYER_HTML.match(
-            /<div id="host-drawer-body"[^>]*>([\s\S]*?)<\/div>/
+            /<div id="host-drawer-body"[^>]*>([\s\S]*?)\n {12}<\/div>/
         );
         expect(body, 'host-drawer-body must exist as its own element').not.toBeNull();
-        expect(body[1].trim()).toBe('');
+        const ids = [...body[1].matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+        expect(ids).toEqual(['stop-song-btn', 'end-game-btn']);
     });
 
     it('the drawer sits above the control bar via a token, not a magic number', () => {
