@@ -11592,6 +11592,21 @@ body.home-mode .home-view {
 }
 .wiz-segs .wiz-chip:disabled:hover { background: transparent; }
 
+/* #3887: a three-way choice (Sabotage) fills the row under its name. */
+.wiz-segs.wiz-segs--block {
+    display: flex;
+    width: 100%;
+    margin: var(--space-xs) 0 var(--space-sm);
+}
+.wiz-segs--block .wiz-chip {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: var(--space-xs) var(--space-sm);
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+}
+
 /* Custom rounds: − n + */
 .wiz-stepper {
     display: flex;

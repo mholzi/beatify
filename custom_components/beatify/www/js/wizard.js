@@ -305,6 +305,7 @@ let chosenFinaleTiebreaker = false;   // #1725
 let chosenComebackToken = false;      // #1724
 let chosenBetScaling = false;         // #1727
 let chosenSabotage = false;           // #1665
+let chosenSabotageRefill = false;     // #3887: new token every 7 songs (only counts while sabotage is on)
 // #2692: which play style is selected, or null for a hand-picked combination.
 let chosenPlayStyle = 'classic';
 // KISS (sheet option B): the switches whose long description is open.
@@ -1594,8 +1595,51 @@ const GAME_MODES = [
         hintFallback: 'Every player gets one sabotage token per game.',
         get: () => chosenSabotage,
         set: (v) => { chosenSabotage = v; },
+        // #3887: a three-way choice (Off / 1 per game / Refill every 7 songs)
+        // instead of a switch. `get`/`set` stay the on/off half, so the play
+        // styles and detectPlayStyle keep working through them.
+        choices: 'sabotage',
     },
 ];
+
+/**
+ * #3887: the Sabotage choice is one pick over two flags, same mapping as the
+ * hidden admin chips (#3881). Refill only counts while sabotage is on; "Off"
+ * keeps the stored refill choice but shows "Off".
+ *
+ * @param {boolean} enabled
+ * @param {boolean} refill
+ * @returns {'off'|'once'|'refill'}
+ */
+export function sabotageModeFromFlags(enabled, refill) {
+    if (!enabled) return 'off';
+    return refill ? 'refill' : 'once';
+}
+
+/**
+ * @param {string} mode - 'off' | 'once' | 'refill'
+ * @returns {{enabled: boolean, refill: boolean|null}} refill null = leave as is
+ */
+export function sabotageFlagsFromMode(mode) {
+    if (mode === 'refill') return { enabled: true, refill: true };
+    if (mode === 'once') return { enabled: true, refill: false };
+    return { enabled: false, refill: null };
+}
+
+const SABOTAGE_CHOICES = [
+    { id: 'off', labelKey: 'admin.sabotageModeOff', labelFallback: 'Off' },
+    { id: 'once', labelKey: 'admin.sabotageModeOnce', labelFallback: '1 per game' },
+    { id: 'refill', labelKey: 'admin.sabotageModeRefill', labelFallback: 'Refill every 7 songs' },
+];
+
+function _sabotageChoicesHtml(name) {
+    const current = sabotageModeFromFlags(chosenSabotage, chosenSabotageRefill);
+    const chips = SABOTAGE_CHOICES.map((c) => {
+        const on = c.id === current;
+        return `<button type="button" class="wiz-chip${on ? ' active' : ''}" data-sabotage-mode="${c.id}" aria-pressed="${on}">${_t(c.labelKey, c.labelFallback)}</button>`;
+    }).join('');
+    return `<div class="wiz-segs wiz-segs--block" role="group" aria-label="${escapeAttr(name)}">${chips}</div>`;
+}
 
 // #2692: the play styles.
 //
@@ -1924,7 +1968,12 @@ function _modeRowHtml(m, suddenDeathDisabled) {
         .replace(/<\/div>$/, '</span>');
     const open = expandedModeHints.has(m.key);
     const descId = `wiz-mode-desc-${m.key}`;
-    return `<div class="wiz-mode-card wiz-mode-row ${on ? 'on' : ''}${disabled ? ' disabled' : ''}" data-mode="${m.key}" aria-disabled="${disabled}"${titleAttr}>
+    // #3887: a row with a choice has chips under its name and no switch.
+    const choices = m.choices === 'sabotage';
+    const tail = choices
+        ? ''
+        : `<button type="button" class="wiz-mode-switch" role="switch" aria-checked="${on}" aria-label="${escapeAttr(name)}"${disabled ? ' disabled' : ''}><span class="wiz-lvl-toggle"></span></button>`;
+    return `<div class="wiz-mode-card wiz-mode-row ${on ? 'on' : ''}${choices ? ' wiz-mode-row--choice' : ''}${disabled ? ' disabled' : ''}" data-mode="${m.key}" aria-disabled="${disabled}"${titleAttr}>
             <div class="wiz-mode-icon" aria-hidden="true">${m.icon}</div>
             <div class="wiz-mode-body">
                 <button type="button" class="wiz-mode-name" aria-expanded="${open}" aria-controls="${descId}">
@@ -1932,8 +1981,9 @@ function _modeRowHtml(m, suddenDeathDisabled) {
                     ${line}
                 </button>
                 <div class="wiz-mode-hint" id="${descId}"${open ? '' : ' hidden'}>${_t(m.hintKey, m.hintFallback, minParams)}</div>
+                ${choices ? _sabotageChoicesHtml(name) : ''}
             </div>
-            <button type="button" class="wiz-mode-switch" role="switch" aria-checked="${on}" aria-label="${escapeAttr(name)}"${disabled ? ' disabled' : ''}><span class="wiz-lvl-toggle"></span></button>
+            ${tail}
         </div>`;
 }
 
@@ -1965,9 +2015,27 @@ function _renderGameModes() {
             _renderGameModes();
             el.querySelector(`[data-mode="${key}"] .wiz-mode-name`)?.focus();
         });
+        // #3887: the Sabotage chips pick one of three; they never flip a switch.
+        card.querySelectorAll('[data-sabotage-mode]').forEach((chip) => {
+            chip.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const wasActive = chip.classList.contains('active');
+                const next = sabotageFlagsFromMode(chip.dataset.sabotageMode);
+                chosenSabotage = next.enabled;
+                if (next.refill !== null) chosenSabotageRefill = next.refill;
+                _renderGameModes();
+                _renderPlayStyles();
+                const again = el.querySelector(`[data-sabotage-mode="${chip.dataset.sabotageMode}"]`);
+                if (again) {
+                    if (!wasActive) window.BeatifyUtils?.pickFeedback?.(again);
+                    again.focus();
+                }
+            });
+        });
         card.addEventListener('click', (e) => {
             const mode = GAME_MODES.find((m) => m.key === key);
             if (!mode) return;
+            if (mode.choices) return;
             // Issue #827 — the disabled Sudden Death switch must not be flippable on.
             if (mode.key === 'suddenDeath' && suddenDeathDisabled) return;
             const fromSwitch = !!(e.target && e.target.closest && e.target.closest('.wiz-mode-switch'));
@@ -2928,6 +2996,7 @@ function _persistGameSettings() {
             comebackToken: chosenComebackToken,           // #1724
             difficultyBetScaling: chosenBetScaling,       // #1727
             sabotage: chosenSabotage,                     // #1665
+            sabotageRefill: chosenSabotageRefill,         // #3887, read by applySavedSettings (#3881)
             playStyle: detectPlayStyle(),                 // null = hand-picked
         };
         if (chosenPlaylists.size > 0) {
@@ -2969,6 +3038,7 @@ export async function show(stepOverride) {
             if (typeof savedSettings.comebackToken === 'boolean') chosenComebackToken = savedSettings.comebackToken;
             if (typeof savedSettings.difficultyBetScaling === 'boolean') chosenBetScaling = savedSettings.difficultyBetScaling;
             if (typeof savedSettings.sabotage === 'boolean') chosenSabotage = savedSettings.sabotage;
+            if (typeof savedSettings.sabotageRefill === 'boolean') chosenSabotageRefill = savedSettings.sabotageRefill;  // #3887
         }
 
         // #1354 + #815 + #822: resolve the game-language default from the
