@@ -4,6 +4,16 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.3-rc13] - 2026-12-14
+
+Thirteenth candidate for 5.1.3, with two changes from a player's report (#3881).
+
+### Fixed
+- **Steal in Title & Artist mode** (#3882): stealing now copies the target's whole title and artist answer instead of failing every time.
+
+### Added
+- **Sabotage refill** (#3883): a new admin option hands every player a fresh sabotage every 7 songs, one at a time. The default stays one per game.
+
 ## [5.1.3-rc12] - 2026-12-14
 
 Twelfth candidate for 5.1.3, with the fix from testing rc11.
