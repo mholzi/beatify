@@ -1158,9 +1158,6 @@ class GameState(
         # round-stats recording or the reveal announcement: there is no result
         # to announce, and _announce_reveal would read the scores we just
         # cleared. Story 18.9 reaction reset mirrors _transition_to_reveal.
-        # Dead write since #2562 replaced the set with _last_reaction_at; kept
-        # as-is here because #3030 is annotation-only.
-        self._player_registry._reactions_this_phase = set()  # type: ignore[attr-defined]
         self._set_phase(GamePhase.REVEAL)
         await self._lights_set_phase(GamePhase.REVEAL)
 

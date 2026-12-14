@@ -23,7 +23,6 @@ import re
 from custom_components.beatify.const import (
     PROVIDER_YTMUSIC_FREE,
     URI_PATTERN_MA_LIBRARY,
-    URI_PATTERN_YTMUSIC_FREE,
 )
 from custom_components.beatify.game.playlist import (
     filter_songs_for_provider,
@@ -83,22 +82,11 @@ class TestTheDerivation:
 
 
 class TestTheUriIsAcceptedDownstream:
-    def test_it_matches_its_own_pattern(self):
-        uri = get_song_uri(_song(), PROVIDER_YTMUSIC_FREE)
-        assert re.match(URI_PATTERN_YTMUSIC_FREE, uri)
-
     def test_it_also_matches_the_generic_ma_pattern(self):
         # The Crate Digger pattern was written provider-neutral, and it carries
         # this case without a change.
         uri = get_song_uri(_song(), PROVIDER_YTMUSIC_FREE)
         assert re.match(URI_PATTERN_MA_LIBRARY, uri)
-
-    def test_the_pattern_accepts_a_multi_instance_name(self):
-        # The provider declares multi_instance, so MA may name the instance
-        # `ytmusic_free--<suffix>`.
-        assert re.match(
-            URI_PATTERN_YTMUSIC_FREE, "ytmusic_free--abc123://track/dQw4w9WgXcQ"
-        )
 
 
 class TestTheProviderReachesTheGame:

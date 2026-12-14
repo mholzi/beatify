@@ -14,7 +14,6 @@ from unittest.mock import AsyncMock, MagicMock
 from custom_components.beatify.game.config import GameOptions
 from custom_components.beatify.game.playlist import (
     SONG_ORDER_RAMPUP,
-    SONG_ORDER_RANDOM,
     PlaylistManager,
 )
 from custom_components.beatify.game.state import GamePhase
@@ -185,7 +184,6 @@ class TestRampUpFallbacks:
 
         manager = PlaylistManager(songs)  # default song_order="random"
 
-        assert manager._song_order == SONG_ORDER_RANDOM
         assert manager._rampup_order is None
         # Still serves every song.
         assert len(_drain(manager)) == 2

@@ -2338,11 +2338,6 @@ function _renderMoreSummary() {
 // ones step 4 always rendered, so their state is the wizard's state.
 let _moreSheetTrap = null;
 
-function _moreSheetOpen() {
-    const sheet = document.getElementById('wiz-more-sheet');
-    return !!sheet && !sheet.classList.contains('hidden');
-}
-
 function _openMoreSheet() {
     const sheet = document.getElementById('wiz-more-sheet');
     if (!sheet) return;

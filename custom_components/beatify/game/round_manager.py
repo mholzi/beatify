@@ -129,7 +129,6 @@ class RoundManager:
         # tap cannot start the song twice, #493), but the deadline is still
         # the placeholder from initialize_round until the await returns.
         self._intro_playback_pending: bool = False
-        self._intro_splash_shown: bool = False
         self._intro_splash_deferred_song: dict[str, Any] | None = None
         self._rounds_since_intro: int = 0
 
@@ -192,7 +191,6 @@ class RoundManager:
         # the late-guess guard in handle_submit.
         self._deadline_deferred = False
         self._intro_playback_pending = False
-        self._intro_splash_shown = False
         self._intro_splash_deferred_song = None
         self._rounds_since_intro = 0
 
@@ -445,7 +443,6 @@ class RoundManager:
         """
         self.is_intro_round = False
         self._intro_splash_pending = False
-        self._intro_splash_shown = False
         self._intro_splash_deferred_song = None
         self.intro_stopped = False
         self._intro_round_start_time = None
@@ -643,7 +640,6 @@ class RoundManager:
             return True
 
         self._intro_splash_pending = False
-        self._intro_splash_shown = True
         # #2543: this method stamps its own deadline below, so any deferral
         # taken out for the round-start announcements is consumed here. Left
         # standing it would make is_deadline_passed() report False for the rest
@@ -712,7 +708,6 @@ class RoundManager:
         self.round = max(0, self.round - 1)
         self.is_intro_round = False
         self._intro_splash_pending = False
-        self._intro_splash_shown = False
         self._intro_splash_deferred_song = None
         self._intro_round_start_time = None
         # #3293: the round is gone, so is its clock. The phase stays PLAYING
