@@ -475,16 +475,17 @@ async def test_abandoned_start_landing_while_next_start_pends_is_stopped_3673():
     h = _Harness()
     with (
         patch.object(ma, "async_track_state_change_event", h.track),
-        patch.object(ma, "MA_PLAYBACK_TIMEOUT", 0.2),
+        patch.object(ma, "MA_PLAYBACK_TIMEOUT", 30.0),
     ):
         # Round N: the first song is abandoned, the next confirms (guard armed).
         await _skip_then_play(h)
         # Round N+1 starts: its guard is torn down, its own wait listener runs.
         h.hass.states.get = MagicMock(return_value=_state("idle", ""))
+        subs_before = len(h.subs)
         play = asyncio.ensure_future(
             h.strategy.play(_song("spotify:track:NEXT1234", "Next"))
         )
-        await asyncio.sleep(0.02)
+        await _until_subscribed(h, subs_before)
         wait_listener, _ = h.subs[-1]
 
         # The abandoned song lands mid-wait: it must be stopped, not re-issued.
@@ -506,14 +507,15 @@ async def test_next_song_landing_while_pending_is_not_stopped_3673():
     h = _Harness()
     with (
         patch.object(ma, "async_track_state_change_event", h.track),
-        patch.object(ma, "MA_PLAYBACK_TIMEOUT", 0.2),
+        patch.object(ma, "MA_PLAYBACK_TIMEOUT", 30.0),
     ):
         await _skip_then_play(h)
         h.hass.states.get = MagicMock(return_value=_state("idle", ""))
+        subs_before = len(h.subs)
         play = asyncio.ensure_future(
             h.strategy.play(_song("spotify:track:NEXT1234", "Next"))
         )
-        await asyncio.sleep(0.02)
+        await _until_subscribed(h, subs_before)
         wait_listener, _ = h.subs[-1]
         stops_before = len(h.calls("media_player", "media_stop"))
         h.current = _state("playing", "Next", "spotify://track/NEXT1234", "t10")
@@ -521,6 +523,19 @@ async def test_next_song_landing_while_pending_is_not_stopped_3673():
         assert await play is True
         await h.run_tasks()
     assert len(h.calls("media_player", "media_stop")) == stops_before
+
+
+async def _until_subscribed(h: _Harness, subs_before: int) -> None:
+    """Yield to the loop until the pending start has registered its listener.
+
+    #3897: a fixed ``asyncio.sleep(0.02)`` raced the 0.2 s start budget on a
+    loaded CI runner; waiting on the event itself has no wall-clock dependency.
+    """
+    for _ in range(1000):
+        if len(h.subs) > subs_before:
+            return
+        await asyncio.sleep(0)
+    raise AssertionError("pending start never subscribed")
 
 
 def _stops(h):
