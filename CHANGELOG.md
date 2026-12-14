@@ -4,6 +4,18 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.3-rc14] - 2026-12-14
+
+Fourteenth candidate for 5.1.3, with the fixes from the rc13 live test.
+
+### Fixed
+- **Sabotage refill reachable** (#3887): the setup wizard's More settings now offers Off / 1 per game / Refill every 7 songs.
+- **Lobby brief** (#3891): the briefing mentions the sabotage refill when it is on.
+- **Joint winners on the phone** (#3888): every tied winner gets the hero card on the game-over screen.
+- **Joint award holders** (#3889): end awards name every player who shares the top value.
+- **Ending during a start** (#3890): start-gameplay answers 409 instead of an error when the host ends the game mid-start.
+- **Playlist data** (#3885): one Apple Music region link in Hitster Brasil.
+
 ## [5.1.3-rc13] - 2026-12-14
 
 Thirteenth candidate for 5.1.3, with two changes from a player's report (#3881).
