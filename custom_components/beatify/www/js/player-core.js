@@ -687,6 +687,55 @@ async function pollEndedView() {
     }
 }
 
+// #3903: a guest on the podium whose game was ended by the host ("New game").
+// Polls the status with rejoin so the answer names whatever game is open now,
+// and joins its lobby under the same name. Stops when the podium is left.
+var podiumFollowTimer = null;
+var podiumFollowInFlight = false;
+
+function stopPodiumFollowPoll() {
+    if (podiumFollowTimer !== null) {
+        clearInterval(podiumFollowTimer);
+        podiumFollowTimer = null;
+    }
+}
+
+function isPodiumShowing() {
+    var el = document.getElementById('end-view');
+    return !!el && !!el.classList && !el.classList.contains('hidden');
+}
+
+function startPodiumFollowPoll(name, oldGameId) {
+    stopPodiumFollowPoll();
+    podiumFollowTimer = setInterval(function() {
+        pollPodiumFollow(name, oldGameId);
+    }, ENDED_VIEW_POLL_MS);
+}
+
+async function pollPodiumFollow(name, oldGameId) {
+    if (!isPodiumShowing()) {
+        stopPodiumFollowPoll();
+        return;
+    }
+    if (podiumFollowInFlight) return;
+    if (document.visibilityState === 'hidden') return;
+    podiumFollowInFlight = true;
+    try {
+        var data = await fetchGameStatusWithRetry(oldGameId, { maxAttempts: 1, rejoin: true });
+        if (!data || podiumFollowTimer === null || !isPodiumShowing()) return;
+        // Not open yet (host still picking) or still the old game: keep waiting.
+        if (!data.exists || !data.game_id || data.game_id === oldGameId) return;
+        if (data.phase !== 'LOBBY') return;
+        stopPodiumFollowPoll();
+        adoptGameId(data.game_id);
+        state.intentionalLeave = false;
+        connectWebSocket(name);
+        startJoinTimeout();
+    } finally {
+        podiumFollowInFlight = false;
+    }
+}
+
 // ============================================
 // Admin Status (Story 3.5)
 // ============================================
@@ -1488,6 +1537,8 @@ function handleLeftGame() {
 
 function handleGameEnded() {
     var wasAdmin = state.isAdmin;
+    var followName = state.playerName;
+    var endedGameId = state.gameId;
 
     clearStoredPlayerName();
     try {
@@ -1525,6 +1576,10 @@ function handleGameEnded() {
             var ctrlEl = document.getElementById('end-admin-controls');
             if (ctrlEl) ctrlEl.classList.add('hidden');
         }
+        // #3903: the new game has a new id and this socket is closed, but the
+        // phone must not stay stranded on the podium. Follow the host into the
+        // new game's lobby under the same name.
+        if (!wasAdmin && followName) startPodiumFollowPoll(followName, endedGameId);
         return;
     }
 
