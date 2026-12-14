@@ -4,6 +4,16 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.3-rc12] - 2026-12-14
+
+Twelfth candidate for 5.1.3, with the fix from testing rc11.
+
+### Fixed
+- **Clean game end** (#3877): ending a game while the next round is still starting now stops that round start, so no song begins after the game is over.
+
+### Dev tooling
+- Ruff 0.17.7 (#3879).
+
 ## [5.1.3-rc11] - 2026-12-14
 
 Eleventh candidate for 5.1.3, with the fix from testing rc10.
