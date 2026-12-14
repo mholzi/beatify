@@ -7,7 +7,7 @@ import {
     state, escapeHtml, showConfirmModal,
     prefersReducedMotion,
     updatePreviousState, AnimationUtils, AnimationQueue,
-    setupLeaderboardResizeHandler, setEnergyLevel,
+    setEnergyLevel,
     triggerConfetti, stopConfetti, isTitleArtistMode, isTitleArtistRaceMode,
     createModalFocusTrap
 } from './player-utils.js';

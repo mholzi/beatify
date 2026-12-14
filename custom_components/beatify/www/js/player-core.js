@@ -10,7 +10,6 @@ import './admin/sections/library-fix.js';
 import {
     state, showView, showConfirmModal,
     AnimationQueue, AnimationUtils,
-    cleanupLeaderboardObserver, setupLeaderboardResizeHandler,
     cleanupVirtualPlayerList,
     setEnergyLevel, triggerConfetti, stopConfetti,
     setupLobbyCollapsible,
@@ -1498,7 +1497,6 @@ function handleGameEnded() {
         // Ignore storage errors
     }
 
-    cleanupLeaderboardObserver();
     cleanupVirtualPlayerList();
 
     AnimationQueue.clear();
@@ -1819,7 +1817,6 @@ async function initAll() {
     setupRevealControls();
     setupAdminControlBar();
     setupRetryConnection();
-    setupLeaderboardResizeHandler();
     setupLobbyCollapsible();
     setupReactionBar();
 
