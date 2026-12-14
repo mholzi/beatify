@@ -109,7 +109,7 @@ const NOT_IN_SENTENCE = {
     reveal_auto_advance: 'host pacing, nothing a player can act on',
     artist_challenge_enabled: 'defaults ON and is not in the state payload — see the PR',
     movie_quiz_enabled: 'defaults ON and is not in the state payload — see the PR',
-    sabotage_refill_enabled: 'a detail of sabotage, which the sentence already names (#3881)',
+    sabotage_refill_enabled: 'read inside the sabotage clause, which picks the refill wording (#3891)',
 };
 
 const DEFAULTS = evaluate(
@@ -200,6 +200,43 @@ describe('the sentence (#2647)', () => {
 // ---------------------------------------------------------------------------
 // 3. The cap at three
 // ---------------------------------------------------------------------------
+
+describe('sabotage refill wording (#3891)', () => {
+    const on = lobby({ sabotage_enabled: true });
+    const refill = lobby({ sabotage_enabled: true, sabotage_refill_enabled: true });
+
+    it('says one sabotage when refill is off', () => {
+        expect(U.buildLobbyBrief(on, T.en).text).toBe('10 rounds, everyone gets one sabotage to spend.');
+        expect(U.buildLobbyBrief(lobby({ sabotage_enabled: true, sabotage_refill_enabled: false }), T.en).text)
+            .toBe('10 rounds, everyone gets one sabotage to spend.');
+    });
+
+    it('says a new one every 7 songs when refill is on', () => {
+        expect(U.buildLobbyBrief(refill, T.en).text)
+            .toBe('10 rounds, everyone gets a sabotage, and a new one every 7 songs.');
+    });
+
+    it('stays silent about refill while sabotage is off', () => {
+        const brief = U.buildLobbyBrief(lobby({ sabotage_refill_enabled: true }), T.en);
+        expect(brief.text).toBe('10 rounds, standard rules.');
+        expect(brief.named).toBe(0);
+    });
+
+    it('counts as one clause, not two', () => {
+        expect(U.buildLobbyBrief(refill, T.en).named).toBe(1);
+    });
+
+    for (const lang of LOCALES) {
+        it(`${lang} has a distinct refill clause that renders whole`, () => {
+            const once = U.buildLobbyBrief(on, T[lang]).text;
+            const again = U.buildLobbyBrief(refill, T[lang]).text;
+            expect(again).not.toBe(once);
+            expect(again).not.toMatch(/[{}]/);
+            expect(again).not.toContain('lobby.brief');
+            expect(again).toContain('7');
+        });
+    }
+});
 
 describe('the cap at three named deviations (#2647)', () => {
     it('names three and counts the fourth', () => {
