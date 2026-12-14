@@ -290,6 +290,10 @@ export function updateEndView(data) {
         var player = podium.stands[place - 1];
         var slotEl = document.querySelector('.podium-place.podium-' + place);
         if (slotEl) slotEl.classList.toggle('hidden', !player);
+        // #3888: a tie for first is shown as a tie, like the TV podium (#3862):
+        // every rank-1 player gets the winner hero card, whichever stand they
+        // were placed on.
+        if (slotEl) slotEl.classList.toggle('podium-place--first', !!player && player.rank === 1);
         var standEl = slotEl && slotEl.querySelector ? slotEl.querySelector('.podium-stand') : null;
         if (standEl) standEl.textContent = player ? player.rank : place;
         var medalEl = slotEl && slotEl.querySelector ? slotEl.querySelector('.podium-medal') : null;

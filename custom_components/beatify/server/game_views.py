@@ -29,7 +29,9 @@ from custom_components.beatify.game.start_gameplay import (
     REFUSE_ALREADY_STARTED,
     begin_gameplay,
     refusal_to_start,
+    start_epoch,
     start_failure,
+    start_superseded,
 )
 from custom_components.beatify.const import (
     DEFAULT_ROUND_DURATION,
@@ -1716,7 +1718,20 @@ class StartGameplayView(BeatifyAdminView):
         # Start the first round. Lowers the sudden-death floor if needed and
         # announces `game_starting` to the room — both shared with the
         # websocket path since #2929.
+        epoch = start_epoch(game_state)
         success, sudden_death_warning = await begin_gameplay(game_state, ws_handler)
+        if not success and start_superseded(game_state, epoch):
+            # #3890: the host ended the game while this start was pending. The
+            # abort is deliberate (#3877), not a server fault: answer 409, no
+            # 5xx, no "Failed to start" wording.
+            if ws_handler:
+                await ws_handler.broadcast_state()
+            return _json_error(
+                "Game ended before it could start",
+                409,
+                code="START_ABORTED",
+                message_key="START_ABORTED",
+            )
         if not success:
             # #3264: every failure used to say "no songs", even when the songs
             # were fine and the speaker or provider could not play them. Read

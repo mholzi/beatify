@@ -1258,6 +1258,7 @@
       "ALREADY_STARTED": "Das Spiel läuft bereits",
       "NEED_PLAYERS": "Mindestens ein Spieler muss beitreten, bevor das Spiel starten kann.",
       "START_FAILED": "Das Spiel ist nicht gestartet. Versuch es noch mal.",
+      "START_ABORTED": "Das Spiel wurde beendet, bevor es starten konnte.",
       "START_FAILED_NO_SONGS": "Keine Songs zum Spielen. Wähl eine andere Playlist.",
       "MEDIA_PLAYER_ERROR": "Der Lautsprecher hat ein Problem ({detail}). Prüf ihn und tippe dann auf „Fortsetzen“.",
       "MEDIA_PLAYER_NOT_RESPONDING": "Der Lautsprecher antwortet nicht. Ist er an? Dann tippe auf „Fortsetzen“.",

@@ -34,7 +34,9 @@ from custom_components.beatify.game.start_gameplay import (
     REFUSE_ALREADY_STARTED,
     begin_gameplay,
     refusal_to_start,
+    start_epoch,
     start_failure,
+    start_superseded,
 )
 from custom_components.beatify.game.state import (
     SKIP_SONG_NO_SONGS,
@@ -173,8 +175,12 @@ async def admin_start_game(
         await ws.send_json(frame)
         return
 
+    epoch = start_epoch(game_state)
     success, _warning = await begin_gameplay(game_state, handler)
     if success:
+        await handler.broadcast_state()
+    elif start_superseded(game_state, epoch):
+        # #3890: the host ended the game during the pending start — no error.
         await handler.broadcast_state()
     else:
         # #3264: the reason (speaker/provider failure vs. empty pool) is read

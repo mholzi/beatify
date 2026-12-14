@@ -1258,6 +1258,7 @@
       "ALREADY_STARTED": "La partita è già iniziata",
       "NEED_PLAYERS": "Almeno un giocatore deve unirsi prima che la partita possa iniziare.",
       "START_FAILED": "Avvio della partita non riuscito. Riprova.",
+      "START_ABORTED": "La partita è stata terminata prima di iniziare.",
       "START_FAILED_NO_SONGS": "Nessuna canzone da riprodurre. Scegli un'altra playlist.",
       "MEDIA_PLAYER_ERROR": "L'altoparlante ha un problema ({detail}). Controllalo e tocca «Riprendi».",
       "MEDIA_PLAYER_NOT_RESPONDING": "L'altoparlante non risponde. Controlla che sia acceso e tocca «Riprendi».",
