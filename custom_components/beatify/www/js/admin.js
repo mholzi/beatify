@@ -1469,6 +1469,7 @@ function buildGameOptionsPayload() {
         comeback_token_enabled: adminState.comebackTokenEnabled,  // Issue #1724
         difficulty_bet_scaling_enabled: adminState.difficultyBetScalingEnabled,  // Issue #1727
         sabotage_enabled: adminState.sabotageEnabled,  // Issue #1665
+        sabotage_refill_enabled: adminState.sabotageRefillEnabled,  // #3881
     };
 }
 

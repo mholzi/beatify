@@ -296,6 +296,9 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
             body.get("difficulty_bet_scaling_enabled", False)
         )  # Issue #1727
         sabotage_enabled = bool(body.get("sabotage_enabled", False))  # Issue #1665
+        # #3881: only meaningful with sabotage on; stored as sent otherwise so a
+        # host who flips sabotage off and on again keeps the choice.
+        sabotage_refill_enabled = bool(body.get("sabotage_refill_enabled", False))
         reveal_auto_advance = body.get("reveal_auto_advance", 0)  # #1012
         party_lights_config = body.get("party_lights")  # Issue #331
         tts_config = body.get("tts")  # Issue #447
@@ -470,6 +473,7 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
             comeback_token_enabled=comeback_token_enabled,  # Issue #1724
             difficulty_bet_scaling_enabled=difficulty_bet_scaling_enabled,  # Issue #1727
             sabotage_enabled=sabotage_enabled,  # Issue #1665
+            sabotage_refill_enabled=sabotage_refill_enabled,  # #3881
             reveal_auto_advance=reveal_auto_advance,  # #1012
             max_rounds=max_rounds,  # #1475
             sample_duration=sample_duration,  # #3152

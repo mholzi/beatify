@@ -186,6 +186,7 @@ class GameStateSerializer:
             # Issue #1724: Comeback Token (catch-up steal for trailing players)
             "comeback_token_enabled": gs.comeback_token_enabled,
             "sabotage_enabled": gs.sabotage_enabled,  # #1665
+            "sabotage_refill_enabled": gs.sabotage_refill_enabled,  # #3881
             # Issue #1727: Difficulty-aware bet scaling. Expose the opt-in flag
             # plus the *active* won-bet payout multiplier so the player bet
             # toggle can show what a bet is worth (3x when off, 2/3/5x when on)

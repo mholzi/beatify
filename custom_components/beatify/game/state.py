@@ -477,6 +477,8 @@ class GameState(
         # Issue #1665: Sabotage powerup — one token per player per game, spent on
         # an opponent who is still guessing. Opt-in; default off = no tokens.
         self.sabotage_enabled: bool = False
+        # #3881: refill the token every SABOTAGE_REFILL_EVERY_SONGS songs.
+        self.sabotage_refill_enabled: bool = False
 
         # Issue #42: Metadata update callback
         self._on_metadata_update: Callable[[dict[str, Any]], Awaitable[None]] | None = (
@@ -1014,6 +1016,7 @@ class GameState(
             # trailing third a one-time catch-up steal. Deferred to the
             # title/artist path (below) when scoring isn't final yet.
             self._maybe_grant_comeback_tokens()
+            self._maybe_refill_sabotage()  # #3881
 
         # Phase 3: highlights, round analytics, persisted song-result stats
         await self._record_round_stats(correct_year)

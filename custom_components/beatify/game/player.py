@@ -331,6 +331,18 @@ class PlayerSession:
         self.sabotage_available = True
         return True
 
+    def refill_sabotage(self) -> bool:
+        """Hand this player a fresh sabotage token (#3881). True if newly handed.
+
+        Unlike :meth:`unlock_sabotage` this ignores ``sabotage_used`` — the whole
+        point is a second token after the first was spent — but never stacks: a
+        player already holding one gets nothing.
+        """
+        if self.sabotage_available:
+            return False
+        self.sabotage_available = True
+        return True
+
     def consume_sabotage(self, target_name: str) -> None:
         """Spend the sabotage token against ``target_name`` (#1665)."""
         self.sabotage_available = False

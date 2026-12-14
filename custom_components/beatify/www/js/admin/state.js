@@ -73,6 +73,7 @@ export const adminState = {
     comebackTokenEnabled: false,        // Issue #1724
     difficultyBetScalingEnabled: false, // Issue #1727
     sabotageEnabled: false,             // Issue #1665
+    sabotageRefillEnabled: false,       // #3881: new token every 7 songs
 
     // --- Crate Digger / library ---
     // #2973: these had no starting value. With no saved settings (server

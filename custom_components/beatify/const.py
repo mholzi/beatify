@@ -387,6 +387,10 @@ SABOTAGE_EFFECTS: tuple[str, ...] = (
 )
 SABOTAGE_TIMER_CUT_SECONDS = 5  # Target loses this much guess time
 SABOTAGE_FREEZE_SECONDS = 3  # Target cannot submit for this long
+# #3881: with "refill" on, a player who is not holding a sabotage token gets a
+# new one after every this-many completed songs. Max 1 held, so an unused token
+# simply waits (no expiry) and nothing stacks.
+SABOTAGE_REFILL_EVERY_SONGS = 7
 
 # Song difficulty rating constants (Story 15.1)
 MIN_PLAYS_FOR_DIFFICULTY = 3  # Minimum plays before showing difficulty rating

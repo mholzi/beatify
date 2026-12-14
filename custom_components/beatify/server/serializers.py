@@ -88,6 +88,7 @@ _PLAYER_VISIBLE_BASE = frozenset(
         "rampup_order_enabled",
         "comeback_token_enabled",
         "sabotage_enabled",
+        "sabotage_refill_enabled",
         "difficulty_bet_scaling_enabled",
         "bet_win_multiplier",
         "sudden_death_mode",

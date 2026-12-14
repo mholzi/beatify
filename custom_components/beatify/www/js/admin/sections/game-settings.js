@@ -67,6 +67,38 @@ export function selectChip(groupSelector, isActive) {
 }
 
 /**
+ * #3881: the Sabotage chips are one choice over two flags. "Off" and "1 per
+ * game" are the old toggle; "Refill every 7 songs" is sabotage on plus the
+ * refill flag. Pure, exported for vitest.
+ *
+ * @param {string} mode  'off' | 'once' | 'refill'
+ * @returns {{enabled: boolean, refill: boolean}}
+ */
+export function sabotageFlagsFromMode(mode) {
+    return { enabled: mode === 'once' || mode === 'refill', refill: mode === 'refill' };
+}
+
+/**
+ * The chip that reads the two flags back. The refill flag is ignored while
+ * sabotage is off (the server does the same), so a host who switches sabotage
+ * off keeps no stray "refill" selection on screen.
+ *
+ * @param {boolean} enabled
+ * @param {boolean} refill
+ * @returns {'off'|'once'|'refill'}
+ */
+export function sabotageModeFromFlags(enabled, refill) {
+    if (!enabled) return 'off';
+    return refill ? 'refill' : 'once';
+}
+
+/** Mark the Sabotage chip that matches adminState. */
+export function syncSabotageChips() {
+    const mode = sabotageModeFromFlags(adminState.sabotageEnabled, adminState.sabotageRefillEnabled);
+    selectChip('.chip[data-sabotage-mode]', (c) => c.dataset.sabotageMode === mode);
+}
+
+/**
  * Build the reveal auto-advance chip group from the shared option list (#2626).
  *
  * admin.html used to carry the four chips as static markup — a third copy of a
@@ -257,11 +289,16 @@ export function setupGameSettings(opts = {}) {
         saveGameSettings();
     });
 
-    // Sabotage toggle (Issue #1665)
-    document.getElementById('sabotage-toggle')?.addEventListener('change', function() {
-        adminState.sabotageEnabled = this.checked;
-        updateGameSettingsSummary();
-        saveGameSettings();
+    // Sabotage: Off / 1 per game / Refill every 7 songs (Issue #1665, #3881)
+    document.querySelectorAll('.chip[data-sabotage-mode]').forEach(chip => {
+        chip.addEventListener('click', function() {
+            const next = sabotageFlagsFromMode(this.dataset.sabotageMode);
+            adminState.sabotageEnabled = next.enabled;
+            adminState.sabotageRefillEnabled = next.refill;
+            syncSabotageChips();
+            updateGameSettingsSummary();
+            saveGameSettings();
+        });
     });
 
     // Title & Artist Mode toggle (#1180)
@@ -431,9 +468,11 @@ export async function loadSavedSettings() {
             // Apply Sabotage (Issue #1665)
             if (typeof settings.sabotage === 'boolean') {
                 adminState.sabotageEnabled = settings.sabotage;
-                const sabotageToggle = document.getElementById('sabotage-toggle');
-                if (sabotageToggle) sabotageToggle.checked = settings.sabotage;
             }
+            if (typeof settings.sabotageRefill === 'boolean') {
+                adminState.sabotageRefillEnabled = settings.sabotageRefill;  // #3881
+            }
+            syncSabotageChips();
 
             // Apply Title & Artist mode (#1180)
             if (typeof settings.titleArtistMode === 'boolean') {
@@ -496,6 +535,7 @@ export function saveGameSettings(lobbyPatch = {}) {
             comebackToken: adminState.comebackTokenEnabled,  // Issue #1724
             difficultyBetScaling: adminState.difficultyBetScalingEnabled,  // Issue #1727
             sabotage: adminState.sabotageEnabled,  // Issue #1665
+            sabotageRefill: adminState.sabotageRefillEnabled,  // #3881
             provider: adminState.selectedProvider
         };
         // #2573: in den bestehenden Blob MERGEN statt ihn zu ersetzen.
