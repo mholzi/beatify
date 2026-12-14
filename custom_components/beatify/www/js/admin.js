@@ -1793,6 +1793,12 @@ async function startGameplayInner(btn) {
         const data = await response.json();
 
         if (!response.ok) {
+            // #3890: the host ended the game while the start was pending —
+            // not an error, just show where the game stands now.
+            if (data && data.code === 'START_ABORTED') {
+                await loadStatus();
+                return;
+            }
             // #1663 item 1: gameplay-start rejection is a setup/validation error.
             // #3057: code-first — the server's `message` is English.
             showSetupError(errorHeadlineAndDetail(

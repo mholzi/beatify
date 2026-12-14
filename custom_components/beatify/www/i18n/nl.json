@@ -1258,6 +1258,7 @@
       "ALREADY_STARTED": "Het spel is al gestart",
       "NEED_PLAYERS": "Er moet minstens één speler meedoen voordat het spel kan beginnen.",
       "START_FAILED": "Het spel startte niet. Probeer het opnieuw.",
+      "START_ABORTED": "Het spel is beëindigd voordat het kon starten.",
       "START_FAILED_NO_SONGS": "Geen nummers om te spelen. Kies een andere playlist.",
       "MEDIA_PLAYER_ERROR": "De speaker heeft een probleem ({detail}). Controleer hem en tik op ‘Hervatten’.",
       "MEDIA_PLAYER_NOT_RESPONDING": "De speaker reageert niet. Controleer of hij aanstaat en tik op ‘Hervatten’.",
