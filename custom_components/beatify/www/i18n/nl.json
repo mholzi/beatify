@@ -183,6 +183,7 @@
     "selectTargetHint": "Kopieer hun antwoord voor deze ronde",
     "waitForSubmit": "Nog geen spelers hebben iets ingestuurd. Wacht tot iemand een gok heeft gedaan.",
     "success": "Antwoord van {name} gestolen: {year}",
+    "successTitleArtist": "Antwoord van {name} gestolen: {answer}",
     "stolenFrom": "Gestolen van {name}",
     "stolenBy": "Antwoord gestolen door {name}",
     "pending": "Je steelt van {name}…"

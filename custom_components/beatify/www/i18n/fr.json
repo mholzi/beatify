@@ -183,6 +183,7 @@
     "selectTargetHint": "Copie sa réponse pour cette manche",
     "waitForSubmit": "Aucun joueur n'a encore envoyé. Attends qu'un joueur envoie sa réponse.",
     "success": "Tu as volé la réponse de {name} : {year}",
+    "successTitleArtist": "Tu as volé la réponse de {name} : {answer}",
     "stolenFrom": "Volé à {name}",
     "stolenBy": "Réponse volée par {name}",
     "pending": "Tu voles {name}…"

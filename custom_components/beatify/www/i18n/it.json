@@ -183,6 +183,7 @@
     "selectTargetHint": "Copia la sua risposta per questo turno",
     "waitForSubmit": "Nessun giocatore ha ancora risposto. Aspetta che qualcuno invii la sua risposta.",
     "success": "Hai rubato la risposta di {name}: {year}",
+    "successTitleArtist": "Hai rubato la risposta di {name}: {answer}",
     "stolenFrom": "Rubata a {name}",
     "stolenBy": "Risposta rubata da {name}",
     "pending": "Stai rubando a {name}…"

@@ -183,6 +183,7 @@
     "selectTargetHint": "Kopiere deren Tipp für diese Runde",
     "waitForSubmit": "Noch niemand hat abgegeben. Warte bis jemand tippt.",
     "success": "{name}s Tipp geklaut: {year}",
+    "successTitleArtist": "{name}s Antwort geklaut: {answer}",
     "stolenFrom": "Geklaut von {name}",
     "stolenBy": "Tipp geklaut von {name}",
     "pending": "Du klaust bei {name}…"

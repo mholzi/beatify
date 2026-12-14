@@ -183,6 +183,7 @@
     "selectTargetHint": "Copy their answer for this round",
     "waitForSubmit": "No players have submitted yet. Wait for someone to submit their guess.",
     "success": "Stole {name}'s answer: {year}",
+    "successTitleArtist": "Stole {name}'s answer: {answer}",
     "stolenFrom": "Stolen from {name}",
     "stolenBy": "Answer stolen by {name}",
     "pending": "Stealing from {name}…"
