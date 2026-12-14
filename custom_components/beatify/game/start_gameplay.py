@@ -128,6 +128,22 @@ async def begin_gameplay(
     return success, warning
 
 
+def start_epoch(game_state: GameState) -> int:
+    """The game's identity counter, read before :func:`begin_gameplay` (#3890)."""
+    return game_state._game_epoch
+
+
+def start_superseded(game_state: GameState, epoch: int) -> bool:
+    """True when the game was ended or reset while its start was pending (#3890).
+
+    ``start_round()`` aborts quietly when ``end_game``/``rematch`` bumps the
+    epoch (#3877) and reports that as a bare ``False`` — the same as a real
+    failure. The host ended the game on purpose, so the caller answers it as a
+    non-error instead of "Failed to start game".
+    """
+    return game_state._game_epoch != epoch
+
+
 #: Broadcasts scheduled for a start whose caller went away; kept so the loop's
 #: weak reference cannot drop them before they run.
 _DETACHED_BROADCASTS: set[asyncio.Future[Any]] = set()

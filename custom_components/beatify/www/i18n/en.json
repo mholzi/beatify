@@ -1258,6 +1258,7 @@
       "ALREADY_STARTED": "Game already started",
       "NEED_PLAYERS": "At least one player must join before the game can start.",
       "START_FAILED": "The game didn't start. Try again.",
+      "START_ABORTED": "The game was ended before it could start.",
       "START_FAILED_NO_SONGS": "No songs to play. Pick a different playlist.",
       "MEDIA_PLAYER_ERROR": "The speaker ran into a problem ({detail}). Check it, then tap Resume.",
       "MEDIA_PLAYER_NOT_RESPONDING": "The speaker isn't answering. Check it's on, then tap Resume.",
