@@ -1,4 +1,5 @@
 /**
+ * #3903 - the podium guest follows the new game (poll with rejoin, same name).
  * #3714 - guests on the podium must not keep "stay put - no rescanning" once
  * the host started a new game (game_ended). The socket is closed and the new
  * game has a new id, so the end view keeps the podium but swaps the waiting
@@ -151,5 +152,39 @@ describe('#3714 game_ended while the podium is showing', () => {
 
         expect(renderEndPlayerMessage).toHaveBeenCalledWith(elements['end-player-message']);
         expect(showView).toHaveBeenCalledWith('end-view');
+    });
+
+    it('#3903: follows the host into the new lobby under the same name', async () => {
+        vi.useFakeTimers();
+        try {
+            elements['end-view'] = makeEl(false);
+            elements['end-player-message'] = makeEl(true);
+            elements['end-admin-controls'] = makeEl(false);
+            const send = await connect();
+            state.playerName = 'Alice';
+            send({ type: 'game_ended' });
+            const before = constructed.length;
+
+            // Host still picking: no game open yet.
+            global.fetch = vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ exists: false }) });
+            await vi.advanceTimersByTimeAsync(4100);
+            expect(constructed.length).toBe(before);
+
+            // New game open in LOBBY with a new id.
+            global.fetch = vi.fn().mockResolvedValue({
+                ok: true, status: 200,
+                json: async () => ({ exists: true, phase: 'LOBBY', can_join: true, game_id: 'newgame9' }),
+            });
+            await vi.advanceTimersByTimeAsync(4100);
+            expect(global.fetch.mock.calls[0][0]).toContain('rejoin=1');
+            expect(constructed.length).toBe(before + 1);
+            expect(state.gameId).toBe('newgame9');
+            const ws = constructed[constructed.length - 1];
+            ws.readyState = FakeWebSocket.OPEN;
+            await ws.onopen();
+            expect(JSON.parse(ws.send.mock.calls[0][0])).toEqual({ type: 'join', name: 'Alice' });
+        } finally {
+            vi.useRealTimers();
+        }
     });
 });
