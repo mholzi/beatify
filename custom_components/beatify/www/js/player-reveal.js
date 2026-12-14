@@ -1017,6 +1017,9 @@ export function updateRevealCountdown(data) {
     var duration = data.reveal_auto_advance || 0;
     var startedAt = data.reveal_started_at || 0;
     var idleHalt = !!data.idle_halt;
+    // #3904: client-local deadline (skew-immune); null when not counting.
+    var revealDeadline = utils.revealDeadline ? utils.revealDeadline(data) : null;
+    if (revealDeadline === null && startedAt) revealDeadline = startedAt + duration * 1000;
 
     if (duration <= 0 || !startedAt || idleHalt) {
         chip.classList.add('hidden');
@@ -1037,7 +1040,7 @@ export function updateRevealCountdown(data) {
     var waiting = false;
 
     function paint() {
-        var remainingMs = Math.max(0, startedAt + duration * 1000 - Date.now());
+        var remainingMs = Math.max(0, revealDeadline - Date.now());
         if (remainingMs <= 0) {
             // #2702: out of time, still on REVEAL — the ring stops counting and
             // starts turning. Derived here, not signalled by the server: the
