@@ -1,6 +1,6 @@
 {
   "name": "100% Brasil 🇧🇷",
-  "version": "0.8",
+  "version": "0.9",
   "tags": [
     "brazil",
     "brasil",
@@ -1142,7 +1142,7 @@
         "fr": "applemusic://track/1443740888",
         "es": "applemusic://track/1443740888",
         "nl": "applemusic://track/1443772064",
-        "it": "applemusic://track/1443740888"
+        "it": null
       },
       "uri_deezer": "deezer://track/3008633",
       "uri_tidal": "tidal://track/4909100",
