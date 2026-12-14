@@ -127,7 +127,7 @@
     "pausedHint": "La partida seguirá cuando vuelva el anfitrión",
     "pausedHintSpeaker": "La partida continúa en cuanto vuelva el sonido",
     "pausedSpeaker": "La música se ha parado un momento — el anfitrión se está ocupando",
-    "pausedNoSongs": "No quedan más canciones",
+    "pausedNoSongs": "No quedan más canciones — el anfitrión decide cómo seguir",
     "songStoppedChip": "Canción detenida — seguid adivinando",
     "songSkippedToast": "Canción nueva · La ronda {n} empieza de nuevo",
     "difficultyEasy": "Fácil",

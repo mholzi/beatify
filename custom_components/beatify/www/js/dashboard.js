@@ -1130,7 +1130,7 @@
             fallback = 'The music has stopped for a moment — the host is on it';
         } else if (reason === 'no_songs_available') {
             key = 'game.pausedNoSongs';
-            fallback = 'No more songs available';
+            fallback = 'No more songs left — the host decides what happens next';
         }
         el.setAttribute('data-i18n', key);
         el.textContent = utils.t(key, fallback);

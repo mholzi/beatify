@@ -127,7 +127,7 @@
     "pausedHint": "Das Spiel geht weiter wenn der Gastgeber zurückkehrt",
     "pausedHintSpeaker": "Es geht weiter, sobald der Ton wieder da ist",
     "pausedSpeaker": "Die Musik macht kurz Pause — der Gastgeber kümmert sich darum",
-    "pausedNoSongs": "Keine weiteren Songs verfügbar",
+    "pausedNoSongs": "Keine Songs mehr übrig — der Gastgeber entscheidet, wie es weitergeht",
     "songStoppedChip": "Song gestoppt — weiter raten",
     "songSkippedToast": "Neuer Song · Runde {n} läuft neu",
     "difficultyEasy": "Leicht",

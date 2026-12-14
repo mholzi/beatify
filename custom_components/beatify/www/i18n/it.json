@@ -127,7 +127,7 @@
     "pausedHint": "La partita riprenderà al ritorno dell'host",
     "pausedHintSpeaker": "La partita riprende appena torna l'audio",
     "pausedSpeaker": "La musica si è fermata per un attimo — l'host se ne sta occupando",
-    "pausedNoSongs": "Nessun brano rimasto",
+    "pausedNoSongs": "Nessun brano rimasto — l'host decide come proseguire",
     "songStoppedChip": "Brano fermato — continua a indovinare",
     "songSkippedToast": "Nuovo brano · Il turno {n} riparte",
     "difficultyEasy": "Facile",

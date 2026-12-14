@@ -950,6 +950,7 @@ function downloadBlob(blob) {
  */
 export function updatePausedView(data) {
     var speakerDown = data.pause_reason === 'media_player_error';
+    var noSongs = data.pause_reason === 'no_songs_available';  // #3905
     var messageEl = document.getElementById('pause-message');
 
     // #2645: a pause the host set is an announcement, and the announcement is
@@ -989,6 +990,10 @@ export function updatePausedView(data) {
             messageEl.textContent = utils.t('player.waitingForHostReconnect');
         } else if (speakerDown) {
             messageEl.textContent = utils.t('player.speakerUnavailable');
+        } else if (noSongs) {
+            // #3905: the game ran out of playable songs. "Game paused" said
+            // nothing about why, and the host is not away.
+            messageEl.textContent = utils.t('game.pausedNoSongs');
         } else {
             messageEl.textContent = utils.t('player.gamePaused');
         }
@@ -998,10 +1003,15 @@ export function updatePausedView(data) {
     // guest was told to wait for something that was not happening.
     var hintEl = document.getElementById('pause-hint');
     if (hintEl) {
+        hintEl.classList.toggle('hidden', noSongs && !announce);  // #3905
         if (announce) {
             // #2645: "the game will resume when the host returns" is wrong for
             // a pause the host set on purpose — the host never left.
             hintEl.textContent = utils.t('game.pausedHintHost');
+        } else if (noSongs) {
+            // #3905: "resumes when the host returns" is wrong here and the
+            // message above already says what is going on.
+            hintEl.textContent = '';
         } else {
             hintEl.textContent = speakerDown
                 ? utils.t('game.pausedHintSpeaker')
