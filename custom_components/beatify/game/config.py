@@ -90,6 +90,10 @@ class GameStateConfig:
     # effect (timer-cut / forced bet / freeze) is rolled server-side on use.
     # Opt-in at game start (wizard). Default off = no tokens handed out at all.
     sabotage_enabled: bool = False
+    # #3881: with sabotage on, hand a fresh token to every player who is not
+    # holding one after every 7th song (max 1 held, no stacking). Default off =
+    # the single token per game, unchanged. Ignored while sabotage is off.
+    sabotage_refill_enabled: bool = False
     # Issue #1180: Title & Artist guessing mode. Owned by ChallengeManager;
     # listed here for reset symmetry. GameState exposes a delegation property,
     # and _apply_config skips manager-delegated names (see field_names()).
@@ -193,6 +197,8 @@ class GameOptions:
     difficulty_bet_scaling_enabled: bool = False
     #: Issue #1665: one sabotage token per player per game.
     sabotage_enabled: bool = False
+    #: #3881: a new sabotage token after every 7th song (max 1 held).
+    sabotage_refill_enabled: bool = False
 
     @classmethod
     def field_names(cls) -> list[str]:

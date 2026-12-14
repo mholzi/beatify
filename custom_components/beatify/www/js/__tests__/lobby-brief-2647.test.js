@@ -109,6 +109,7 @@ const NOT_IN_SENTENCE = {
     reveal_auto_advance: 'host pacing, nothing a player can act on',
     artist_challenge_enabled: 'defaults ON and is not in the state payload — see the PR',
     movie_quiz_enabled: 'defaults ON and is not in the state payload — see the PR',
+    sabotage_refill_enabled: 'a detail of sabotage, which the sentence already names (#3881)',
 };
 
 const DEFAULTS = evaluate(

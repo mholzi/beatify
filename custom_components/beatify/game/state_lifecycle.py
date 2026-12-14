@@ -112,6 +112,7 @@ import logging
 
 from custom_components.beatify.const import (
     MAX_CONSECUTIVE_PLAYBACK_FAILURES,
+    SABOTAGE_REFILL_EVERY_SONGS,
     SONG_STARTING_HINT_DELAY_SECONDS,
 )
 from custom_components.beatify.providers import get_provider
@@ -152,6 +153,36 @@ class RoundLifecycleMixin(GameStateBase):
             return
         for player in self.players.values():
             player.unlock_sabotage()
+
+    def _maybe_refill_sabotage(self) -> list[str]:
+        """Give players without a sabotage token a new one every 7th song (#3881).
+
+        Runs at the end of every round, next to the comeback-token grant. No-op
+        (default games byte-for-byte unchanged) unless sabotage and the refill
+        option are both on. A token that is still unspent simply stays: max 1
+        held, no stacking and no expiry, so a player who skips a few rounds is
+        never punished for waiting for the right target. Eliminated players and
+        a solo game (#3491) get nothing.
+
+        Returns the names handed a token this call.
+        """
+        if not (self.sabotage_enabled and self.sabotage_refill_enabled):
+            return []
+        if self.round <= 0 or self.round % SABOTAGE_REFILL_EVERY_SONGS != 0:
+            return []
+        if len(self.players) == 1:
+            return []
+        granted: list[str] = []
+        for player in self.players.values():
+            if player.out_of_play:
+                continue
+            if player.refill_sabotage():
+                granted.append(player.name)
+        if granted:
+            _LOGGER.info(
+                "Sabotage refill after round %d: %s", self.round, ", ".join(granted)
+            )
+        return granted
 
     def _get_round_start_lock(self) -> asyncio.Lock:
         """Get (lazily creating) the #1697 round-start serialization lock.

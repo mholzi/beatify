@@ -287,6 +287,7 @@ class VoteWindowMixin(GameStateBase):
         # comeback-token grant that _end_round_unlocked deferred for this
         # path. Idempotent per game via the per-player granted flag.
         self._maybe_grant_comeback_tokens()
+        self._maybe_refill_sabotage()  # #3881
 
     def _score_title_artist_round(self) -> None:
         """Run the deferred title/artist scoring pass. Caller holds the lock.

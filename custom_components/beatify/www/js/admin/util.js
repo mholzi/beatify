@@ -452,6 +452,7 @@ export function applyStoredGameSettings(adminState, s) {
     // half-wired; these two were not wired at all.
     if (typeof s.difficultyBetScaling === 'boolean') adminState.difficultyBetScalingEnabled = s.difficultyBetScaling;
     if (typeof s.sabotage === 'boolean') adminState.sabotageEnabled = s.sabotage;
+    if (typeof s.sabotageRefill === 'boolean') adminState.sabotageRefillEnabled = s.sabotageRefill;  // #3881
 }
 
 // --- admin-state dirty-check (#1584 / #1659) -------------------------------

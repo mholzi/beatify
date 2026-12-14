@@ -3695,6 +3695,11 @@ body.theme-dark .setting-hint {
     gap: 4px;
 }
 
+/* #3881: a group of long chips wraps under its label instead of overflowing. */
+.chip-group--wrap {
+    flex-wrap: wrap;
+}
+
 .chip {
     padding: 4px 10px;
     font-size: 0.75rem;
