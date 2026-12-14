@@ -431,12 +431,20 @@ class RoundLifecycleMixin(GameStateBase):
         await self.pause_game("media_player_error")
         return False
 
-    async def _start_round_locked(self, _retry_count: int = 0) -> bool:
+    async def _start_round_locked(
+        self, _retry_count: int = 0, _start_epoch: int | None = None
+    ) -> bool:
         """Round-start orchestration body, run under ``_round_start_lock`` (#1697).
 
         Carries the exact pre-#1697 ``start_round`` logic. The skip/retry paths
         recurse into *this* method (not the public ``start_round``) so the
         non-reentrant lock is acquired once per logical round-start.
+
+        #3877: ``_start_epoch`` carries the game-identity epoch of the ORIGINAL
+        entry through that recursion. Re-snapshotting it on every retry made
+        each retry treat an already ended game as the one it was started for,
+        so the skip loop kept trying songs (and could start a round) after
+        ``end_game``.
         """
         from .state import GamePhase
 
@@ -477,7 +485,11 @@ class RoundLifecycleMixin(GameStateBase):
         # while we're parked, the epoch advances and we must abort instead of
         # resuming onto a torn-down or replaced game (game_id=None, no players,
         # phase LOBBY) — see _round_start_aborted.
-        start_epoch = self._game_epoch
+        start_epoch = self._game_epoch if _start_epoch is None else _start_epoch
+
+        # #3877: a retry entered after the game ended must not pick songs.
+        if _start_epoch is not None and await self._round_start_aborted(start_epoch):
+            return False
 
         # #1012: a (manual or auto) round start supersedes any pending
         # REVEAL auto-advance.
@@ -524,7 +536,7 @@ class RoundLifecycleMixin(GameStateBase):
                 )
                 await self.pause_game("no_songs_available")
                 return False
-            return await self._start_round_locked(_retry_count + 1)
+            return await self._start_round_locked(_retry_count + 1, start_epoch)
 
         self._ensure_media_player_service()
         will_defer_for_splash = self._prepare_intro_round(song)
@@ -596,6 +608,9 @@ class RoundLifecycleMixin(GameStateBase):
                     busy,
                 )
                 await asyncio.sleep(busy)
+                # #3877: the game may have ended during the wait.
+                if await self._round_start_aborted(start_epoch):
+                    return False
 
             # #3604: from round 2 on, the room waits on the previous REVEAL
             # while the speaker starts the song, and under rate limiting that
@@ -614,6 +629,11 @@ class RoundLifecycleMixin(GameStateBase):
                     with contextlib.suppress(asyncio.CancelledError):
                         await slow_start_hint
             if not success:
+                # #3877: play_song just waited out a full MA timeout. If the
+                # game ended meanwhile, do not count the failure, skip, pause
+                # the ended game or try the next song.
+                if await self._round_start_aborted(start_epoch, stop_playback=True):
+                    return False
                 # #3293: the skip/pause decision is shared with the intro
                 # round, whose deferred start fails in confirm_intro_splash.
                 self._playlist_manager.mark_played(get_playback_uri(song))  # type: ignore[arg-type]
@@ -621,7 +641,7 @@ class RoundLifecycleMixin(GameStateBase):
                     # #3604: the room saw nothing of a skipped song before.
                     if self.phase == GamePhase.REVEAL:
                         await self._send_song_start_notice("song_start_failed")
-                    return await self._start_round_locked(_retry_count)
+                    return await self._start_round_locked(_retry_count, start_epoch)
                 return False
 
             # #1936: a confirmed start clears the streak. Only CONSECUTIVE
