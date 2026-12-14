@@ -68,8 +68,7 @@ const showView = vi.fn();
 const state = {};
 
 vi.mock('../player-utils.js', () => mockNamespace(
-    ['showConfirmModal', 'AnimationQueue', 'AnimationUtils', 'cleanupLeaderboardObserver',
-     'setupLeaderboardResizeHandler', 'cleanupVirtualPlayerList', 'setEnergyLevel',
+    ['showConfirmModal', 'AnimationQueue', 'AnimationUtils', 'cleanupVirtualPlayerList', 'setEnergyLevel',
      'triggerConfetti', 'stopConfetti', 'setupLobbyCollapsible',
      'requestWakeLock', 'releaseWakeLock'],
     { state, showView },
