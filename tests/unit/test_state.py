@@ -2041,6 +2041,61 @@ class TestStartRoundGhostRoundGuard:
         media.stop.assert_awaited()
 
     @pytest.mark.asyncio
+    async def test_end_game_during_failed_play_song_stops_retry_loop(self):
+        """#3877: end_game() while play_song waits (and then fails) must stop
+        the skip/retry loop: no further song is tried, no round starts, and
+        the ended game is not paused."""
+        state = self._setup()
+        media = state._media_player_service
+        state.phase = GamePhase.REVEAL
+
+        async def end_game_then_fail(_song):
+            await state.end_game()
+            return False
+
+        media.play_song.side_effect = end_game_then_fail
+
+        result = await state.start_round()
+
+        assert result is False
+        assert media.play_song.await_count == 1
+        assert state.phase != GamePhase.PLAYING
+        assert state.phase != GamePhase.PAUSED
+        assert state.round == 0
+
+    @pytest.mark.asyncio
+    async def test_end_game_before_retry_does_not_try_next_song(self):
+        """#3877: the retry recursion must keep the ORIGINAL epoch. A retry
+        entered after the game ended used to re-snapshot the new epoch and
+        carry on picking songs."""
+        state = self._setup()
+        media = state._media_player_service
+        state.phase = GamePhase.REVEAL
+        calls = {"n": 0}
+
+        async def fail_then_end_in_skip(_song):
+            calls["n"] += 1
+            return False
+
+        media.play_song.side_effect = fail_then_end_in_skip
+
+        real_skip = state._skip_failed_start
+
+        async def skip_then_end(song, **kw):
+            decision = await real_skip(song, **kw)
+            await state.end_game()  # game ends between two attempts
+            return decision
+
+        state._skip_failed_start = skip_then_end
+
+        result = await state.start_round()
+
+        assert result is False
+        assert calls["n"] == 1
+        assert state.round == 0
+        assert state.phase != GamePhase.PLAYING
+
+    @pytest.mark.asyncio
     async def test_normal_round_still_starts(self):
         """Guard must be inert on the happy path: no teardown during play_song,
         the round commits to PLAYING as before."""
