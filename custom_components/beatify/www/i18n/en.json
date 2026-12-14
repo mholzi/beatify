@@ -127,7 +127,7 @@
     "pausedHint": "The game will resume when the host returns",
     "pausedHintSpeaker": "The game continues as soon as the sound is back",
     "pausedSpeaker": "The music has stopped for a moment — the host is on it",
-    "pausedNoSongs": "No more songs available",
+    "pausedNoSongs": "No more songs left — the host decides what happens next",
     "songStoppedChip": "Song stopped — keep guessing",
     "songSkippedToast": "New song · Round {n} starts over",
     "difficultyEasy": "Easy",

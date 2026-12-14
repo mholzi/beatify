@@ -127,7 +127,7 @@
     "pausedHint": "La partie reprendra quand l'hôte reviendra",
     "pausedHintSpeaker": "La partie reprend dès que le son revient",
     "pausedSpeaker": "La musique s'est arrêtée un instant — l'hôte s'en occupe",
-    "pausedNoSongs": "Plus aucun morceau disponible",
+    "pausedNoSongs": "Plus aucun morceau — l'hôte décide de la suite",
     "songStoppedChip": "Morceau arrêté — continue à deviner",
     "songSkippedToast": "Nouveau morceau · La manche {n} recommence",
     "difficultyEasy": "Facile",

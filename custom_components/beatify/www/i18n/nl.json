@@ -127,7 +127,7 @@
     "pausedHint": "Het spel gaat verder zodra de host terug is",
     "pausedHintSpeaker": "Het spel gaat verder zodra het geluid terug is",
     "pausedSpeaker": "De muziek is even gestopt — de host is ermee bezig",
-    "pausedNoSongs": "Geen nummers meer beschikbaar",
+    "pausedNoSongs": "Geen nummers meer — de host beslist hoe het verder gaat",
     "songStoppedChip": "Nummer gestopt — blijf raden",
     "songSkippedToast": "Nieuw nummer · Ronde {n} begint opnieuw",
     "difficultyEasy": "Makkelijk",
