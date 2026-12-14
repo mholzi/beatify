@@ -753,7 +753,7 @@
                     <span data-i18n="reveal.roundVoidedBanner">This round does not count — no points, no broken streaks.</span>
                 </div>
 
-                <!-- Header: round count + difficulty badge + round-stats ⓘ -->
+                <!-- Header: round count + auto-advance countdown (#3902: the round-stats ⓘ is gone) -->
                 <div class="reveal-header-v2">
                     <div class="round-count">
                         <span data-i18n="game.roundLabel">Round</span>
@@ -771,9 +771,6 @@
                             </svg>
                             <span class="reveal-advance-num" id="player-reveal-countdown-num">0</span>
                         </span>
-                        <button type="button" id="round-stats-btn" class="info-btn"
-                                aria-label="Round stats"
-                                data-i18n-aria-label="reveal.stats.title">ⓘ</button>
                     </div>
                 </div>
 
@@ -798,9 +795,6 @@
                         <span id="artist-reveal-winner" class="artist-reveal-winner hidden"></span>
                     </div>
                 </div>
-
-                <!-- Chip row: bet / streak / other mode indicators (conditional) -->
-                <div id="reveal-chip-row" class="chip-row hidden"></div>
 
                 <!-- #2723: Sudden Death standing line. The reveal is the
                      loudest second of the game — a one-off sentence is read by
@@ -830,11 +824,13 @@
                     </div>
                 </div>
 
-                <!-- Score row: big final points + breakdown ⓘ -->
+                <!-- Score row: big final points + breakdown ⓘ.
+                     #3902 (KISS 2A): the bet / streak chips sit next to the
+                     result line instead of in a row of their own. -->
                 <div class="score-row">
                     <div class="score-row-left">
-                        <span class="score-row-label" data-i18n="reveal.duel.youEarned">You earned</span>
                         <strong id="score-row-subtitle" class="score-row-subtitle">—</strong>
+                        <div id="reveal-chip-row" class="chip-row hidden"></div>
                     </div>
                     <div class="score-row-right">
                         <span id="reveal-total-pts" class="score-row-pts">+0</span>
@@ -849,37 +845,9 @@
                      row because that is where the question arises. -->
                 <div id="reveal-streak-shield" class="streak-shield-used hidden" role="status"></div>
 
-                <!-- #2702 beat two: who got it right this round. Hidden until
-                     the second beat is due (data-stage), and hidden outright
-                     when nobody scored. -->
-                <section id="reveal-whogot" class="card-section whogot-section hidden" data-stage="2">
-                    <h2 class="section-header">
-                        <span class="section-icon" aria-hidden="true">&#127919;</span>
-                        <span data-i18n="dashboard.topGuesses">Top Guesses This Round</span>
-                    </h2>
-                    <div class="section-content-padded">
-                        <div id="reveal-whogot-list" class="whogot-list"></div>
-                    </div>
-                </section>
-
-                <!-- Your collection (#2324): every song you placed close
-                     enough to keep, oldest year first. The row a score cannot
-                     be — it is still there when the game is over. -->
-                <section id="collection-section" class="card-section collection-section hidden">
-                    <h2 class="section-header">
-                        <span class="section-icon" aria-hidden="true">🗂️</span>
-                        <span data-i18n="reveal.collection.title">Your collection</span>
-                        <span id="collection-count" class="collection-count"></span>
-                    </h2>
-                    <div class="section-content-padded">
-                        <div id="collection-row" class="collection-row" role="list"></div>
-                    </div>
-                </section>
-
                 <!-- Title & Artist Reveal + Voting (#1180) -->
                 <section id="ta-reveal-section" class="card-section ta-reveal-section hidden">
                     <h2 class="section-header">
-                        <span class="section-icon" aria-hidden="true">🎵</span>
                         <span data-i18n="titleArtist.theAnswerWas">The answer was</span>
                     </h2>
                     <div class="section-content-padded">
@@ -895,10 +863,22 @@
                     </div>
                 </section>
 
+                <!-- Standings (compact list, kept with existing leaderboard-list id for renderer) -->
+                <!-- #2702 beat three: the standings land last. -->
+                <section id="reveal-leaderboard" class="card-section standings-section" data-stage="3">
+                    <h2 class="section-header">
+                        <span data-i18n="leaderboard.standings">Leaderboard</span>
+                    </h2>
+                    <div class="section-content-padded">
+                        <div id="reveal-leaderboard-list" class="leaderboard-list">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+
                 <!-- Movie Challenge Reveal (conditional, Issue #28) -->
                 <section id="movie-reveal-section" class="card-section movie-reveal-section hidden">
                     <h2 class="section-header">
-                        <span class="section-icon" aria-hidden="true">🎬</span>
                         <span data-i18n="movieChallenge.theMovieWas">The movie was</span>
                     </h2>
                     <div class="section-content-padded">
@@ -910,7 +890,6 @@
                 <!-- Fun Fact (conditional) -->
                 <section id="fun-fact-container" class="card-section fun-fact-section hidden">
                     <h2 class="section-header">
-                        <span class="section-icon" aria-hidden="true">💡</span>
                         <span data-i18n="reveal.funFact">Fun Fact</span>
                     </h2>
                     <div class="section-content-padded">
@@ -932,17 +911,16 @@
                     </div>
                 </section>
 
-                <!-- Standings (compact list, kept with existing leaderboard-list id for renderer) -->
-                <!-- #2702 beat three: the standings land last. -->
-                <section id="reveal-leaderboard" class="card-section standings-section" data-stage="3">
+                <!-- Your collection (#2324): every song you placed close
+                     enough to keep, oldest year first. The row a score cannot
+                     be — it is still there when the game is over. -->
+                <section id="collection-section" class="card-section collection-section hidden">
                     <h2 class="section-header">
-                        <span class="section-icon" aria-hidden="true">🏆</span>
-                        <span data-i18n="leaderboard.standings">Leaderboard</span>
+                        <span data-i18n="reveal.collection.title">Your collection</span>
+                        <span id="collection-count" class="collection-count"></span>
                     </h2>
                     <div class="section-content-padded">
-                        <div id="reveal-leaderboard-list" class="leaderboard-list">
-                            <!-- Populated by JavaScript -->
-                        </div>
+                        <div id="collection-row" class="collection-row" role="list"></div>
                     </div>
                 </section>
 
@@ -959,31 +937,6 @@
                     <span class="reveal-song-hint__dot" aria-hidden="true"></span>
                     <span class="reveal-song-hint__loading" data-i18n="game.songLoading">Next song is loading…</span>
                     <span class="reveal-song-hint__failed" data-i18n="game.songStartFailed">That song didn't start. Trying another one…</span>
-                </div>
-
-                <!-- Report wrong data (Issue #911) -->
-                <div class="reveal-report-row">
-                    <button type="button" id="reveal-report-btn" class="reveal-report-btn"
-                            data-i18n="reveal.reportBtn">🚩 Wrong year?</button>
-                    <!-- #3685: a report on a curated song becomes a public
-                         GitHub issue carrying the player's name. The tap opens
-                         this confirm in place; only "Report publicly" sends. -->
-                    <div id="reveal-report-confirm" class="reveal-report-confirm hidden"
-                         role="group" aria-labelledby="reveal-report-confirm-title">
-                        <p class="reveal-report-confirm__title">
-                            <span aria-hidden="true">🚩</span>
-                            <span id="reveal-report-confirm-title"></span>
-                        </p>
-                        <p id="reveal-report-confirm-body" class="reveal-report-confirm__body"></p>
-                        <div class="reveal-report-confirm__actions">
-                            <button type="button" id="reveal-report-cancel-btn"
-                                    class="btn reveal-report-confirm__cancel"
-                                    data-i18n="common.cancel">Cancel</button>
-                            <button type="button" id="reveal-report-send-btn"
-                                    class="btn btn-primary reveal-report-confirm__send"
-                                    data-i18n="reveal.reportPublicly">Report publicly</button>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Admin Controls -->
@@ -1404,6 +1357,31 @@
             </header>
             <div id="points-breakdown-content">
                 <!-- Populated by renderPointsBreakdown() -->
+            </div>
+            <!-- Report wrong data (Issue #911). #3902 (KISS 2A): moved from the
+                 bottom of the reveal into the points sheet. -->
+            <div class="reveal-report-row">
+                <button type="button" id="reveal-report-btn" class="reveal-report-btn"
+                        data-i18n="reveal.reportBtn">🚩 Wrong year?</button>
+                <!-- #3685: a report on a curated song becomes a public
+                     GitHub issue carrying the player's name. The tap opens
+                     this confirm in place; only "Report publicly" sends. -->
+                <div id="reveal-report-confirm" class="reveal-report-confirm hidden"
+                     role="group" aria-labelledby="reveal-report-confirm-title">
+                    <p class="reveal-report-confirm__title">
+                        <span aria-hidden="true">🚩</span>
+                        <span id="reveal-report-confirm-title"></span>
+                    </p>
+                    <p id="reveal-report-confirm-body" class="reveal-report-confirm__body"></p>
+                    <div class="reveal-report-confirm__actions">
+                        <button type="button" id="reveal-report-cancel-btn"
+                                class="btn reveal-report-confirm__cancel"
+                                data-i18n="common.cancel">Cancel</button>
+                        <button type="button" id="reveal-report-send-btn"
+                                class="btn btn-primary reveal-report-confirm__send"
+                                data-i18n="reveal.reportPublicly">Report publicly</button>
+                    </div>
+                </div>
             </div>
         </aside>
     </div>

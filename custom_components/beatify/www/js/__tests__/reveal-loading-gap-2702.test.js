@@ -59,7 +59,6 @@ const {
     stopRevealCountdown,
     startRevealStaging,
     stopRevealStaging,
-    renderRoundWinners,
     phoneStandingsRows,
 } = await import('../player-reveal.js');
 
@@ -72,8 +71,6 @@ function revealDom() {
         'player-reveal-countdown': chip,
         'player-reveal-countdown-num': el('player-reveal-countdown-num'),
         'reveal-view': el('reveal-view'),
-        'reveal-whogot': el('reveal-whogot'),
-        'reveal-whogot-list': el('reveal-whogot-list'),
         _fg: fg,
     });
 }
@@ -190,50 +187,8 @@ describe('#2702 player reveal: three beats on their own clock', () => {
     });
 });
 
-describe('#2702 beat two: who got it right', () => {
-    beforeEach(() => { dom = revealDom(); });
-
-    it('lists the three best of the round, best first', () => {
-        renderRoundWinners({
-            players: [
-                { name: 'Jonas', round_score: 80, guess: 1996 },
-                { name: 'Lena', round_score: 100, streak_bonus: 20, guess: 1997 },
-                { name: 'Sarah', round_score: 40, guess: 1990 },
-                { name: 'Tom', round_score: 10, guess: 1980 },
-                { name: 'Mia', missed_round: true, round_score: 0 },
-            ],
-        });
-        const html = dom.elements['reveal-whogot-list'].innerHTML;
-        expect(dom.elements['reveal-whogot'].classList.contains('hidden')).toBe(false);
-        expect(html.indexOf('Lena')).toBeLessThan(html.indexOf('Jonas'));
-        expect(html.indexOf('Jonas')).toBeLessThan(html.indexOf('Sarah'));
-        expect(html).not.toContain('Tom');   // only three
-        expect(html).not.toContain('Mia');   // did not play
-        // The streak bonus counts, exactly as the score row and the delta do.
-        expect(html).toContain('+120');
-        // The reader's own line is marked.
-        expect(html).toContain('whogot-row--you');
-    });
-
-    it('#3855: an exact tie shares the number (1,1,3)', () => {
-        renderRoundWinners({
-            players: [
-                { name: 'Jonas', round_score: 50, guess: 1973 },
-                { name: 'Sarah', round_score: 50, guess: 1973 },
-                { name: 'Tom', round_score: 10, guess: 1980 },
-            ],
-        });
-        const html = dom.elements['reveal-whogot-list'].innerHTML;
-        const ranks = [...html.matchAll(/whogot-rank num">(\d+)</g)].map((m) => m[1]);
-        expect(ranks).toEqual(['1', '1', '3']);
-    });
-
-    it('stays hidden when nobody scored', () => {
-        renderRoundWinners({ players: [{ name: 'Jonas', round_score: 0 }] });
-        expect(dom.elements['reveal-whogot'].classList.contains('hidden')).toBe(true);
-        expect(dom.elements['reveal-whogot-list'].innerHTML).toBe('');
-    });
-});
+// #3902 (KISS 2A): the "who got it right" card is gone. Its guesses and round
+// points ride in the standings rows (beat three, below).
 
 describe('#2702 beat three: the phone standings', () => {
     const board = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J']

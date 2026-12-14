@@ -12963,7 +12963,8 @@ body.is-ingame .player-header { display: none; }
 }
 
 /* #2702: the reveal in three beats — the answer, then who got it right, then
-   the standings. The stage attribute is written by player-reveal.js on its own
+   the standings. (#3902: the "who got it right" card is gone; its guesses and
+   round points ride in the standings rows, so beat two shows nothing new.) The stage attribute is written by player-reveal.js on its own
    timer; when it is ABSENT everything shows, so a client whose timers never ran
    loses nothing. Leaving REVEAL drops the attribute, which is what makes a fast
    round simply cut whatever beat was on screen. */
@@ -12995,8 +12996,6 @@ body.is-ingame .player-header { display: none; }
 #reveal-view.reveal-year-hold #reveal-streak-shield,
 #reveal-view.reveal-year-hold #collection-section,
 #reveal-view.reveal-year-hold #fun-fact-container,
-#reveal-view.reveal-year-hold #round-stats-btn,
-#reveal-view.reveal-year-hold .reveal-report-row,
 #admin-reveal-section.reveal-year-hold #admin-reveal-emotion,
 #admin-reveal-section.reveal-year-hold #admin-fun-fact-container,
 #admin-reveal-section.reveal-year-hold #admin-reveal-personal,
@@ -13004,63 +13003,6 @@ body.is-ingame .player-header { display: none; }
 #admin-reveal-section.reveal-year-hold .guesses-section,
 #admin-reveal-section.reveal-year-hold .leaderboard-section {
     visibility: hidden;
-}
-
-/* #2702 beat two: who got it right this round. */
-#reveal-view .whogot-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-#reveal-view .whogot-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 12px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-}
-#reveal-view .whogot-row--you {
-    border-color: var(--color-accent-primary);
-    background: rgba(255, 45, 106, 0.06);
-}
-#reveal-view .whogot-rank {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 16px;
-    line-height: 1;
-    width: 18px;
-    flex-shrink: 0;
-    color: var(--color-text-neon-muted);
-}
-#reveal-view .whogot-name {
-    flex: 1;
-    min-width: 0;
-    font-weight: 700;
-    color: var(--color-text-white);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-#reveal-view .whogot-you {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: var(--color-accent-primary);
-}
-#reveal-view .whogot-guess {
-    font-size: 13px;
-    color: var(--color-text-neon-muted);
-    flex-shrink: 0;
-}
-#reveal-view .whogot-pts {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 16px;
-    line-height: 1;
-    color: var(--color-success-neon);
-    flex-shrink: 0;
 }
 
 /* #2702: the elision between the podium and your own row. */
@@ -17176,7 +17118,6 @@ body.theme-dark .your-result-stats .stat-value {
 /* --- Frosted-glass recipe for the floating panels --- */
 #reveal-view .song-strip,
 #reveal-view .score-row,
-#reveal-view .card-section,
 #reveal-view .duel-ticket {
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -17185,10 +17126,38 @@ body.theme-dark .your-result-stats .stat-value {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     border-radius: var(--radius-lg);
 }
-/* Keep the glass on hover (base .card-section:hover changes the background). */
+/* #3902 (KISS 2A): below the score row the reveal has sections, not cards.
+   No frame, no emoji head: an eyebrow label (DESIGN.md: Outfit 900, 11px,
+   uppercase, 0.12em, cyan) over the content. */
+#reveal-view .card-section,
 #reveal-view .card-section:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.16);
+    background: none;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+    padding: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+#reveal-view .card-section .section-header {
+    margin-bottom: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent-secondary);
+}
+
+/* #3902: the bet / streak chips sit on the result line in the score row. */
+#reveal-view .score-row-left {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+}
+#reveal-view .score-row-left .chip-row {
+    margin-bottom: 0;
 }
 
 /* --- Top chrome floats, no panel (already borderless; just sits on top) --- */

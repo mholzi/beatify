@@ -342,8 +342,8 @@ describe('#3370 what the hold hides', () => {
         '#reveal-streak-shield',   // a shield only fires on a wrong answer
         '#collection-section',     // the new card prints the year
         '#fun-fact-container',     // fun facts and chart badges name years
-        '#round-stats-btn',        // opens the sheet with all guesses
-        '.reveal-report-row',      // report flow carries the year
+        // #3902: the round-stats ⓘ is gone, and "Wrong year?" sits in the
+        // points sheet, whose only button is inside the hidden .score-row.
     ])('on the player page: %s', (sel) => {
         expect(selectors).toContain(`#reveal-view.reveal-year-hold ${sel}`);
     });
@@ -355,9 +355,9 @@ describe('#3370 what the hold hides', () => {
         expect(selectors).toContain(`#admin-reveal-section.reveal-year-hold ${sel}`);
     });
 
-    it('the two standings beats stay behind the stage attribute', () => {
+    it('the standings beat stays behind the stage attribute', () => {
+        // #3902: the beat-two card ("who got it right") was removed.
         const html = readFileSync(join(WWW_DIR, 'player.html'), 'utf8');
-        expect(html).toMatch(/id="reveal-whogot"[^>]*data-stage="2"/);
         expect(html).toMatch(/id="reveal-leaderboard"[^>]*data-stage="3"/);
     });
 });

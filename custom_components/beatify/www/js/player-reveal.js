@@ -510,9 +510,6 @@ export function updateRevealView(data) {
         }
     }
 
-    // #2702 beat two — rendered every time, shown by CSS when its beat is due.
-    renderRoundWinners(data);
-
     if (data.leaderboard) {
         renderRevealStandings(data);
     }
@@ -2050,60 +2047,6 @@ function renderScoreRow(player, data) {
     }
 }
 
-/**
- * #2702 beat two: who got it right.
- *
- * The answer lands first, the standings land last, and this is the line the
- * room actually says out loud in between — the three who scored best on the
- * song that just played. The TV has shown it since 10.4.4 (`renderTopGuesses`);
- * the phone never did, which left the middle beat with nothing to fill it on
- * the one surface the complaint in #2702 came from.
- *
- * Ranked by the same total the score row and the standings delta use, so the
- * three surfaces cannot disagree about who won the round. Nobody scoring hides
- * the section outright: an empty podium is worse than a shorter reveal.
- *
- * @param {Object} data - REVEAL state payload (reads players[])
- */
-export function renderRoundWinners(data) {
-    var section = document.getElementById('reveal-whogot');
-    var listEl = document.getElementById('reveal-whogot-list');
-    if (!section || !listEl) return;
-
-    var scored = ((data && data.players) || []).filter(function(p) {
-        return p && !p.missed_round && computeTotalPoints(p) > 0;
-    }).sort(function(a, b) {
-        return computeTotalPoints(b) - computeTotalPoints(a);
-    }).slice(0, 3);
-
-    if (!scored.length) {
-        section.classList.add('hidden');
-        listEl.innerHTML = '';
-        return;
-    }
-
-    var youLabel = (utils.t('analytics.youMarker') || 'YOU').replace(/[()]/g, '');
-    var ranks = utils.competitionRanks(scored, computeTotalPoints);
-    var html = '';
-    scored.forEach(function(p, i) {
-        var isMe = p.name === state.playerName;
-        // The guessed year is the interesting half of "who got it right" in
-        // year mode; Title & Artist has no year, so the cell simply drops.
-        var guess = (p.guess != null && p.guess !== '') ? String(p.guess) : '';
-        html +=
-            '<div class="whogot-row' + (isMe ? ' whogot-row--you' : '') + '">' +
-                '<span class="whogot-rank num">' + ranks[i] + '</span>' +
-                '<span class="whogot-name">' + escapeHtml(p.name || '?') +
-                    (isMe ? ' <span class="whogot-you">' + escapeHtml(youLabel) + '</span>' : '') +
-                '</span>' +
-                (guess ? '<span class="whogot-guess num">' + escapeHtml(guess) + '</span>' : '') +
-                '<span class="whogot-pts num">+' + computeTotalPoints(p) + '</span>' +
-            '</div>';
-    });
-    listEl.innerHTML = html;
-    section.classList.remove('hidden');
-}
-
 // ---------- Reveal standings (Round-Delta Ledger, design-shotgun A) ----------
 
 /**
@@ -2607,7 +2550,9 @@ function closeSheet(id) {
 }
 
 /**
- * Wire the two reveal-view bottom sheets (points breakdown + round stats).
+ * Wire the reveal-view bottom sheets. #3902 (KISS 2A): only the points
+ * breakdown keeps a button on the reveal; the round-stats ⓘ in the header
+ * was removed.
  * Called once from player-core's initAll via setupRevealControls.
  */
 export function setupRevealSheets() {
@@ -2625,12 +2570,6 @@ export function setupRevealSheets() {
     if (ptsBtn) {
         ptsBtn.addEventListener('click', function() {
             openSheet('points-breakdown-sheet', renderPointsBreakdown);
-        });
-    }
-    var statsBtn = document.getElementById('round-stats-btn');
-    if (statsBtn) {
-        statsBtn.addEventListener('click', function() {
-            openSheet('round-stats-sheet', renderRoundStatsSheet);
         });
     }
 
