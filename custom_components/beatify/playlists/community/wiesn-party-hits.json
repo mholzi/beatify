@@ -1,6 +1,6 @@
 {
   "name": "Wiesn Party Hits 🍻",
-  "version": "0.25",
+  "version": "0.26",
   "tags": [
     "party",
     "schlager",
@@ -216,8 +216,7 @@
         "it": "applemusic://track/712049647"
       },
       "uri_deezer": "deezer://track/15306741",
-      "uri_youtube_music": "https://music.youtube.com/watch?v=F7LcMD9ZhXw",
-      "uri_tidal": "tidal://track/20717379"
+      "uri_youtube_music": "https://music.youtube.com/watch?v=F7LcMD9ZhXw"
     },
     {
       "year": 1983,
@@ -828,7 +827,7 @@
         "it": "applemusic://track/724964346"
       },
       "uri_deezer": "deezer://track/3156476",
-      "uri_youtube_music": "https://music.youtube.com/watch?v=37RPcWyHxLE",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=hChWC3L2teQ",
       "uri_tidal": "tidal://track/1394994"
     },
     {
@@ -1027,7 +1026,7 @@
         "fr": "applemusic://track/1444443843",
         "es": "applemusic://track/1444443840",
         "nl": "applemusic://track/1444443840",
-        "it": "applemusic://track/1444443840"
+        "it": null
       },
       "uri_deezer": "deezer://track/1139093",
       "uri_youtube_music": "https://music.youtube.com/watch?v=2Ua9af7xC9c",
@@ -1375,7 +1374,7 @@
         "it": "applemusic://track/1642335571"
       },
       "uri_deezer": "deezer://track/15038934",
-      "uri_youtube_music": "https://music.youtube.com/watch?v=wJX2LUJKHRo",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=Rv2ZFzmLQTI",
       "uri_tidal": "tidal://track/236476831"
     },
     {
@@ -3158,7 +3157,7 @@
         "it": "applemusic://track/1854797633"
       },
       "uri_deezer": "deezer://track/3647291032",
-      "uri_youtube_music": "https://music.youtube.com/watch?v=_lJv09v7kpI",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=jJb39TQ1RC0",
       "uri_tidal": "tidal://track/539811572"
     },
     {
