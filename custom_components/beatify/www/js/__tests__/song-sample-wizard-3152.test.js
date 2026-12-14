@@ -275,7 +275,7 @@ describe('the wizard markup and persistence (#3152)', () => {
                 'let chosenTitleArtistMode = false, chosenTitleArtistRaceMode = false;',
                 'let chosenRampupOrder = false, chosenFinaleDouble = false;',
                 'let chosenFinaleTiebreaker = false, chosenComebackToken = false, chosenBetScaling = false;',
-                'let chosenSabotage = false;',
+                'let chosenSabotage = false, chosenSabotageRefill = false;',
                 persist,
             ],
             '_persistGameSettings',
