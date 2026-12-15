@@ -6,15 +6,22 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [5.1.3-rc14] - 2026-12-14
 
-Fourteenth candidate for 5.1.3, with the fixes from the rc13 live test.
+Fourteenth candidate for 5.1.3, with the fixes from the rc13 live test and a round of small fixes.
 
 ### Fixed
+- **Podium guests rejoin** (#3903): players still on the podium screen follow the host into the new game.
+- **Reveal countdown** (#3904): the auto-advance countdown after a reveal no longer depends on the device clock.
+- **Pause text** (#3905): phone and TV explain the pause correctly when no songs are left to play.
+- **Share card** (#3906): the share card shows the playlist's real display name.
 - **Sabotage refill reachable** (#3887): the setup wizard's More settings now offers Off / 1 per game / Refill every 7 songs.
 - **Lobby brief** (#3891): the briefing mentions the sabotage refill when it is on.
 - **Joint winners on the phone** (#3888): every tied winner gets the hero card on the game-over screen.
 - **Joint award holders** (#3889): end awards name every player who shares the top value.
 - **Ending during a start** (#3890): start-gameplay answers 409 instead of an error when the host ends the game mid-start.
-- **Playlist data** (#3885): one Apple Music region link in Hitster Brasil.
+- **Playlist data** (#3885, #3909, #3919): one Apple Music region link and one dead Tidal link in Hitster Brasil, five wrong tracks in Wiesn Party Hits.
+
+### Internal
+- Removed dead code (#3907, #3908) and made the pending-start tests independent of timing (#3897).
 
 ## [5.1.3-rc13] - 2026-12-14
 
