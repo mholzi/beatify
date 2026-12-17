@@ -1,6 +1,6 @@
 {
   "name": "NDW – Neue Deutsche Welle",
-  "version": "0.16",
+  "version": "0.17",
   "tags": [
     "ndw",
     "neue deutsche welle",
@@ -582,16 +582,16 @@
       "fun_fact_nl": "'Hurra, hurra, die Schule brennt' van Extrabreit is een van de meest rebelse NDW-hymnes.",
       "uri_apple_music": "applemusic://track/1442237032",
       "uri_youtube_music": "https://music.youtube.com/watch?v=Ibuw9NphX5M",
-      "uri_tidal": "tidal://track/3640945",
+      "uri_tidal": "tidal://track/13473819",
       "uri_deezer": "deezer://track/1140801",
       "isrc": "DEF088025220",
       "uri_apple_music_by_region": {
-        "us": "applemusic://track/1442227323",
-        "de": "applemusic://track/1442227323",
-        "gb": "applemusic://track/1442227323",
+        "us": "applemusic://track/1442237032",
+        "de": "applemusic://track/1442237032",
+        "gb": "applemusic://track/1442237032",
         "fr": "applemusic://track/1442237032",
-        "es": "applemusic://track/1442227323",
-        "nl": "applemusic://track/1442227323",
+        "es": "applemusic://track/1442237032",
+        "nl": "applemusic://track/1442237032",
         "it": "applemusic://track/1442237032"
       },
       "awards_nl": []
@@ -755,19 +755,19 @@
       "fun_fact_es": "'Flieger, grüß mir die Sonne' de Extrabreit es un himno militarista que deliberadamente jugó con imágenes de la era nazi.",
       "fun_fact_fr": "'Flieger, grüß mir die Sonne' d'Extrabreit est un hymne militariste jouant délibérément avec des images de l'ère nazie.",
       "fun_fact_nl": "'Flieger, grüß mir die Sonne' van Extrabreit speelde bewust met beelden uit het nazi-tijdperk.",
-      "uri_apple_music": "applemusic://track/1442228307",
+      "uri_apple_music": "applemusic://track/1442237036",
       "uri_youtube_music": "https://www.youtube.com/watch?v=7e61KF2eH3g",
       "uri_tidal": "tidal://track/13473805",
       "uri_deezer": "deezer://track/1140787",
       "isrc": "DEF088025210",
       "uri_apple_music_by_region": {
-        "us": "applemusic://track/1442228307",
-        "de": "applemusic://track/1442228307",
-        "gb": "applemusic://track/1442228307",
+        "us": "applemusic://track/1442237036",
+        "de": "applemusic://track/1442237036",
+        "gb": "applemusic://track/1442237036",
         "fr": "applemusic://track/1442237036",
-        "es": "applemusic://track/1442228307",
-        "nl": "applemusic://track/1442228307",
-        "it": "applemusic://track/1442228307"
+        "es": "applemusic://track/1442237036",
+        "nl": "applemusic://track/1442237036",
+        "it": "applemusic://track/1442237036"
       },
       "awards_nl": []
     },
