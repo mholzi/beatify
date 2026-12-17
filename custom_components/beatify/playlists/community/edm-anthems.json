@@ -1,6 +1,6 @@
 {
   "name": "EDM Anthems",
-  "version": "1.47",
+  "version": "1.48",
   "tags": [
     "edm",
     "electronic",
@@ -3892,12 +3892,12 @@
       "uri_apple_music": null,
       "uri_apple_music_by_region": {
         "us": "applemusic://track/1444322954",
-        "de": "applemusic://track/1444322954",
+        "de": "applemusic://track/1445184674",
         "gb": "applemusic://track/1444322954",
-        "fr": "applemusic://track/1444322954",
-        "es": "applemusic://track/1444322954",
-        "nl": "applemusic://track/1444322954",
-        "it": "applemusic://track/1444322954"
+        "fr": "applemusic://track/1445184674",
+        "es": "applemusic://track/1445184674",
+        "nl": "applemusic://track/1445184674",
+        "it": "applemusic://track/1445184674"
       },
       "uri_youtube_music": "https://music.youtube.com/watch?v=9G1I16gJBvU",
       "uri_tidal": "tidal://track/13869649",
@@ -4041,13 +4041,13 @@
       "uri": "spotify:track:2tW2Kn1IGFFVfRVnQE2UaQ",
       "uri_apple_music": "applemusic://track/6825331293",
       "uri_apple_music_by_region": {
-        "us": "applemusic://track/1628083606",
-        "de": "applemusic://track/1628083606",
-        "gb": "applemusic://track/1628083606",
-        "fr": "applemusic://track/1628083606",
-        "es": "applemusic://track/1628083606",
-        "nl": "applemusic://track/1628083606",
-        "it": "applemusic://track/1628083606"
+        "us": "applemusic://track/6825331293",
+        "de": "applemusic://track/6825331293",
+        "gb": "applemusic://track/6825331293",
+        "fr": "applemusic://track/6825331293",
+        "es": "applemusic://track/6825331293",
+        "nl": "applemusic://track/6825331293",
+        "it": "applemusic://track/6825331293"
       },
       "uri_youtube_music": "https://music.youtube.com/watch?v=uXXsxlE00TE",
       "uri_tidal": null,
@@ -5181,7 +5181,7 @@
       "uri": "spotify:track:1eyzqe2QqGZUmfcPZtrIyt",
       "uri_apple_music": "applemusic://track/1674217008",
       "uri_apple_music_by_region": {
-        "us": "applemusic://track/828259377",
+        "us": "applemusic://track/1674217008",
         "de": "applemusic://track/1674599206",
         "gb": "applemusic://track/1674217008",
         "fr": "applemusic://track/1674217008",
@@ -6245,8 +6245,8 @@
       "uri": "spotify:track:66WnR5Qn3EPZTyBI9pqwlz",
       "uri_apple_music": "applemusic://track/6825331035",
       "uri_apple_music_by_region": {
-        "us": "applemusic://track/1628083605",
-        "de": "applemusic://track/1628083605"
+        "us": "applemusic://track/6825331035",
+        "de": "applemusic://track/6825331035"
       },
       "uri_youtube_music": "https://music.youtube.com/watch?v=R4shwJBnYEM",
       "uri_tidal": null,
@@ -6420,8 +6420,13 @@
       "uri": "spotify:track:25ZEYUgCJyf3gRxkqYbkIc",
       "uri_apple_music": "applemusic://track/1711806618",
       "uri_apple_music_by_region": {
-        "us": "applemusic://track/626280123",
-        "de": "applemusic://track/626280123"
+        "us": "applemusic://track/1711806618",
+        "de": "applemusic://track/6825311979",
+        "gb": "applemusic://track/6825311979",
+        "fr": "applemusic://track/6825311979",
+        "es": "applemusic://track/6825311979",
+        "nl": "applemusic://track/6825311979",
+        "it": "applemusic://track/6825311979"
       },
       "uri_youtube_music": "https://music.youtube.com/watch?v=nDLUMFkoCv4",
       "uri_tidal": null,
