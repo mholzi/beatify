@@ -4672,6 +4672,20 @@
     // ============================================
 
     /**
+     * #3949: the language this household set up, when the page knows one.
+     * The server writes the active game's language (else the Home Assistant
+     * language) into <html lang> before the page leaves the integration, so it
+     * is known before the first WebSocket frame. Returns undefined when there is
+     * none, which makes BeatifyI18n.init() fall back to the TV browser's
+     * language, the only thing left to go on.
+     */
+    function _knownLanguage() {
+        var tag = typeof document !== 'undefined' && document.documentElement
+            ? document.documentElement.lang : '';
+        return (BeatifyI18n.normalizeLanguage(tag)) || undefined;
+    }
+
+    /**
      * Initialize dashboard
      */
     async function init() {
@@ -4682,7 +4696,7 @@
         if (!i18nAvailable) {
             console.error('[Dashboard] BeatifyI18n module failed to load - UI will use fallback text');
         } else {
-            await BeatifyI18n.init();
+            await BeatifyI18n.init(_knownLanguage());
             BeatifyI18n.initPageTranslations();
         }
         connectWebSocket();
