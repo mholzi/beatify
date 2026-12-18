@@ -61,6 +61,11 @@
         "Frozen",
         "Tangled"
       ],
+      "movie_choices_de": [
+        "Vaiana",
+        "Die Eiskönigin",
+        "Rapunzel – Neu verföhnt"
+      ],
       "uri_tidal": "tidal://track/67177683",
       "uri_deezer": "deezer://track/136349848",
       "isrc": "USWD11677855",
@@ -101,6 +106,11 @@
       "movie_choices": [
         "Moana",
         "Tangled",
+        "Encanto"
+      ],
+      "movie_choices_de": [
+        "Vaiana",
+        "Rapunzel – Neu verföhnt",
         "Encanto"
       ],
       "uri_tidal": "tidal://track/67177686",
@@ -146,6 +156,11 @@
         "Pocahontas",
         "Brother Bear"
       ],
+      "movie_choices_de": [
+        "Vaiana",
+        "Pocahontas",
+        "Bärenbrüder"
+      ],
       "uri_tidal": "tidal://track/67177682",
       "uri_deezer": "deezer://track/136349846",
       "isrc": "DEUM72311526",
@@ -188,6 +203,11 @@
         "Pocahontas",
         "Brother Bear"
       ],
+      "movie_choices_de": [
+        "Vaiana",
+        "Pocahontas",
+        "Bärenbrüder"
+      ],
       "uri_tidal": "tidal://track/401365775",
       "uri_deezer": "deezer://track/136349850",
       "isrc": "USWD11677859",
@@ -229,6 +249,11 @@
       "movie_choices": [
         "The Lion King",
         "The Jungle Book",
+        "Tarzan"
+      ],
+      "movie_choices_de": [
+        "Der König der Löwen",
+        "Das Dschungelbuch",
         "Tarzan"
       ],
       "uri_tidal": "tidal://track/112868755",
@@ -306,6 +331,11 @@
         "Beauty and the Beast",
         "Aladdin"
       ],
+      "movie_choices_de": [
+        "Der König der Löwen",
+        "Die Schöne und das Biest",
+        "Aladdin"
+      ],
       "uri_tidal": "tidal://track/34186764",
       "uri_deezer": "deezer://track/3117869",
       "isrc": "USWD10220758",
@@ -363,6 +393,11 @@
         "The Jungle Book",
         "Tarzan"
       ],
+      "movie_choices_de": [
+        "Der König der Löwen",
+        "Das Dschungelbuch",
+        "Tarzan"
+      ],
       "uri_tidal": "tidal://track/112868760",
       "uri_deezer": "deezer://track/10067014",
       "isrc": "USA371170545",
@@ -405,6 +440,11 @@
         "The Lion King",
         "Aladdin",
         "The Hunchback of Notre Dame"
+      ],
+      "movie_choices_de": [
+        "Der König der Löwen",
+        "Aladdin",
+        "Der Glöckner von Notre Dame"
       ],
       "uri_tidal": "tidal://track/112868757",
       "uri_deezer": "deezer://track/2145306847",
@@ -491,6 +531,11 @@
         "Pocahontas",
         "The Little Mermaid"
       ],
+      "movie_choices_de": [
+        "Mulan",
+        "Pocahontas",
+        "Arielle, die Meerjungfrau"
+      ],
       "uri_tidal": "tidal://track/37080674",
       "uri_deezer": "deezer://track/1377537502",
       "isrc": "USWD10110091",
@@ -534,6 +579,11 @@
         "Hercules",
         "The Hunchback of Notre Dame"
       ],
+      "movie_choices_de": [
+        "Mulan",
+        "Hercules",
+        "Der Glöckner von Notre Dame"
+      ],
       "uri_tidal": "tidal://track/47940553",
       "uri_deezer": "deezer://track/3262889141",
       "isrc": "USWD10423390",
@@ -575,6 +625,11 @@
         "Mulan",
         "Pocahontas",
         "The Little Mermaid"
+      ],
+      "movie_choices_de": [
+        "Mulan",
+        "Pocahontas",
+        "Arielle, die Meerjungfrau"
       ],
       "uri_tidal": "tidal://track/47940550",
       "uri_deezer": "deezer://track/1377537492",
@@ -643,6 +698,11 @@
         "Moana",
         "Finding Nemo"
       ],
+      "movie_choices_de": [
+        "Arielle, die Meerjungfrau",
+        "Vaiana",
+        "Findet Nemo"
+      ],
       "uri_tidal": "tidal://track/185430265",
       "uri_deezer": "deezer://track/145187392",
       "isrc": "USWD10220463",
@@ -684,6 +744,11 @@
         "The Little Mermaid",
         "Moana",
         "Tangled"
+      ],
+      "movie_choices_de": [
+        "Arielle, die Meerjungfrau",
+        "Vaiana",
+        "Rapunzel – Neu verföhnt"
       ],
       "uri_tidal": "tidal://track/47941603",
       "uri_deezer": "deezer://track/145187390",
@@ -740,6 +805,11 @@
         "Beauty and the Beast",
         "Tangled"
       ],
+      "movie_choices_de": [
+        "Arielle, die Meerjungfrau",
+        "Die Schöne und das Biest",
+        "Rapunzel – Neu verföhnt"
+      ],
       "uri_tidal": "tidal://track/47941608",
       "uri_deezer": "deezer://track/145187400",
       "isrc": "USWD10110093",
@@ -780,6 +850,11 @@
       "movie_choices": [
         "The Little Mermaid",
         "The Princess and the Frog",
+        "Hercules"
+      ],
+      "movie_choices_de": [
+        "Arielle, die Meerjungfrau",
+        "Küss den Frosch",
         "Hercules"
       ],
       "uri_tidal": "tidal://track/47941606",
@@ -859,6 +934,11 @@
         "Frozen 2",
         "Tangled"
       ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Die Eiskönigin 2",
+        "Rapunzel – Neu verföhnt"
+      ],
       "uri_tidal": "tidal://track/36771690",
       "uri_deezer": "deezer://track/72371930",
       "isrc": "USWD11366376",
@@ -900,6 +980,11 @@
         "Frozen",
         "Tangled",
         "Moana"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Rapunzel – Neu verföhnt",
+        "Vaiana"
       ],
       "uri_tidal": "tidal://track/36771687",
       "uri_deezer": "deezer://track/72371923",
@@ -943,6 +1028,11 @@
         "Tangled",
         "The Little Mermaid"
       ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Rapunzel – Neu verföhnt",
+        "Arielle, die Meerjungfrau"
+      ],
       "uri_tidal": "tidal://track/36771689",
       "uri_deezer": "deezer://track/72371928",
       "isrc": "USWD11366375",
@@ -983,6 +1073,11 @@
         "Frozen",
         "Tangled",
         "Moana"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Rapunzel – Neu verföhnt",
+        "Vaiana"
       ],
       "uri_tidal": "tidal://track/36771688",
       "uri_deezer": "deezer://track/72371927",
@@ -1025,6 +1120,11 @@
         "Tangled",
         "Brother Bear"
       ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Rapunzel – Neu verföhnt",
+        "Bärenbrüder"
+      ],
       "uri_tidal": "tidal://track/36771694",
       "uri_deezer": "deezer://track/72371941",
       "isrc": "USWD11366380",
@@ -1065,6 +1165,11 @@
         "Frozen",
         "Frozen 2",
         "The Snowman"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Die Eiskönigin 2",
+        "Der Schneemann"
       ],
       "uri_tidal": "tidal://track/36771692",
       "uri_deezer": "deezer://track/72371935",
@@ -1143,6 +1248,11 @@
         "The Lion King",
         "Beauty and the Beast"
       ],
+      "movie_choices_de": [
+        "Aladdin",
+        "Der König der Löwen",
+        "Die Schöne und das Biest"
+      ],
       "uri_tidal": "tidal://track/34186806",
       "uri_deezer": "deezer://track/7703143",
       "isrc": "USWD10423000",
@@ -1184,6 +1294,11 @@
         "Hercules",
         "Tangled"
       ],
+      "movie_choices_de": [
+        "Aladdin",
+        "Hercules",
+        "Rapunzel – Neu verföhnt"
+      ],
       "uri_tidal": "tidal://track/34186800",
       "uri_deezer": "deezer://track/120917654",
       "isrc": "USWD10423200",
@@ -1223,6 +1338,11 @@
       "movie_choices": [
         "Aladdin",
         "The Prince of Egypt",
+        "Sinbad"
+      ],
+      "movie_choices_de": [
+        "Aladdin",
+        "Der Prinz von Ägypten",
         "Sinbad"
       ],
       "uri_tidal": "tidal://track/37080956",
@@ -1300,6 +1420,11 @@
         "The Lion King",
         "Mulan"
       ],
+      "movie_choices_de": [
+        "Pocahontas",
+        "Der König der Löwen",
+        "Mulan"
+      ],
       "uri_tidal": "tidal://track/47940926",
       "uri_deezer": "deezer://track/3118641",
       "isrc": "USWD10423005",
@@ -1340,6 +1465,11 @@
         "Pocahontas",
         "Moana",
         "Brother Bear"
+      ],
+      "movie_choices_de": [
+        "Pocahontas",
+        "Vaiana",
+        "Bärenbrüder"
       ],
       "uri_tidal": "tidal://track/47940921",
       "uri_deezer": "deezer://track/122832110",
@@ -1450,6 +1580,11 @@
         "Aladdin",
         "The Little Mermaid"
       ],
+      "movie_choices_de": [
+        "Hercules",
+        "Aladdin",
+        "Arielle, die Meerjungfrau"
+      ],
       "uri_tidal": "tidal://track/92315574",
       "uri_deezer": "deezer://track/957383232",
       "isrc": "JPE562011237",
@@ -1491,6 +1626,11 @@
       "movie_choices": [
         "Hercules",
         "The Lion King",
+        "Aladdin"
+      ],
+      "movie_choices_de": [
+        "Hercules",
+        "Der König der Löwen",
         "Aladdin"
       ],
       "uri_tidal": "tidal://track/92315573",
@@ -1567,6 +1707,11 @@
         "The Lion King",
         "Brother Bear"
       ],
+      "movie_choices_de": [
+        "Tarzan",
+        "Der König der Löwen",
+        "Bärenbrüder"
+      ],
       "uri_tidal": "tidal://track/95839099",
       "uri_deezer": "deezer://track/561875132",
       "isrc": "USWD10110146",
@@ -1606,6 +1751,11 @@
         "Tarzan",
         "The Jungle Book",
         "Brother Bear"
+      ],
+      "movie_choices_de": [
+        "Tarzan",
+        "Das Dschungelbuch",
+        "Bärenbrüder"
       ],
       "uri_tidal": "tidal://track/95839096",
       "uri_deezer": "deezer://track/561875072",
@@ -1683,6 +1833,11 @@
         "The Little Mermaid",
         "Aladdin"
       ],
+      "movie_choices_de": [
+        "Die Schöne und das Biest",
+        "Arielle, die Meerjungfrau",
+        "Aladdin"
+      ],
       "uri_tidal": "tidal://track/71411186",
       "uri_deezer": "deezer://track/144130222",
       "isrc": "QZHN72636555",
@@ -1738,6 +1893,11 @@
         "The Aristocats",
         "Ratatouille"
       ],
+      "movie_choices_de": [
+        "Die Schöne und das Biest",
+        "Aristocats",
+        "Ratatouille"
+      ],
       "uri_tidal": "tidal://track/34187027",
       "uri_deezer": "deezer://track/2250629177",
       "isrc": "AUMEV2344379",
@@ -1777,6 +1937,11 @@
       "movie_choices": [
         "Beauty and the Beast",
         "The Little Mermaid",
+        "Aladdin"
+      ],
+      "movie_choices_de": [
+        "Die Schöne und das Biest",
+        "Arielle, die Meerjungfrau",
         "Aladdin"
       ],
       "uri_tidal": "tidal://track/71411192",
@@ -1821,6 +1986,11 @@
         "Beauty and the Beast",
         "Hercules",
         "The Little Mermaid"
+      ],
+      "movie_choices_de": [
+        "Die Schöne und das Biest",
+        "Hercules",
+        "Arielle, die Meerjungfrau"
       ],
       "uri_tidal": "tidal://track/71411195",
       "uri_deezer": "deezer://track/2381495915",
@@ -1877,6 +2047,11 @@
         "Beauty and the Beast",
         "Cinderella"
       ],
+      "movie_choices_de": [
+        "Die Schöne und das Biest (Live-Action)",
+        "Die Schöne und das Biest",
+        "Cinderella"
+      ],
       "uri_tidal": "tidal://track/79143414",
       "uri_deezer": "deezer://track/144130196",
       "isrc": "USWD11778936",
@@ -1916,6 +2091,11 @@
         "Tangled",
         "Frozen",
         "Moana"
+      ],
+      "movie_choices_de": [
+        "Rapunzel – Neu verföhnt",
+        "Die Eiskönigin",
+        "Vaiana"
       ],
       "uri_tidal": "tidal://track/34916434",
       "uri_deezer": "deezer://track/626144342",
@@ -1977,6 +2157,11 @@
         "Frozen",
         "The Princess and the Frog"
       ],
+      "movie_choices_de": [
+        "Rapunzel – Neu verföhnt",
+        "Die Eiskönigin",
+        "Küss den Frosch"
+      ],
       "uri_tidal": "tidal://track/34916440",
       "uri_deezer": "deezer://track/7599985",
       "isrc": "USWD11054842",
@@ -2020,6 +2205,11 @@
         "Frozen",
         "Brave"
       ],
+      "movie_choices_de": [
+        "Rapunzel – Neu verföhnt",
+        "Die Eiskönigin",
+        "Merida – Legende der Highlands"
+      ],
       "uri_tidal": "tidal://track/34916438",
       "uri_deezer": "deezer://track/7599983",
       "isrc": "USWD11054841",
@@ -2059,6 +2249,11 @@
         "Tangled",
         "Snow White and the Seven Dwarfs",
         "The Little Mermaid"
+      ],
+      "movie_choices_de": [
+        "Rapunzel – Neu verföhnt",
+        "Schneewittchen und die sieben Zwerge",
+        "Arielle, die Meerjungfrau"
       ],
       "uri_tidal": "tidal://track/34916436",
       "uri_deezer": "deezer://track/7599981",
@@ -2113,6 +2308,11 @@
         "Moana",
         "Tangled"
       ],
+      "movie_choices_de": [
+        "Küss den Frosch",
+        "Vaiana",
+        "Rapunzel – Neu verföhnt"
+      ],
       "uri_tidal": "tidal://track/92671064",
       "uri_deezer": "deezer://track/534375642",
       "isrc": "USWD10936987",
@@ -2153,6 +2353,11 @@
         "The Princess and the Frog",
         "Hercules",
         "The Lion King"
+      ],
+      "movie_choices_de": [
+        "Küss den Frosch",
+        "Hercules",
+        "Der König der Löwen"
       ],
       "uri_tidal": "tidal://track/92671071",
       "uri_deezer": "deezer://track/534375692",
@@ -2209,6 +2414,11 @@
         "Tangled",
         "Frozen"
       ],
+      "movie_choices_de": [
+        "Verwünscht",
+        "Rapunzel – Neu verföhnt",
+        "Die Eiskönigin"
+      ],
       "uri_tidal": "tidal://track/34186931",
       "uri_deezer": "deezer://track/5323413",
       "isrc": "USWD12098246",
@@ -2249,6 +2459,11 @@
         "Lilo & Stitch",
         "Moana",
         "The Princess and the Frog"
+      ],
+      "movie_choices_de": [
+        "Lilo & Stitch",
+        "Vaiana",
+        "Küss den Frosch"
       ],
       "uri_tidal": "tidal://track/436301867",
       "uri_deezer": "deezer://track/3369469621",
@@ -2304,6 +2519,11 @@
         "Toy Story",
         "Finding Nemo"
       ],
+      "movie_choices_de": [
+        "Toy Story 2",
+        "Toy Story",
+        "Findet Nemo"
+      ],
       "uri_tidal": "tidal://track/34187017",
       "uri_deezer": "deezer://track/13674187",
       "isrc": "USWD10110114",
@@ -2358,6 +2578,11 @@
         "Monsters, Inc.",
         "Toy Story",
         "Finding Nemo"
+      ],
+      "movie_choices_de": [
+        "Die Monster AG",
+        "Toy Story",
+        "Findet Nemo"
       ],
       "uri_tidal": "tidal://track/62978890",
       "uri_deezer": "deezer://track/5323380",
@@ -2421,6 +2646,11 @@
         "Moana",
         "Frozen"
       ],
+      "movie_choices_de": [
+        "Zoomania",
+        "Vaiana",
+        "Die Eiskönigin"
+      ],
       "uri_tidal": "tidal://track/56867123",
       "uri_deezer": "deezer://track/586860862",
       "isrc": "USWD11575402",
@@ -2483,6 +2713,11 @@
         "Frozen",
         "Brave"
       ],
+      "movie_choices_de": [
+        "Die Eiskönigin 2",
+        "Die Eiskönigin",
+        "Merida – Legende der Highlands"
+      ],
       "uri_tidal": "tidal://track/122385140",
       "uri_deezer": "deezer://track/803932592",
       "isrc": "USWD11994667",
@@ -2524,6 +2759,11 @@
         "Frozen",
         "Moana"
       ],
+      "movie_choices_de": [
+        "Die Eiskönigin 2",
+        "Die Eiskönigin",
+        "Vaiana"
+      ],
       "uri_tidal": "tidal://track/122388108",
       "uri_deezer": "deezer://track/803932632",
       "isrc": "USWD11994671",
@@ -2564,6 +2804,11 @@
         "Frozen 2",
         "Tangled",
         "Brave"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin 2",
+        "Rapunzel – Neu verföhnt",
+        "Merida – Legende der Highlands"
       ],
       "uri_tidal": "tidal://track/122388107",
       "uri_deezer": "deezer://track/803932622",
@@ -2638,6 +2883,11 @@
         "Coco",
         "Moana"
       ],
+      "movie_choices_de": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
       "uri_tidal": "tidal://track/204864352",
       "uri_deezer": "deezer://track/1550821762",
       "isrc": "USWD12112915",
@@ -2699,6 +2949,11 @@
         "Moana",
         "Frozen"
       ],
+      "movie_choices_de": [
+        "Encanto",
+        "Vaiana",
+        "Die Eiskönigin"
+      ],
       "uri_tidal": "tidal://track/204864351",
       "uri_deezer": "deezer://track/1550821752",
       "isrc": "USWD12112914",
@@ -2753,6 +3008,11 @@
         "Coco",
         "The Book of Life"
       ],
+      "movie_choices_de": [
+        "Encanto",
+        "Coco",
+        "Manolo und das Buch des Lebens"
+      ],
       "uri_tidal": "tidal://track/204864354",
       "uri_deezer": "deezer://track/1550811312",
       "isrc": "USWD12112917",
@@ -2802,6 +3062,11 @@
         "Moana",
         "Frozen"
       ],
+      "movie_choices_de": [
+        "Encanto",
+        "Vaiana",
+        "Die Eiskönigin"
+      ],
       "uri_tidal": "tidal://track/204864353",
       "uri_deezer": "deezer://track/1550821772",
       "isrc": "USWD12112916",
@@ -2844,6 +3109,11 @@
         "Anastasia",
         "Beauty and the Beast",
         "The Nutcracker"
+      ],
+      "movie_choices_de": [
+        "Anastasia",
+        "Die Schöne und das Biest",
+        "Der Nussknacker"
       ],
       "uri_tidal": "tidal://track/270808626",
       "uri_deezer": "deezer://track/2104086157",
@@ -2900,6 +3170,11 @@
         "The Prince of Egypt",
         "Mulan"
       ],
+      "movie_choices_de": [
+        "Anastasia",
+        "Der Prinz von Ägypten",
+        "Mulan"
+      ],
       "uri_tidal": "tidal://track/270808630",
       "uri_deezer": "deezer://track/2104086197",
       "isrc": "QMQYB1709711",
@@ -2946,6 +3221,11 @@
         "Atlantis: The Lost Empire",
         "Brother Bear"
       ],
+      "movie_choices_de": [
+        "Der Schatzplanet",
+        "Atlantis – Das Geheimnis der verlorenen Stadt",
+        "Bärenbrüder"
+      ],
       "uri_tidal": "tidal://track/36735626",
       "uri_deezer": "deezer://track/1762551507",
       "isrc": "USWD10220511",
@@ -2986,6 +3266,11 @@
       "movie_choices": [
         "The Jungle Book",
         "The Aristocats",
+        "Robin Hood"
+      ],
+      "movie_choices_de": [
+        "Das Dschungelbuch",
+        "Aristocats",
         "Robin Hood"
       ],
       "uri_tidal": "tidal://track/59075006",
@@ -3049,6 +3334,11 @@
         "Snow White and the Seven Dwarfs",
         "Cinderella"
       ],
+      "movie_choices_de": [
+        "Pinocchio",
+        "Schneewittchen und die sieben Zwerge",
+        "Cinderella"
+      ],
       "uri_tidal": "tidal://track/37081267",
       "uri_deezer": "deezer://track/3145964",
       "isrc": "USWD10220003",
@@ -3104,6 +3394,11 @@
         "Bedknobs and Broomsticks",
         "Chitty Chitty Bang Bang"
       ],
+      "movie_choices_de": [
+        "Mary Poppins",
+        "Die tollkühne Hexe in ihrem fliegenden Bett",
+        "Chitty Chitty Bang Bang"
+      ],
       "uri_tidal": "tidal://track/34186721",
       "uri_deezer": "deezer://track/3118718",
       "isrc": "USWD10320942",
@@ -3143,6 +3438,11 @@
       "movie_choices": [
         "Mary Poppins",
         "Bedknobs and Broomsticks",
+        "Cinderella"
+      ],
+      "movie_choices_de": [
+        "Mary Poppins",
+        "Die tollkühne Hexe in ihrem fliegenden Bett",
         "Cinderella"
       ],
       "uri_tidal": "tidal://track/34186718",
@@ -3205,6 +3505,11 @@
         "Bedknobs and Broomsticks",
         "Chitty Chitty Bang Bang"
       ],
+      "movie_choices_de": [
+        "Mary Poppins",
+        "Die tollkühne Hexe in ihrem fliegenden Bett",
+        "Chitty Chitty Bang Bang"
+      ],
       "uri_tidal": "tidal://track/34186727",
       "uri_deezer": "deezer://track/462639092",
       "isrc": "FR10S1851773",
@@ -3248,6 +3553,11 @@
         "Pocahontas",
         "Beauty and the Beast"
       ],
+      "movie_choices_de": [
+        "Der Glöckner von Notre Dame",
+        "Pocahontas",
+        "Die Schöne und das Biest"
+      ],
       "uri_tidal": "tidal://track/47941008",
       "uri_deezer": "deezer://track/3867512211",
       "isrc": "GX8KD2412728",
@@ -3286,6 +3596,11 @@
       "movie": "Snow White and the Seven Dwarfs",
       "movie_choices": [
         "Snow White and the Seven Dwarfs",
+        "Pinocchio",
+        "Cinderella"
+      ],
+      "movie_choices_de": [
+        "Schneewittchen und die sieben Zwerge",
         "Pinocchio",
         "Cinderella"
       ],
@@ -3331,6 +3646,11 @@
         "The Aristocats",
         "Lady and the Tramp"
       ],
+      "movie_choices_de": [
+        "101 Dalmatiner",
+        "Aristocats",
+        "Susi und Strolch"
+      ],
       "uri_tidal": "tidal://track/37081149",
       "uri_deezer": "deezer://track/119928454",
       "isrc": "USWD10220295",
@@ -3372,6 +3692,11 @@
         "The Aristocats",
         "The Jungle Book",
         "101 Dalmatians"
+      ],
+      "movie_choices_de": [
+        "Aristocats",
+        "Das Dschungelbuch",
+        "101 Dalmatiner"
       ],
       "uri_tidal": "tidal://track/2502280",
       "uri_deezer": "deezer://track/134519754",
@@ -3455,6 +3780,11 @@
         "Brother Bear",
         "Tarzan",
         "The Lion King"
+      ],
+      "movie_choices_de": [
+        "Bärenbrüder",
+        "Tarzan",
+        "Der König der Löwen"
       ],
       "uri_tidal": "tidal://track/37080358",
       "uri_deezer": "deezer://track/3191609",

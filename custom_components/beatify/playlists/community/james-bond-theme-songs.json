@@ -48,6 +48,11 @@
         "Spectre",
         "Die Another Day",
         "Tomorrow Never Dies"
+      ],
+      "movie_choices_de": [
+        "Spectre",
+        "Stirb an einem anderen Tag",
+        "Der Morgen stirbt nie"
       ]
     },
     {
@@ -79,6 +84,11 @@
       "movie_choices": [
         "No Time to Die",
         "The World Is Not Enough",
+        "Skyfall"
+      ],
+      "movie_choices_de": [
+        "Keine Zeit zu sterben",
+        "Die Welt ist nicht genug",
         "Skyfall"
       ]
     },
@@ -112,6 +122,11 @@
         "The Spy Who Loved Me",
         "The Man with the Golden Gun",
         "Live and Let Die"
+      ],
+      "movie_choices_de": [
+        "Der Spion, der mich liebte",
+        "Der Mann mit dem goldenen Colt",
+        "Leben und sterben lassen"
       ]
     },
     {
@@ -144,6 +159,11 @@
         "Skyfall",
         "Casino Royale",
         "No Time to Die"
+      ],
+      "movie_choices_de": [
+        "Skyfall",
+        "Casino Royale",
+        "Keine Zeit zu sterben"
       ]
     },
     {
@@ -176,6 +196,11 @@
         "Moonraker",
         "A View to a Kill",
         "Tomorrow Never Dies"
+      ],
+      "movie_choices_de": [
+        "Moonraker",
+        "Im Angesicht des Todes",
+        "Der Morgen stirbt nie"
       ]
     },
     {
@@ -207,6 +232,11 @@
       "movie_choices": [
         "No Time to Die",
         "Tomorrow Never Dies",
+        "Quantum of Solace"
+      ],
+      "movie_choices_de": [
+        "Keine Zeit zu sterben",
+        "Der Morgen stirbt nie",
         "Quantum of Solace"
       ]
     },
@@ -240,6 +270,11 @@
         "Spectre",
         "Tomorrow Never Dies",
         "Die Another Day"
+      ],
+      "movie_choices_de": [
+        "Spectre",
+        "Der Morgen stirbt nie",
+        "Stirb an einem anderen Tag"
       ]
     },
     {
@@ -272,6 +307,11 @@
         "You Only Live Twice",
         "Thunderball",
         "Dr. No"
+      ],
+      "movie_choices_de": [
+        "Man lebt nur zweimal",
+        "Feuerball",
+        "James Bond 007 jagt Dr. No"
       ]
     },
     {
@@ -303,6 +343,11 @@
       "movie_choices": [
         "From Russia with Love",
         "You Only Live Twice",
+        "Goldfinger"
+      ],
+      "movie_choices_de": [
+        "Liebesgrüße aus Moskau",
+        "Man lebt nur zweimal",
         "Goldfinger"
       ]
     },
@@ -336,6 +381,11 @@
         "Octopussy",
         "Moonraker",
         "The Spy Who Loved Me"
+      ],
+      "movie_choices_de": [
+        "Octopussy",
+        "Moonraker",
+        "Der Spion, der mich liebte"
       ]
     },
     {
@@ -368,6 +418,11 @@
         "Live and Let Die",
         "On Her Majesty's Secret Service",
         "From Russia with Love"
+      ],
+      "movie_choices_de": [
+        "Leben und sterben lassen",
+        "James Bond 007 – Im Geheimdienst Ihrer Majestät",
+        "Liebesgrüße aus Moskau"
       ]
     },
     {
@@ -400,6 +455,11 @@
         "Thunderball",
         "On Her Majesty's Secret Service",
         "Diamonds Are Forever"
+      ],
+      "movie_choices_de": [
+        "Feuerball",
+        "James Bond 007 – Im Geheimdienst Ihrer Majestät",
+        "Diamantenfieber"
       ]
     },
     {
@@ -432,6 +492,11 @@
         "Diamonds Are Forever",
         "You Only Live Twice",
         "On Her Majesty's Secret Service"
+      ],
+      "movie_choices_de": [
+        "Diamantenfieber",
+        "Man lebt nur zweimal",
+        "James Bond 007 – Im Geheimdienst Ihrer Majestät"
       ]
     },
     {
@@ -464,6 +529,11 @@
         "Casino Royale",
         "Thunderball",
         "Never Say Never Again"
+      ],
+      "movie_choices_de": [
+        "Casino Royale",
+        "Feuerball",
+        "Sag niemals nie"
       ]
     },
     {
@@ -496,6 +566,11 @@
         "The Man with the Golden Gun",
         "On Her Majesty's Secret Service",
         "From Russia with Love"
+      ],
+      "movie_choices_de": [
+        "Der Mann mit dem goldenen Colt",
+        "James Bond 007 – Im Geheimdienst Ihrer Majestät",
+        "Liebesgrüße aus Moskau"
       ]
     },
     {
@@ -528,6 +603,11 @@
         "Diamonds Are Forever",
         "The Spy Who Loved Me",
         "You Only Live Twice"
+      ],
+      "movie_choices_de": [
+        "Diamantenfieber",
+        "Der Spion, der mich liebte",
+        "Man lebt nur zweimal"
       ]
     },
     {
@@ -560,6 +640,11 @@
         "The Man with the Golden Gun",
         "On Her Majesty's Secret Service",
         "You Only Live Twice"
+      ],
+      "movie_choices_de": [
+        "Der Mann mit dem goldenen Colt",
+        "James Bond 007 – Im Geheimdienst Ihrer Majestät",
+        "Man lebt nur zweimal"
       ]
     },
     {
@@ -591,6 +676,11 @@
       "movie_choices": [
         "Live and Let Die",
         "For Your Eyes Only",
+        "Moonraker"
+      ],
+      "movie_choices_de": [
+        "Leben und sterben lassen",
+        "In tödlicher Mission",
         "Moonraker"
       ]
     },
@@ -624,6 +714,11 @@
         "Octopussy",
         "Licence to Kill",
         "The Spy Who Loved Me"
+      ],
+      "movie_choices_de": [
+        "Octopussy",
+        "Lizenz zum Töten",
+        "Der Spion, der mich liebte"
       ]
     },
     {
@@ -655,6 +750,11 @@
       "movie_choices": [
         "Moonraker",
         "Never Say Never Again",
+        "GoldenEye"
+      ],
+      "movie_choices_de": [
+        "Moonraker",
+        "Sag niemals nie",
         "GoldenEye"
       ]
     },
@@ -688,6 +788,11 @@
         "A View to a Kill",
         "The Living Daylights",
         "Octopussy"
+      ],
+      "movie_choices_de": [
+        "Im Angesicht des Todes",
+        "Der Hauch des Todes",
+        "Octopussy"
       ]
     },
     {
@@ -720,6 +825,11 @@
         "GoldenEye",
         "The World Is Not Enough",
         "Licence to Kill"
+      ],
+      "movie_choices_de": [
+        "GoldenEye",
+        "Die Welt ist nicht genug",
+        "Lizenz zum Töten"
       ]
     },
     {
@@ -752,6 +862,11 @@
         "Licence to Kill",
         "Casino Royale",
         "Tomorrow Never Dies"
+      ],
+      "movie_choices_de": [
+        "Lizenz zum Töten",
+        "Casino Royale",
+        "Der Morgen stirbt nie"
       ]
     },
     {
@@ -784,6 +899,11 @@
         "The World Is Not Enough",
         "Tomorrow Never Dies",
         "Skyfall"
+      ],
+      "movie_choices_de": [
+        "Die Welt ist nicht genug",
+        "Der Morgen stirbt nie",
+        "Skyfall"
       ]
     },
     {
@@ -815,6 +935,11 @@
         "Diamonds Are Forever",
         "From Russia with Love",
         "You Only Live Twice"
+      ],
+      "movie_choices_de": [
+        "Diamantenfieber",
+        "Liebesgrüße aus Moskau",
+        "Man lebt nur zweimal"
       ]
     },
     {
@@ -846,6 +971,11 @@
         "Diamonds Are Forever",
         "Goldfinger",
         "On Her Majesty's Secret Service"
+      ],
+      "movie_choices_de": [
+        "Diamantenfieber",
+        "Goldfinger",
+        "James Bond 007 – Im Geheimdienst Ihrer Majestät"
       ]
     },
     {
@@ -876,6 +1006,11 @@
         "The Man with the Golden Gun",
         "You Only Live Twice",
         "From Russia with Love"
+      ],
+      "movie_choices_de": [
+        "Der Mann mit dem goldenen Colt",
+        "Man lebt nur zweimal",
+        "Liebesgrüße aus Moskau"
       ],
       "uri_youtube_music": "https://music.youtube.com/watch?v=dNKnlP7urDU"
     },
@@ -908,6 +1043,11 @@
         "Thunderball",
         "On Her Majesty's Secret Service",
         "Diamonds Are Forever"
+      ],
+      "movie_choices_de": [
+        "Feuerball",
+        "James Bond 007 – Im Geheimdienst Ihrer Majestät",
+        "Diamantenfieber"
       ]
     },
     {
@@ -940,6 +1080,11 @@
         "For Your Eyes Only",
         "Octopussy",
         "Live and Let Die"
+      ],
+      "movie_choices_de": [
+        "In tödlicher Mission",
+        "Octopussy",
+        "Leben und sterben lassen"
       ]
     },
     {
@@ -971,6 +1116,11 @@
         "Never Say Never Again",
         "Licence to Kill",
         "The Living Daylights"
+      ],
+      "movie_choices_de": [
+        "Sag niemals nie",
+        "Lizenz zum Töten",
+        "Der Hauch des Todes"
       ]
     },
     {
@@ -999,6 +1149,11 @@
       "movie": "Casino Royale",
       "movie_choices": [
         "No Time to Die",
+        "Casino Royale",
+        "Spectre"
+      ],
+      "movie_choices_de": [
+        "Keine Zeit zu sterben",
         "Casino Royale",
         "Spectre"
       ],
@@ -1034,6 +1189,11 @@
         "No Time to Die",
         "The World Is Not Enough",
         "Die Another Day"
+      ],
+      "movie_choices_de": [
+        "Keine Zeit zu sterben",
+        "Die Welt ist nicht genug",
+        "Stirb an einem anderen Tag"
       ]
     }
   ],
