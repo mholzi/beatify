@@ -10255,6 +10255,11 @@
         "Help!",
         "A Hard Day's Night"
       ],
+      "movie_choices_de": [
+        "Yellow Submarine",
+        "Hi-Hi-Hilfe!",
+        "A Hard Day's Night"
+      ],
       "uri_tidal": "tidal://track/55130682",
       "uri_deezer": "deezer://track/116348672",
       "fun_fact_nl": "The Beatles schreven Help! voor hun tweede film. Het titelnummer werd een van John Lennons meest persoonlijke composities.",
@@ -11279,6 +11284,11 @@
         "Footloose",
         "Beauty and the Beast",
         "Spider-Man 2"
+      ],
+      "movie_choices_de": [
+        "Footloose",
+        "Die Schöne und das Biest",
+        "Spider-Man 2"
       ]
     },
     {
@@ -11319,6 +11329,11 @@
       "movie_choices": [
         "Gremlins",
         "Back to the Future",
+        "Ghostbusters"
+      ],
+      "movie_choices_de": [
+        "Gremlins",
+        "Zurück in die Zukunft",
         "Ghostbusters"
       ],
       "uri_tidal": "tidal://track/62274690",
@@ -12794,6 +12809,11 @@
         "A Star Is Born",
         "Grease",
         "The Wizard of Oz"
+      ],
+      "movie_choices_de": [
+        "A Star Is Born",
+        "Grease",
+        "Der Zauberer von Oz"
       ]
     },
     {
@@ -13995,6 +14015,11 @@
       "movie": "Titanic",
       "movie_choices": [
         "The Notebook",
+        "Pearl Harbor",
+        "Titanic"
+      ],
+      "movie_choices_de": [
+        "Wie ein einziger Tag",
         "Pearl Harbor",
         "Titanic"
       ],

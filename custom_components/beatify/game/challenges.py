@@ -231,24 +231,62 @@ class TitleArtistChallenge:
 # ------------------------------------------------------------------
 
 
-def build_movie_options(song: dict[str, Any]) -> list[str] | None:
+#: Languages with an optional ``movie_choices_<lang>`` list (#3946).
+MOVIE_CHOICES_LANGUAGES = ("de", "es", "fr", "it", "nl")
+
+
+def localize_movie(song: dict[str, Any], language: str | None) -> tuple[str, Any]:
+    """
+    Return ``(movie, movie_choices)`` in the game language (#3946).
+
+    ``movie_choices_<lang>`` is an optional, positional translation of
+    ``movie_choices``: entry *i* is the localized title of entry *i*. The
+    correct answer is identified by position, so the localized list is only
+    used when it has exactly the same length, every entry is a non-empty
+    string, and the correct ``movie`` appears in ``movie_choices``. Anything
+    else (absent, malformed, other language, English) falls back to the
+    original ``movie`` / ``movie_choices`` unchanged.
+    """
+    movie = song.get("movie", "")
+    movie_choices = song.get("movie_choices", [])
+    if language not in MOVIE_CHOICES_LANGUAGES or not isinstance(movie, str):
+        return movie, movie_choices
+
+    localized = song.get(f"movie_choices_{language}")
+    if (
+        not isinstance(localized, list)
+        or not isinstance(movie_choices, list)
+        or len(localized) != len(movie_choices)
+        or not all(isinstance(c, str) and c.strip() for c in localized)
+    ):
+        return movie, movie_choices
+
+    stripped = [c.strip() if isinstance(c, str) else c for c in movie_choices]
+    if movie.strip() not in stripped:
+        return movie, movie_choices
+
+    return localized[stripped.index(movie.strip())].strip(), localized
+
+
+def build_movie_options(
+    song: dict[str, Any], language: str | None = None
+) -> list[str] | None:
     """
     Build shuffled movie options from song data (Issue #28).
 
     Args:
         song: Song dictionary with 'movie' and 'movie_choices'
+        language: Game language; picks ``movie_choices_<lang>`` when present (#3946)
 
     Returns:
         Shuffled list of movie options, or None if insufficient data
 
     """
-    movie = song.get("movie", "")
+    movie, movie_choices = localize_movie(song, language)
     if isinstance(movie, str):
         movie = movie.strip()
     else:
         movie = ""
-
-    movie_choices = song.get("movie_choices", [])
 
     # Validate required data
     if not movie:
@@ -348,6 +386,8 @@ class ChallengeManager:
 
         self.movie_challenge: MovieChallenge | None = None
         self.movie_quiz_enabled: bool = False
+        # Game language, set by the game state before each round (#3946).
+        self.language: str = "en"
 
         # Issue #1180: Title & Artist guessing mode
         self.title_artist_mode: bool = False
@@ -510,13 +550,13 @@ class ChallengeManager:
         if not self.movie_quiz_enabled:
             return None
 
-        options = build_movie_options(song)
+        options = build_movie_options(song, self.language)
 
         if not options or len(options) < 2:
             _LOGGER.debug("Skipping movie quiz: insufficient options")
             return None
 
-        movie = song.get("movie", "")
+        movie, _choices = localize_movie(song, self.language)
         if isinstance(movie, str):
             movie = movie.strip()
         else:

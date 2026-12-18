@@ -127,6 +127,31 @@
         "movie_choices": {
           "type": "array",
           "items": { "type": "string" }
+        },
+        "movie_choices_de": {
+          "description": "Optional German titles for the movie quiz (#3946): positional translation of `movie_choices` (same length and order, so the correct index is unchanged). Falls back to `movie_choices` when absent.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "movie_choices_es": {
+          "description": "Optional Spanish titles for the movie quiz (#3946): positional translation of `movie_choices` (same length and order, so the correct index is unchanged). Falls back to `movie_choices` when absent.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "movie_choices_fr": {
+          "description": "Optional French titles for the movie quiz (#3946): positional translation of `movie_choices` (same length and order, so the correct index is unchanged). Falls back to `movie_choices` when absent.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "movie_choices_it": {
+          "description": "Optional Italian titles for the movie quiz (#3946): positional translation of `movie_choices` (same length and order, so the correct index is unchanged). Falls back to `movie_choices` when absent.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "movie_choices_nl": {
+          "description": "Optional Dutch titles for the movie quiz (#3946): positional translation of `movie_choices` (same length and order, so the correct index is unchanged). Falls back to `movie_choices` when absent.",
+          "type": "array",
+          "items": { "type": "string" }
         }
       }
     }

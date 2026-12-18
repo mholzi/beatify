@@ -46,6 +46,11 @@
         "Harry Potter and the Sorcerer's Stone",
         "The Hobbit: An Unexpected Journey"
       ],
+      "movie_choices_de": [
+        "Der Herr der Ringe: Die Gefährten",
+        "Harry Potter und der Stein der Weisen",
+        "Der Hobbit: Eine unerwartete Reise"
+      ],
       "uri_tidal": "tidal://track/87041706",
       "uri_deezer": "deezer://track/483262832",
       "fun_fact_nl": "Howard Shore componeerde alle drie de scores van Lord of the Rings in vier jaar tijd in Nieuw-Zeeland. Voor de muziek waren meer dan 100 muzikanten nodig en ze wonnen drie Academy Awards.",
@@ -94,6 +99,11 @@
         "Thunderball",
         "Dr. No"
       ],
+      "movie_choices_de": [
+        "Goldfinger",
+        "Feuerball",
+        "James Bond 007 jagt Dr. No"
+      ],
       "uri_tidal": "tidal://track/93266573",
       "uri_deezer": "deezer://track/538057262",
       "fun_fact_nl": "Het James Bond-thema was gecomponeerd door Monty Norman maar gearrangeerd door John Barry, wat leidde tot tientallen jaren van juridische geschillen over wie de eerste eer verdiende.",
@@ -136,6 +146,11 @@
       "movie_choices": [
         "Pearl Harbor",
         "The English Patient",
+        "Titanic"
+      ],
+      "movie_choices_de": [
+        "Pearl Harbor",
+        "Der englische Patient",
         "Titanic"
       ],
       "uri_tidal": "tidal://track/14094357",
@@ -204,6 +219,11 @@
         "Superman",
         "Close Encounters of the Third Kind",
         "Star Wars: A New Hope"
+      ],
+      "movie_choices_de": [
+        "Superman",
+        "Unheimliche Begegnung der dritten Art",
+        "Star Wars: Episode IV – Eine neue Hoffnung"
       ],
       "uri_tidal": "tidal://track/88078731",
       "uri_deezer": "deezer://track/193402301",
@@ -319,6 +339,11 @@
         "A Fistful of Dollars",
         "Once Upon a Time in the West"
       ],
+      "movie_choices_de": [
+        "Zwei glorreiche Halunken",
+        "Für eine Handvoll Dollar",
+        "Spiel mir das Lied vom Tod"
+      ],
       "uri_tidal": "tidal://track/2878659",
       "uri_deezer": "deezer://track/3089012",
       "fun_fact_nl": "Ennio Morricone componeerde het thema van The Good, the Bad and the Ugly voordat het filmen begon. Regisseur Sergio Leone speelde het op de set om de acteurs te inspireren.",
@@ -369,6 +394,11 @@
         "American Beauty",
         "Road to Perdition"
       ],
+      "movie_choices_de": [
+        "Die Verurteilten",
+        "American Beauty",
+        "Road to Perdition"
+      ],
       "uri_tidal": "tidal://track/95842419",
       "uri_deezer": "deezer://track/561866932",
       "fun_fact_nl": "De score voor American Beauty van Thomas Newman maakt gebruik van marimba- en gamelaninstrumenten om een etherische, suburbane soundscape te creëren die een Grammy won.",
@@ -412,6 +442,11 @@
         "The Polar Express",
         "Forrest Gump",
         "Cast Away"
+      ],
+      "movie_choices_de": [
+        "Der Polarexpress",
+        "Forrest Gump",
+        "Cast Away – Verschollen"
       ],
       "uri_tidal": "tidal://track/543388",
       "uri_deezer": "deezer://track/1014549",
@@ -571,6 +606,11 @@
         "The Pink Panther",
         "Charade"
       ],
+      "movie_choices_de": [
+        "Ein Schuss im Dunkeln",
+        "Der rosarote Panther",
+        "Charade"
+      ],
       "uri_tidal": "tidal://track/46447",
       "uri_deezer": "deezer://track/13163276",
       "fun_fact_nl": "Henry Mancini's Pink Panther Theme werd geschreven voor de openingscredits, maar werd zo populair dat er een hele animatieserie uit voortkwam.",
@@ -616,6 +656,11 @@
         "Mission: Impossible",
         "The Bourne Supremacy"
       ],
+      "movie_choices_de": [
+        "Die Bourne Identität",
+        "Mission: Impossible",
+        "Die Bourne Verschwörung"
+      ],
       "uri_tidal": "tidal://track/35124692",
       "uri_deezer": "deezer://track/119871694",
       "fun_fact_nl": "John Powells Bourne Identity-score was een pionier in het moderne geluid van actiefilms met stuwende ritmes en elektronische elementen gemengd met orkest.",
@@ -657,6 +702,11 @@
         "The Godfather",
         "Goodfellas",
         "The Godfather Part II"
+      ],
+      "movie_choices_de": [
+        "Der Pate",
+        "GoodFellas – Drei Jahrzehnte in der Mafia",
+        "Der Pate – Teil II"
       ],
       "uri_tidal": "tidal://track/638960",
       "uri_deezer": "deezer://track/3040782",
@@ -717,6 +767,11 @@
         "Born Free",
         "The Lion",
         "Out of Africa"
+      ],
+      "movie_choices_de": [
+        "Frei geboren",
+        "The Lion",
+        "Jenseits von Afrika"
       ],
       "uri_tidal": "tidal://track/542511",
       "uri_deezer": "deezer://track/123812446",
@@ -781,6 +836,11 @@
         "The Jungle Book",
         "The Lion King"
       ],
+      "movie_choices_de": [
+        "Tarzan",
+        "Das Dschungelbuch",
+        "Der König der Löwen"
+      ],
       "uri_tidal": "tidal://track/34186753",
       "uri_deezer": "deezer://track/24307571",
       "fun_fact_nl": "Circle of Life opent The Lion King met een zonsopgang boven Afrika. De Zulu-teksten zijn vertaald door de Zuid-Afrikaanse componist Lebo M.",
@@ -839,6 +899,11 @@
       "movie": "Rocky",
       "movie_choices": [
         "Raging Bull",
+        "Rocky II",
+        "Rocky"
+      ],
+      "movie_choices_de": [
+        "Wie ein wilder Stier",
         "Rocky II",
         "Rocky"
       ],
@@ -907,6 +972,11 @@
         "Anna Karenina",
         "Lawrence of Arabia"
       ],
+      "movie_choices_de": [
+        "Doktor Schiwago",
+        "Anna Karenina",
+        "Lawrence von Arabien"
+      ],
       "uri_tidal": "tidal://track/105267590",
       "uri_deezer": "deezer://track/647479082",
       "fun_fact_nl": "Het thema van Maurice Jarre's Doctor Zhivago gebruikt een balalaika om Rusland op te roepen. De score won een Oscar en werd een bestseller op het soundtrackalbum.",
@@ -955,6 +1025,11 @@
         "The Great Escape",
         "The Dirty Dozen"
       ],
+      "movie_choices_de": [
+        "Die glorreichen Sieben",
+        "Gesprengte Ketten",
+        "Das dreckige Dutzend"
+      ],
       "uri_tidal": "tidal://track/35121910",
       "uri_deezer": "deezer://track/35904871",
       "fun_fact_nl": "Het Magnificent Seven-thema van Elmer Bernstein is in ontelbare reclames gebruikt en werd bekender dan de film zelf.",
@@ -992,6 +1067,11 @@
         "Barefoot in the Park",
         "The Apartment",
         "The Odd Couple"
+      ],
+      "movie_choices_de": [
+        "Barfuß im Park",
+        "Das Appartement",
+        "Ein seltsames Paar"
       ],
       "uri_tidal": "tidal://track/72223271",
       "uri_deezer": "deezer://track/344967621",
@@ -1061,6 +1141,11 @@
       "movie": "The Green Mile",
       "movie_choices": [
         "The Shawshank Redemption",
+        "The Green Mile",
+        "Dead Man Walking"
+      ],
+      "movie_choices_de": [
+        "Die Verurteilten",
         "The Green Mile",
         "Dead Man Walking"
       ],
@@ -1163,6 +1248,11 @@
         "Easy Rider",
         "The Graduate"
       ],
+      "movie_choices_de": [
+        "Butch Cassidy und Sundance Kid",
+        "Easy Rider",
+        "Die Reifeprüfung"
+      ],
       "uri_tidal": "tidal://track/37667952",
       "uri_deezer": "deezer://track/15275788",
       "fun_fact_nl": "Simon & Garfunkel's Sound of Silence werd tegen de zin van het duo toegevoegd aan The Graduate. Het werd onlosmakelijk verbonden met de vervreemdingsthema's van de film.",
@@ -1211,6 +1301,11 @@
         "The Revenant",
         "Babel"
       ],
+      "movie_choices_de": [
+        "Birdman",
+        "The Revenant – Der Rückkehrer",
+        "Babel"
+      ],
       "uri_tidal": "tidal://track/143444881",
       "uri_deezer": "deezer://track/977902872",
       "fun_fact_nl": "Ryuichi Sakamoto componeerde de muziek voor The Revenant terwijl hij herstellende was van kanker. Hij gebruikte organische geluiden en spaarzame arrangementen om de wildernis op te roepen.",
@@ -1257,6 +1352,11 @@
         "The Polar Express",
         "Back to the Future"
       ],
+      "movie_choices_de": [
+        "Beowulf",
+        "Der Polarexpress",
+        "Zurück in die Zukunft"
+      ],
       "uri_tidal": "tidal://track/1228011",
       "uri_deezer": "deezer://track/790324",
       "fun_fact_nl": "Alan Silvestri's Beowulf score combineert orkest met elektronische elementen en koor om het oude epische gedicht tot leven te brengen.",
@@ -1293,6 +1393,11 @@
       "movie_choices": [
         "The Spy Who Loved Me",
         "On Her Majesty's Secret Service",
+        "Goldfinger"
+      ],
+      "movie_choices_de": [
+        "Der Spion, der mich liebte",
+        "James Bond 007 – Im Geheimdienst Ihrer Majestät",
         "Goldfinger"
       ],
       "uri_tidal": "tidal://track/2409305",
@@ -1342,6 +1447,11 @@
         "A Man and a Woman",
         "The Umbrellas of Cherbourg"
       ],
+      "movie_choices_de": [
+        "Love Story",
+        "Ein Mann und eine Frau",
+        "Die Regenschirme von Cherbourg"
+      ],
       "uri_deezer": "deezer://track/49634641",
       "fun_fact_nl": "Francis Lai's A Man and a Woman theme werd een wereldwijde hit. De eenvoudige melodie met scatzang won de Palme d'Or in Cannes.",
       "awards_nl": [
@@ -1383,6 +1493,11 @@
       "movie_choices": [
         "Knight and Day",
         "The Bourne Identity",
+        "Mr. & Mrs. Smith"
+      ],
+      "movie_choices_de": [
+        "Knight and Day",
+        "Die Bourne Identität",
         "Mr. & Mrs. Smith"
       ],
       "uri_tidal": "tidal://track/35133246",
@@ -1442,6 +1557,11 @@
       "movie": "Pocahontas",
       "movie_choices": [
         "The Lion King",
+        "Mulan",
+        "Pocahontas"
+      ],
+      "movie_choices_de": [
+        "Der König der Löwen",
         "Mulan",
         "Pocahontas"
       ],
@@ -1508,6 +1628,11 @@
         "Butch Cassidy and the Sundance Kid",
         "The Graduate"
       ],
+      "movie_choices_de": [
+        "Der Clou",
+        "Butch Cassidy und Sundance Kid",
+        "Die Reifeprüfung"
+      ],
       "uri_tidal": null,
       "uri_deezer": "deezer://track/6069361",
       "fun_fact_nl": "Raindrops Keep Fallin' on My Head won de Oscar ondanks dat het niet op zijn plaats leek in een western. Het werd het lijflied van B.J. Thomas.",
@@ -1552,6 +1677,11 @@
         "Bonnie and Clyde",
         "The Wild Bunch"
       ],
+      "movie_choices_de": [
+        "Easy Rider",
+        "Bonnie und Clyde",
+        "The Wild Bunch – Sie kannten kein Gesetz"
+      ],
       "uri_tidal": "tidal://track/77611627",
       "uri_deezer": "deezer://track/540201452",
       "fun_fact_nl": "The Pusher van Steppenwolf opent Easy Rider en zet de tegenculturele toon. De donkere tekst van het nummer contrasteert met de vrijheid van de open weg.",
@@ -1588,6 +1718,11 @@
       "movie": "Midnight Cowboy",
       "movie_choices": [
         "The French Connection",
+        "Taxi Driver",
+        "Midnight Cowboy"
+      ],
+      "movie_choices_de": [
+        "French Connection – Brennpunkt Brooklyn",
         "Taxi Driver",
         "Midnight Cowboy"
       ],
@@ -1647,6 +1782,11 @@
         "Close Encounters of the Third Kind",
         "E.T. the Extra-Terrestrial",
         "Jaws"
+      ],
+      "movie_choices_de": [
+        "Unheimliche Begegnung der dritten Art",
+        "E.T. – Der Außerirdische",
+        "Der weiße Hai"
       ],
       "uri_tidal": "tidal://track/40130348",
       "uri_deezer": "deezer://track/93631710",
@@ -1830,6 +1970,11 @@
         "Monsters, Inc.",
         "A Bug's Life"
       ],
+      "movie_choices_de": [
+        "Toy Story",
+        "Die Monster AG",
+        "Das große Krabbeln"
+      ],
       "uri_tidal": "tidal://track/34186766",
       "uri_deezer": "deezer://track/696962792",
       "fun_fact_nl": "Randy Newman schreef You've Got a Friend in Me in slechts één dag. Het werd het hart van de hele Toy Story-franchise.",
@@ -1910,6 +2055,11 @@
       "movie": "The Music Man",
       "movie_choices": [
         "The Sound of Music",
+        "The Music Man",
+        "Hello, Dolly!"
+      ],
+      "movie_choices_de": [
+        "Meine Lieder, meine Träume",
         "The Music Man",
         "Hello, Dolly!"
       ],
@@ -1997,6 +2147,11 @@
         "James Bond: GoldenEye",
         "Mission: Impossible"
       ],
+      "movie_choices_de": [
+        "Auf der Flucht",
+        "James Bond: GoldenEye",
+        "Mission: Impossible"
+      ],
       "uri_tidal": "tidal://track/63235194",
       "uri_deezer": "deezer://track/7695301",
       "fun_fact_nl": "Lalo Schifrin's Mission: Impossible thema gebruikt een kenmerkende 5/4 maatsoort. Het komt oorspronkelijk uit de tv-serie uit 1966.",
@@ -2072,6 +2227,11 @@
         "The Dirty Dozen",
         "The Magnificent Seven"
       ],
+      "movie_choices_de": [
+        "Gesprengte Ketten",
+        "Das dreckige Dutzend",
+        "Die glorreichen Sieben"
+      ],
       "uri_tidal": "tidal://track/178068394",
       "uri_deezer": "deezer://track/35904871",
       "fun_fact_nl": "Het Great Escape-thema van Elmer Bernstein roept zowel avontuur als verzet op. Gevangenen gebruikten het deuntje om ontsnappingspogingen te coördineren.",
@@ -2116,6 +2276,11 @@
         "Home Alone 2: Lost in New York",
         "Home Alone",
         "Jingle All the Way"
+      ],
+      "movie_choices_de": [
+        "Kevin – Allein in New York",
+        "Kevin – Allein zu Haus",
+        "Versprochen ist versprochen"
       ],
       "uri_tidal": "tidal://track/52597874",
       "uri_deezer": "deezer://track/110148734",
@@ -2175,6 +2340,11 @@
         "Bullitt",
         "The Thomas Crown Affair"
       ],
+      "movie_choices_de": [
+        "Bonnie und Clyde",
+        "Bullitt",
+        "Thomas Crown ist nicht zu fassen"
+      ],
       "uri_tidal": "tidal://track/364909",
       "uri_deezer": "deezer://track/670787",
       "fun_fact_nl": "Windmills of Your Mind won de Oscar voor The Thomas Crown Affair. De cirkelvormige melodie weerspiegelt de introspectieve tekst van het nummer.",
@@ -2224,6 +2394,11 @@
         "Raiders of the Lost Ark",
         "Indiana Jones and the Temple of Doom"
       ],
+      "movie_choices_de": [
+        "Star Wars: Episode IV – Eine neue Hoffnung",
+        "Jäger des verlorenen Schatzes",
+        "Indiana Jones und der Tempel des Todes"
+      ],
       "uri_tidal": "tidal://track/90809039",
       "uri_deezer": "deezer://track/518465972",
       "fun_fact_nl": "Het Indiana Jones-thema van John Williams staat bekend als de Raiders March. Het werd geschreven voor het filmen en inspireerde de branie van het personage.",
@@ -2272,6 +2447,11 @@
         "The Mask",
         "Ace Ventura: Pet Detective"
       ],
+      "movie_choices_de": [
+        "Dumm und Dümmer",
+        "Die Maske",
+        "Ace Ventura – Ein tierischer Detektiv"
+      ],
       "uri_tidal": "tidal://track/568517",
       "uri_deezer": "deezer://track/2430597",
       "fun_fact_nl": "Boom Shack-A-Lak van Apache Indian verscheen in Dumb and Dumber en werd een synoniem voor de soundtracks van komedies uit de jaren 90.",
@@ -2307,6 +2487,11 @@
       "movie": "633 Squadron",
       "movie_choices": [
         "The Battle of Britain",
+        "The Dam Busters",
+        "633 Squadron"
+      ],
+      "movie_choices_de": [
+        "Luftschlacht um England",
         "The Dam Busters",
         "633 Squadron"
       ],
@@ -2354,6 +2539,11 @@
         "The Sound of Music",
         "Mary Poppins"
       ],
+      "movie_choices_de": [
+        "My Fair Lady",
+        "Meine Lieder, meine Träume",
+        "Mary Poppins"
+      ],
       "uri_tidal": "tidal://track/170481970",
       "uri_deezer": "deezer://track/1217345762",
       "fun_fact_nl": "The Sound of Music werd de best verdienende film van 1965. Julie Andrews zong alleen.",
@@ -2397,6 +2587,11 @@
         "The Good, the Bad and the Ugly",
         "Once Upon a Time in the West",
         "A Fistful of Dollars"
+      ],
+      "movie_choices_de": [
+        "Zwei glorreiche Halunken",
+        "Spiel mir das Lied vom Tod",
+        "Für eine Handvoll Dollar"
       ],
       "uri_tidal": "tidal://track/2878678",
       "uri_deezer": "deezer://track/3089031",
@@ -2484,6 +2679,11 @@
         "Dirty Dancing",
         "An Officer and a Gentleman"
       ],
+      "movie_choices_de": [
+        "Ghost – Nachricht von Sam",
+        "Dirty Dancing",
+        "Ein Offizier und Gentleman"
+      ],
       "uri_tidal": "tidal://track/135088504",
       "uri_deezer": "deezer://track/123809332",
       "fun_fact_nl": "Unchained Melody werd geschreven voor een gevangenisfilm, maar werd beroemd door Ghost (1990). De versie van The Righteous Brothers is het meest iconisch.",
@@ -2533,6 +2733,11 @@
       "movie_choices": [
         "A Man and a Woman",
         "Romeo and Juliet",
+        "Love Story"
+      ],
+      "movie_choices_de": [
+        "Ein Mann und eine Frau",
+        "Romeo und Julia",
         "Love Story"
       ],
       "uri_tidal": "tidal://track/639008",
@@ -2595,6 +2800,11 @@
         "Breakfast at Tiffany's",
         "Charade"
       ],
+      "movie_choices_de": [
+        "Ein Herz und eine Krone",
+        "Frühstück bei Tiffany",
+        "Charade"
+      ],
       "uri_tidal": "tidal://track/74858",
       "fun_fact_nl": "Moon River won de Oscar voor Breakfast at Tiffany's. Henry Mancini schreef het speciaal voor het beperkte stembereik van Audrey Hepburn.",
       "awards_nl": [
@@ -2652,6 +2862,11 @@
         "The Shawshank Redemption",
         "American Beauty"
       ],
+      "movie_choices_de": [
+        "The Green Mile",
+        "Die Verurteilten",
+        "American Beauty"
+      ],
       "uri_tidal": "tidal://track/3106611",
       "uri_deezer": "deezer://track/4273210",
       "fun_fact_nl": "De score voor Shawshank Redemption van Thomas Newman maakt gebruik van harmonica en zachte strijkers om hoop binnen de gevangenismuren over te brengen.",
@@ -2695,6 +2910,11 @@
         "Harry Potter and the Chamber of Secrets",
         "The Lord of the Rings: The Return of the King",
         "The Lord of the Rings: The Two Towers"
+      ],
+      "movie_choices_de": [
+        "Harry Potter und die Kammer des Schreckens",
+        "Der Herr der Ringe: Die Rückkehr des Königs",
+        "Der Herr der Ringe: Die zwei Türme"
       ],
       "uri_tidal": "tidal://track/232938",
       "uri_deezer": "deezer://track/783658",
@@ -2790,6 +3010,11 @@
         "A Summer Place",
         "Peyton Place"
       ],
+      "movie_choices_de": [
+        "Splendor in the Grass",
+        "A Summer Place",
+        "Glut unter der Asche"
+      ],
       "uri_deezer": "deezer://track/68991236",
       "fun_fact_nl": "Het thema A Summer Place van Max Steiner stond negen weken op nummer één. De weelderige orkestratie werd een symbool voor romantische cinema.",
       "awards_nl": [
@@ -2869,6 +3094,11 @@
         "A Shot in the Dark",
         "Charade"
       ],
+      "movie_choices_de": [
+        "Der rosarote Panther",
+        "Ein Schuss im Dunkeln",
+        "Charade"
+      ],
       "uri_tidal": "tidal://track/40485",
       "uri_deezer": "deezer://track/538915722",
       "fun_fact_nl": "A Shot in the Dark was de tweede Pink Panther-film. De jazzy score van Henry Mancini versterkte de fysieke komedie van Peter Sellers.",
@@ -2910,6 +3140,11 @@
         "The Magnificent Seven",
         "The Big Country"
       ],
+      "movie_choices_de": [
+        "Das war der Wilde Westen",
+        "Die glorreichen Sieben",
+        "Weites Land"
+      ],
       "fun_fact_nl": "Het Big Country-thema van Jerome Moross maakt gebruik van meeslepende strijkers om de uitgestrektheid van het Amerikaanse Westen vast te leggen.",
       "awards_nl": [],
       "uri_apple_music": "applemusic://track/1657222496",
@@ -2950,6 +3185,11 @@
       "movie_choices": [
         "The Third Man",
         "The Maltese Falcon",
+        "Casablanca"
+      ],
+      "movie_choices_de": [
+        "Der dritte Mann",
+        "Die Spur des Falken",
         "Casablanca"
       ],
       "uri_tidal": "tidal://track/11320214",
@@ -3003,6 +3243,11 @@
         "A Star Is Born",
         "Funny Girl"
       ],
+      "movie_choices_de": [
+        "So wie wir waren",
+        "A Star Is Born",
+        "Funny Girl"
+      ],
       "uri_tidal": "tidal://track/1317392",
       "uri_deezer": "deezer://track/848945",
       "fun_fact_nl": "Barbra Streisand schreef mee aan Evergreen voor A Star Is Born. Het won de Oscar en werd een van haar signatuurnummers.",
@@ -3050,6 +3295,11 @@
       "movie": "Flash Gordon",
       "movie_choices": [
         "Star Wars: A New Hope",
+        "Flash Gordon",
+        "Superman"
+      ],
+      "movie_choices_de": [
+        "Star Wars: Episode IV – Eine neue Hoffnung",
         "Flash Gordon",
         "Superman"
       ],
@@ -3119,6 +3369,11 @@
         "Fiddler on the Roof",
         "Oliver!"
       ],
+      "movie_choices_de": [
+        "Meine Lieder, meine Träume",
+        "Anatevka",
+        "Oliver!"
+      ],
       "uri_tidal": "tidal://track/74417588",
       "uri_deezer": "deezer://track/366403141",
       "fun_fact_nl": "Sunrise, Sunset uit Fiddler on the Roof geeft bitterzoete vreugde weer. Het lied is niet meer weg te denken van Joodse bruiloften over de hele wereld.",
@@ -3161,6 +3416,11 @@
       "movie": "Paint Your Wagon",
       "movie_choices": [
         "Paint Your Wagon",
+        "Oklahoma!",
+        "Camelot"
+      ],
+      "movie_choices_de": [
+        "Westwärts zieht der Wind",
         "Oklahoma!",
         "Camelot"
       ],
@@ -3239,6 +3499,11 @@
       "movie": "Bullitt",
       "movie_choices": [
         "The French Connection",
+        "Dirty Harry",
+        "Bullitt"
+      ],
+      "movie_choices_de": [
+        "French Connection – Brennpunkt Brooklyn",
         "Dirty Harry",
         "Bullitt"
       ],
@@ -3334,6 +3599,11 @@
         "Merry Christmas, Mr. Lawrence",
         "Empire of the Sun"
       ],
+      "movie_choices_de": [
+        "Der letzte Kaiser",
+        "Furyo",
+        "Das Reich der Sonne"
+      ],
       "uri_tidal": "tidal://track/132703848",
       "uri_deezer": "deezer://track/889852282",
       "fun_fact_nl": "Ryuichi Sakamoto componeerde en speelde de hoofdrol in Merry Christmas Mr. Lawrence. David Sylvian voegde vocalen toe aan Forbidden Colours.",
@@ -3389,6 +3659,11 @@
       "movie_choices": [
         "E.T. the Extra-Terrestrial",
         "Star Wars: A New Hope",
+        "Superman"
+      ],
+      "movie_choices_de": [
+        "E.T. – Der Außerirdische",
+        "Star Wars: Episode IV – Eine neue Hoffnung",
         "Superman"
       ],
       "uri_tidal": "tidal://track/206418",
@@ -3562,6 +3837,11 @@
         "Mad Max Beyond Thunderdome",
         "Aliens"
       ],
+      "movie_choices_de": [
+        "Mad Max II – Der Vollstrecker",
+        "Mad Max – Jenseits der Donnerkuppel",
+        "Aliens"
+      ],
       "uri_tidal": "tidal://track/289142185",
       "uri_deezer": "deezer://track/2238201037",
       "fun_fact_nl": "Tina Turner's We Don't Need Another Hero werd een volkslied van de jaren 80. Mad Max Beyond Thunderdome lanceerde haar filmcarrière.",
@@ -3608,6 +3888,11 @@
         "Thunderball",
         "Dr. No"
       ],
+      "movie_choices_de": [
+        "Goldfinger",
+        "Feuerball",
+        "James Bond 007 jagt Dr. No"
+      ],
       "uri_tidal": "tidal://track/59577047",
       "uri_deezer": "deezer://track/3093484",
       "fun_fact_nl": "Goldfinger van Shirley Bassey was het eerste Bond-thema dat een hit werd. Haar krachtige zang zette de standaard voor alle toekomstige Bond-songs.",
@@ -3646,6 +3931,11 @@
         "Halloween",
         "Friday the 13th",
         "A Nightmare on Elm Street"
+      ],
+      "movie_choices_de": [
+        "Halloween",
+        "Freitag der 13.",
+        "Nightmare – Mörderische Träume"
       ],
       "uri_deezer": "deezer://track/102007907",
       "fun_fact_nl": "John Carpenter componeerde het thema van Halloween zelf op synthesizer. Het eenvoudige 5/4 pianomotiefje kostte bijna niets om te maken.",
@@ -3688,6 +3978,11 @@
         "Casablanca",
         "The Third Man",
         "The Maltese Falcon"
+      ],
+      "movie_choices_de": [
+        "Casablanca",
+        "Der dritte Mann",
+        "Die Spur des Falken"
       ],
       "uri_tidal": "tidal://track/105513019",
       "uri_deezer": "deezer://track/56382111",
@@ -3767,6 +4062,11 @@
         "The Fugitive",
         "Mission: Impossible"
       ],
+      "movie_choices_de": [
+        "James Bond: GoldenEye",
+        "Auf der Flucht",
+        "Mission: Impossible"
+      ],
       "uri_tidal": "tidal://track/63235162",
       "uri_deezer": "deezer://track/129309962",
       "fun_fact_nl": "De Mission: Impossible filmserie bleef het TV-thema van Lalo Schifrin gebruiken. Het blijft een van de meest herkenbare spionagemotieven.",
@@ -3806,6 +4106,11 @@
       "movie_choices": [
         "2001: A Space Odyssey",
         "Close Encounters of the Third Kind",
+        "Interstellar"
+      ],
+      "movie_choices_de": [
+        "2001: Odyssee im Weltraum",
+        "Unheimliche Begegnung der dritten Art",
         "Interstellar"
       ],
       "uri_tidal": "tidal://track/23495955",
@@ -3862,6 +4167,11 @@
         "Ben-Hur",
         "The Ten Commandments"
       ],
+      "movie_choices_de": [
+        "Exodus",
+        "Ben-Hur",
+        "Die zehn Gebote"
+      ],
       "uri_tidal": "tidal://track/380669722",
       "uri_deezer": "deezer://track/544053652",
       "fun_fact_nl": "Ernest Golds Exodusthema werd een onofficieel volkslied voor Israël. De meeslepende orkestratie roept de oprichting van een natie op.",
@@ -3911,6 +4221,11 @@
         "Star Wars: A New Hope",
         "Star Wars: Episode I – The Phantom Menace"
       ],
+      "movie_choices_de": [
+        "Star Wars: Episode III – Die Rache der Sith",
+        "Star Wars: Episode IV – Eine neue Hoffnung",
+        "Star Wars: Episode I – Die dunkle Bedrohung"
+      ],
       "uri_tidal": "tidal://track/88078827",
       "uri_deezer": "deezer://track/493896182",
       "fun_fact_nl": "John Williams' Duel of the Fates introduceerde koorelementen in Star Wars. De Sanskriet-geïnspireerde tekst werd geschreven voor de partituur.",
@@ -3958,6 +4273,11 @@
       "movie": "Gone with the Wind",
       "movie_choices": [
         "Gone with the Wind",
+        "Rebecca",
+        "Casablanca"
+      ],
+      "movie_choices_de": [
+        "Vom Winde verweht",
         "Rebecca",
         "Casablanca"
       ],
@@ -4010,6 +4330,11 @@
         "An Officer and a Gentleman",
         "Top Gun: Maverick"
       ],
+      "movie_choices_de": [
+        "Top Gun",
+        "Ein Offizier und Gentleman",
+        "Top Gun: Maverick"
+      ],
       "uri_tidal": "tidal://track/5119939",
       "uri_deezer": "deezer://track/7675051",
       "fun_fact_nl": "Danger Zone van Kenny Loggins werd synoniem met Top Gun. Het nummer werd door verschillende andere artiesten afgewezen voordat Loggins het opnam.",
@@ -4042,6 +4367,11 @@
         "A Fistful of Dollars",
         "The Good, the Bad and the Ugly",
         "For a Few Dollars More"
+      ],
+      "movie_choices_de": [
+        "Für eine Handvoll Dollar",
+        "Zwei glorreiche Halunken",
+        "Für ein paar Dollar mehr"
       ],
       "uri_tidal": "tidal://track/416278150",
       "uri_deezer": "deezer://track/3221383221",
@@ -4160,6 +4490,11 @@
         "Back to the Future",
         "Ghostbusters"
       ],
+      "movie_choices_de": [
+        "Gremlins",
+        "Zurück in die Zukunft",
+        "Ghostbusters"
+      ],
       "uri_tidal": "tidal://track/62274690",
       "uri_deezer": "deezer://track/969252",
       "fun_fact_nl": "Ray Parker Jr. schreef Ghostbusters nadat hij de film had gezien. Hij werd aangeklaagd door Huey Lewis voor de gelijkenis met I Want a New Drug.",
@@ -4220,6 +4555,11 @@
         "The Sting",
         "Butch Cassidy and the Sundance Kid"
       ],
+      "movie_choices_de": [
+        "Der große Gatsby",
+        "Der Clou",
+        "Butch Cassidy und Sundance Kid"
+      ],
       "uri_tidal": "tidal://track/2530316",
       "uri_deezer": "deezer://track/1097447",
       "fun_fact_nl": "The Entertainer van Scott Joplin werd nieuw leven ingeblazen voor The Sting. De ragtime-klassieker leverde Marvin Hamlisch een Oscar op voor Beste Score.",
@@ -4263,6 +4603,11 @@
         "A View to a Kill",
         "The Living Daylights"
       ],
+      "movie_choices_de": [
+        "Der Spion, der mich liebte",
+        "Im Angesicht des Todes",
+        "Der Hauch des Todes"
+      ],
       "uri_tidal": "tidal://track/3748044",
       "uri_deezer": "deezer://track/4094807",
       "fun_fact_nl": "Living Daylights van A-ha was het eerste Bond-thema van een rockband. De Noorse groep bracht synthesizers naar de 007-franchise.",
@@ -4300,6 +4645,11 @@
       "movie_choices": [
         "Psycho",
         "North by Northwest",
+        "Vertigo"
+      ],
+      "movie_choices_de": [
+        "Psycho",
+        "Der unsichtbare Dritte",
         "Vertigo"
       ],
       "uri_tidal": "tidal://track/37075407",
@@ -4343,6 +4693,11 @@
       "movie_choices": [
         "Dr. No",
         "The Pink Panther",
+        "Casino Royale"
+      ],
+      "movie_choices_de": [
+        "James Bond 007 jagt Dr. No",
+        "Der rosarote Panther",
         "Casino Royale"
       ],
       "uri_tidal": "tidal://track/153868467",
@@ -4399,6 +4754,11 @@
         "Jaws",
         "Close Encounters of the Third Kind"
       ],
+      "movie_choices_de": [
+        "E.T. – Der Außerirdische",
+        "Der weiße Hai",
+        "Unheimliche Begegnung der dritten Art"
+      ],
       "uri_tidal": "tidal://track/5120651",
       "uri_deezer": "deezer://track/492515532",
       "fun_fact_nl": "Het E.T. Flying Theme van John Williams loopt perfect synchroon met de vliegscène van de fiets. Spielberg monteerde de film zodat hij bij de muziek past.",
@@ -4445,6 +4805,11 @@
         "RoboCop",
         "The Terminator"
       ],
+      "movie_choices_de": [
+        "Terminator 2 – Tag der Abrechnung",
+        "RoboCop",
+        "Terminator"
+      ],
       "uri_tidal": "tidal://track/70546774",
       "uri_deezer": "deezer://track/142745594",
       "fun_fact_nl": "Het Terminator 2-thema van Brad Fiedel maakt gebruik van metaalachtige geluiden en synthesizers om zowel machines als hartslagen op te roepen.",
@@ -4489,6 +4854,11 @@
         "Southern Comfort",
         "Deliverance",
         "Cool Hand Luke"
+      ],
+      "movie_choices_de": [
+        "Southern Comfort",
+        "Beim Sterben ist jeder der Erste",
+        "Der Unbeugsame"
       ],
       "uri_tidal": "tidal://track/216857",
       "uri_deezer": "deezer://track/724941",
@@ -4567,6 +4937,11 @@
         "Top Hat",
         "An American in Paris"
       ],
+      "movie_choices_de": [
+        "Singin' in the Rain",
+        "Top Hat",
+        "Ein Amerikaner in Paris"
+      ],
       "uri_tidal": "tidal://track/105363998",
       "uri_deezer": "deezer://track/3991703",
       "fun_fact_nl": "Gene Kelly voerde Singin' in the Rain op terwijl hij ziek was met 103 graden koorts. De plassen werden gemengd met melk voor de zichtbaarheid.",
@@ -4615,6 +4990,11 @@
         "The Social Network",
         "The Girl with the Dragon Tattoo"
       ],
+      "movie_choices_de": [
+        "Gone Girl – Das perfekte Opfer",
+        "The Social Network",
+        "Verblendung"
+      ],
       "uri_tidal": "tidal://track/198645410",
       "uri_deezer": "deezer://track/1501360642",
       "fun_fact_nl": "Trent Reznor en Atticus Ross' cover van Immigrant Song opent The Girl with the Dragon Tattoo met een agressieve intensiteit.",
@@ -4647,6 +5027,11 @@
       "movie_choices": [
         "The Fly",
         "The Thing",
+        "Alien"
+      ],
+      "movie_choices_de": [
+        "Die Fliege",
+        "Das Ding aus einer anderen Welt",
         "Alien"
       ],
       "uri_tidal": "tidal://track/27598682",
@@ -4691,6 +5076,11 @@
         "Annie Hall",
         "Working Girl"
       ],
+      "movie_choices_de": [
+        "Soup for One",
+        "Der Stadtneurotiker",
+        "Die Waffen der Frauen"
+      ],
       "uri_tidal": "tidal://track/37379126",
       "uri_deezer": "deezer://track/89339015",
       "fun_fact_nl": "Carly Simons Why werd geschreven voor Soup for One. De uitgebreide versie laat de Chic-beïnvloede productie van die tijd zien.",
@@ -4723,6 +5113,11 @@
         "Rear Window",
         "Vertigo",
         "North by Northwest"
+      ],
+      "movie_choices_de": [
+        "Das Fenster zum Hof",
+        "Vertigo",
+        "Der unsichtbare Dritte"
       ],
       "uri_tidal": "tidal://track/105619276",
       "uri_deezer": "deezer://track/674743752",
@@ -4778,6 +5173,11 @@
       "movie_choices": [
         "Alice in Wonderland",
         "The Wizard of Oz",
+        "Peter Pan"
+      ],
+      "movie_choices_de": [
+        "Alice im Wunderland",
+        "Der Zauberer von Oz",
         "Peter Pan"
       ],
       "uri_tidal": "tidal://track/104867691",
@@ -4866,6 +5266,11 @@
         "The Good, the Bad and the Ugly",
         "A Fistful of Dollars"
       ],
+      "movie_choices_de": [
+        "Spiel mir das Lied vom Tod",
+        "Zwei glorreiche Halunken",
+        "Für eine Handvoll Dollar"
+      ],
       "uri_tidal": null,
       "uri_deezer": "deezer://track/75643473",
       "fun_fact_nl": "Ennio Morricone's Once Upon a Time in the West gebruikt harmonica als karaktermotief. De beklemmende melodie drijft het wraakcomplot aan.",
@@ -4891,6 +5296,11 @@
       "movie": "The Warriors",
       "movie_choices": [
         "Escape from New York",
+        "The Wanderers",
+        "The Warriors"
+      ],
+      "movie_choices_de": [
+        "Die Klapperschlange",
         "The Wanderers",
         "The Warriors"
       ],
@@ -4922,6 +5332,11 @@
         "Psycho",
         "Vertigo",
         "The Birds"
+      ],
+      "movie_choices_de": [
+        "Psycho",
+        "Vertigo",
+        "Die Vögel"
       ],
       "uri_tidal": "tidal://track/35119917",
       "uri_deezer": "deezer://track/123818654",
@@ -4975,6 +5390,11 @@
         "An Affair to Remember",
         "From Here to Eternity"
       ],
+      "movie_choices_de": [
+        "Love Is a Many-Splendored Thing",
+        "Die große Liebe meines Lebens",
+        "Verdammt in alle Ewigkeit"
+      ],
       "uri_tidal": "tidal://track/24028608",
       "uri_deezer": "deezer://track/144168442",
       "fun_fact_nl": "Love Is a Many-Splendored Thing won de Oscar voor Beste Lied. Het meeslepende romantische thema definieerde de Hollywoodromantiek van de jaren 1950.",
@@ -5021,6 +5441,11 @@
       "movie": "Catch Me If You Can",
       "movie_choices": [
         "Saving Private Ryan",
+        "The Terminal",
+        "Catch Me If You Can"
+      ],
+      "movie_choices_de": [
+        "Der Soldat James Ryan",
         "The Terminal",
         "Catch Me If You Can"
       ],
@@ -5080,6 +5505,11 @@
         "The Omen",
         "Rosemary's Baby",
         "The Exorcist"
+      ],
+      "movie_choices_de": [
+        "Das Omen",
+        "Rosemaries Baby",
+        "Der Exorzist"
       ],
       "uri_tidal": "tidal://track/12786499",
       "uri_deezer": "deezer://track/23599791",
@@ -5179,6 +5609,11 @@
         "Basic Instinct",
         "Total Recall"
       ],
+      "movie_choices_de": [
+        "Eine verhängnisvolle Affäre",
+        "Basic Instinct",
+        "Total Recall – Die totale Erinnerung"
+      ],
       "uri_tidal": "tidal://track/73832667",
       "uri_deezer": "deezer://track/359793201",
       "fun_fact_nl": "Jerry Goldsmiths score voor Basic Instinct mengt sensualiteit met dreiging. De controversiële film werd een cultureel fenomeen.",
@@ -5222,6 +5657,11 @@
         "The Bridge on the River Kwai",
         "Doctor Zhivago",
         "Lawrence of Arabia"
+      ],
+      "movie_choices_de": [
+        "Die Brücke am Kwai",
+        "Doktor Schiwago",
+        "Lawrence von Arabien"
       ],
       "uri_tidal": "tidal://track/269857004",
       "uri_deezer": "deezer://track/2095901847",
@@ -5306,6 +5746,11 @@
         "For a Few Dollars More",
         "A Fistful of Dollars"
       ],
+      "movie_choices_de": [
+        "Zwei glorreiche Halunken",
+        "Für ein paar Dollar mehr",
+        "Für eine Handvoll Dollar"
+      ],
       "uri_tidal": "tidal://track/77377947",
       "uri_deezer": "deezer://track/86980803",
       "fun_fact_nl": "Het A Fistful of Dollars-thema van Ennio Morricone creëerde het Spaghettiwestern-geluid. Het fluiten en het kraken van de zweep werden iconisch.",
@@ -5349,6 +5794,11 @@
         "Thunderball",
         "Diamonds Are Forever"
       ],
+      "movie_choices_de": [
+        "Goldfinger",
+        "Feuerball",
+        "Diamantenfieber"
+      ],
       "uri_tidal": "tidal://track/1483628",
       "uri_deezer": "deezer://track/3093485",
       "fun_fact_nl": "Diamonds Are Forever van Shirley Bassey was haar tweede Bond-thema. Ze blijft de enige artiest die drie 007-nummers heeft gezongen.",
@@ -5385,6 +5835,11 @@
       "movie": "Apocalypse Now",
       "movie_choices": [
         "The Deer Hunter",
+        "Apocalypse Now",
+        "Platoon"
+      ],
+      "movie_choices_de": [
+        "Die durch die Hölle gehen",
         "Apocalypse Now",
         "Platoon"
       ],
@@ -5437,6 +5892,11 @@
         "To Kill a Mockingbird",
         "The Great Escape",
         "The Magnificent Seven"
+      ],
+      "movie_choices_de": [
+        "Wer die Nachtigall stört",
+        "Gesprengte Ketten",
+        "Die glorreichen Sieben"
       ],
       "uri_tidal": "tidal://track/22638772",
       "uri_deezer": "deezer://track/35904871",
@@ -5593,6 +6053,11 @@
         "The Jungle Book",
         "Bambi"
       ],
+      "movie_choices_de": [
+        "Der König der Löwen",
+        "Das Dschungelbuch",
+        "Bambi"
+      ],
       "uri_tidal": "tidal://track/37080781",
       "uri_deezer": "deezer://track/130320338",
       "fun_fact_nl": "The Bare Necessities uit The Jungle Book was het laatste nummer dat Walt Disney goedkeurde voor zijn dood in 1966.",
@@ -5677,6 +6142,11 @@
       "movie_choices": [
         "The Maltese Falcon",
         "Gone with the Wind",
+        "Casablanca"
+      ],
+      "movie_choices_de": [
+        "Die Spur des Falken",
+        "Vom Winde verweht",
         "Casablanca"
       ],
       "uri_tidal": "tidal://track/105513000",
@@ -5772,6 +6242,11 @@
         "The Shining",
         "2001: A Space Odyssey",
         "A Clockwork Orange"
+      ],
+      "movie_choices_de": [
+        "Shining",
+        "2001: Odyssee im Weltraum",
+        "Uhrwerk Orange"
       ],
       "uri_tidal": "tidal://track/68943398",
       "fun_fact_nl": "Rossini's Thieving Magpie ouverture begeleidt het ultrageweld in A Clockwork Orange. Kubricks klassieke keuzes werden zijn handelsmerk.",
@@ -5894,6 +6369,11 @@
         "Kingdom of Heaven",
         "Gladiator"
       ],
+      "movie_choices_de": [
+        "Troy",
+        "Königreich der Himmel",
+        "Gladiator"
+      ],
       "uri_tidal": "tidal://track/400183452",
       "fun_fact_nl": "Het Gladiator-thema Now We Are Free van Hans Zimmer en Lisa Gerrard maakt gebruik van woordloze zang om het oude Rome en het hiernamaals op te roepen.",
       "awards_nl": [
@@ -6006,6 +6486,11 @@
         "Calamity Jane",
         "Seven Brides for Seven Brothers"
       ],
+      "movie_choices_de": [
+        "Oklahoma!",
+        "Calamity Jane",
+        "Eine Braut für sieben Brüder"
+      ],
       "uri_tidal": "tidal://track/106800342",
       "uri_deezer": "deezer://track/657501232",
       "fun_fact_nl": "Seven Brides for Seven Brothers bevat uitgebreide choreografie voor het optrekken in de schuur. De musical werd gefilmd in 30 dagen.",
@@ -6050,6 +6535,11 @@
         "Alien",
         "Logan's Run",
         "Planet of the Apes"
+      ],
+      "movie_choices_de": [
+        "Alien",
+        "Flucht ins 23. Jahrhundert",
+        "Planet der Affen"
       ],
       "uri_tidal": "tidal://track/109093771",
       "uri_deezer": "deezer://track/7695319",
@@ -6108,6 +6598,11 @@
         "Casino Royale",
         "The Pink Panther"
       ],
+      "movie_choices_de": [
+        "Was gibt's Neues, Pussy?",
+        "Casino Royale",
+        "Der rosarote Panther"
+      ],
       "uri_tidal": "tidal://track/79974949",
       "uri_deezer": "deezer://track/417352072",
       "fun_fact_nl": "What's New Pussycat van Burt Bacharach werd genomineerd voor een Oscar. De energieke uitvoering van Tom Jones maakte er een nieuwe hit van.",
@@ -6159,6 +6654,11 @@
         "Lawrence of Arabia",
         "The Great Escape"
       ],
+      "movie_choices_de": [
+        "Die Brücke am Kwai",
+        "Lawrence von Arabien",
+        "Gesprengte Ketten"
+      ],
       "uri_tidal": "tidal://track/5012160",
       "fun_fact_nl": "De Colonel Bogey March in Bridge on the River Kwai wordt gefloten door gevangenen. Het deuntje stamt uit 1914.",
       "awards_nl": [],
@@ -6186,6 +6686,11 @@
         "The Shining",
         "2001: A Space Odyssey",
         "A Clockwork Orange"
+      ],
+      "movie_choices_de": [
+        "Shining",
+        "2001: Odyssee im Weltraum",
+        "Uhrwerk Orange"
       ],
       "uri_tidal": "tidal://track/158177543",
       "uri_deezer": "deezer://track/1105410342",
@@ -6224,6 +6729,11 @@
         "Bullitt",
         "The Italian Job",
         "The Thomas Crown Affair"
+      ],
+      "movie_choices_de": [
+        "Bullitt",
+        "Charlie staubt Millionen ab",
+        "Thomas Crown ist nicht zu fassen"
       ],
       "uri_tidal": "tidal://track/41349300",
       "uri_deezer": "deezer://track/95253896",
@@ -6285,6 +6795,11 @@
         "Chitty Chitty Bang Bang",
         "The Sound of Music"
       ],
+      "movie_choices_de": [
+        "Mary Poppins",
+        "Chitty Chitty Bang Bang",
+        "Meine Lieder, meine Träume"
+      ],
       "uri_tidal": "tidal://track/34186714",
       "uri_deezer": "deezer://track/3118711",
       "fun_fact_nl": "De gebroeders Sherman schreven alle liedjes van Mary Poppins. De score leverde hen in één nacht twee Academy Awards op.",
@@ -6338,6 +6853,11 @@
       "movie_choices": [
         "Yellow Submarine",
         "Help!",
+        "A Hard Day's Night"
+      ],
+      "movie_choices_de": [
+        "Yellow Submarine",
+        "Hi-Hi-Hilfe!",
         "A Hard Day's Night"
       ],
       "uri_tidal": "tidal://track/55130682",
@@ -6436,6 +6956,11 @@
         "A Streetcar Named Desire",
         "West Side Story"
       ],
+      "movie_choices_de": [
+        "Die Faust im Nacken",
+        "Endstation Sehnsucht",
+        "West Side Story"
+      ],
       "uri_tidal": "tidal://track/221698975",
       "uri_deezer": "deezer://track/138064887",
       "fun_fact_nl": "Leonard Bernstein's score voor On the Waterfront bracht jazzinvloeden naar de dramatische film. De score won een Oscar.",
@@ -6479,6 +7004,11 @@
         "The Great Race",
         "Those Magnificent Men in Their Flying Machines",
         "It's a Mad, Mad, Mad, Mad World"
+      ],
+      "movie_choices_de": [
+        "Das große Rennen rund um die Welt",
+        "Die tollkühnen Männer in ihren fliegenden Kisten",
+        "Eine total, total verrückte Welt"
       ],
       "uri_tidal": "tidal://track/148845645",
       "uri_deezer": "deezer://track/2724821611",
@@ -6534,6 +7064,11 @@
         "The Pink Panther",
         "Hatari!"
       ],
+      "movie_choices_de": [
+        "Frühstück bei Tiffany",
+        "Der rosarote Panther",
+        "Hatari!"
+      ],
       "uri_tidal": "tidal://track/70862",
       "uri_deezer": "deezer://track/597555",
       "fun_fact_nl": "Henry Mancini's Baby Elephant Walk uit Hatari! werd een nieuwe hit. Het speelse deuntje paste bij de safarisetting van de film.",
@@ -6577,6 +7112,11 @@
         "The Lord of the Rings: The Fellowship of the Ring",
         "Se7en",
         "The Silence of the Lambs"
+      ],
+      "movie_choices_de": [
+        "Der Herr der Ringe: Die Gefährten",
+        "Se7en",
+        "Das Schweigen der Lämmer"
       ],
       "uri_tidal": "tidal://track/4884284",
       "fun_fact_nl": "De score van Howard Shore voor Silence of the Lambs creëert psychologische angst. De subtiele muziek overweldigt nooit de spanning.",
@@ -6631,6 +7171,11 @@
         "Carousel",
         "Oklahoma!"
       ],
+      "movie_choices_de": [
+        "Meine Lieder, meine Träume",
+        "Carousel",
+        "Oklahoma!"
+      ],
       "uri_tidal": "tidal://track/83516760",
       "uri_deezer": "deezer://track/90657811",
       "fun_fact_nl": "Oklahoma! was de eerste Rodgers en Hammerstein musical die werd verfilmd. Oh, What a Beautiful Morning opent met puur optimisme.",
@@ -6669,6 +7214,11 @@
         "Dirty Harry",
         "The French Connection"
       ],
+      "movie_choices_de": [
+        "Bullitt",
+        "Dirty Harry",
+        "French Connection – Brennpunkt Brooklyn"
+      ],
       "uri_tidal": "tidal://track/172163782",
       "uri_deezer": "deezer://track/1231892972",
       "fun_fact_nl": "Lalo Schifrin's Dirty Harry score gebruikt jazz om de gruizige straten van San Francisco vast te leggen. Clint Eastwood werd een icoon.",
@@ -6706,6 +7256,11 @@
         "Rebel Without a Cause",
         "East of Eden",
         "Giant"
+      ],
+      "movie_choices_de": [
+        "...denn sie wissen nicht, was sie tun",
+        "Jenseits von Eden",
+        "Giganten"
       ],
       "uri_tidal": null,
       "uri_deezer": "deezer://track/3908709",
@@ -6751,6 +7306,11 @@
         "E.T. the Extra-Terrestrial",
         "Close Encounters of the Third Kind"
       ],
+      "movie_choices_de": [
+        "Star Wars: Episode IV – Eine neue Hoffnung",
+        "E.T. – Der Außerirdische",
+        "Unheimliche Begegnung der dritten Art"
+      ],
       "uri_tidal": "tidal://track/2994235",
       "uri_deezer": "deezer://track/13174903",
       "fun_fact_nl": "John Williams' Close Encounters gebruikt een motief van vijf tonen voor buitenaardse communicatie. De sequentie werd popcultuur steno.",
@@ -6794,6 +7354,11 @@
         "Some Like It Hot",
         "The Apartment"
       ],
+      "movie_choices_de": [
+        "Blondinen bevorzugt",
+        "Manche mögen's heiß",
+        "Das Appartement"
+      ],
       "uri_tidal": "tidal://track/37441357",
       "uri_deezer": "deezer://track/68071723",
       "fun_fact_nl": "De score van Some Like It Hot is een weergave van jazz uit de jaren 1920. Marilyn Monroe's Sugar treedt op met een meidenband op het scherm.",
@@ -6825,6 +7390,11 @@
       "movie_choices": [
         "Platoon",
         "The Deer Hunter",
+        "Apocalypse Now"
+      ],
+      "movie_choices_de": [
+        "Platoon",
+        "Die durch die Hölle gehen",
         "Apocalypse Now"
       ],
       "uri_tidal": "tidal://track/288801507",
@@ -6860,6 +7430,11 @@
         "The Hobbit: An Unexpected Journey",
         "The Lord of the Rings: The Two Towers",
         "The Lord of the Rings: The Fellowship of the Ring"
+      ],
+      "movie_choices_de": [
+        "Der Hobbit: Eine unerwartete Reise",
+        "Der Herr der Ringe: Die zwei Türme",
+        "Der Herr der Ringe: Die Gefährten"
       ],
       "uri_tidal": "tidal://track/3175164",
       "uri_deezer": "deezer://track/14628816",
@@ -6914,6 +7489,11 @@
         "Summer of '42",
         "American Graffiti"
       ],
+      "movie_choices_de": [
+        "So wie wir waren",
+        "Summer of '42",
+        "American Graffiti"
+      ],
       "uri_tidal": "tidal://track/15920231",
       "fun_fact_nl": "Het thema Summer of '42 van Michel Legrand won de Oscar. De nostalgische score vangt de eerste liefde tijdens oorlogstijd.",
       "awards_nl": [
@@ -6949,6 +7529,11 @@
         "The Poseidon Adventure",
         "Voyage to the Bottom of the Sea",
         "20,000 Leagues Under the Sea"
+      ],
+      "movie_choices_de": [
+        "Die Höllenfahrt der Poseidon",
+        "Voyage to the Bottom of the Sea",
+        "20.000 Meilen unter dem Meer"
       ],
       "uri_tidal": "tidal://track/17552268",
       "uri_deezer": "deezer://track/61148738",
@@ -6991,6 +7576,11 @@
         "The Bourne Identity",
         "Mission: Impossible III",
         "The Bourne Ultimatum"
+      ],
+      "movie_choices_de": [
+        "Die Bourne Identität",
+        "Mission: Impossible III",
+        "Das Bourne Ultimatum"
       ],
       "uri_tidal": null,
       "uri_deezer": "deezer://track/3808822422",
@@ -7049,6 +7639,11 @@
         "Goldfinger",
         "The Spy Who Loved Me"
       ],
+      "movie_choices_de": [
+        "Leben und sterben lassen",
+        "Goldfinger",
+        "Der Spion, der mich liebte"
+      ],
       "uri_tidal": "tidal://track/100441743",
       "uri_deezer": "deezer://track/3856057061",
       "fun_fact_nl": "Live and Let Die van Wings was het explosieve Bond-thema van Paul McCartney. Het was het eerste rocknummer in de franchise.",
@@ -7093,6 +7688,11 @@
         "A Fistful of Dollars",
         "The Good, the Bad and the Ugly"
       ],
+      "movie_choices_de": [
+        "Spiel mir das Lied vom Tod",
+        "Für eine Handvoll Dollar",
+        "Zwei glorreiche Halunken"
+      ],
       "uri_tidal": "tidal://track/66780978",
       "uri_deezer": "deezer://track/76541459",
       "fun_fact_nl": "The Man With the Harmonica uit Once Upon a Time in the West vertelt een verhaal alleen al door middel van muziek. De melodie onthult de geschiedenis van een personage.",
@@ -7131,6 +7731,11 @@
         "Revolutionary Road",
         "American Beauty",
         "The Shawshank Redemption"
+      ],
+      "movie_choices_de": [
+        "Zeiten des Aufruhrs",
+        "American Beauty",
+        "Die Verurteilten"
       ],
       "uri_tidal": "tidal://track/95842538",
       "uri_deezer": "deezer://track/561867002",
@@ -7184,6 +7789,11 @@
       "movie": "A Summer Place",
       "movie_choices": [
         "Peyton Place",
+        "A Summer Place",
+        "Splendor in the Grass"
+      ],
+      "movie_choices_de": [
+        "Glut unter der Asche",
         "A Summer Place",
         "Splendor in the Grass"
       ],
@@ -7247,6 +7857,11 @@
         "Pearl Harbor",
         "Titanic"
       ],
+      "movie_choices_de": [
+        "Wie ein einziger Tag",
+        "Pearl Harbor",
+        "Titanic"
+      ],
       "uri_tidal": "tidal://track/35140",
       "uri_deezer": "deezer://track/17000055",
       "fun_fact_nl": "My Heart Will Go On van Celine Dion werd onlosmakelijk verbonden met Titanic. Aanvankelijk wilde ze het niet opnemen.",
@@ -7297,6 +7912,11 @@
         "On Her Majesty's Secret Service",
         "You Only Live Twice",
         "The Spy Who Loved Me"
+      ],
+      "movie_choices_de": [
+        "James Bond 007 – Im Geheimdienst Ihrer Majestät",
+        "Man lebt nur zweimal",
+        "Der Spion, der mich liebte"
       ],
       "uri_tidal": "tidal://track/2409300",
       "uri_deezer": "deezer://track/3169677",
@@ -7438,6 +8058,11 @@
         "From Russia with Love",
         "Goldfinger"
       ],
+      "movie_choices_de": [
+        "James Bond 007 jagt Dr. No",
+        "Liebesgrüße aus Moskau",
+        "Goldfinger"
+      ],
       "uri_tidal": "tidal://track/50519622",
       "uri_deezer": "deezer://track/106267650",
       "fun_fact_nl": "John Barry's From Russia with Love vestigde de muzikale stijl van Bond. Het was de eerste Bondfilm met een titelsong.",
@@ -7470,6 +8095,11 @@
         "A Christmas Carol",
         "It's a Wonderful Life",
         "Miracle on 34th Street"
+      ],
+      "movie_choices_de": [
+        "Eine Weihnachtsgeschichte",
+        "Ist das Leben nicht schön?",
+        "Das Wunder von Manhattan"
       ],
       "uri_tidal": "tidal://track/207023490",
       "uri_deezer": "deezer://track/1569861992",
@@ -7524,6 +8154,11 @@
       "movie_choices": [
         "Easter Parade",
         "White Christmas",
+        "Holiday Inn"
+      ],
+      "movie_choices_de": [
+        "Easter Parade",
+        "Weiße Weihnacht",
         "Holiday Inn"
       ],
       "uri_tidal": "tidal://track/93429961",
@@ -9797,6 +10432,11 @@
         "City of Angels",
         "Notting Hill"
       ],
+      "movie_choices_de": [
+        "Dirty Dancing",
+        "Stadt der Engel",
+        "Notting Hill"
+      ],
       "fun_fact": "“Iris” by The Goo Goo Dolls is associated with film “City of Angels”. The track was first released in 1998.",
       "fun_fact_de": "„Iris“ von The Goo Goo Dolls ist mit dem Film „City of Angels“ verbunden. Die Aufnahme erschien erstmals 1998.",
       "fun_fact_es": "«Iris», de The Goo Goo Dolls, está relacionada con la película «City of Angels». La grabación apareció originalmente en 1998.",
@@ -9918,6 +10558,11 @@
       "movie_choices": [
         "Titanic",
         "The Bodyguard",
+        "Grease"
+      ],
+      "movie_choices_de": [
+        "Titanic",
+        "Bodyguard",
         "Grease"
       ],
       "fun_fact": "\"You're the One That I Want,\" is a song performed by American actor and singer John Travolta and Anglo-Australian singer and actress Olivia Newton-John for the 1978 film version of the musical Grease.",
@@ -10084,6 +10729,11 @@
         "She's All That",
         "The Greatest Showman"
       ],
+      "movie_choices_de": [
+        "Pretty Woman",
+        "Eine wie keine",
+        "The Greatest Showman"
+      ],
       "fun_fact": "\"Kiss Me\" is a song written by Matt Slocum and performed by American Christian alternative rock band Sixpence None the Richer. The ballad served as the lead single from their self-titled third album (1997).",
       "fun_fact_de": "„Kiss Me“ von Sixpence None The Richer ist mit dem Film „She's All That“ verbunden. Die Aufnahme erschien erstmals 1997.",
       "fun_fact_es": "«Kiss Me» es una canción grabada por Sixpence None the Richer y lanzada en su álbum del mismo nombre en 1997.",
@@ -10122,6 +10772,11 @@
       "movie_choices": [
         "The Lion King",
         "Beauty and the Beast",
+        "Aladdin"
+      ],
+      "movie_choices_de": [
+        "Der König der Löwen",
+        "Die Schöne und das Biest",
         "Aladdin"
       ],
       "fun_fact": "“Hakuna Matata” by Nathan Lane, Ernie Sabella, Jason Weaver, Joseph Williams is associated with film “The Lion King”. The track was first released in 1994.",
@@ -10247,6 +10902,11 @@
         "Despicable Me 2",
         "Shrek 2"
       ],
+      "movie_choices_de": [
+        "Toy Story",
+        "Ich – Einfach unverbesserlich 2",
+        "Shrek 2"
+      ],
       "fun_fact": "“Accidentally In Love - From \"Shrek 2\" Soundtrack” by Counting Crows is associated with film “Shrek 2”. The track was first released in 2003.",
       "fun_fact_de": "„Accidentally In Love - From \"Shrek 2\" Soundtrack“ von Counting Crows ist mit dem Film „Shrek 2“ verbunden. Die Aufnahme erschien erstmals 2003.",
       "fun_fact_es": "«Accidentally In Love - From \"Shrek 2\" Soundtrack», de Counting Crows, está relacionada con la película «Shrek 2». La grabación apareció originalmente en 2003.",
@@ -10287,6 +10947,11 @@
         "A Star Is Born (2018)",
         "Titanic",
         "The Wiz"
+      ],
+      "movie_choices_de": [
+        "A Star Is Born (2018)",
+        "Titanic",
+        "The Wiz – Das zauberhafte Land"
       ],
       "fun_fact": "“Ease On Down The Road #1 - From \"The Wiz\" Soundtrack” by Diana Ross, Michael Jackson is associated with film “The Wiz”. The track was first released in 1978.",
       "fun_fact_de": "„Ease On Down The Road #1 - From \"The Wiz\" Soundtrack“ von Diana Ross, Michael Jackson ist mit dem Film „The Wiz“ verbunden. Die Aufnahme erschien erstmals 1978.",
@@ -10329,6 +10994,11 @@
         "The Sound of Music",
         "La La Land"
       ],
+      "movie_choices_de": [
+        "A Star Is Born (2018)",
+        "Meine Lieder, meine Träume",
+        "La La Land"
+      ],
       "fun_fact": "\"My Favorite Things\" is a show tune from the 1959 Rodgers and Hammerstein musical The Sound of Music. In the original Broadway production, the song was introduced by Mary Martin playing Maria and Patricia Neway playing Mother Abbess.",
       "fun_fact_de": "My Favorite Things ist ein Lied aus dem 1959 entstandenen Musical The Sound of Music und dem gleichnamigen Film von 1965. Es wurde von Richard Rodgers komponiert, der Text stammt von Oscar Hammerstein II.",
       "fun_fact_es": "«My Favorite Things» («Mis cosas favoritas») es una canción escrita por Richard Rodgers y Oscar Hammerstein II publicada en el año 1959 para la comedia musical de Broadway The Sound of Music, estrenada en 1959.",
@@ -10369,6 +11039,11 @@
         "The Lego Movie",
         "Trolls",
         "Despicable Me 2"
+      ],
+      "movie_choices_de": [
+        "The Lego Movie",
+        "Trolls",
+        "Ich – Einfach unverbesserlich 2"
       ],
       "fun_fact": "“Happy - From \"Despicable Me 2\"” by Pharrell Williams is associated with film “Despicable Me 2”. The track was first released in 2013.",
       "fun_fact_de": "„Happy - From \"Despicable Me 2\"“ von Pharrell Williams ist mit dem Film „Despicable Me 2“ verbunden. Die Aufnahme erschien erstmals 2013.",
@@ -10452,6 +11127,11 @@
         "A Star Is Born (2018)",
         "My Best Friend's Wedding"
       ],
+      "movie_choices_de": [
+        "The Greatest Showman",
+        "A Star Is Born (2018)",
+        "Die Hochzeit meines besten Freundes"
+      ],
       "fun_fact": "\"I Say a Little Prayer\" is a song written by Burt Bacharach and Hal David for the American singer Dionne Warwick, originally peaking at number four on the US Billboard Hot 100 pop singles chart in December 1967.",
       "fun_fact_de": "„I Say a Little Prayer“ von Aretha Franklin ist mit dem Film „My Best Friend's Wedding“ verbunden. Die Aufnahme erschien erstmals 1968.",
       "fun_fact_es": "«I Say a Little Prayer» —en español: «Rezo un poco»— es una canción compuesta por Burt Bacharach y Hal David.",
@@ -10489,6 +11169,11 @@
       "movie": "Shrek",
       "movie_choices": [
         "Despicable Me 2",
+        "Sing",
+        "Shrek"
+      ],
+      "movie_choices_de": [
+        "Ich – Einfach unverbesserlich 2",
         "Sing",
         "Shrek"
       ],
@@ -10531,6 +11216,11 @@
       "movie_choices": [
         "Iron Man",
         "Spider-Man: Into the Spider-Verse",
+        "Batman (1989)"
+      ],
+      "movie_choices_de": [
+        "Iron Man",
+        "Spider-Man: A New Universe",
         "Batman (1989)"
       ],
       "fun_fact": "“Sunflower - Spider-Man: Into the Spider-Verse” by Post Malone, Swae Lee is associated with film “Spider-Man: Into the Spider-Verse”. The track was first released in 2018.",
@@ -10698,6 +11388,11 @@
         "The Greatest Showman",
         "The Great Gatsby"
       ],
+      "movie_choices_de": [
+        "A Star Is Born (2018)",
+        "The Greatest Showman",
+        "Der große Gatsby"
+      ],
       "fun_fact": "\"Young and Beautiful\" is a song by American singer and songwriter Lana Del Rey used for the soundtrack to the drama film The Great Gatsby. Contemporary music critics lauded the single, calling it \"haunting\" and \"somber\".",
       "fun_fact_de": "„Young And Beautiful“ von Lana Del Rey ist mit dem Film „The Great Gatsby“ verbunden. Die Aufnahme erschien erstmals 2013.",
       "fun_fact_es": "«Young and Beautiful» (en español: Joven y Hermosa) es una canción interpretada por la cantautora estadounidense Lana Del Rey.",
@@ -10737,6 +11432,11 @@
       "movie_choices": [
         "A Star Is Born (2018)",
         "The Bodyguard",
+        "Philadelphia"
+      ],
+      "movie_choices_de": [
+        "A Star Is Born (2018)",
+        "Bodyguard",
         "Philadelphia"
       ],
       "fun_fact": "“Streets of Philadelphia - Single Edit” by Bruce Springsteen is associated with film “Philadelphia”. The track was first released in 1993.",
@@ -10862,6 +11562,11 @@
         "Pulp Fiction",
         "A Star Is Born (2018)"
       ],
+      "movie_choices_de": [
+        "Bodyguard",
+        "Pulp Fiction",
+        "A Star Is Born (2018)"
+      ],
       "fun_fact": "\"You Never Can Tell\", also known as \"C'est La Vie\" or \"Teenage Wedding\", is a song written by Chuck Berry. It was composed in the early 1960s while Berry was in federal prison for violating the Mann Act.",
       "fun_fact_de": "You Never Can Tell (deutsch sinngemäß: ‚Man kann nie wissen‘; alternativ auch als C’est la vie und Teenage Wedding bekannt) ist ein Rock-’n’-Roll-Song, den der US-amerikanische Sänger und Komponist Chuck Berry geschrieben hat.",
       "fun_fact_es": "«You Never Can Tell», conocida también como \"C'est La Vie\" o \"Teenage Wedding\", es una canción escrita por Chuck Berry a comienzos de los años 1960.",
@@ -10890,6 +11595,11 @@
       "movie": "Furious 7",
       "movie_choices": [
         "Furious 7",
+        "Notting Hill",
+        "A Star Is Born (2018)"
+      ],
+      "movie_choices_de": [
+        "Fast & Furious 7",
         "Notting Hill",
         "A Star Is Born (2018)"
       ],
@@ -11057,6 +11767,11 @@
         "The Prince of Egypt",
         "Dirty Dancing"
       ],
+      "movie_choices_de": [
+        "Bodyguard",
+        "Der Prinz von Ägypten",
+        "Dirty Dancing"
+      ],
       "fun_fact": "“When You Believe - from The Prince of Egypt” by Whitney Houston, Mariah Carey is associated with film “The Prince of Egypt”. The track was first released in 1998.",
       "fun_fact_de": "„When You Believe - from The Prince of Egypt“ von Whitney Houston, Mariah Carey ist mit dem Film „The Prince of Egypt“ verbunden. Die Aufnahme erschien erstmals 1998.",
       "fun_fact_es": "«When You Believe - from The Prince of Egypt», de Whitney Houston, Mariah Carey, está relacionada con la película «The Prince of Egypt». La grabación apareció originalmente en 1998.",
@@ -11180,6 +11895,11 @@
         "The Greatest Showman",
         "Charlie's Angels"
       ],
+      "movie_choices_de": [
+        "La La Land",
+        "The Greatest Showman",
+        "Drei Engel für Charlie"
+      ],
       "fun_fact": "“Independent Women, Pt. 1” by Destiny's Child is associated with film “Charlie's Angels”. The track was first released in 2000.",
       "fun_fact_de": "„Independent Women, Pt. 1“ von Destiny's Child ist mit dem Film „Charlie's Angels“ verbunden. Die Aufnahme erschien erstmals 2000.",
       "fun_fact_es": "«Independent Women, Pt. 1», de Destiny's Child, está relacionada con la película «Charlie's Angels». La grabación apareció originalmente en 2000.",
@@ -11260,6 +11980,11 @@
         "Legally Blonde",
         "Dirty Dancing"
       ],
+      "movie_choices_de": [
+        "Bodyguard",
+        "Natürlich blond",
+        "Dirty Dancing"
+      ],
       "fun_fact": "“Perfect Day - Chris Lord Alge Mix” by Hoku is associated with film “Legally Blonde”. The track was first released in 2000.",
       "fun_fact_de": "„Perfect Day - Chris Lord Alge Mix“ von Hoku ist mit dem Film „Legally Blonde“ verbunden. Die Aufnahme erschien erstmals 2000.",
       "fun_fact_es": "«Perfect Day - Chris Lord Alge Mix», de Hoku, está relacionada con la película «Legally Blonde». La grabación apareció originalmente en 2000.",
@@ -11297,6 +12022,11 @@
       "movie": "Willy Wonka & the Chocolate Factory",
       "movie_choices": [
         "Willy Wonka & the Chocolate Factory",
+        "Titanic",
+        "A Star Is Born (2018)"
+      ],
+      "movie_choices_de": [
+        "Willy Wonka & die Schokoladenfabrik",
         "Titanic",
         "A Star Is Born (2018)"
       ],
@@ -11341,6 +12071,11 @@
         "Zootopia 2",
         "Kung Fu Panda",
         "The Super Mario Bros. Movie"
+      ],
+      "movie_choices_de": [
+        "Zoomania 2",
+        "Kung Fu Panda",
+        "Der Super Mario Bros. Film"
       ],
       "fun_fact": "“Zoo” by Disney, Shakira is associated with film “Zootopia 2”. The track was first released in 2025.",
       "fun_fact_de": "„Zoo“ von Disney, Shakira ist mit dem Film „Zootopia 2“ verbunden. Die Aufnahme erschien erstmals 2025.",
@@ -11421,6 +12156,11 @@
       "movie": "A Minecraft Movie",
       "movie_choices": [
         "A Minecraft Movie",
+        "Moulin Rouge!",
+        "La La Land"
+      ],
+      "movie_choices_de": [
+        "Ein Minecraft Film",
         "Moulin Rouge!",
         "La La Land"
       ],
@@ -11547,6 +12287,11 @@
         "Sing",
         "KPop Demon Hunters"
       ],
+      "movie_choices_de": [
+        "Ich – Einfach unverbesserlich 2",
+        "Sing",
+        "KPop Demon Hunters"
+      ],
       "fun_fact": "“Golden” by HUNTR/X, EJAE, AUDREY NUNA, REI AMI, KPop Demon Hunters Cast is associated with film “KPop Demon Hunters”. The track was first released in 2025.",
       "fun_fact_de": "Golden ist ein Lied der fiktiven K-Pop-Girlgroup Huntr/x aus dem Animationsfilm KPop Demon Hunters.",
       "fun_fact_es": "«Golden», de HUNTR/X, EJAE, AUDREY NUNA, REI AMI, KPop Demon Hunters Cast, está relacionada con la película «KPop Demon Hunters». La grabación apareció originalmente en 2025.",
@@ -11586,6 +12331,11 @@
       "movie_choices": [
         "Trolls",
         "The Super Mario Bros. Movie",
+        "Sing"
+      ],
+      "movie_choices_de": [
+        "Trolls",
+        "Der Super Mario Bros. Film",
         "Sing"
       ],
       "fun_fact": "\"Peaches\" is a song by American actor and musician Jack Black from the Nintendo/Illumination film The Super Mario Bros. Movie, in which he voices Bowser.",
@@ -11670,6 +12420,11 @@
         "KPop Demon Hunters",
         "Despicable Me 2"
       ],
+      "movie_choices_de": [
+        "The Lego Movie",
+        "KPop Demon Hunters",
+        "Ich – Einfach unverbesserlich 2"
+      ],
       "fun_fact": "\"Your Idol\" is a song performed by Andrew Choi, Neckwav, Danny Chung, Kevin Woo and samUIL Lee as the fictional K-pop boy group the Saja Boys in the 2025 animated musical fantasy film, KPop Demon Hunters.",
       "fun_fact_de": "„Your Idol“ von Saja Boys, Andrew Choi, Neckwav, Danny Chung, KEVIN WOO, samUIL Lee, KPop Demon Hunters Cast ist mit dem Film „KPop Demon Hunters“ verbunden. Die Aufnahme erschien erstmals 2025.",
       "fun_fact_es": "«Your Idol», de Saja Boys, Andrew Choi, Neckwav, Danny Chung, KEVIN WOO, samUIL Lee, KPop Demon Hunters Cast, está relacionada con la película «KPop Demon Hunters». La grabación apareció originalmente en 2025.",
@@ -11750,6 +12505,11 @@
         "The Super Mario Bros. Movie",
         "Sing"
       ],
+      "movie_choices_de": [
+        "Sing 2",
+        "Der Super Mario Bros. Film",
+        "Sing"
+      ],
       "fun_fact": "“Could Have Been Me” by Halsey is associated with film “Sing 2”. The track was first released in 2021.",
       "fun_fact_de": "„Could Have Been Me“ von Halsey ist mit dem Film „Sing 2“ verbunden. Die Aufnahme erschien erstmals 2021.",
       "fun_fact_es": "«Could Have Been Me», de Halsey, está relacionada con la película «Sing 2». La grabación apareció originalmente en 2021.",
@@ -11789,6 +12549,11 @@
       "movie_choices": [
         "Beauty and the Beast",
         "Tangled",
+        "Encanto"
+      ],
+      "movie_choices_de": [
+        "Die Schöne und das Biest",
+        "Rapunzel – Neu verföhnt",
         "Encanto"
       ],
       "fun_fact": "“We Don't Talk About Bruno” by Carolina Gaitán - La Gaita, Mauro Castillo, Adassa, Rhenzy Feliz, Diane Guerrero, Stephanie Beatriz, Encanto - Cast is associated with film “Encanto”. The track was first released in 2021.",
@@ -11832,6 +12597,11 @@
         "The Bodyguard",
         "Wonka"
       ],
+      "movie_choices_de": [
+        "The Greatest Showman",
+        "Bodyguard",
+        "Wonka"
+      ],
       "fun_fact": "“Pure Imagination (from \"Wonka\")” by Timothée Chalamet is associated with film “Wonka”. The track was first released in 2023.",
       "fun_fact_de": "„Pure Imagination (from \"Wonka\")“ von Timothée Chalamet ist mit dem Film „Wonka“ verbunden. Die Aufnahme erschien erstmals 2023.",
       "fun_fact_es": "«Pure Imagination (from \"Wonka\")», de Timothée Chalamet, está relacionada con la película «Wonka». La grabación apareció originalmente en 2023.",
@@ -11872,6 +12642,11 @@
         "Frozen",
         "Aladdin",
         "Beauty and the Beast"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Aladdin",
+        "Die Schöne und das Biest"
       ],
       "fun_fact": "“Let It Go - From \"Frozen\"/Soundtrack Version” by Idina Menzel is associated with film “Frozen”. The track was first released in 2013.",
       "fun_fact_de": "„Let It Go - From \"Frozen\"/Soundtrack Version“ von Idina Menzel ist mit dem Film „Frozen“ verbunden. Die Aufnahme erschien erstmals 2013.",
@@ -11996,6 +12771,11 @@
         "Moana",
         "The Little Mermaid"
       ],
+      "movie_choices_de": [
+        "Vaiana 2",
+        "Vaiana",
+        "Arielle, die Meerjungfrau"
+      ],
       "fun_fact": "“Beyond (End Credit Version) - From \"Vaiana 2\"” by Auli'i Cravalho, Te Vaka is associated with film “Moana 2”. The track was first released in 2024.",
       "fun_fact_de": "„Beyond (End Credit Version) - From \"Vaiana 2\"“ von Auli'i Cravalho, Te Vaka ist mit dem Film „Moana 2“ verbunden. Die Aufnahme erschien erstmals 2024.",
       "fun_fact_es": "«Beyond (End Credit Version) - From \"Vaiana 2\"», de Auli'i Cravalho, Te Vaka, está relacionada con la película «Moana 2». La grabación apareció originalmente en 2024.",
@@ -12034,6 +12814,11 @@
         "Titanic",
         "Notting Hill",
         "The SpongeBob Movie: Sponge on the Run"
+      ],
+      "movie_choices_de": [
+        "Titanic",
+        "Notting Hill",
+        "SpongeBob Schwammkopf: Eine schwammtastische Rettung"
       ],
       "fun_fact": "“Agua (with J Balvin)” by Tainy, J Balvin is associated with film “The SpongeBob Movie: Sponge on the Run”. The track was first released in 2020.",
       "fun_fact_de": "„Agua (with J Balvin)“ von Tainy, J Balvin ist mit dem Film „The SpongeBob Movie: Sponge on the Run“ verbunden. Die Aufnahme erschien erstmals 2020.",
@@ -12076,6 +12861,11 @@
         "The Lego Movie",
         "Elemental",
         "Despicable Me 2"
+      ],
+      "movie_choices_de": [
+        "The Lego Movie",
+        "Elemental",
+        "Ich – Einfach unverbesserlich 2"
       ],
       "fun_fact": "\"Steal The Show\" is a song by American singer-songwriter Lauv, from the soundtrack to Pixar's 2023 film Elemental. The film's composer Thomas Newman and Michael Matosic respectively handled the music and lyrics with Lauv.",
       "fun_fact_de": "„Steal The Show“ von Lauv ist mit dem Film „Elemental“ verbunden. Die Aufnahme erschien erstmals 2023.",
@@ -12153,6 +12943,11 @@
         "Trolls World Tour",
         "The Super Mario Bros. Movie"
       ],
+      "movie_choices_de": [
+        "Shrek 2",
+        "Trolls World Tour",
+        "Der Super Mario Bros. Film"
+      ],
       "fun_fact": "“The Other Side (from Trolls World Tour)” by SZA, Justin Timberlake is associated with film “Trolls World Tour”. The track was first released in 2020.",
       "fun_fact_de": "„The Other Side (from Trolls World Tour)“ von SZA, Justin Timberlake ist mit dem Film „Trolls World Tour“ verbunden. Die Aufnahme erschien erstmals 2020.",
       "fun_fact_es": "«The Other Side (from Trolls World Tour)», de SZA, Justin Timberlake, está relacionada con la película «Trolls World Tour». La grabación apareció originalmente en 2020.",
@@ -12193,6 +12988,11 @@
         "Sing",
         "Shrek 2",
         "Despicable Me 2"
+      ],
+      "movie_choices_de": [
+        "Sing",
+        "Shrek 2",
+        "Ich – Einfach unverbesserlich 2"
       ],
       "fun_fact": "\"Just a Cloud Away\" is a song written, produced, and performed by American musician Pharrell Williams from the soundtrack album for the film Despicable Me 2, released on July 2, 2013.",
       "fun_fact_de": "„Just a Cloud Away“ von Pharrell Williams ist mit dem Film „Despicable Me 2“ verbunden. Die Aufnahme erschien erstmals 2013.",
@@ -12235,6 +13035,11 @@
         "Frozen 2",
         "Encanto"
       ],
+      "movie_choices_de": [
+        "Arielle, die Meerjungfrau",
+        "Die Eiskönigin 2",
+        "Encanto"
+      ],
       "fun_fact": "“Into the Unknown” by Idina Menzel, AURORA is associated with film “Frozen 2”. The track was first released in 2019.",
       "fun_fact_de": "Into the Unknown ist ein für den Disney-Film Die Eiskönigin II (Frozen 2) von Kristen Anderson-Lopez und Robert Lopez geschriebenes Lied. Es wird von Idina Menzel gesungen.",
       "fun_fact_es": "«Into the Unknown» es una canción de la cantante estadounidense Idina Menzel y la cantante noruega Aurora para la película Frozen II (2019).",
@@ -12268,6 +13073,11 @@
       "movie_choices": [
         "The Lego Movie",
         "Despicable Me 2",
+        "Trolls World Tour"
+      ],
+      "movie_choices_de": [
+        "The Lego Movie",
+        "Ich – Einfach unverbesserlich 2",
         "Trolls World Tour"
       ],
       "fun_fact": "“Just Sing” by Justin Timberlake, Anna Kendrick, Kelly Clarkson, Mary J. Blige, Anderson .Paak, Kenan Thompson is associated with film “Trolls World Tour”. The track was first released in 2020.",
@@ -12311,6 +13121,11 @@
         "The Super Mario Bros. Movie",
         "Despicable Me 2"
       ],
+      "movie_choices_de": [
+        "Home",
+        "Der Super Mario Bros. Film",
+        "Ich – Einfach unverbesserlich 2"
+      ],
       "fun_fact": "“Dancing In The Dark - From The \"Home\" Soundtrack” by Rihanna is associated with film “Home”. The track was first released in 2013.",
       "fun_fact_de": "„Dancing In The Dark - From The \"Home\" Soundtrack“ von Rihanna ist mit dem Film „Home“ verbunden. Die Aufnahme erschien erstmals 2013.",
       "fun_fact_es": "«Dancing In The Dark - From The \"Home\" Soundtrack», de Rihanna, está relacionada con la película «Home». La grabación apareció originalmente en 2013.",
@@ -12348,6 +13163,11 @@
       "movie": "Big Hero 6",
       "movie_choices": [
         "Big Hero 6",
+        "Sing",
+        "Kung Fu Panda"
+      ],
+      "movie_choices_de": [
+        "Baymax – Riesiges Robowabohu",
         "Sing",
         "Kung Fu Panda"
       ],
@@ -12420,6 +13240,11 @@
       "movie_choices": [
         "Pretty Woman",
         "Brave",
+        "Dirty Dancing"
+      ],
+      "movie_choices_de": [
+        "Pretty Woman",
+        "Merida – Legende der Highlands",
         "Dirty Dancing"
       ],
       "fun_fact": "“Touch The Sky” by Julie Fowlis is associated with film “Brave”. The track was first released in 2012.",
@@ -12497,6 +13322,11 @@
         "Trolls",
         "Wreck-It Ralph"
       ],
+      "movie_choices_de": [
+        "Ich – Einfach unverbesserlich 2",
+        "Trolls",
+        "Ralph reicht's"
+      ],
       "fun_fact": "“When Can I See You Again? - From \"Wreck-It Ralph\"/Soundtrack Version” by Owl City is associated with film “Wreck-It Ralph”. The track was first released in 2012.",
       "fun_fact_de": "„When Can I See You Again? - From \"Wreck-It Ralph\"/Soundtrack Version“ von Owl City ist mit dem Film „Wreck-It Ralph“ verbunden. Die Aufnahme erschien erstmals 2012.",
       "fun_fact_es": "«When Can I See You Again? - From \"Wreck-It Ralph\"/Soundtrack Version», de Owl City, está relacionada con la película «Wreck-It Ralph». La grabación apareció originalmente en 2012.",
@@ -12538,6 +13368,11 @@
         "Beauty and the Beast",
         "The Lion King"
       ],
+      "movie_choices_de": [
+        "Die Eiskönigin 2",
+        "Die Schöne und das Biest",
+        "Der König der Löwen"
+      ],
       "fun_fact": "“Into the Unknown - Panic! At The Disco Version” by Panic! At The Disco is associated with film “Frozen 2”. The track was first released in 2019.",
       "fun_fact_de": "„Into the Unknown - Panic! At The Disco Version“ von Panic! At The Disco ist mit dem Film „Frozen 2“ verbunden. Die Aufnahme erschien erstmals 2019.",
       "fun_fact_es": "«Into the Unknown - Panic! At The Disco Version», de Panic! At The Disco, está relacionada con la película «Frozen 2». La grabación apareció originalmente en 2019.",
@@ -12571,6 +13406,11 @@
       "movie_choices": [
         "Trolls World Tour",
         "Despicable Me 2",
+        "Shrek 2"
+      ],
+      "movie_choices_de": [
+        "Trolls World Tour",
+        "Ich – Einfach unverbesserlich 2",
         "Shrek 2"
       ],
       "fun_fact": "“Don't Slack (from Trolls World Tour)” by Anderson .Paak, Justin Timberlake is associated with film “Trolls World Tour”. The track was first released in 2020.",
@@ -12696,6 +13536,11 @@
         "Despicable Me 2",
         "Toy Story"
       ],
+      "movie_choices_de": [
+        "Kung Fu Panda",
+        "Ich – Einfach unverbesserlich 2",
+        "Toy Story"
+      ],
       "fun_fact": "“Kung Fu Fighting - From \"Kung Fu Panda\"” by CeeLo Green, Jack Black is associated with film “Kung Fu Panda”. The track was first released in 2008.",
       "fun_fact_de": "„Kung Fu Fighting - From \"Kung Fu Panda\"“ von CeeLo Green, Jack Black ist mit dem Film „Kung Fu Panda“ verbunden. Die Aufnahme erschien erstmals 2008.",
       "fun_fact_es": "«Kung Fu Fighting - From \"Kung Fu Panda\"», de CeeLo Green, Jack Black, está relacionada con la película «Kung Fu Panda». La grabación apareció originalmente en 2008.",
@@ -12734,6 +13579,11 @@
       "movie": "Monsters, Inc.",
       "movie_choices": [
         "Monsters, Inc.",
+        "Pretty Woman",
+        "La La Land"
+      ],
+      "movie_choices_de": [
+        "Die Monster AG",
         "Pretty Woman",
         "La La Land"
       ],
@@ -12776,6 +13626,11 @@
       "movie_choices": [
         "Aladdin",
         "Beauty and the Beast",
+        "Encanto"
+      ],
+      "movie_choices_de": [
+        "Aladdin",
+        "Die Schöne und das Biest",
         "Encanto"
       ],
       "fun_fact": "\"Be Our Guest\" is a song written by lyricist Howard Ashman and composer Alan Menken for Walt Disney Pictures' animated film Beauty and the Beast (1991).",
@@ -12859,6 +13714,11 @@
         "Stranger Things",
         "Notting Hill",
         "The Bodyguard"
+      ],
+      "movie_choices_de": [
+        "Stranger Things",
+        "Notting Hill",
+        "Bodyguard"
       ],
       "fun_fact": "“Running Up That Hill (A Deal With God)” by Kate Bush is associated with TV series “Stranger Things”. The track was first released in 1985.",
       "fun_fact_de": "„Running Up That Hill (A Deal With God)“ von Kate Bush ist mit der Fernsehserie „Stranger Things“ verbunden. Die Aufnahme erschien erstmals 1985.",
@@ -12983,6 +13843,11 @@
         "Pirates of the Caribbean: The Curse of the Black Pearl",
         "La La Land"
       ],
+      "movie_choices_de": [
+        "Titanic",
+        "Fluch der Karibik",
+        "La La Land"
+      ],
       "fun_fact": "“He's a Pirate” by Klaus Badelt is associated with film “Pirates of the Caribbean: The Curse of the Black Pearl”. The track was first released in 2003.",
       "fun_fact_de": "„He's a Pirate“ von Klaus Badelt ist mit dem Film „Pirates of the Caribbean: The Curse of the Black Pearl“ verbunden. Die Aufnahme erschien erstmals 2003.",
       "fun_fact_es": "«He's a Pirate», de Klaus Badelt, está relacionada con la película «Pirates of the Caribbean: The Curse of the Black Pearl». La grabación apareció originalmente en 2003.",
@@ -13021,6 +13886,11 @@
       "movie": "Inception",
       "movie_choices": [
         "The Bodyguard",
+        "Pretty Woman",
+        "Inception"
+      ],
+      "movie_choices_de": [
+        "Bodyguard",
         "Pretty Woman",
         "Inception"
       ],
@@ -13065,6 +13935,11 @@
         "Moulin Rouge!",
         "Titanic"
       ],
+      "movie_choices_de": [
+        "Die fabelhafte Welt der Amélie",
+        "Moulin Rouge!",
+        "Titanic"
+      ],
       "fun_fact": "“Comptine d'un autre été, l'après-midi” by Yann Tiersen is associated with film “Amélie”. The track was first released in 2001.",
       "fun_fact_de": "„Comptine d'un autre été, l'après-midi“ von Yann Tiersen ist mit dem Film „Amélie“ verbunden. Die Aufnahme erschien erstmals 2001.",
       "fun_fact_es": "«Comptine d'un autre été, l'après-midi», de Yann Tiersen, está relacionada con la película «Amélie». La grabación apareció originalmente en 2001.",
@@ -13105,6 +13980,11 @@
         "Fantastic Beasts: The Crimes of Grindelwald",
         "The Lord of the Rings: The Fellowship of the Ring",
         "Harry Potter and the Philosopher's Stone"
+      ],
+      "movie_choices_de": [
+        "Phantastische Tierwesen: Grindelwalds Verbrechen",
+        "Der Herr der Ringe: Die Gefährten",
+        "Harry Potter und der Stein der Weisen"
       ],
       "fun_fact": "\"Hedwig's Theme\" is an orchestral piece composed by John Williams. It serves as the main theme for the Harry Potter film series, based on the series of popular fantasy novels of the same name by author J.",
       "fun_fact_de": "Hedwig’s Theme ist ein von John Williams komponiertes Orchesterstück. Es ist das Hauptthema für die Harry-Potter-Filmreihe, die auf der gleichnamigen Fantasy-Romanreihe der Autorin Joanne K.",
@@ -13147,6 +14027,11 @@
         "Dirty Dancing",
         "The Bodyguard"
       ],
+      "movie_choices_de": [
+        "Zurück in die Zukunft",
+        "Dirty Dancing",
+        "Bodyguard"
+      ],
       "fun_fact": "“Back To The Future - Original Score/End Credits” by The Outatime Orchestra is associated with film “Back to the Future”. The track was first released in 1985.",
       "fun_fact_de": "„Back To The Future - Original Score/End Credits“ von The Outatime Orchestra ist mit dem Film „Back to the Future“ verbunden. Die Aufnahme erschien erstmals 1985.",
       "fun_fact_es": "«Back To The Future - Original Score/End Credits», de The Outatime Orchestra, está relacionada con la película «Back to the Future». La grabación apareció originalmente en 1985.",
@@ -13186,6 +14071,11 @@
         "The Lion King",
         "Tangled",
         "Moana"
+      ],
+      "movie_choices_de": [
+        "Der König der Löwen",
+        "Rapunzel – Neu verföhnt",
+        "Vaiana"
       ],
       "fun_fact": "“This Land” by Hans Zimmer, Lebo M. is associated with film “The Lion King”. The track was first released in 1994.",
       "fun_fact_de": "„This Land“ von Hans Zimmer, Lebo M. ist mit dem Film „The Lion King“ verbunden. Die Aufnahme erschien erstmals 1994.",
@@ -13228,6 +14118,11 @@
         "Star Wars",
         "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe"
       ],
+      "movie_choices_de": [
+        "Der Herr der Ringe: Die Gefährten",
+        "Star Wars",
+        "Die Chroniken von Narnia: Der König von Narnia"
+      ],
       "fun_fact": "“Star Wars (Main Theme)” by John Williams, London Symphony Orchestra is associated with film “Star Wars”. The track was first released in 1980.",
       "fun_fact_de": "„Star Wars (Main Theme)“ von John Williams, London Symphony Orchestra ist mit dem Film „Star Wars“ verbunden. Die Aufnahme erschien erstmals 1980.",
       "fun_fact_es": "«Star Wars (Main Theme)», de John Williams, London Symphony Orchestra, está relacionada con la película «Star Wars». La grabación apareció originalmente en 1980.",
@@ -13266,6 +14161,11 @@
       "movie": "The Theory of Everything",
       "movie_choices": [
         "The Theory of Everything",
+        "A Star Is Born (2018)",
+        "La La Land"
+      ],
+      "movie_choices_de": [
+        "Die Entdeckung der Unendlichkeit",
         "A Star Is Born (2018)",
         "La La Land"
       ],
@@ -13382,6 +14282,11 @@
         "Robin Hood: Prince of Thieves",
         "Notting Hill"
       ],
+      "movie_choices_de": [
+        "La La Land",
+        "Robin Hood – König der Diebe",
+        "Notting Hill"
+      ],
       "fun_fact": "“Robin Hood: Prince of Thieves” by Cinematic Symphony Orchestra is associated with film “Robin Hood: Prince of Thieves”. The track was first released in 2023.",
       "fun_fact_de": "„Robin Hood: Prince of Thieves“ von Cinematic Symphony Orchestra ist mit dem Film „Robin Hood: Prince of Thieves“ verbunden. Die Aufnahme erschien erstmals 2023.",
       "fun_fact_es": "«Robin Hood: Prince of Thieves», de Cinematic Symphony Orchestra, está relacionada con la película «Robin Hood: Prince of Thieves». La grabación apareció originalmente en 2023.",
@@ -13423,6 +14328,11 @@
         "Titanic",
         "The Bodyguard"
       ],
+      "movie_choices_de": [
+        "Der Soldat James Ryan",
+        "Titanic",
+        "Bodyguard"
+      ],
       "fun_fact": "“Hymn To The Fallen - From \"Saving Private Ryan\" Soundtrack” by John Williams is associated with film “Saving Private Ryan”. The track was first released in 1998.",
       "fun_fact_de": "„Hymn To The Fallen - From \"Saving Private Ryan\" Soundtrack“ von John Williams ist mit dem Film „Saving Private Ryan“ verbunden. Die Aufnahme erschien erstmals 1998.",
       "fun_fact_es": "«Hymn To The Fallen - From \"Saving Private Ryan\" Soundtrack», de John Williams, está relacionada con la película «Saving Private Ryan». La grabación apareció originalmente en 1998.",
@@ -13463,6 +14373,11 @@
         "The NeverEnding Story",
         "The Hobbit: An Unexpected Journey",
         "The Lord of the Rings: The Fellowship of the Ring"
+      ],
+      "movie_choices_de": [
+        "Die unendliche Geschichte",
+        "Der Hobbit: Eine unerwartete Reise",
+        "Der Herr der Ringe: Die Gefährten"
       ],
       "fun_fact": "“Misty Mountains” by Richard Armitage, The Dwarf Cast is associated with film “The Hobbit: An Unexpected Journey”. The track was first released in 2012.",
       "fun_fact_de": "„Misty Mountains“ von Richard Armitage, The Dwarf Cast ist mit dem Film „The Hobbit: An Unexpected Journey“ verbunden. Die Aufnahme erschien erstmals 2012.",
@@ -13544,6 +14459,11 @@
       "movie_choices": [
         "La La Land",
         "Schindler's List",
+        "Dirty Dancing"
+      ],
+      "movie_choices_de": [
+        "La La Land",
+        "Schindlers Liste",
         "Dirty Dancing"
       ],
       "fun_fact": "“Theme From Schindler's List” by John Williams, Itzhak Perlman, Boston Symphony Orchestra is associated with film “Schindler's List”. The track was first released in 1993.",
@@ -13628,6 +14548,11 @@
         "Titanic",
         "Moulin Rouge!"
       ],
+      "movie_choices_de": [
+        "Die Verurteilten",
+        "Titanic",
+        "Moulin Rouge!"
+      ],
       "fun_fact": "“Shawshank Prison - Stoic Theme” by Thomas Newman is associated with film “The Shawshank Redemption”. The track was first released in 1994.",
       "fun_fact_de": "„Shawshank Prison - Stoic Theme“ von Thomas Newman ist mit dem Film „The Shawshank Redemption“ verbunden. Die Aufnahme erschien erstmals 1994.",
       "fun_fact_es": "«Shawshank Prison - Stoic Theme», de Thomas Newman, está relacionada con la película «The Shawshank Redemption». La grabación apareció originalmente en 1994.",
@@ -13669,6 +14594,11 @@
         "Cast Away",
         "The Greatest Showman"
       ],
+      "movie_choices_de": [
+        "Dirty Dancing",
+        "Cast Away – Verschollen",
+        "The Greatest Showman"
+      ],
       "fun_fact": "“End Title” by Alan Silvestri is associated with film “Cast Away”. The track was first released in 1986.",
       "fun_fact_de": "„End Title“ von Alan Silvestri ist mit dem Film „Cast Away“ verbunden. Die Aufnahme erschien erstmals 1986.",
       "fun_fact_es": "«End Title», de Alan Silvestri, está relacionada con la película «Cast Away». La grabación apareció originalmente en 1986.",
@@ -13699,6 +14629,11 @@
         "Around the World in 80 Days",
         "Notting Hill",
         "The Bodyguard"
+      ],
+      "movie_choices_de": [
+        "In 80 Tagen um die Welt",
+        "Notting Hill",
+        "Bodyguard"
       ],
       "fun_fact": "“Main Theme - From “Around the World in 80 Days”” by The City of Prague Philharmonic Orchestra is associated with film “Around the World in 80 Days”. The track was first released in 1999.",
       "fun_fact_de": "„Main Theme - From “Around the World in 80 Days”“ von The City of Prague Philharmonic Orchestra ist mit dem Film „Around the World in 80 Days“ verbunden. Die Aufnahme erschien erstmals 1999.",
@@ -13782,6 +14717,11 @@
         "The Magnificent Seven",
         "La La Land"
       ],
+      "movie_choices_de": [
+        "The Greatest Showman",
+        "Die glorreichen Sieben",
+        "La La Land"
+      ],
       "fun_fact": "“The Magnificent Seven” by Elmer Bernstein is associated with film “The Magnificent Seven”. The track was first released in 1966.",
       "fun_fact_de": "„The Magnificent Seven“ von Elmer Bernstein ist mit dem Film „The Magnificent Seven“ verbunden. Die Aufnahme erschien erstmals 1966.",
       "fun_fact_es": "«The Magnificent Seven», de Elmer Bernstein, está relacionada con la película «The Magnificent Seven». La grabación apareció originalmente en 1966.",
@@ -13822,6 +14762,11 @@
         "The Simpsons",
         "The X-Files",
         "Edward Scissorhands"
+      ],
+      "movie_choices_de": [
+        "Die Simpsons",
+        "Akte X",
+        "Edward mit den Scherenhänden"
       ],
       "fun_fact": "“Introduction (Titles)” by Danny Elfman is associated with TV series “Edward Scissorhands”. The track was first released in 1990.",
       "fun_fact_de": "„Introduction (Titles)“ von Danny Elfman ist mit der Fernsehserie „Edward Scissorhands“ verbunden. Die Aufnahme erschien erstmals 1990.",
@@ -13977,6 +14922,11 @@
         "The Dukes of Hazzard",
         "Friends"
       ],
+      "movie_choices_de": [
+        "Modern Family",
+        "Ein Duke kommt selten allein",
+        "Friends"
+      ],
       "fun_fact": "“Theme from \"The Dukes of Hazzard\" (Good Ol' Boys)” by Waylon Jennings is associated with TV series “The Dukes of Hazzard”. The track was first released in 1980.",
       "fun_fact_de": "„Theme from \"The Dukes of Hazzard\" (Good Ol' Boys)“ von Waylon Jennings ist mit der Fernsehserie „The Dukes of Hazzard“ verbunden. Die Aufnahme erschien erstmals 1980.",
       "fun_fact_es": "«Theme from \"The Dukes of Hazzard\" (Good Ol' Boys)», de Waylon Jennings, está relacionada con la serie «The Dukes of Hazzard». La grabación apareció originalmente en 1980.",
@@ -14015,6 +14965,11 @@
       "movie": "The X-Files",
       "movie_choices": [
         "The X-Files",
+        "Grey's Anatomy",
+        "Full House"
+      ],
+      "movie_choices_de": [
+        "Akte X",
         "Grey's Anatomy",
         "Full House"
       ],
@@ -14057,6 +15012,11 @@
       "movie_choices": [
         "Grey's Anatomy",
         "The Simpsons",
+        "The Office (US)"
+      ],
+      "movie_choices_de": [
+        "Grey's Anatomy",
+        "Die Simpsons",
         "The Office (US)"
       ],
       "fun_fact": "“The Simpsons Main Title Theme (Extended Version)” by The Simpsons is associated with TV series “The Simpsons”. The track was first released in 1997.",
@@ -14241,6 +15201,11 @@
         "Scrubs",
         "The Love Boat"
       ],
+      "movie_choices_de": [
+        "ER",
+        "Scrubs",
+        "Love Boat"
+      ],
       "fun_fact": "“The Love Boat” by Keith Ferreira is associated with TV series “The Love Boat”. The track was first released in 2009.",
       "fun_fact_de": "„The Love Boat“ von Keith Ferreira ist mit der Fernsehserie „The Love Boat“ verbunden. Die Aufnahme erschien erstmals 2009.",
       "fun_fact_es": "«The Love Boat», de Keith Ferreira, está relacionada con la serie «The Love Boat». La grabación apareció originalmente en 2009.",
@@ -14271,6 +15236,11 @@
         "The Big Bang Theory",
         "The Golden Girls",
         "The Simpsons"
+      ],
+      "movie_choices_de": [
+        "The Big Bang Theory",
+        "Golden Girls",
+        "Die Simpsons"
       ],
       "fun_fact": "“The Golden Girls” by TV Themes is associated with TV series “The Golden Girls”. The track was first released in 2015.",
       "fun_fact_de": "„The Golden Girls“ von TV Themes ist mit der Fernsehserie „The Golden Girls“ verbunden. Die Aufnahme erschien erstmals 2015.",
@@ -14313,6 +15283,11 @@
         "Modern Family",
         "Married... with Children"
       ],
+      "movie_choices_de": [
+        "The Big Bang Theory",
+        "Modern Family",
+        "Eine schrecklich nette Familie"
+      ],
       "fun_fact": "\"Love and Marriage\" is a 1955 song with lyrics by Sammy Cahn and music by Jimmy Van Heusen. It was introduced and popularized by Frank Sinatra, whose recording reached #5 on the Billboard chart and #3 on the UK singles chart.",
       "fun_fact_de": "Love and Marriage ist ein Song von Sammy Cahn (Text) und Jimmy Van Heusen (Musik). Populär wurde er durch Frank Sinatras Version von 1955 sowie als Titelsong von Eine schrecklich nette Familie (1987–1997).",
       "fun_fact_es": "«Love And Marriage», de Frank Sinatra, está relacionada con la serie «Married... with Children». La grabación apareció originalmente en 1955.",
@@ -14343,6 +15318,11 @@
         "Saved by the Bell",
         "Cheers",
         "The Simpsons"
+      ],
+      "movie_choices_de": [
+        "California High School",
+        "Cheers",
+        "Die Simpsons"
       ],
       "fun_fact": "“Saved By The Bell - The TV Theme” by TV Themes is associated with TV series “Saved by the Bell”. The track was first released in 2015.",
       "fun_fact_de": "„Saved By The Bell - The TV Theme“ von TV Themes ist mit der Fernsehserie „Saved by the Bell“ verbunden. Die Aufnahme erschien erstmals 2015.",
@@ -14384,6 +15364,11 @@
         "Friends",
         "Full House",
         "The A-Team"
+      ],
+      "movie_choices_de": [
+        "Friends",
+        "Full House",
+        "Das A-Team"
       ],
       "fun_fact": "“The A-Team” by The City of Prague Philharmonic Orchestra is associated with TV series “The A-Team”. The track was first released in 2002.",
       "fun_fact_de": "„The A-Team“ von The City of Prague Philharmonic Orchestra ist mit der Fernsehserie „The A-Team“ verbunden. Die Aufnahme erschien erstmals 2002.",
@@ -14487,6 +15472,11 @@
         "The Office (US)",
         "Cheers"
       ],
+      "movie_choices_de": [
+        "Die Simpsons",
+        "The Office (US)",
+        "Cheers"
+      ],
       "fun_fact": "“(Theme from ''Cheers'') Where Everybody Knows Your Name” by Gary Portnoy is associated with TV series “Cheers”. The track was first released in 1982.",
       "fun_fact_de": "„(Theme from ''Cheers'') Where Everybody Knows Your Name“ von Gary Portnoy ist mit der Fernsehserie „Cheers“ verbunden. Die Aufnahme erschien erstmals 1982.",
       "fun_fact_es": "«(Theme from ''Cheers'') Where Everybody Knows Your Name», de Gary Portnoy, está relacionada con la serie «Cheers». La grabación apareció originalmente en 1982.",
@@ -14528,6 +15518,11 @@
         "The Office (US)",
         "The Addams Family"
       ],
+      "movie_choices_de": [
+        "Die Simpsons",
+        "The Office (US)",
+        "Die Addams Family"
+      ],
       "fun_fact": "“The Addams Family” by The City of Prague Philharmonic Orchestra is associated with TV series “The Addams Family”. The track was first released in 1997.",
       "fun_fact_de": "„The Addams Family“ von The City of Prague Philharmonic Orchestra ist mit der Fernsehserie „The Addams Family“ verbunden. Die Aufnahme erschien erstmals 1997.",
       "fun_fact_es": "«The Addams Family», de The City of Prague Philharmonic Orchestra, está relacionada con la serie «The Addams Family». La grabación apareció originalmente en 1997.",
@@ -14566,6 +15561,11 @@
       "movie": "The Avengers (TV series)",
       "movie_choices": [
         "The Avengers (TV series)",
+        "Modern Family",
+        "The Big Bang Theory"
+      ],
+      "movie_choices_de": [
+        "Mit Schirm, Charme und Melone",
         "Modern Family",
         "The Big Bang Theory"
       ],
@@ -14805,6 +15805,11 @@
         "Seinfeld",
         "The X-Files"
       ],
+      "movie_choices_de": [
+        "Westworld",
+        "Seinfeld",
+        "Akte X"
+      ],
       "fun_fact": "“Main Title Theme - Westworld” by Ramin Djawadi is associated with TV series “Westworld”. The track was first released in 2016.",
       "fun_fact_de": "„Main Title Theme - Westworld“ von Ramin Djawadi ist mit der Fernsehserie „Westworld“ verbunden. Die Aufnahme erschien erstmals 2016.",
       "fun_fact_es": "«Main Title Theme - Westworld», de Ramin Djawadi, está relacionada con la serie «Westworld». La grabación apareció originalmente en 2016.",
@@ -14885,6 +15890,11 @@
         "The Hobbit: An Unexpected Journey",
         "Fantastic Beasts: The Crimes of Grindelwald"
       ],
+      "movie_choices_de": [
+        "Der Hobbit: Smaugs Einöde",
+        "Der Hobbit: Eine unerwartete Reise",
+        "Phantastische Tierwesen: Grindelwalds Verbrechen"
+      ],
       "fun_fact": "“I See Fire - From \"The Hobbit - The Desolation Of Smaug\"” by Ed Sheeran is associated with film “The Hobbit: The Desolation of Smaug”. The track was first released in 2013.",
       "fun_fact_de": "„I See Fire - From \"The Hobbit - The Desolation Of Smaug\"“ von Ed Sheeran ist mit dem Film „The Hobbit: The Desolation of Smaug“ verbunden. Die Aufnahme erschien erstmals 2013.",
       "fun_fact_es": "«I See Fire - From \"The Hobbit - The Desolation Of Smaug\"», de Ed Sheeran, está relacionada con la película «The Hobbit: The Desolation of Smaug». La grabación apareció originalmente en 2013.",
@@ -14925,6 +15935,11 @@
       "movie_choices": [
         "Full House",
         "Angels & Demons",
+        "Scrubs"
+      ],
+      "movie_choices_de": [
+        "Full House",
+        "Illuminati",
         "Scrubs"
       ],
       "fun_fact": "“503 (From \"Angels & Demons\" Soundtrack)” by Hans Zimmer, Joshua Bell, Nick Glennie-Smith is associated with film “Angels & Demons”. The track was first released in 2009.",
@@ -15009,6 +16024,11 @@
         "The Little Mermaid",
         "Aladdin"
       ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Arielle, die Meerjungfrau",
+        "Aladdin"
+      ],
       "fun_fact": "“Arabian Nights” by Bruce Adler, Disney is associated with film “Aladdin”. The track was first released in 1992.",
       "fun_fact_de": "„Arabian Nights“ von Bruce Adler, Disney ist mit dem Film „Aladdin“ verbunden. Die Aufnahme erschien erstmals 1992.",
       "fun_fact_es": "«Arabian Nights», de Bruce Adler, Disney, está relacionada con la película «Aladdin». La grabación apareció originalmente en 1992.",
@@ -15048,6 +16068,11 @@
       "movie_choices": [
         "Aladdin",
         "The Little Mermaid",
+        "Encanto"
+      ],
+      "movie_choices_de": [
+        "Aladdin",
+        "Arielle, die Meerjungfrau",
         "Encanto"
       ],
       "fun_fact": "\"A Whole New World\" is the signature song from Disney's 1992 animated feature film Aladdin, with music by Alan Menken and lyrics by Tim Rice.",
@@ -15127,6 +16152,11 @@
         "Beauty and the Beast",
         "Pocahontas"
       ],
+      "movie_choices_de": [
+        "Vaiana",
+        "Die Schöne und das Biest",
+        "Pocahontas"
+      ],
       "fun_fact": "\"How Far I'll Go\" and its reprise are two musical numbers from Disney's 2016 animated musical feature film Moana. A pop record, the song was written by Lin-Manuel Miranda, with additional music and production by Mark Mancina on its reprise.",
       "fun_fact_de": "How Far I’ll Go ist ein Lied der US-amerikanischen Sängerin und Schauspielerin Auliʻi Cravalho. Das Lied erschien im November 2016 und war Teil des Soundtracks zum Computeranimationsfilm Vaiana (Originaltitel: Moana).",
       "fun_fact_es": "«How Far I Will Go» es una canción de la película animada Moana de 2016 de Disney.",
@@ -15168,6 +16198,11 @@
         "The NeverEnding Story",
         "Harry Potter and the Philosopher's Stone"
       ],
+      "movie_choices_de": [
+        "Phantastische Tierwesen: Grindelwalds Verbrechen",
+        "Die unendliche Geschichte",
+        "Harry Potter und der Stein der Weisen"
+      ],
       "fun_fact": "“Never Ending Story” by Limahl is associated with film “The NeverEnding Story”. The track was first released in 1984.",
       "fun_fact_de": "„Never Ending Story“ von Limahl ist mit dem Film „The NeverEnding Story“ verbunden. Die Aufnahme erschien erstmals 1984.",
       "fun_fact_es": "«Never Ending Story», de Limahl, está relacionada con la película «The NeverEnding Story». La grabación apareció originalmente en 1984.",
@@ -15208,6 +16243,11 @@
         "Titanic",
         "La La Land",
         "The Incredibles"
+      ],
+      "movie_choices_de": [
+        "Titanic",
+        "La La Land",
+        "Die Unglaublichen"
       ],
       "fun_fact": "“The Glory Days” by Michael Giacchino is associated with film “The Incredibles”. The track was first released in 2004.",
       "fun_fact_de": "„The Glory Days“ von Michael Giacchino ist mit dem Film „The Incredibles“ verbunden. Die Aufnahme erschien erstmals 2004.",
@@ -15332,6 +16372,11 @@
         "Notting Hill",
         "A Star Is Born (2018)"
       ],
+      "movie_choices_de": [
+        "Fifty Shades of Grey – Geheimes Verlangen",
+        "Notting Hill",
+        "A Star Is Born (2018)"
+      ],
       "fun_fact": "“Earned It (Fifty Shades Of Grey) - From The \"Fifty Shades Of Grey\" Soundtrack” by The Weeknd is associated with film “Fifty Shades of Grey”. The track was first released in 2014.",
       "fun_fact_de": "„Earned It (Fifty Shades Of Grey) - From The \"Fifty Shades Of Grey\" Soundtrack“ von The Weeknd ist mit dem Film „Fifty Shades of Grey“ verbunden. Die Aufnahme erschien erstmals 2014.",
       "fun_fact_es": "«Earned It (Fifty Shades Of Grey) - From The \"Fifty Shades Of Grey\" Soundtrack», de The Weeknd, está relacionada con la película «Fifty Shades of Grey». La grabación apareció originalmente en 2014.",
@@ -15373,6 +16418,11 @@
         "The Greatest Showman",
         "The Hunger Games: Mockingjay – Part 1"
       ],
+      "movie_choices_de": [
+        "Notting Hill",
+        "The Greatest Showman",
+        "Die Tribute von Panem – Mockingjay Teil 1"
+      ],
       "fun_fact": "“The Hanging Tree - From \"The Hunger Games: Mockingjay\" Soundtrack” by James Newton Howard, Jennifer Lawrence is associated with film “The Hunger Games: Mockingjay – Part 1”. The track was first released in 2014.",
       "fun_fact_de": "„The Hanging Tree - From \"The Hunger Games: Mockingjay\" Soundtrack“ von James Newton Howard, Jennifer Lawrence ist mit dem Film „The Hunger Games: Mockingjay – Part 1“ verbunden. Die Aufnahme erschien erstmals 2014.",
       "fun_fact_es": "«The Hanging Tree - From \"The Hunger Games: Mockingjay\" Soundtrack», de James Newton Howard, Jennifer Lawrence, está relacionada con la película «The Hunger Games: Mockingjay – Part 1». La grabación apareció originalmente en 2014.",
@@ -15402,6 +16452,11 @@
         "The X-Files",
         "Scrubs",
         "The Simpsons"
+      ],
+      "movie_choices_de": [
+        "Akte X",
+        "Scrubs",
+        "Die Simpsons"
       ],
       "fun_fact": "“The X-Files” by TV Themes is associated with TV series “The X-Files”. The track was first released in 2015.",
       "fun_fact_de": "„The X-Files“ von TV Themes ist mit der Fernsehserie „The X-Files“ verbunden. Die Aufnahme erschien erstmals 2015.",
@@ -15445,6 +16500,11 @@
         "Cheers",
         "Scrubs"
       ],
+      "movie_choices_de": [
+        "Der weiße Hai",
+        "Cheers",
+        "Scrubs"
+      ],
       "fun_fact": "“Main Title And First Victim” by John Williams is associated with TV series “Jaws”. The track was first released in 2000.",
       "fun_fact_de": "„Main Title And First Victim“ von John Williams ist mit der Fernsehserie „Jaws“ verbunden. Die Aufnahme erschien erstmals 2000.",
       "fun_fact_es": "«Main Title And First Victim», de John Williams, está relacionada con la serie «Jaws». La grabación apareció originalmente en 2000.",
@@ -15484,6 +16544,11 @@
       "movie_choices": [
         "A Star Is Born (2018)",
         "Up",
+        "Pretty Woman"
+      ],
+      "movie_choices_de": [
+        "A Star Is Born (2018)",
+        "Oben",
         "Pretty Woman"
       ],
       "fun_fact": "“Married Life” by Michael Giacchino is associated with film “Up”. The track was first released in 2008.",
@@ -15608,6 +16673,11 @@
         "Pretty Woman",
         "The Bodyguard"
       ],
+      "movie_choices_de": [
+        "Nightmare Before Christmas",
+        "Pretty Woman",
+        "Bodyguard"
+      ],
       "fun_fact": "“What's This?” by Danny Elfman is associated with film “The Nightmare Before Christmas”. The track was first released in 1993.",
       "fun_fact_de": "„What's This?“ von Danny Elfman ist mit dem Film „The Nightmare Before Christmas“ verbunden. Die Aufnahme erschien erstmals 1993.",
       "fun_fact_es": "«What's This?», de Danny Elfman, está relacionada con la película «The Nightmare Before Christmas». La grabación apareció originalmente en 1993.",
@@ -15646,6 +16716,11 @@
       "movie": "Edward Scissorhands",
       "movie_choices": [
         "Edward Scissorhands",
+        "Modern Family",
+        "ER"
+      ],
+      "movie_choices_de": [
+        "Edward mit den Scherenhänden",
         "Modern Family",
         "ER"
       ],
@@ -15690,6 +16765,11 @@
         "The Greatest Showman",
         "Corpse Bride"
       ],
+      "movie_choices_de": [
+        "A Star Is Born (2018)",
+        "The Greatest Showman",
+        "Corpse Bride – Hochzeit mit einer Leiche"
+      ],
       "fun_fact": "“The Piano Duet” by Danny Elfman is associated with film “Corpse Bride”. The track was first released in 2005.",
       "fun_fact_de": "„The Piano Duet“ von Danny Elfman ist mit dem Film „Corpse Bride“ verbunden. Die Aufnahme erschien erstmals 2005.",
       "fun_fact_es": "«The Piano Duet», de Danny Elfman, está relacionada con la película «Corpse Bride». La grabación apareció originalmente en 2005.",
@@ -15728,6 +16808,11 @@
       "movie": "Mission: Impossible",
       "movie_choices": [
         "Die Another Day",
+        "Mission: Impossible",
+        "Iron Man"
+      ],
+      "movie_choices_de": [
+        "Stirb an einem anderen Tag",
         "Mission: Impossible",
         "Iron Man"
       ],
@@ -15772,6 +16857,11 @@
         "A Star Is Born (2018)",
         "The Nightmare Before Christmas"
       ],
+      "movie_choices_de": [
+        "La La Land",
+        "A Star Is Born (2018)",
+        "Nightmare Before Christmas"
+      ],
       "fun_fact": "\"This Is Halloween\" is a song from the 1993 film The Nightmare Before Christmas composed and written by Danny Elfman.",
       "fun_fact_de": "„This is Halloween“ von Danny Elfman ist mit dem Film „The Nightmare Before Christmas“ verbunden. Die Aufnahme erschien erstmals 1996.",
       "fun_fact_es": "«This is Halloween», de Danny Elfman, está relacionada con la película «The Nightmare Before Christmas». La grabación apareció originalmente en 1996.",
@@ -15813,6 +16903,11 @@
         "The Greatest Showman",
         "Corpse Bride"
       ],
+      "movie_choices_de": [
+        "Dirty Dancing",
+        "The Greatest Showman",
+        "Corpse Bride – Hochzeit mit einer Leiche"
+      ],
       "fun_fact": "\"Remains of the Day\" is one of the four main songs sung in the 2005 stop-motion animated film Corpse Bride. It was composed by Danny Elfman, along with all other music for the film.",
       "fun_fact_de": "„Remains of the Day“ von Danny Elfman ist mit dem Film „Corpse Bride“ verbunden. Die Aufnahme erschien erstmals 2005.",
       "fun_fact_es": "«Remains of the Day», de Danny Elfman, está relacionada con la película «Corpse Bride». La grabación apareció originalmente en 2005.",
@@ -15851,6 +16946,11 @@
       "movie": "Charlie and the Chocolate Factory",
       "movie_choices": [
         "Charlie and the Chocolate Factory",
+        "The Greatest Showman",
+        "Pretty Woman"
+      ],
+      "movie_choices_de": [
+        "Charlie und die Schokoladenfabrik",
         "The Greatest Showman",
         "Pretty Woman"
       ],
@@ -15895,6 +16995,11 @@
         "Titanic",
         "Fifty Shades of Grey"
       ],
+      "movie_choices_de": [
+        "The Greatest Showman",
+        "Titanic",
+        "Fifty Shades of Grey – Geheimes Verlangen"
+      ],
       "fun_fact": "“Love Me Like You Do - From \"Fifty Shades Of Grey\"” by Ellie Goulding is associated with film “Fifty Shades of Grey”. The track was first released in 2015.",
       "fun_fact_de": "„Love Me Like You Do - From \"Fifty Shades Of Grey\"“ von Ellie Goulding ist mit dem Film „Fifty Shades of Grey“ verbunden. Die Aufnahme erschien erstmals 2015.",
       "fun_fact_es": "«Love Me Like You Do - From \"Fifty Shades Of Grey\"», de Ellie Goulding, está relacionada con la película «Fifty Shades of Grey». La grabación apareció originalmente en 2015.",
@@ -15935,6 +17040,11 @@
         "Notting Hill",
         "Daredevil",
         "The Bodyguard"
+      ],
+      "movie_choices_de": [
+        "Notting Hill",
+        "Daredevil",
+        "Bodyguard"
       ],
       "fun_fact": "“Main Title” by John Paesano, Braden Kimball is associated with TV series “Daredevil”. The track was first released in 2015.",
       "fun_fact_de": "„Main Title“ von John Paesano, Braden Kimball ist mit der Fernsehserie „Daredevil“ verbunden. Die Aufnahme erschien erstmals 2015.",
@@ -16017,6 +17127,11 @@
         "The Addams Family (1991)",
         "Dirty Dancing"
       ],
+      "movie_choices_de": [
+        "Bodyguard",
+        "Die Addams Family (1991)",
+        "Dirty Dancing"
+      ],
       "fun_fact": "“Main Theme: The Addams Family - from \"The Addams Family\" Original Motion Picture Soundtrack” by Vic Mizzy and His Orchestra and Chorus is associated with film “The Addams Family (1991)”. The track was first released in 1991.",
       "fun_fact_de": "„Main Theme: The Addams Family - from \"The Addams Family\" Original Motion Picture Soundtrack“ von Vic Mizzy and His Orchestra and Chorus ist mit dem Film „The Addams Family (1991)“ verbunden. Die Aufnahme erschien erstmals 1991.",
       "fun_fact_es": "«Main Theme: The Addams Family - from \"The Addams Family\" Original Motion Picture Soundtrack», de Vic Mizzy and His Orchestra and Chorus, está relacionada con la película «The Addams Family (1991)». La grabación apareció originalmente en 1991.",
@@ -16058,6 +17173,11 @@
         "Skyfall",
         "Die Another Day"
       ],
+      "movie_choices_de": [
+        "Batman (1989)",
+        "Skyfall",
+        "Stirb an einem anderen Tag"
+      ],
       "fun_fact": "\"Die Another Day\" is a song by American singer Madonna, recorded as the theme for the 2002 James Bond film of the same name.",
       "fun_fact_de": "Die Another Day ist ein Lied von Madonna aus dem Jahr 2002, das von ihr selbst und Mirwais Ahmadzaï geschrieben und produziert wurde.",
       "fun_fact_es": "«Die Another Day», de Madonna, está relacionada con la película «Die Another Day». La grabación apareció originalmente en 2002.",
@@ -16096,6 +17216,11 @@
       "movie": "Barbie",
       "movie_choices": [
         "The Bodyguard",
+        "A Star Is Born (2018)",
+        "Barbie"
+      ],
+      "movie_choices_de": [
+        "Bodyguard",
         "A Star Is Born (2018)",
         "Barbie"
       ],
@@ -16140,6 +17265,11 @@
         "The Little Mermaid",
         "Beauty and the Beast (2017)"
       ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Arielle, die Meerjungfrau",
+        "Die Schöne und das Biest (2017)"
+      ],
       "fun_fact": "“Beauty and the Beast” by Ariana Grande, John Legend is associated with film “Beauty and the Beast (2017)”. The track was first released in 2017.",
       "fun_fact_de": "„Beauty and the Beast“ von Ariana Grande, John Legend ist mit dem Film „Beauty and the Beast (2017)“ verbunden. Die Aufnahme erschien erstmals 2017.",
       "fun_fact_es": "«Beauty and the Beast», de Ariana Grande, John Legend, está relacionada con la película «Beauty and the Beast (2017)». La grabación apareció originalmente en 2017.",
@@ -16180,6 +17310,11 @@
         "Mulan",
         "Beauty and the Beast (2017)",
         "Frozen"
+      ],
+      "movie_choices_de": [
+        "Mulan",
+        "Die Schöne und das Biest (2017)",
+        "Die Eiskönigin"
       ],
       "fun_fact": "“Belle” by Emma Watson, Luke Evans, Ensemble - Beauty and the Beast is associated with film “Beauty and the Beast (2017)”. The track was first released in 2017.",
       "fun_fact_de": "„Belle“ von Emma Watson, Luke Evans, Ensemble - Beauty and the Beast ist mit dem Film „Beauty and the Beast (2017)“ verbunden. Die Aufnahme erschien erstmals 2017.",
@@ -16375,6 +17510,11 @@
         "Dirty Dancing",
         "The Bodyguard"
       ],
+      "movie_choices_de": [
+        "Goldfinger",
+        "Dirty Dancing",
+        "Bodyguard"
+      ],
       "fun_fact": "“Goldfinger - Main Title” by Shirley Bassey is associated with film “Goldfinger”. The track was first released in 1964.",
       "fun_fact_de": "„Goldfinger - Main Title“ von Shirley Bassey ist mit dem Film „Goldfinger“ verbunden. Die Aufnahme erschien erstmals 1964.",
       "fun_fact_es": "«Goldfinger - Main Title», de Shirley Bassey, está relacionada con la película «Goldfinger». La grabación apareció originalmente en 1964.",
@@ -16416,6 +17556,11 @@
         "The Little Mermaid",
         "Tangled"
       ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Arielle, die Meerjungfrau",
+        "Rapunzel – Neu verföhnt"
+      ],
       "fun_fact": "\"Part of Your World\" is a song written by lyricist Howard Ashman and composer Alan Menken for Disney's animated feature film The Little Mermaid (1989).",
       "fun_fact_de": "„Part of Your World“ von Alan Menken, Howard Ashman, Jodi Benson, Disney, J.A.C. Redford ist mit dem Film „The Little Mermaid“ verbunden. Die Aufnahme erschien erstmals 1994.",
       "fun_fact_es": "«Part of Your World», de Alan Menken, Howard Ashman, Jodi Benson, Disney, J.A.C. Redford, está relacionada con la película «The Little Mermaid». La grabación apareció originalmente en 1994.",
@@ -16456,6 +17601,11 @@
         "Beauty and the Beast",
         "The Little Mermaid",
         "Frozen"
+      ],
+      "movie_choices_de": [
+        "Die Schöne und das Biest",
+        "Arielle, die Meerjungfrau",
+        "Die Eiskönigin"
       ],
       "fun_fact": "\"Kiss the Girl\" is a song written by lyricist Howard Ashman and composer Alan Menken for Walt Disney Pictures' animated film The Little Mermaid (1989).",
       "fun_fact_de": "Kiss the Girl ist ein dem Calypso zuzuordnendes Lied aus dem Jahre 1989. Es wurde von Alan Menken für den Film Arielle, die Meerjungfrau komponiert; der Text stammt von Howard Ashman.",
@@ -16527,6 +17677,11 @@
         "Full House",
         "The Office (US)"
       ],
+      "movie_choices_de": [
+        "Die Simpsons",
+        "Full House",
+        "The Office (US)"
+      ],
       "fun_fact": "“The Simpsons” by The Alf Clausen Orchestra is associated with TV series “The Simpsons”. The track was first released in 2007.",
       "fun_fact_de": "„The Simpsons“ von The Alf Clausen Orchestra ist mit der Fernsehserie „The Simpsons“ verbunden. Die Aufnahme erschien erstmals 2007.",
       "fun_fact_es": "«The Simpsons», de The Alf Clausen Orchestra, está relacionada con la serie «The Simpsons». La grabación apareció originalmente en 2007.",
@@ -16566,6 +17721,11 @@
       "movie": "Snow White and the Seven Dwarfs",
       "movie_choices": [
         "Snow White and the Seven Dwarfs",
+        "Notting Hill",
+        "La La Land"
+      ],
+      "movie_choices_de": [
+        "Schneewittchen und die sieben Zwerge",
         "Notting Hill",
         "La La Land"
       ],
@@ -16610,6 +17770,11 @@
         "Notting Hill",
         "Dirty Dancing"
       ],
+      "movie_choices_de": [
+        "Die Nanny",
+        "Notting Hill",
+        "Dirty Dancing"
+      ],
       "fun_fact": "“\"The Nanny Named Fran\" (Theme from the Television Series, \"The Nanny\")” by Dominik Hauser, Katie Campbell is associated with TV series “The Nanny”. The track was first released in 2013.",
       "fun_fact_de": "„\"The Nanny Named Fran\" (Theme from the Television Series, \"The Nanny\")“ von Dominik Hauser, Katie Campbell ist mit der Fernsehserie „The Nanny“ verbunden. Die Aufnahme erschien erstmals 2013.",
       "fun_fact_es": "«\"The Nanny Named Fran\" (Theme from the Television Series, \"The Nanny\")», de Dominik Hauser, Katie Campbell, está relacionada con la serie «The Nanny». La grabación apareció originalmente en 2013.",
@@ -16650,6 +17815,11 @@
         "Thunderbirds",
         "Pretty Woman",
         "The Bodyguard"
+      ],
+      "movie_choices_de": [
+        "Thunderbirds",
+        "Pretty Woman",
+        "Bodyguard"
       ],
       "fun_fact": "“Thunderbirds - Main Theme” by Barry Gray is associated with TV series “Thunderbirds”. The track was first released in 1962.",
       "fun_fact_de": "„Thunderbirds - Main Theme“ von Barry Gray ist mit der Fernsehserie „Thunderbirds“ verbunden. Die Aufnahme erschien erstmals 1962.",
@@ -16774,6 +17944,11 @@
         "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
         "The Lord of the Rings: The Fellowship of the Ring"
       ],
+      "movie_choices_de": [
+        "Phantastische Tierwesen: Grindelwalds Verbrechen",
+        "Die Chroniken von Narnia: Der König von Narnia",
+        "Der Herr der Ringe: Die Gefährten"
+      ],
       "fun_fact": "“Fantastic Beasts: The Crimes of Grindelwald” by James Newton Howard is associated with film “Fantastic Beasts: The Crimes of Grindelwald”. The track was first released in 2018.",
       "fun_fact_de": "„Fantastic Beasts: The Crimes of Grindelwald“ von James Newton Howard ist mit dem Film „Fantastic Beasts: The Crimes of Grindelwald“ verbunden. Die Aufnahme erschien erstmals 2018.",
       "fun_fact_es": "«Fantastic Beasts: The Crimes of Grindelwald», de James Newton Howard, está relacionada con la película «Fantastic Beasts: The Crimes of Grindelwald». La grabación apareció originalmente en 2018.",
@@ -16896,6 +18071,11 @@
         "Titanic",
         "Angel"
       ],
+      "movie_choices_de": [
+        "Bodyguard",
+        "Titanic",
+        "Angel"
+      ],
       "fun_fact": "“Angel - Theme from the Television Series” by Dominik Hauser, Darling Violetta is associated with TV series “Angel”. The track was first released in 2012.",
       "fun_fact_de": "„Angel - Theme from the Television Series“ von Dominik Hauser, Darling Violetta ist mit der Fernsehserie „Angel“ verbunden. Die Aufnahme erschien erstmals 2012.",
       "fun_fact_es": "«Angel - Theme from the Television Series», de Dominik Hauser, Darling Violetta, está relacionada con la serie «Angel». La grabación apareció originalmente en 2012.",
@@ -16935,6 +18115,11 @@
       "movie_choices": [
         "The Bodyguard",
         "The Fairly OddParents",
+        "Pretty Woman"
+      ],
+      "movie_choices_de": [
+        "Bodyguard",
+        "Cosmo und Wanda – Wenn Elfen helfen",
         "Pretty Woman"
       ],
       "fun_fact": "“The Fairly Oddparents Main Theme (From \"The Fairly Oddparents\")” by Geek Music is associated with TV series “The Fairly OddParents”. The track was first released in 2020.",
@@ -16978,6 +18163,11 @@
         "Tangled",
         "The Little Mermaid (2023)"
       ],
+      "movie_choices_de": [
+        "Aladdin",
+        "Rapunzel – Neu verföhnt",
+        "Arielle, die Meerjungfrau (2023)"
+      ],
       "fun_fact": "“Under the Sea” by Daveed Diggs, Cast - The Little Mermaid, Disney is associated with film “The Little Mermaid (2023)”. The track was first released in 2023.",
       "fun_fact_de": "„Under the Sea“ von Daveed Diggs, Cast - The Little Mermaid, Disney ist mit dem Film „The Little Mermaid (2023)“ verbunden. Die Aufnahme erschien erstmals 2023.",
       "fun_fact_es": "«Under the Sea», de Daveed Diggs, Cast - The Little Mermaid, Disney, está relacionada con la película «The Little Mermaid (2023)». La grabación apareció originalmente en 2023.",
@@ -17016,6 +18206,11 @@
       "movie_choices": [
         "Moana",
         "The Lion King",
+        "Mulan"
+      ],
+      "movie_choices_de": [
+        "Vaiana",
+        "Der König der Löwen",
         "Mulan"
       ],
       "fun_fact": "“You're Welcome - From \"Moana\"/Soundtrack Version” by Dwayne Johnson, Disney is associated with film “Moana”. The track was first released in 2016.",
@@ -17059,6 +18254,11 @@
         "Aladdin",
         "Frozen 2",
         "Moana"
+      ],
+      "movie_choices_de": [
+        "Aladdin",
+        "Die Eiskönigin 2",
+        "Vaiana"
       ],
       "fun_fact": "\"Show Yourself\" is a song from the 2019 Disney film Frozen 2. It is performed by Idina Menzel and Evan Rachel Wood, and written by Kristen Anderson-Lopez and Robert Lopez.",
       "fun_fact_de": "„Show Yourself“ von Idina Menzel, Evan Rachel Wood ist mit dem Film „Frozen 2“ verbunden. Die Aufnahme erschien erstmals 2019.",
@@ -17142,6 +18342,11 @@
         "The Lion King",
         "Moana"
       ],
+      "movie_choices_de": [
+        "Mulan",
+        "Der König der Löwen",
+        "Vaiana"
+      ],
       "fun_fact": "\"Reflection\" is a song written and produced by Matthew Wilder and David Zippel for the soundtrack of Disney's 1998 animated film Mulan.",
       "fun_fact_de": "„Reflection“ von Lea Salonga, Disney ist mit dem Film „Mulan“ verbunden. Die Aufnahme erschien erstmals 1998.",
       "fun_fact_es": "\"Reflection\" (en español: \"Reflejo\") es una canción que aparece en la banda sonora de la película de 1998 de animación de Disney Mulan y primer sencillo para una banda sonora de la artista estadounidense Christina Aguilera.",
@@ -17180,6 +18385,11 @@
       "movie": "Pocahontas",
       "movie_choices": [
         "Tangled",
+        "Aladdin",
+        "Pocahontas"
+      ],
+      "movie_choices_de": [
+        "Rapunzel – Neu verföhnt",
         "Aladdin",
         "Pocahontas"
       ],
@@ -17222,6 +18432,11 @@
       "movie_choices": [
         "A Star Is Born (2018)",
         "Winnie the Pooh",
+        "Moulin Rouge!"
+      ],
+      "movie_choices_de": [
+        "A Star Is Born (2018)",
+        "Winnie Puuh",
         "Moulin Rouge!"
       ],
       "fun_fact": "“Winnie the Pooh - From \"Winnie the Pooh and the Honey Tree\"” by Disney Studio Chorus is associated with film “Winnie the Pooh”. The track was first released in 1987.",
@@ -17300,6 +18515,11 @@
         "Pretty Woman",
         "The Bodyguard"
       ],
+      "movie_choices_de": [
+        "Peter Pan",
+        "Pretty Woman",
+        "Bodyguard"
+      ],
       "fun_fact": "“Main Title (The Second Star to the Right) / All This Has Happened Before” by The Jud Conlon Chorus is associated with film “Peter Pan”. The track was first released in 1997.",
       "fun_fact_de": "„Main Title (The Second Star to the Right) / All This Has Happened Before“ von The Jud Conlon Chorus ist mit dem Film „Peter Pan“ verbunden. Die Aufnahme erschien erstmals 1997.",
       "fun_fact_es": "«Main Title (The Second Star to the Right) / All This Has Happened Before», de The Jud Conlon Chorus, está relacionada con la película «Peter Pan». La grabación apareció originalmente en 1997.",
@@ -17339,6 +18559,11 @@
       "movie_choices": [
         "Notting Hill",
         "The Lizzie McGuire Movie",
+        "A Star Is Born (2018)"
+      ],
+      "movie_choices_de": [
+        "Notting Hill",
+        "Lizzie McGuire – Der Film",
         "A Star Is Born (2018)"
       ],
       "fun_fact": "“What Dreams Are Made Of” by Hilary Duff is associated with film “The Lizzie McGuire Movie”. The track was first released in 2003.",
@@ -17423,6 +18648,11 @@
         "One Hundred and One Dalmatians",
         "Titanic"
       ],
+      "movie_choices_de": [
+        "Moulin Rouge!",
+        "101 Dalmatiner",
+        "Titanic"
+      ],
       "fun_fact": "“Cruella De Vil - From \"101 Dalmatians\"/Soundtrack Version” by Bill Lee is associated with film “One Hundred and One Dalmatians”. The track was first released in 1961.",
       "fun_fact_de": "„Cruella De Vil - From \"101 Dalmatians\"/Soundtrack Version“ von Bill Lee ist mit dem Film „One Hundred and One Dalmatians“ verbunden. Die Aufnahme erschien erstmals 1961.",
       "fun_fact_es": "«Cruella De Vil - From \"101 Dalmatians\"/Soundtrack Version», de Bill Lee, está relacionada con la película «One Hundred and One Dalmatians». La grabación apareció originalmente en 1961.",
@@ -17464,6 +18694,11 @@
         "Magnum, P.I.",
         "The Bodyguard"
       ],
+      "movie_choices_de": [
+        "A Star Is Born (2018)",
+        "Magnum",
+        "Bodyguard"
+      ],
       "fun_fact": "“Theme from Magnum, P. I. (feat. Larry Carlton)” by Mike Post, Larry Carlton is associated with film “Magnum, P.I.”. The track was first released in 1982.",
       "fun_fact_de": "„Theme from Magnum, P. I. (feat. Larry Carlton)“ von Mike Post, Larry Carlton ist mit dem Film „Magnum, P.I.“ verbunden. Die Aufnahme erschien erstmals 1982.",
       "fun_fact_es": "«Theme from Magnum, P. I. (feat. Larry Carlton)», de Mike Post, Larry Carlton, está relacionada con la película «Magnum, P.I.». La grabación apareció originalmente en 1982.",
@@ -17502,6 +18737,11 @@
         "Airwolf",
         "Pretty Woman",
         "The Bodyguard"
+      ],
+      "movie_choices_de": [
+        "Airwolf",
+        "Pretty Woman",
+        "Bodyguard"
       ],
       "fun_fact": "“Airwolf: Main Title (Long)” by Rick Patterson, Sylvester LeVay is associated with film “Airwolf”. The track was first released in 2014.",
       "fun_fact_de": "„Airwolf: Main Title (Long)“ von Rick Patterson, Sylvester LeVay ist mit dem Film „Airwolf“ verbunden. Die Aufnahme erschien erstmals 2014.",
@@ -17542,6 +18782,11 @@
         "Dirty Dancing",
         "A Star Is Born (2018)",
         "Charlie's Angels"
+      ],
+      "movie_choices_de": [
+        "Dirty Dancing",
+        "A Star Is Born (2018)",
+        "Drei Engel für Charlie"
       ],
       "fun_fact": "“Charlie's Angels - Theme from the TV Series (Jack Elliot, Allyn Ferguson)” by Dominik Hauser is associated with film “Charlie's Angels”. The track was first released in 2011.",
       "fun_fact_de": "„Charlie's Angels - Theme from the TV Series (Jack Elliot, Allyn Ferguson)“ von Dominik Hauser ist mit dem Film „Charlie's Angels“ verbunden. Die Aufnahme erschien erstmals 2011.",
@@ -17675,6 +18920,11 @@
         "The X-Files",
         "MacGyver"
       ],
+      "movie_choices_de": [
+        "Friends",
+        "Akte X",
+        "MacGyver"
+      ],
       "fun_fact": "“Theme (From \"Macgyver\")” by Daniel Caine Orchestra is associated with TV series “MacGyver”. The track was first released in 1992.",
       "fun_fact_de": "„Theme (From \"Macgyver\")“ von Daniel Caine Orchestra ist mit der Fernsehserie „MacGyver“ verbunden. Die Aufnahme erschien erstmals 1992.",
       "fun_fact_es": "«Theme (From \"Macgyver\")», de Daniel Caine Orchestra, está relacionada con la serie «MacGyver». La grabación apareció originalmente en 1992.",
@@ -17743,6 +18993,11 @@
       "movie": "Jaws",
       "movie_choices": [
         "Jaws",
+        "Seinfeld",
+        "Cheers"
+      ],
+      "movie_choices_de": [
+        "Der weiße Hai",
         "Seinfeld",
         "Cheers"
       ],
@@ -17858,6 +19113,11 @@
         "ER",
         "The Simpsons"
       ],
+      "movie_choices_de": [
+        "Familie Feuerstein",
+        "ER",
+        "Die Simpsons"
+      ],
       "fun_fact": "“Meet the Flintstones” by Hoyt Curtain is associated with TV series “The Flintstones”. The track was first released in 2006.",
       "fun_fact_de": "„Meet the Flintstones“ von Hoyt Curtain ist mit der Fernsehserie „The Flintstones“ verbunden. Die Aufnahme erschien erstmals 2006.",
       "fun_fact_es": "«Meet the Flintstones», de Hoyt Curtain, está relacionada con la serie «The Flintstones». La grabación apareció originalmente en 2006.",
@@ -17940,6 +19200,11 @@
         "The Love Boat",
         "Full House"
       ],
+      "movie_choices_de": [
+        "The Big Bang Theory",
+        "Love Boat",
+        "Full House"
+      ],
       "fun_fact": "“Love Boat Theme” by Jack Jones is associated with TV series “The Love Boat”. The track was first released in 1979.",
       "fun_fact_de": "„Love Boat Theme“ von Jack Jones ist mit der Fernsehserie „The Love Boat“ verbunden. Die Aufnahme erschien erstmals 1979.",
       "fun_fact_es": "«Love Boat Theme», de Jack Jones, está relacionada con la serie «The Love Boat». La grabación apareció originalmente en 1979.",
@@ -18019,6 +19284,11 @@
       "movie_choices": [
         "Battlestar Galactica",
         "The Simpsons",
+        "Modern Family"
+      ],
+      "movie_choices_de": [
+        "Battlestar Galactica",
+        "Die Simpsons",
         "Modern Family"
       ],
       "fun_fact": "“Main Title: Theme From Battlestar Galictica” by Los Angeles Philharmonic, John Neal is associated with TV series “Battlestar Galactica”. The track was first released in 1978.",
@@ -18155,6 +19425,11 @@
         "ER",
         "The Simpsons"
       ],
+      "movie_choices_de": [
+        "Dr. House",
+        "ER",
+        "Die Simpsons"
+      ],
       "fun_fact": "\"Teardrop\" (also formatted as \"Tear Drop\") is a song by English trip hop group Massive Attack. Vocals are performed by Scottish singer Elizabeth Fraser, former lead singer of Cocteau Twins, who also wrote the lyrics.",
       "fun_fact_de": "„Teardrop“ von Massive Attack, Elizabeth Fraser ist mit der Fernsehserie „House M.D.“ verbunden. Die Aufnahme erschien erstmals 1998.",
       "fun_fact_es": "«Teardrop» es una canción de la banda británica de trip hop Massive Attack. Fue lanzado el 27 de abril de 1998 como el segundo sencillo de su tercer álbum, Mezzanine.",
@@ -18217,6 +19492,11 @@
         "The X-Files",
         "Grey's Anatomy"
       ],
+      "movie_choices_de": [
+        "Die Simpsons",
+        "Akte X",
+        "Grey's Anatomy"
+      ],
       "fun_fact": "“Cosy in the Rocket (From \"Grey's Anatomy\")” by KnightsBridge is associated with TV series “Grey's Anatomy”. The track was first released in 2007.",
       "fun_fact_de": "„Cosy in the Rocket (From \"Grey's Anatomy\")“ von KnightsBridge ist mit der Fernsehserie „Grey's Anatomy“ verbunden. Die Aufnahme erschien erstmals 2007.",
       "fun_fact_es": "«Cosy in the Rocket (From \"Grey's Anatomy\")», de KnightsBridge, está relacionada con la serie «Grey's Anatomy». La grabación apareció originalmente en 2007.",
@@ -18257,6 +19537,11 @@
         "Law & Order",
         "Full House",
         "The Simpsons"
+      ],
+      "movie_choices_de": [
+        "Law & Order",
+        "Full House",
+        "Die Simpsons"
       ],
       "fun_fact": "“The Theme of Law & Order” by Mike Post is associated with TV series “Law & Order”. The track was first released in 1994.",
       "fun_fact_de": "„The Theme of Law & Order“ von Mike Post ist mit der Fernsehserie „Law & Order“ verbunden. Die Aufnahme erschien erstmals 1994.",
@@ -18340,6 +19625,11 @@
         "ER",
         "The Simpsons"
       ],
+      "movie_choices_de": [
+        "Luther",
+        "ER",
+        "Die Simpsons"
+      ],
       "fun_fact": "“Paradise Circus” by Massive Attack, Hope Sandoval is associated with TV series “Luther”. The track was first released in 2008.",
       "fun_fact_de": "„Paradise Circus“ von Massive Attack, Hope Sandoval ist mit der Fernsehserie „Luther“ verbunden. Die Aufnahme erschien erstmals 2008.",
       "fun_fact_es": "«Paradise Circus», de Massive Attack, Hope Sandoval, está relacionada con la serie «Luther». La grabación apareció originalmente en 2008.",
@@ -18419,6 +19709,11 @@
       "movie_choices": [
         "Lost",
         "The X-Files",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_de": [
+        "Lost",
+        "Akte X",
         "How I Met Your Mother"
       ],
       "fun_fact": "“Main Title” by Michael Giacchino is associated with TV series “Lost”. The track was first released in 2003.",
@@ -18541,6 +19836,11 @@
       "movie": "Luke Cage",
       "movie_choices": [
         "The X-Files",
+        "Luke Cage",
+        "Friends"
+      ],
+      "movie_choices_de": [
+        "Akte X",
         "Luke Cage",
         "Friends"
       ],
@@ -18778,6 +20078,11 @@
         "The O.C.",
         "Modern Family"
       ],
+      "movie_choices_de": [
+        "Cheers",
+        "O.C., California",
+        "Modern Family"
+      ],
       "fun_fact": "“California - Tchad Blake Mix” by Phantom Planet is associated with TV series “The O.C.”. The track was first released in 2001.",
       "fun_fact_de": "„California - Tchad Blake Mix“ von Phantom Planet ist mit der Fernsehserie „The O.C.“ verbunden. Die Aufnahme erschien erstmals 2001.",
       "fun_fact_es": "«California - Tchad Blake Mix», de Phantom Planet, está relacionada con la serie «The O.C.». La grabación apareció originalmente en 2001.",
@@ -18939,6 +20244,11 @@
         "Scrubs",
         "How I Met Your Mother",
         "The Wonder Years"
+      ],
+      "movie_choices_de": [
+        "Scrubs",
+        "How I Met Your Mother",
+        "Wunderbare Jahre"
       ],
       "fun_fact": "“With A Little Help From My Friends” by Joe Cocker is associated with TV series “The Wonder Years”. The track was first released in 1968.",
       "fun_fact_de": "„With A Little Help From My Friends“ von Joe Cocker ist mit der Fernsehserie „The Wonder Years“ verbunden. Die Aufnahme erschien erstmals 1968.",
@@ -19152,6 +20462,11 @@
       "movie_choices": [
         "The Big Bang Theory",
         "The X-Files",
+        "Monk"
+      ],
+      "movie_choices_de": [
+        "The Big Bang Theory",
+        "Akte X",
         "Monk"
       ],
       "fun_fact": "“Monk Theme - Extended Version” by Jeff Beal is associated with TV series “Monk”. The track was first released in 2004.",
@@ -19486,6 +20801,11 @@
         "DuckTales",
         "Scrubs"
       ],
+      "movie_choices_de": [
+        "The Big Bang Theory",
+        "DuckTales – Neues aus Entenhausen",
+        "Scrubs"
+      ],
       "fun_fact": "“DuckTales - From \"DuckTales\" / Extended Version” by Felicia Barton is associated with TV series “DuckTales”. The track was first released in 2017.",
       "fun_fact_de": "„DuckTales - From \"DuckTales\" / Extended Version“ von Felicia Barton ist mit der Fernsehserie „DuckTales“ verbunden. Die Aufnahme erschien erstmals 2017.",
       "fun_fact_es": "«DuckTales - From \"DuckTales\" / Extended Version», de Felicia Barton, está relacionada con la serie «DuckTales». La grabación apareció originalmente en 2017.",
@@ -19548,6 +20868,11 @@
         "Friends",
         "ER"
       ],
+      "movie_choices_de": [
+        "Powerpuff Girls",
+        "Friends",
+        "ER"
+      ],
       "fun_fact": "“Powerpuff Girls” by Jacqueline Vanderbilt is associated with TV series “The Powerpuff Girls”. The track was first released in 2013.",
       "fun_fact_de": "„Powerpuff Girls“ von Jacqueline Vanderbilt ist mit der Fernsehserie „The Powerpuff Girls“ verbunden. Die Aufnahme erschien erstmals 2013.",
       "fun_fact_es": "«Powerpuff Girls», de Jacqueline Vanderbilt, está relacionada con la serie «The Powerpuff Girls». La grabación apareció originalmente en 2013.",
@@ -19576,6 +20901,11 @@
       "movie_choices": [
         "The Simpsons",
         "Dexter's Laboratory",
+        "Scrubs"
+      ],
+      "movie_choices_de": [
+        "Die Simpsons",
+        "Dexters Labor",
         "Scrubs"
       ],
       "fun_fact": "“Dexter's Laboratory (TV Theme)” by Theme League Pros is associated with TV series “Dexter's Laboratory”. The track was first released in 2014.",
@@ -19616,6 +20946,11 @@
       "movie": "Jackass",
       "movie_choices": [
         "The Simpsons",
+        "Jackass",
+        "Grey's Anatomy"
+      ],
+      "movie_choices_de": [
+        "Die Simpsons",
         "Jackass",
         "Grey's Anatomy"
       ],
@@ -19720,6 +21055,11 @@
         "Frasier",
         "The X-Files"
       ],
+      "movie_choices_de": [
+        "Full House",
+        "Frasier",
+        "Akte X"
+      ],
       "fun_fact": "“Frasier - Tossed Salad and Scrambled Eggs - Cover Version” by Sofa Sounds is associated with TV series “Frasier”. The track was first released in 2009.",
       "fun_fact_de": "„Frasier - Tossed Salad and Scrambled Eggs - Cover Version“ von Sofa Sounds ist mit der Fernsehserie „Frasier“ verbunden. Die Aufnahme erschien erstmals 2009.",
       "fun_fact_es": "«Frasier - Tossed Salad and Scrambled Eggs - Cover Version», de Sofa Sounds, está relacionada con la serie «Frasier». La grabación apareció originalmente en 2009.",
@@ -19762,6 +21102,11 @@
         "The X-Files",
         "ER"
       ],
+      "movie_choices_de": [
+        "Scrubs",
+        "Akte X",
+        "ER"
+      ],
       "fun_fact": "\"Superman\" (also sometimes titled as \"I'm No Superman\") is a song by American alternative rock band Lazlo Bane from their album All the Time in the World. It is most noted for being the theme song to the American TV series Scrubs.",
       "fun_fact_de": "„Superman“ von Lazlo Bane ist mit der Fernsehserie „Scrubs“ verbunden. Die Aufnahme erschien erstmals 2000.",
       "fun_fact_es": "«Superman», de Lazlo Bane, está relacionada con la serie «Scrubs». La grabación apareció originalmente en 2000.",
@@ -19802,6 +21147,11 @@
         "Entourage",
         "Scrubs",
         "The X-Files"
+      ],
+      "movie_choices_de": [
+        "Entourage",
+        "Scrubs",
+        "Akte X"
       ],
       "fun_fact": "“Superhero” by Jane's Addiction is associated with TV series “Entourage”. The track was first released in 2003.",
       "fun_fact_de": "„Superhero“ von Jane's Addiction ist mit der Fernsehserie „Entourage“ verbunden. Die Aufnahme erschien erstmals 2003.",
@@ -19872,6 +21222,11 @@
         "The Office (US)",
         "The IT Crowd",
         "The X-Files"
+      ],
+      "movie_choices_de": [
+        "The Office (US)",
+        "The IT Crowd",
+        "Akte X"
       ],
       "fun_fact": "“The IT Crowd - Theme - Cover Version” by Sofa Sounds is associated with TV series “The IT Crowd”. The track was first released in 2009.",
       "fun_fact_de": "„The IT Crowd - Theme - Cover Version“ von Sofa Sounds ist mit der Fernsehserie „The IT Crowd“ verbunden. Die Aufnahme erschien erstmals 2009.",
@@ -20113,6 +21468,11 @@
         "Home Improvement",
         "Scrubs"
       ],
+      "movie_choices_de": [
+        "Full House",
+        "Hör mal, wer da hämmert",
+        "Scrubs"
+      ],
       "fun_fact": "“Home Improvement” by The New South Bay Orchestra is associated with TV series “Home Improvement”. The track was first released in 2006.",
       "fun_fact_de": "„Home Improvement“ von The New South Bay Orchestra ist mit der Fernsehserie „Home Improvement“ verbunden. Die Aufnahme erschien erstmals 2006.",
       "fun_fact_es": "«Home Improvement», de The New South Bay Orchestra, está relacionada con la serie «Home Improvement». La grabación apareció originalmente en 2006.",
@@ -20153,6 +21513,11 @@
         "Cheers",
         "Grey's Anatomy"
       ],
+      "movie_choices_de": [
+        "Wer ist hier der Boss?",
+        "Cheers",
+        "Grey's Anatomy"
+      ],
       "fun_fact": "“Who's the Boss” by Anthony Frewen, London Music Works, Evan Jolly is associated with TV series “Who's the Boss?”. The track was first released in 2013.",
       "fun_fact_de": "„Who's the Boss“ von Anthony Frewen, London Music Works, Evan Jolly ist mit der Fernsehserie „Who's the Boss?“ verbunden. Die Aufnahme erschien erstmals 2013.",
       "fun_fact_es": "«Who's the Boss», de Anthony Frewen, London Music Works, Evan Jolly, está relacionada con la serie «Who's the Boss?». La grabación apareció originalmente en 2013.",
@@ -20182,6 +21547,11 @@
       "movie_choices": [
         "Seinfeld",
         "The Cosby Show",
+        "ER"
+      ],
+      "movie_choices_de": [
+        "Seinfeld",
+        "Die Bill Cosby Show",
         "ER"
       ],
       "fun_fact": "“The Bill Cosby Show (Main Theme)” by TV Theme Songs Unlimited is associated with TV series “The Cosby Show”. The track was first released in 2017.",
@@ -20221,6 +21591,11 @@
       "movie": "American Horror Story",
       "movie_choices": [
         "The X-Files",
+        "American Horror Story",
+        "Cheers"
+      ],
+      "movie_choices_de": [
+        "Akte X",
         "American Horror Story",
         "Cheers"
       ],
@@ -20469,6 +21844,11 @@
         "The X-Files",
         "Roswell"
       ],
+      "movie_choices_de": [
+        "The Office (US)",
+        "Akte X",
+        "Roswell"
+      ],
       "fun_fact": "\"Here with Me\" is a song by English singer-songwriter Dido. It was the first single she released from her 1999 debut studio album, No Angel.",
       "fun_fact_de": "„Here With Me“ von Dido ist mit der Fernsehserie „Roswell“ verbunden. Die Aufnahme erschien erstmals 1999.",
       "fun_fact_es": "«Here with me» (en español: «Aquí conmigo») es el sencillo debut publicado por la cantautora inglesa Dido, lanzado como el sencillo principal de su álbum debut de estudio No Angel (1999).",
@@ -20499,6 +21879,11 @@
         "Grey's Anatomy",
         "Full House",
         "Saved by the Bell"
+      ],
+      "movie_choices_de": [
+        "Grey's Anatomy",
+        "Full House",
+        "California High School"
       ],
       "fun_fact": "“Saved By The Bell” by TV Themes is associated with TV series “Saved by the Bell”. The track was first released in 2015.",
       "fun_fact_de": "„Saved By The Bell“ von TV Themes ist mit der Fernsehserie „Saved by the Bell“ verbunden. Die Aufnahme erschien erstmals 2015.",
@@ -20537,6 +21922,11 @@
       "movie": "Mighty Morphin Power Rangers",
       "movie_choices": [
         "The X-Files",
+        "Mighty Morphin Power Rangers",
+        "The Big Bang Theory"
+      ],
+      "movie_choices_de": [
+        "Akte X",
         "Mighty Morphin Power Rangers",
         "The Big Bang Theory"
       ],
@@ -20805,6 +22195,11 @@
         "The Office (US)",
         "Charmed"
       ],
+      "movie_choices_de": [
+        "ER",
+        "The Office (US)",
+        "Charmed – Zauberhafte Hexen"
+      ],
       "fun_fact": "“How Soon Is Now - Theme from \"Charmed\"” by Music Factory is associated with TV series “Charmed”. The track was first released in 2012.",
       "fun_fact_de": "„How Soon Is Now - Theme from \"Charmed\"“ von Music Factory ist mit der Fernsehserie „Charmed“ verbunden. Die Aufnahme erschien erstmals 2012.",
       "fun_fact_es": "«How Soon Is Now - Theme from \"Charmed\"», de Music Factory, está relacionada con la serie «Charmed». La grabación apareció originalmente en 2012.",
@@ -21052,6 +22447,11 @@
         "Ghost",
         "The Bodyguard"
       ],
+      "movie_choices_de": [
+        "Pretty Woman",
+        "Ghost – Nachricht von Sam",
+        "Bodyguard"
+      ],
       "fun_fact": "“Unchained Melody” by The Righteous Brothers is associated with film “Ghost”. The track was first released in 1965.",
       "fun_fact_de": "„Unchained Melody“ von The Righteous Brothers ist mit dem Film „Ghost“ verbunden. Die Aufnahme erschien erstmals 1965.",
       "fun_fact_es": "«Unchained Melody», de The Righteous Brothers, está relacionada con la película «Ghost». La grabación apareció originalmente en 1965.",
@@ -21091,6 +22491,11 @@
         "Encanto",
         "Tangled",
         "The Lion King"
+      ],
+      "movie_choices_de": [
+        "Encanto",
+        "Rapunzel – Neu verföhnt",
+        "Der König der Löwen"
       ],
       "fun_fact": "“Can You Feel the Love Tonight - End Title” by Elton John is associated with film “The Lion King”. The track was first released in 1994.",
       "fun_fact_de": "„Can You Feel the Love Tonight - End Title“ von Elton John ist mit dem Film „The Lion King“ verbunden. Die Aufnahme erschien erstmals 1994.",
@@ -21166,6 +22571,11 @@
         "Notting Hill",
         "Dirty Dancing",
         "Robin Hood: Prince of Thieves"
+      ],
+      "movie_choices_de": [
+        "Notting Hill",
+        "Dirty Dancing",
+        "Robin Hood – König der Diebe"
       ],
       "fun_fact": "\"(Everything I Do) I Do It for You\" is a song by Canadian singer-songwriter Bryan Adams.",
       "fun_fact_de": "(Everything I Do) I Do It for You, englisch für: „(Alles was ich tue) ich tue es für Dich“, ist eine Rockballade des kanadischen Sängers Bryan Adams.",
@@ -21250,6 +22660,11 @@
         "Encanto",
         "Beauty and the Beast"
       ],
+      "movie_choices_de": [
+        "Aladdin",
+        "Encanto",
+        "Die Schöne und das Biest"
+      ],
       "fun_fact": "“Beauty and the Beast - from the Soundtrack \"Beauty and the Beast\"” by Céline Dion, Peabo Bryson is associated with film “Beauty and the Beast”. The track was first released in 1991.",
       "fun_fact_de": "„Beauty and the Beast - from the Soundtrack \"Beauty and the Beast\"“ von Céline Dion, Peabo Bryson ist mit dem Film „Beauty and the Beast“ verbunden. Die Aufnahme erschien erstmals 1991.",
       "fun_fact_es": "«Beauty and the Beast - from the Soundtrack \"Beauty and the Beast\"», de Céline Dion, Peabo Bryson, está relacionada con la película «Beauty and the Beast». La grabación apareció originalmente en 1991.",
@@ -21291,6 +22706,11 @@
         "Notting Hill",
         "The Bodyguard"
       ],
+      "movie_choices_de": [
+        "Eiskalte Engel",
+        "Notting Hill",
+        "Bodyguard"
+      ],
       "fun_fact": "\"Colorblind\" is a song by American rock band Counting Crows. Written by band members Adam Duritz and Charlie Gillingham for their third album This Desert Life (1999), production was helmed by Dennis Herring and David Lowery.",
       "fun_fact_de": "„Colorblind“ von Counting Crows ist mit dem Film „Cruel Intentions“ verbunden. Die Aufnahme erschien erstmals 1999.",
       "fun_fact_es": "«Colorblind», de Counting Crows, está relacionada con la película «Cruel Intentions». La grabación apareció originalmente en 1999.",
@@ -21329,6 +22749,11 @@
         "La La Land",
         "Notting Hill",
         "Fifty Shades Darker"
+      ],
+      "movie_choices_de": [
+        "La La Land",
+        "Notting Hill",
+        "Fifty Shades of Grey – Gefährliche Liebe"
       ],
       "fun_fact": "“I Don’t Wanna Live Forever (Fifty Shades Darker)” by ZAYN, Taylor Swift is associated with film “Fifty Shades Darker”. The track was first released in 2017.",
       "fun_fact_de": "„I Don’t Wanna Live Forever (Fifty Shades Darker)“ von ZAYN, Taylor Swift ist mit dem Film „Fifty Shades Darker“ verbunden. Die Aufnahme erschien erstmals 2017.",
@@ -21371,6 +22796,11 @@
         "Dirty Dancing",
         "The Bodyguard"
       ],
+      "movie_choices_de": [
+        "The Greatest Showman",
+        "Dirty Dancing",
+        "Bodyguard"
+      ],
       "fun_fact": "\"I Have Nothing\" is a song by American singer and actress Whitney Houston, released on February 20, 1993, as the third single from The Bodyguard (1992) by Arista Records.",
       "fun_fact_de": "I Have Nothing ist ein von der US-amerikanischen Sängerin Whitney Houston gesungenes Lied aus dem Album The Bodyguard: Original Soundtrack Album (1992) und wurde am 20. Februar 1993 als Single veröffentlicht.",
       "fun_fact_es": "«I Have Nothing», de Whitney Houston, está relacionada con la película «The Bodyguard». La grabación apareció originalmente en 1992.",
@@ -21411,6 +22841,11 @@
         "Dirty Dancing",
         "Jerry Maguire",
         "The Bodyguard"
+      ],
+      "movie_choices_de": [
+        "Dirty Dancing",
+        "Jerry Maguire",
+        "Bodyguard"
       ],
       "fun_fact": "\"Secret Garden\" is a song by American musician Bruce Springsteen. It was originally released as a single from his Greatest Hits album on February 27, 1993, on Columbia Records.",
       "fun_fact_de": "„Secret Garden“ von Bruce Springsteen ist mit dem Film „Jerry Maguire“ verbunden. Die Aufnahme erschien erstmals 1993.",
@@ -21534,6 +22969,11 @@
         "The Greatest Showman",
         "Moulin Rouge!",
         "Hannah Montana: The Movie"
+      ],
+      "movie_choices_de": [
+        "The Greatest Showman",
+        "Moulin Rouge!",
+        "Hannah Montana – Der Film"
       ],
       "fun_fact": "\"The Climb\" is a song recorded by American singer Miley Cyrus, for the 2009 film Hannah Montana: The Movie. The song was written by Jessi Alexander and Jon Mabe, and produced by John Shanks.",
       "fun_fact_de": "The Climb ist ein Lied der US-amerikanischen Popsängerin Miley Cyrus aus dem Jahr 2009. Die Popballade wurde von Jessi Alexander und Jon Mabe geschrieben sowie von John Shanks für den Film Hannah Montana – Der Film produziert.",

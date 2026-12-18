@@ -1261,6 +1261,8 @@ class RoundLifecycleMixin(GameStateBase):
         """Commit all round state. Delegates to RoundManager."""
         from .state import GamePhase
 
+        # #3946: the movie quiz shows titles in the game language.
+        self._challenge_manager.language = getattr(self, "language", "en") or "en"
         self._round_manager.initialize_round(
             song,
             metadata,

@@ -50,6 +50,11 @@
         "Easy A",
         "Moana",
         "Walking on Sunshine"
+      ],
+      "movie_choices_de": [
+        "Einfach zu haben",
+        "Vaiana",
+        "Walking on Sunshine"
       ]
     },
     {
@@ -128,6 +133,11 @@
         "Rocky III",
         "The Wizard of Oz",
         "Beauty and the Beast"
+      ],
+      "movie_choices_de": [
+        "Rocky III",
+        "Der Zauberer von Oz",
+        "Die Schöne und das Biest"
       ]
     },
     {
@@ -206,6 +216,11 @@
         "Titanic",
         "Pitch Perfect",
         "Back to the Future"
+      ],
+      "movie_choices_de": [
+        "Titanic",
+        "Pitch Perfect",
+        "Zurück in die Zukunft"
       ]
     },
     {
@@ -244,6 +259,11 @@
       "movie_choices": [
         "Footloose",
         "Beauty and the Beast",
+        "Spider-Man 2"
+      ],
+      "movie_choices_de": [
+        "Footloose",
+        "Die Schöne und das Biest",
         "Spider-Man 2"
       ]
     },
@@ -284,6 +304,11 @@
         "Breakfast at Tiffany's",
         "The Hunger Games: Mockingjay",
         "The Bodyguard"
+      ],
+      "movie_choices_de": [
+        "Frühstück bei Tiffany",
+        "Die Tribute von Panem – Mockingjay",
+        "Bodyguard"
       ]
     },
     {
@@ -323,6 +348,11 @@
         "A Star Is Born",
         "Grease",
         "The Wizard of Oz"
+      ],
+      "movie_choices_de": [
+        "A Star Is Born",
+        "Grease",
+        "Der Zauberer von Oz"
       ]
     },
     {
@@ -360,6 +390,11 @@
       "movie": "The Wizard of Oz",
       "movie_choices": [
         "The Wizard of Oz",
+        "Grease",
+        "Coco"
+      ],
+      "movie_choices_de": [
+        "Der Zauberer von Oz",
         "Grease",
         "Coco"
       ]
@@ -401,6 +436,11 @@
         "Beauty and the Beast",
         "The Little Mermaid",
         "Thriller"
+      ],
+      "movie_choices_de": [
+        "Die Schöne und das Biest",
+        "Arielle, die Meerjungfrau",
+        "Thriller"
       ]
     },
     {
@@ -439,6 +479,11 @@
       "movie_choices": [
         "Grease",
         "Easy A",
+        "La La Land"
+      ],
+      "movie_choices_de": [
+        "Grease",
+        "Einfach zu haben",
         "La La Land"
       ]
     },
@@ -479,6 +524,11 @@
         "Pinocchio",
         "Spider-Man 2",
         "Snow White and the Seven Dwarfs"
+      ],
+      "movie_choices_de": [
+        "Pinocchio",
+        "Spider-Man 2",
+        "Schneewittchen und die sieben Zwerge"
       ]
     },
     {
@@ -516,6 +566,11 @@
       "movie": "The Sound of Music",
       "movie_choices": [
         "The Sound of Music",
+        "Titanic",
+        "Aladdin"
+      ],
+      "movie_choices_de": [
+        "Meine Lieder, meine Träume",
         "Titanic",
         "Aladdin"
       ]
@@ -557,6 +612,11 @@
         "Back to the Future",
         "Girls Just Want to Have Fun",
         "Anyone But You"
+      ],
+      "movie_choices_de": [
+        "Zurück in die Zukunft",
+        "Girls Just Want to Have Fun",
+        "Anyone But You"
       ]
     },
     {
@@ -595,6 +655,11 @@
       "movie_choices": [
         "The Lion King",
         "The Bodyguard",
+        "Mulan"
+      ],
+      "movie_choices_de": [
+        "Der König der Löwen",
+        "Bodyguard",
         "Mulan"
       ]
     },
@@ -635,6 +700,11 @@
         "The Sound of Music",
         "La La Land",
         "Back to the Future"
+      ],
+      "movie_choices_de": [
+        "Meine Lieder, meine Träume",
+        "La La Land",
+        "Zurück in die Zukunft"
       ]
     },
     {
@@ -674,6 +744,11 @@
         "Grease",
         "Hairspray",
         "The Wizard of Oz"
+      ],
+      "movie_choices_de": [
+        "Grease",
+        "Hairspray",
+        "Der Zauberer von Oz"
       ]
     },
     {
@@ -711,6 +786,11 @@
       "movie": "The Bodyguard",
       "movie_choices": [
         "The Bodyguard",
+        "Pitch Perfect",
+        "La La Land"
+      ],
+      "movie_choices_de": [
+        "Bodyguard",
         "Pitch Perfect",
         "La La Land"
       ]
@@ -752,6 +832,11 @@
         "Jailhouse Rock",
         "La La Land",
         "Moana"
+      ],
+      "movie_choices_de": [
+        "Jailhouse Rock",
+        "La La Land",
+        "Vaiana"
       ]
     },
     {
@@ -790,6 +875,11 @@
       "movie_choices": [
         "Snow White and the Seven Dwarfs",
         "The Wizard of Oz",
+        "Grease"
+      ],
+      "movie_choices_de": [
+        "Schneewittchen und die sieben Zwerge",
+        "Der Zauberer von Oz",
         "Grease"
       ]
     },
@@ -830,6 +920,11 @@
         "Gentlemen Prefer Blondes",
         "Snow White and the Seven Dwarfs",
         "Mamma Mia! Here We Go Again"
+      ],
+      "movie_choices_de": [
+        "Blondinen bevorzugt",
+        "Schneewittchen und die sieben Zwerge",
+        "Mamma Mia! Here We Go Again"
       ]
     },
     {
@@ -869,6 +964,11 @@
         "Saturday Night Fever",
         "Mamma Mia!",
         "Gentlemen Prefer Blondes"
+      ],
+      "movie_choices_de": [
+        "Saturday Night Fever",
+        "Mamma Mia!",
+        "Blondinen bevorzugt"
       ]
     },
     {
@@ -908,6 +1008,11 @@
         "The Sound of Music",
         "Girls Just Want to Have Fun",
         "Frozen"
+      ],
+      "movie_choices_de": [
+        "Meine Lieder, meine Träume",
+        "Girls Just Want to Have Fun",
+        "Die Eiskönigin"
       ]
     },
     {
@@ -946,6 +1051,11 @@
       "movie_choices": [
         "The Hunger Games",
         "Breakfast at Tiffany's",
+        "Saturday Night Fever"
+      ],
+      "movie_choices_de": [
+        "Die Tribute von Panem – The Hunger Games",
+        "Frühstück bei Tiffany",
         "Saturday Night Fever"
       ]
     },
@@ -986,6 +1096,11 @@
         "La La Land",
         "Pitch Perfect",
         "Easy A"
+      ],
+      "movie_choices_de": [
+        "La La Land",
+        "Pitch Perfect",
+        "Einfach zu haben"
       ]
     },
     {
@@ -1024,6 +1139,11 @@
       "movie_choices": [
         "La La Land",
         "Snow White and the Seven Dwarfs",
+        "Aladdin"
+      ],
+      "movie_choices_de": [
+        "La La Land",
+        "Schneewittchen und die sieben Zwerge",
         "Aladdin"
       ]
     },
@@ -1103,6 +1223,11 @@
         "The Twilight Saga: Breaking Dawn",
         "Rocky III",
         "Mamma Mia!"
+      ],
+      "movie_choices_de": [
+        "Twilight: Biss zum Ende der Nacht",
+        "Rocky III",
+        "Mamma Mia!"
       ]
     },
     {
@@ -1141,6 +1266,11 @@
       "movie_choices": [
         "Shrek 2",
         "Gentlemen Prefer Blondes",
+        "Rocky III"
+      ],
+      "movie_choices_de": [
+        "Shrek 2",
+        "Blondinen bevorzugt",
         "Rocky III"
       ]
     },
@@ -1181,6 +1311,11 @@
         "La La Land",
         "The Twilight Saga: Breaking Dawn",
         "Walking on Sunshine"
+      ],
+      "movie_choices_de": [
+        "La La Land",
+        "Twilight: Biss zum Ende der Nacht",
+        "Walking on Sunshine"
       ]
     },
     {
@@ -1219,6 +1354,11 @@
       "movie_choices": [
         "Despicable Me 2",
         "The Hunger Games: Mockingjay",
+        "Dirty Dancing"
+      ],
+      "movie_choices_de": [
+        "Ich – Einfach unverbesserlich 2",
+        "Die Tribute von Panem – Mockingjay",
         "Dirty Dancing"
       ]
     },
@@ -1259,6 +1399,11 @@
         "Frozen",
         "Beauty and the Beast",
         "Easy A"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Die Schöne und das Biest",
+        "Einfach zu haben"
       ]
     },
     {
@@ -1298,6 +1443,11 @@
         "Anyone But You",
         "High School Musical",
         "Despicable Me 2"
+      ],
+      "movie_choices_de": [
+        "Anyone But You",
+        "High School Musical",
+        "Ich – Einfach unverbesserlich 2"
       ]
     },
     {
@@ -1336,6 +1486,11 @@
       "movie_choices": [
         "Thriller",
         "The Bodyguard",
+        "Hairspray"
+      ],
+      "movie_choices_de": [
+        "Thriller",
+        "Bodyguard",
         "Hairspray"
       ]
     },
@@ -1376,6 +1531,11 @@
         "Moana",
         "Hairspray",
         "Tangled"
+      ],
+      "movie_choices_de": [
+        "Vaiana",
+        "Hairspray",
+        "Rapunzel – Neu verföhnt"
       ]
     },
     {
@@ -1415,6 +1575,11 @@
         "The Little Mermaid",
         "Rocky III",
         "The Bodyguard"
+      ],
+      "movie_choices_de": [
+        "Arielle, die Meerjungfrau",
+        "Rocky III",
+        "Bodyguard"
       ]
     },
     {
@@ -1454,6 +1619,11 @@
         "The Greatest Showman",
         "Moana",
         "Hannah Montana: The Movie"
+      ],
+      "movie_choices_de": [
+        "The Greatest Showman",
+        "Vaiana",
+        "Hannah Montana – Der Film"
       ]
     },
     {
@@ -1532,6 +1702,11 @@
         "Toy Story",
         "Anyone But You",
         "The Lion King"
+      ],
+      "movie_choices_de": [
+        "Toy Story",
+        "Anyone But You",
+        "Der König der Löwen"
       ]
     },
     {
@@ -1610,6 +1785,11 @@
         "Hannah Montana: The Movie",
         "The Hunger Games",
         "Mulan"
+      ],
+      "movie_choices_de": [
+        "Hannah Montana – Der Film",
+        "Die Tribute von Panem – The Hunger Games",
+        "Mulan"
       ]
     },
     {
@@ -1648,6 +1828,11 @@
       "movie_choices": [
         "Aladdin",
         "Gentlemen Prefer Blondes",
+        "Rocky III"
+      ],
+      "movie_choices_de": [
+        "Aladdin",
+        "Blondinen bevorzugt",
         "Rocky III"
       ]
     },
@@ -1688,6 +1873,11 @@
         "Aladdin",
         "Despicable Me 2",
         "La La Land"
+      ],
+      "movie_choices_de": [
+        "Aladdin",
+        "Ich – Einfach unverbesserlich 2",
+        "La La Land"
       ]
     },
     {
@@ -1727,6 +1917,11 @@
         "Aladdin",
         "Hannah Montana: The Movie",
         "Gentlemen Prefer Blondes"
+      ],
+      "movie_choices_de": [
+        "Aladdin",
+        "Hannah Montana – Der Film",
+        "Blondinen bevorzugt"
       ]
     },
     {
@@ -1766,6 +1961,11 @@
         "Coco",
         "The Greatest Showman",
         "Beauty and the Beast"
+      ],
+      "movie_choices_de": [
+        "Coco",
+        "The Greatest Showman",
+        "Die Schöne und das Biest"
       ]
     },
     {
@@ -1805,6 +2005,11 @@
         "Tangled",
         "Toy Story",
         "The Lion King"
+      ],
+      "movie_choices_de": [
+        "Rapunzel – Neu verföhnt",
+        "Toy Story",
+        "Der König der Löwen"
       ]
     },
     {
@@ -1842,6 +2047,11 @@
       "movie": "Frozen",
       "movie_choices": [
         "Frozen",
+        "Full House",
+        "Coco"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
         "Full House",
         "Coco"
       ]
@@ -1883,6 +2093,11 @@
         "The Hunger Games: Mockingjay",
         "Walking on Sunshine",
         "The Bodyguard"
+      ],
+      "movie_choices_de": [
+        "Die Tribute von Panem – Mockingjay",
+        "Walking on Sunshine",
+        "Bodyguard"
       ]
     },
     {
@@ -1922,6 +2137,11 @@
         "The Breakfast Club",
         "Gentlemen Prefer Blondes",
         "The Twilight Saga: Breaking Dawn"
+      ],
+      "movie_choices_de": [
+        "The Breakfast Club",
+        "Blondinen bevorzugt",
+        "Twilight: Biss zum Ende der Nacht"
       ]
     },
     {
@@ -2000,6 +2220,11 @@
         "Mamma Mia!",
         "Friends",
         "Gentlemen Prefer Blondes"
+      ],
+      "movie_choices_de": [
+        "Mamma Mia!",
+        "Friends",
+        "Blondinen bevorzugt"
       ]
     },
     {
@@ -2078,6 +2303,11 @@
         "Mamma Mia!",
         "The Hunger Games",
         "Snow White and the Seven Dwarfs"
+      ],
+      "movie_choices_de": [
+        "Mamma Mia!",
+        "Die Tribute von Panem – The Hunger Games",
+        "Schneewittchen und die sieben Zwerge"
       ]
     },
     {
@@ -2156,6 +2386,11 @@
         "Mamma Mia!",
         "Grease",
         "The Hunger Games: Mockingjay"
+      ],
+      "movie_choices_de": [
+        "Mamma Mia!",
+        "Grease",
+        "Die Tribute von Panem – Mockingjay"
       ]
     },
     {
@@ -2234,6 +2469,11 @@
         "Grease",
         "Jailhouse Rock",
         "Back to the Future"
+      ],
+      "movie_choices_de": [
+        "Grease",
+        "Jailhouse Rock",
+        "Zurück in die Zukunft"
       ]
     },
     {
@@ -2273,6 +2513,11 @@
         "Hairspray",
         "Grease",
         "Gentlemen Prefer Blondes"
+      ],
+      "movie_choices_de": [
+        "Hairspray",
+        "Grease",
+        "Blondinen bevorzugt"
       ]
     },
     {
@@ -2312,6 +2557,11 @@
         "Pitch Perfect",
         "Moana",
         "Tangled"
+      ],
+      "movie_choices_de": [
+        "Pitch Perfect",
+        "Vaiana",
+        "Rapunzel – Neu verföhnt"
       ]
     },
     {
@@ -2351,6 +2601,11 @@
         "Walking on Sunshine",
         "Tangled",
         "Back to the Future"
+      ],
+      "movie_choices_de": [
+        "Walking on Sunshine",
+        "Rapunzel – Neu verföhnt",
+        "Zurück in die Zukunft"
       ]
     },
     {
@@ -2390,6 +2645,11 @@
         "Friends",
         "Beauty and the Beast",
         "Tangled"
+      ],
+      "movie_choices_de": [
+        "Friends",
+        "Die Schöne und das Biest",
+        "Rapunzel – Neu verföhnt"
       ]
     },
     {
@@ -2429,6 +2689,11 @@
         "Girls Just Want to Have Fun",
         "The Lion King",
         "The Hunger Games: Mockingjay"
+      ],
+      "movie_choices_de": [
+        "Girls Just Want to Have Fun",
+        "Der König der Löwen",
+        "Die Tribute von Panem – Mockingjay"
       ]
     },
     {
@@ -2467,6 +2732,11 @@
       "movie_choices": [
         "Mamma Mia! Here We Go Again",
         "Back to the Future",
+        "Spider-Man 2"
+      ],
+      "movie_choices_de": [
+        "Mamma Mia! Here We Go Again",
+        "Zurück in die Zukunft",
         "Spider-Man 2"
       ]
     },
@@ -2546,6 +2816,11 @@
         "Annie",
         "Full House",
         "The Little Mermaid"
+      ],
+      "movie_choices_de": [
+        "Annie",
+        "Full House",
+        "Arielle, die Meerjungfrau"
       ]
     },
     {
@@ -2585,6 +2860,11 @@
         "Annie",
         "The Twilight Saga: Breaking Dawn",
         "The Hunger Games: Mockingjay"
+      ],
+      "movie_choices_de": [
+        "Annie",
+        "Twilight: Biss zum Ende der Nacht",
+        "Die Tribute von Panem – Mockingjay"
       ]
     },
     {
@@ -2623,6 +2903,11 @@
       "movie_choices": [
         "The Greatest Showman",
         "Tangled",
+        "Saturday Night Fever"
+      ],
+      "movie_choices_de": [
+        "The Greatest Showman",
+        "Rapunzel – Neu verföhnt",
         "Saturday Night Fever"
       ]
     },
@@ -2702,6 +2987,11 @@
         "The Greatest Showman",
         "The Lion King",
         "Toy Story"
+      ],
+      "movie_choices_de": [
+        "The Greatest Showman",
+        "Der König der Löwen",
+        "Toy Story"
       ]
     },
     {
@@ -2741,6 +3031,11 @@
         "The Greatest Showman",
         "The Lion King",
         "Snow White and the Seven Dwarfs"
+      ],
+      "movie_choices_de": [
+        "The Greatest Showman",
+        "Der König der Löwen",
+        "Schneewittchen und die sieben Zwerge"
       ]
     },
     {
@@ -2819,6 +3114,11 @@
         "High School Musical",
         "The Hunger Games",
         "Frozen"
+      ],
+      "movie_choices_de": [
+        "High School Musical",
+        "Die Tribute von Panem – The Hunger Games",
+        "Die Eiskönigin"
       ]
     }
   ]
