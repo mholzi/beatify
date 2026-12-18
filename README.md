@@ -28,9 +28,9 @@ Runs on your own Home Assistant.
 
 Three things decide it — check them before you install.
 
-- **Home Assistant 2025.1 or newer**
-- **A supported speaker** — Music Assistant (any speaker it drives), Sonos, or Alexa. Chromecast, Nest and HomePod work only through Music Assistant. See [Supported Speakers](#supported-speakers).
-- **A music source** — either a **paid streaming plan** (Spotify, Apple Music, YouTube Music, Tidal, Deezer or Amazon Music; free tiers can't play a chosen track on demand, so Spotify Free won't work) **or your own music library** through Music Assistant — Plex, Jellyfin or local files, with no subscription at all.
+- **Home Assistant 2025.1 or newer**, reachable from your guests' phones (same Wi-Fi, or a network that can open port 8123)
+- **A supported speaker** — Music Assistant (any speaker it drives), Sonos, or Alexa. Chromecast, Nest and HomePod work only through Music Assistant. See [Supported Speakers](#supported-speakers). No speaker? The TV browser or the host's phone can play a 30-second preview each round instead, with no subscription needed.
+- **A music source** (for a speaker) — either a **paid streaming plan** (Spotify, Apple Music, YouTube Music, Tidal, Deezer or Amazon Music; free tiers can't play a chosen track on demand, so Spotify Free won't work) **or your own music library** through Music Assistant — Plex, Jellyfin or local files, with no subscription at all.
 
 Beatify itself is free and runs entirely on your own Home Assistant.
 
@@ -279,9 +279,10 @@ http://YOUR-HA-IP:8123/beatify/static/dashboard.html
 
 ### Three ways to put it on the TV
 
-1. **Smart TV / Fire TV / Apple TV browser (cleanest)** — Open the URL
+1. **Smart TV / Fire TV browser (cleanest)** — Open the URL
    directly in the TV's built-in browser. No laptop in the loop, no browser
-   chrome around the page.
+   chrome around the page. Apple TV has no web browser: AirPlay a browser
+   tab from a Mac or iPhone instead.
 2. **Chromecast from Chrome (laptop / desktop)** — Open the URL in Chrome,
    then `⋮ → Cast → Cast tab → <your Chromecast>`. Easiest if you already
    have the URL up to test.
@@ -417,17 +418,17 @@ Choose your difficulty—each changes how points are awarded:
 | 🔥 **Hard** | 10 pts | ±2 yrs = 3 pts | — | Punishing |
 
 ### Speed Bonus
-Submit early: **2x multiplier**
+Submit early: **up to 5x multiplier**
 Submit at deadline: **1x multiplier**
 The full multiplier holds through a short grace window at the start of the round, then decays linearly. You get a moment to actually recognise the song before the clock starts costing you points.
 
 ### Streak Milestones
-- **3 in a row:** +20 bonus points
-- **5 in a row:** +50 bonus points
-- **10 in a row:** +100 bonus points
-- **15 in a row:** +150 bonus points
-- **20 in a row:** +250 bonus points
-- **25 in a row:** +400 bonus points
+- **3 in a row:** +5 bonus points
+- **5 in a row:** +10 bonus points
+- **10 in a row:** +20 bonus points
+- **15 in a row:** +30 bonus points
+- **20 in a row:** +50 bonus points
+- **25 in a row:** +80 bonus points
 
 Miss one? Streak resets. The pressure is real.
 
@@ -637,18 +638,19 @@ Beatify uses JSON playlists stored in `config/beatify/playlists/`. The full, aut
 
 **Required fields**
 - Playlist level: `name`, `version`, `tags`, `songs`.
-- Per song: `artist`, `title` (both mandatory — songs missing either are **silently skipped at load**, #697, so you can't play Title & Artist mode and the track never appears), `year`, `uri`, and the fun-fact set `fun_fact` + `fun_fact_de` / `fun_fact_es` / `fun_fact_fr` / `fun_fact_nl`.
+- Per song: `artist`, `title` (both mandatory — songs missing either are **silently skipped at load**, #697, so you can't play Title & Artist mode and the track never appears), `year` (an integer), and at least one valid track URI (`uri`, or one of the provider URIs below). Songs without one are rejected.
 
 **Optional fields**
+- Fun facts for the reveal screen: `fun_fact` plus `fun_fact_de` / `fun_fact_es` / `fun_fact_fr` / `fun_fact_nl` / `fun_fact_it`. A song without them simply reveals without one.
 - Extra provider URIs — `uri_apple_music`, `uri_youtube_music`, `uri_tidal`, `uri_deezer` (and `uri_apple_music_by_region` for storefront-specific Apple Music IDs). A song with only a `spotify:` URI plays on Spotify but is skipped on the other services.
 - `alt_artists` (accepted spellings for the Artist Challenge), `isrc`, `chart_info`, `certifications`, `awards` (+ localized `awards_de/es/fr/nl`), and the movie-quiz fields `movie` / `movie_choices` (playlist-level `movie_quiz_enabled: true` to turn the mode on).
 
-> The `uri` must be a Spotify track URI (`spotify:track:<22 chars>`) or `null`. Invalid or incomplete songs are dropped silently rather than failing the whole playlist — check the Home Assistant log if a track doesn't show up.
+> The `uri` must be a Spotify track URI (`spotify:track:<22 chars>`) or `null` (then a provider URI must be set). Invalid or incomplete songs are dropped silently rather than failing the whole playlist — check the Home Assistant log if a track doesn't show up.
 
 **Playlist Tips:**
 - Mix decades for variety
 - Include recognizable songs (obscure = frustrating)
-- Add fun facts for the reveal screen — one per language
+- Add fun facts for the reveal screen (optional) — one per language
 - 10-20 songs per playlist works great
 
 Sample playlists are included to get you started immediately.
@@ -749,7 +751,7 @@ comparison — including where the card game wins.
 | **How you answer** | Physically place a card on your timeline | Guess the year — or name the title and artist in a second mode |
 | **Timeline placement** | ✅ The core mechanic | ❌ **Not implemented.** Rounds score a year guess instead |
 | **Setup** | Open the box | Home Assistant 2025.1+, a supported speaker, Marketplace install |
-| **Players** | Limited by the components | 20+ on their own phones, no app |
+| **Players** | Limited by the components | Up to 20 on their own phones, no app |
 
 Two rows deserve more than a checkmark. Beatify has **no timeline-placement mechanic** — the most
 requested difference, and not a small feature. And it needs a **running Home Assistant**: a board game
@@ -766,8 +768,9 @@ needs a table, this needs a server. If you do not have one, the box wins.
 
 ### Requirements
 - **Home Assistant** 2025.1+ (matches the `homeassistant` floor declared in `hacs.json`)
-- **Supported media player** (see [Supported Speakers](#supported-speakers) above)
-- **A music source**, either of:
+- **Supported media player** (see [Supported Speakers](#supported-speakers) above), or no speaker at all: the TV browser or the host's phone plays 30-second previews (no music source needed in that case)
+- **Guests' phones can reach Home Assistant** (same Wi-Fi, or a route to TCP 8123; see [Guest WiFi / Network Setup](#guest-wifi--network-setup))
+- **A music source** (when playing through a speaker), either of:
   - **A streaming service** — Spotify, Apple Music, YouTube Music, Tidal, Deezer or Amazon Music, each of which needs a **paid plan** (on-demand single-track playback; free/ad-supported tiers don't allow it — Spotify Free is blocked, and Music Assistant's YouTube Music provider [requires Premium too](https://www.music-assistant.io/music-providers/youtube-music/)). Amazon Music playback is Alexa-only (text search — see [Supported Speakers](#supported-speakers)).
   - **Your own library** — Plex, Jellyfin, local files, or anything else Music Assistant exposes as a library provider. No subscription required. Beatify builds a playable pool from it and verifies release years against MusicBrainz first, because a year-guessing game is only fair if the year is right (v4.3.0).
 - **Marketplace** (built in since Home Assistant 2026.11, formerly HACS; recommended) or manual installation
@@ -777,7 +780,7 @@ needs a table, this needs a server. If you do not have one, the box wins.
 - WebSocket-based real-time sync
 - Game logic runs on your Home Assistant—no Beatify cloud service or account (see [What Leaves Your Network](#what-leaves-your-network))
 - Session persistence for reconnection
-- Up to 20+ concurrent players
+- Up to 20 concurrent players (hard limit)
 
 ### What Leaves Your Network
 Beatify has no analytics and no telemetry. These are all the calls it makes to the internet:
@@ -831,7 +834,7 @@ Two modes, chosen by the host in the setup wizard. <strong>Year</strong> mode is
 <details>
 <summary><strong>How many players can join?</strong></summary>
 <br>
-Tested with 20+ players. Your WiFi is the only real constraint.
+Up to 20 players can join one game; that is a fixed limit. Everyone's phone needs to reach your Home Assistant (see [Guest WiFi / Network Setup](#guest-wifi--network-setup)).
 </details>
 
 <details>

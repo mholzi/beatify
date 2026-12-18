@@ -25,6 +25,7 @@ It cannot tell whether a paragraph is still *true*, and it does not pretend to.
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import re
 import sys
@@ -34,6 +35,37 @@ ROOT = Path(__file__).resolve().parents[1]
 PLAYLISTS = ROOT / "custom_components" / "beatify" / "playlists"
 MANIFEST = ROOT / "custom_components" / "beatify" / "manifest.json"
 README = ROOT / "README.md"
+CONST = ROOT / "custom_components" / "beatify" / "const.py"
+SCORING = ROOT / "custom_components" / "beatify" / "game" / "scoring.py"
+
+
+def _literal(path: Path, name: str):
+    """The value of a module-level ``NAME = <literal>`` (plain or annotated).
+
+    Read with ``ast`` so the script never imports Home Assistant.
+    """
+    for node in ast.parse(path.read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.Assign):
+            targets = node.targets
+        elif isinstance(node, ast.AnnAssign) and node.value is not None:
+            targets = [node.target]
+        else:
+            continue
+        if any(isinstance(t, ast.Name) and t.id == name for t in targets):
+            return ast.literal_eval(node.value)
+    raise LookupError(f"{name} not found in {path}")
+
+
+def speed_multiplier_max() -> float:
+    return float(_literal(SCORING, "SPEED_MULTIPLIER_MAX"))
+
+
+def streak_milestones() -> dict[int, int]:
+    return dict(_literal(CONST, "STREAK_MILESTONES"))
+
+
+def max_players() -> int:
+    return int(_literal(CONST, "MAX_PLAYERS"))
 
 
 def catalogue() -> tuple[int, int]:
@@ -144,6 +176,65 @@ def check() -> list[dict]:
                         f"newest entry is v{heads[0]}, the shipped version is v{stable}"
                     ),
                 }
+            )
+
+    findings.extend(_check_gameplay_claims(readme))
+    return findings
+
+
+def _check_gameplay_claims(readme: str) -> list[dict]:
+    """Speed bonus, streak milestones and player limit against the constants (#3934).
+
+    A journalist copied these from the README into print, and three of them had
+    drifted from the code. They are numbers the code defines, so they are read
+    from the code.
+    """
+    findings: list[dict] = []
+
+    def stale(what: str, detail: str) -> None:
+        findings.append({"file": "README.md", "what": what, "detail": detail})
+
+    # Speed bonus: "Submit early: **up to 5x multiplier**"
+    top = speed_multiplier_max()
+    m = re.search(r"Submit early:\s*\*{0,2}(?:up to )?([\d.]+)x multiplier", readme)
+    if not m:
+        stale("speed bonus line is gone", "no 'Submit early: Nx multiplier' line")
+    elif float(m.group(1)) != top:
+        stale(
+            "speed bonus is stale",
+            f"says {m.group(1)}x, SPEED_MULTIPLIER_MAX is {top:g}",
+        )
+
+    # Streak milestones: "- **3 in a row:** +5 bonus points"
+    claimed = {
+        int(n): int(pts)
+        for n, pts in re.findall(
+            r"\*\*(\d+) in a row:\*\*\s*\+(\d+) bonus points", readme
+        )
+    }
+    real = streak_milestones()
+    if claimed != real:
+        stale(
+            "streak milestones are stale",
+            f"README lists {claimed}, STREAK_MILESTONES is {real}",
+        )
+
+    # Player limit: "Up to 20 players", never "20+".
+    cap = max_players()
+    claims = re.findall(
+        r"(?:[Uu]p to|[Tt]ested with) (\d+)(\+?)(?= (?:concurrent |on their own )?"
+        r"(?:players|phones)| on their own| concurrent)"
+        r"|(\d+)(\+) (?:concurrent |on their own )?(?:players|phones|on their own)",
+        readme,
+    )
+    numbers = [(int(a or c), bool(b or d)) for a, b, c, d in claims]
+    if not numbers:
+        stale("player limit is gone", "no 'up to N players' claim found")
+    for n, plus in numbers:
+        if n != cap or plus:
+            stale(
+                "player limit is stale",
+                f"says {n}{'+' if plus else ''} players, MAX_PLAYERS is {cap}",
             )
 
     return findings
