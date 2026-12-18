@@ -77,6 +77,56 @@ class TestTheCheckItself:
         assert not any("What's New" in f["what"] for f in findings)
 
 
+class TestGameplayClaimsMatchTheConstants:
+    """#3934: speed bonus, streak milestones and player limit in the README."""
+
+    OLD_README = (
+        "Submit early: **2x multiplier**\n"
+        "- **3 in a row:** +20 bonus points\n"
+        "- **25 in a row:** +400 bonus points\n"
+        "- Up to 20+ concurrent players\n"
+        "| **Players** | x | 20+ on their own phones, no app |\n"
+    )
+
+    def _findings(self, monkeypatch, tmp_path, text):
+        import check_docs_current as mod
+
+        fake = tmp_path / "README.md"
+        fake.write_text(text, "utf-8")
+        monkeypatch.setattr(mod, "README", fake)
+        return mod._check_gameplay_claims(text)
+
+    def test_constants_are_read_from_the_code(self):
+        import check_docs_current as mod
+
+        assert mod.speed_multiplier_max() > 1
+        assert mod.streak_milestones()[3] > 0
+        assert mod.max_players() > 1
+
+    def test_the_old_readme_fails(self, monkeypatch, tmp_path):
+        whats = {
+            f["what"] for f in self._findings(monkeypatch, tmp_path, self.OLD_README)
+        }
+        assert whats == {
+            "speed bonus is stale",
+            "streak milestones are stale",
+            "player limit is stale",
+        }
+
+    def test_the_current_readme_passes(self):
+        import check_docs_current as mod
+
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        assert mod._check_gameplay_claims(readme) == []
+
+    def test_a_missing_claim_is_reported(self, monkeypatch, tmp_path):
+        findings = self._findings(monkeypatch, tmp_path, "nothing here")
+        assert {f["what"] for f in findings} >= {
+            "speed bonus line is gone",
+            "player limit is gone",
+        }
+
+
 class TestTheNumbersItReads:
     def test_the_catalogue_is_not_empty(self):
         playlists, songs = catalogue()
