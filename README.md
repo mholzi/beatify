@@ -896,6 +896,10 @@ The neon dark theme is built-in and looks stunning. Custom theming is on the roa
 
 ## What's New
 
+### v5.1.3 — Fewer Taps, No Dead Ends 👆
+- **Less on the screen**: the round view on the phone drops the ±5 buttons and the mid-round leaderboard, and the host page has one pink Start button with everything else in a ⋯ menu (#3799, #3800)
+- **Everyone stays in the game**: "Join again" leads into the open game, podium guests follow the host into the next one, removed guests are told so, tied winners share the top step, stealing works in Title & Artist, and hosts can hand out a fresh sabotage every 7 songs (#3794, #3903, #3795, #3888, #3889, #3882, #3883)
+
 ### v5.1.2 — Quiet After the Song 🧭
 - **Setup in fewer taps**: the playlist step opens on a few suggestions with the full library behind "Browse all", step four asks three questions, and everything else sits in a "More settings" sheet (#3785, #3786, #3788)
 - **Fair ends, quiet speakers**: only the winner wears the crown on the share card, a song that starts too late stays off the speaker, steals show on the TV, Crate Digger keeps its round limit on a rematch, and only Home Assistant admins can host by default (#3783, #3748, #3772, #3722, #3711, #3723)

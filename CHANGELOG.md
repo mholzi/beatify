@@ -4,6 +4,18 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.3] - 2026-12-18
+
+A calmer screen for hosts and guests, and a way back into every game.
+
+### 👆 Less on the screen
+
+The round view on the phone drops the ±5 buttons and the mid-round leaderboard. The host page has one pink Start button; everything else sits in a ⋯ menu.
+
+### 🚪 Everyone stays in the game
+
+"Join again" leads into the open game, and guests on the podium follow the host into the next one. Removed guests are told so. Players who tie for first share the top step, crown included. Stealing now works in Title & Artist mode, and hosts can hand out a fresh sabotage every 7 songs. Thanks to **@Anonyzer0** for reporting the first and suggesting the second.
+
 ## [5.1.3-rc14] - 2026-12-14
 
 Fourteenth candidate for 5.1.3, with the fixes from the rc13 live test and a round of small fixes.
