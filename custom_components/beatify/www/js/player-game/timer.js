@@ -210,16 +210,15 @@ export function startCountdown(deadline, secondsRemaining) {
         }
 
         if (remaining <= 0) {
-            // Watchdog: the server's round timer is a single async task — if
-            // it dies the round freezes on PLAYING forever (cancelled on a
-            // pause and never restarted, lost to a resume/desync edge). Our
-            // countdown is independent, so once it passes zero we nudge the
-            // server to end the round. handle_round_timeout is idempotent and
-            // only acts once the deadline truly passed — so a single nudge can
-            // race (clock skew) or be dropped (socket mid-reconnect) with no
-            // recovery. Keep nudging every few seconds until the phase leaves
-            // PLAYING, which tears this countdown down (player-core.js). Do
-            // NOT stopCountdown() here — that would make this single-shot.
+            // #3945: the server's round timer is the only authority that ends
+            // the round. Once our countdown passes zero we only ask the server
+            // for a state resync (round_timeout): it never changes the phase,
+            // it just repairs a client that missed the REVEAL broadcast
+            // (dropped or reconnecting socket). A dead server timer is ended
+            // by the server-side backstop (#1865), not from here. Keep asking
+            // every few seconds until the phase leaves PLAYING, which tears
+            // this countdown down (player-core.js). Do NOT stopCountdown()
+            // here: that would make this single-shot.
             timedOutTicks += 1;
             if (timedOutTicks === 1 || timedOutTicks % 3 === 0) {
                 if (state.ws && state.ws.readyState === WebSocket.OPEN) {

@@ -1252,40 +1252,58 @@ class TestAdminEndGameFromPaused:
 
 
 class TestRoundTimeoutWatchdog:
-    """A client's `round_timeout` nudge force-ends a round the server timer
-    left frozen on PLAYING — but only when the deadline genuinely passed."""
+    """#3945: a client's `round_timeout` is a state-resync request only. The
+    server round timer is the sole authority that advances PLAYING -> REVEAL."""
 
-    async def test_forces_end_round_when_playing_past_deadline(self):
+    async def test_never_ends_round_while_server_timer_alive(self):
         handler, game_state, ws = _make_handler_and_game()
         game_state.phase = GamePhase.PLAYING
-        game_state.deadline = int(time.time() * 1000) - 10_000  # 10s in the past
+        # Past the deadline by far more than any grace window: the old
+        # handler force-ended here.
+        game_state.deadline = int(time.time() * 1000) - 10_000
         game_state.end_round = AsyncMock()
         handler.broadcast_state = AsyncMock()
 
         await handler._handle_message(ws, {"type": "round_timeout"})
 
-        game_state.end_round.assert_awaited_once()
-        handler.broadcast_state.assert_awaited_once()
+        game_state.end_round.assert_not_awaited()
+        assert game_state.phase == GamePhase.PLAYING
 
-    async def test_ignored_before_the_deadline(self):
+    async def test_before_deadline_does_not_end_round(self):
         handler, game_state, ws = _make_handler_and_game()
         game_state.phase = GamePhase.PLAYING
-        game_state.deadline = int(time.time() * 1000) + 60_000  # 60s in the future
+        game_state.deadline = int(time.time() * 1000) + 60_000
         game_state.end_round = AsyncMock()
 
         await handler._handle_message(ws, {"type": "round_timeout"})
 
         game_state.end_round.assert_not_awaited()
 
-    async def test_ignored_when_not_playing(self):
+    async def test_late_message_after_reveal_is_ignored(self):
         handler, game_state, ws = _make_handler_and_game()
         game_state.phase = GamePhase.REVEAL
         game_state.deadline = int(time.time() * 1000) - 10_000
         game_state.end_round = AsyncMock()
+        handler.broadcast_state = AsyncMock()
 
         await handler._handle_message(ws, {"type": "round_timeout"})
 
         game_state.end_round.assert_not_awaited()
+        assert game_state.phase == GamePhase.REVEAL
+
+    async def test_answers_with_state_resync_to_requester_only(self):
+        handler, game_state, ws = _make_handler_and_game()
+        game_state.phase = GamePhase.PLAYING
+        game_state.deadline = int(time.time() * 1000) - 10_000
+        game_state.end_round = AsyncMock()
+        handler.broadcast_state = AsyncMock()
+        ws.send_json = AsyncMock()
+
+        await handler._handle_message(ws, {"type": "round_timeout"})
+
+        ws.send_json.assert_awaited()
+        assert ws.send_json.await_args.args[0]["type"] == "state"
+        handler.broadcast_state.assert_not_awaited()
 
 
 # ---------------------------------------------------------------------------
