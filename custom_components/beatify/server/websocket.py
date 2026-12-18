@@ -542,10 +542,31 @@ class BeatifyWebSocketHandler:
         the host's login — the same proof ``admin_connect`` asks for.
         ``claim`` is sent after the host tapped "Sound on" on that page: it
         takes the role from any other page, which is then told to stop.
+
+        #3939: the TV page has no login, so from here a guest's browser console
+        looks exactly like a TV. An unauthenticated ``tv`` claim may take a
+        free role, keep its own, or replace a page that is gone (a TV that
+        reconnected) — that is every step of the real TV flow. Taking the role
+        away from another *live* page needs the host's login, the same proof
+        the ``phone`` role and ``admin_connect`` ask for; without it the claim
+        counts as a plain registration and the page stands by.
         """
         role = data.get("role")
         if role not in BROWSER_ROLES:
             return
+        claim = bool(data.get("claim"))
+        if (
+            role == "tv"
+            and claim
+            and self.browser_clients.connected(role)
+            and not self.browser_clients.holds(role, ws)
+            and not (self.is_admin_socket(ws) or _is_ha_authenticated(self, data, ws))
+        ):
+            _LOGGER.warning(
+                "Browser playback: refused a TV claim without the host's login; "
+                "the TV page that plays keeps the role"
+            )
+            claim = False
         if role == "phone" and not (
             self.is_admin_socket(ws) or _is_ha_authenticated(self, data, ws)
         ):
@@ -558,9 +579,7 @@ class BeatifyWebSocketHandler:
                 }
             )
             return
-        displaced = self.browser_clients.register(
-            role, ws, claim=bool(data.get("claim"))
-        )
+        displaced = self.browser_clients.register(role, ws, claim=claim)
         if displaced is not None:
             with contextlib.suppress(Exception):
                 await displaced.send_json({"type": "playback_released", "role": role})
@@ -576,7 +595,7 @@ class BeatifyWebSocketHandler:
                 "active": self.browser_clients.holds(role, ws),
             }
         )
-        if data.get("claim") and self.browser_clients.holds(role, ws):
+        if claim and self.browser_clients.holds(role, ws):
             await self._start_running_clip_on(role)
 
     async def _start_running_clip_on(self, role: str) -> None:

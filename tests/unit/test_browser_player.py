@@ -678,9 +678,14 @@ class TestWebSocketRegistration:
             second, {"type": "playback_register", "role": "tv"}
         )
         assert second.send_json.call_args[0][0]["active"] is False
-        await handler._handle_message(
-            second, {"type": "playback_register", "role": "tv", "claim": True}
-        )
+        # #3939: taking the role from a live TV page needs the host's login.
+        with patch(
+            "custom_components.beatify.server.websocket._is_ha_authenticated",
+            return_value=True,
+        ):
+            await handler._handle_message(
+                second, {"type": "playback_register", "role": "tv", "claim": True}
+            )
         first.send_json.assert_awaited_with({"type": "playback_released", "role": "tv"})
         assert handler.browser_clients.holds("tv", second)
 
