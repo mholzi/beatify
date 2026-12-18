@@ -102,7 +102,7 @@ async def test_create_gh_issue_reuses_shared_session():
         ) as get_session,
         patch.object(ws_handlers.aiohttp, "ClientSession") as new_session,
     ):
-        await _create_gh_issue(hass, "ABBA", "Waterloo", 1974, "70s.json", "Alice")
+        await _create_gh_issue(hass, "ABBA", "Waterloo", 1974, "70s.json")
 
     get_session.assert_called_once_with(hass)
     # A per-call session must never be constructed.

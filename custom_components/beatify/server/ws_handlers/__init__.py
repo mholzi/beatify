@@ -270,7 +270,7 @@ async def handle_report_data(
     # be garbage-collected mid-flight and is cancelled on integration unload —
     # instead of a bare asyncio.ensure_future that HA never sees.
     handler.hass.async_create_background_task(
-        _create_gh_issue(handler.hass, artist, title, year, playlist_file, player.name),
+        _create_gh_issue(handler.hass, artist, title, year, playlist_file),
         name="beatify-report-data",
     )
 
@@ -286,9 +286,12 @@ async def _create_gh_issue(
     title: str,
     year: int | None,
     playlist_file: str,
-    reporter: str,
 ) -> None:
     """Report data quality issue via Cloudflare Worker (best-effort).
+
+    #3943: the worker turns this into a public GitHub issue, so the payload
+    carries the song only, never the guest's player name. The name stays in
+    the local ``data_quality_reports.json`` on the host's own machine.
 
     #1384: reuses HA's shared aiohttp ClientSession via
     ``async_get_clientsession(hass)`` rather than spinning up (and tearing down)
@@ -303,7 +306,6 @@ async def _create_gh_issue(
                 "title": title,
                 "year": year,
                 "playlist_file": playlist_file,
-                "reporter": reporter,
             },
             timeout=aiohttp.ClientTimeout(total=15),
         ) as resp:

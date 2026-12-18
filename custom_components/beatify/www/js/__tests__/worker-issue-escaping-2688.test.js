@@ -110,12 +110,19 @@ describe('/report-data neutralises what a caller sends', () => {
         expect(row).toContain(`www${ZWSP}.e`);
         expect(row).toContain(`&#${ZWSP}64;`);
         expect(row).toContain('&amp;commat;');
-        expect(created[0].body.split('\n')).toHaveLength(16); // the newline did not add a row
+        expect(created[0].body.split('\n')).toHaveLength(15); // the newline did not add a row
     });
 
-    it('reporter, the field a party guest types, cannot mention, embed or break the table', async () => {
-        await report({ reporter: '@someone <img src=x> a|b\nc' });
-        expect(created[0].body).toContain(`| **Reported by** | @${ZWSP}someone &lt;img src=x&gt; a\\|b c |`);
+    it('#3943: the player name an older install still sends never reaches the public issue', async () => {
+        const res = await report({ reporter: 'Anna Partyguest' });
+        expect(res.status).toBe(200);
+        expect(JSON.stringify(created[0])).not.toContain('Anna');
+        expect(created[0].body).not.toContain('Reported by');
+    });
+
+    it('#3943: a malformed reporter from an older install is ignored, not rejected', async () => {
+        expect((await report({ reporter: {} })).status).toBe(200);
+        expect(JSON.stringify(created[0])).not.toContain('reporter');
     });
 
     it('neutralises mentions and refs in the title without visible backslashes', async () => {
@@ -128,15 +135,14 @@ describe('/report-data neutralises what a caller sends', () => {
     });
 
     it('strips bidi overrides', async () => {
-        await report({ reporter: 'a\u202Eb' });
+        await report({ artist: 'a\u202Eb' });
         expect(created[0].body).not.toContain('\u202E');
     });
 
     it('caps fields and keeps the title under the GitHub limit', async () => {
-        await report({ artist: 'a'.repeat(5000), title: 'b'.repeat(5000), reporter: 'c'.repeat(5000) });
+        await report({ artist: 'a'.repeat(5000), title: 'b'.repeat(5000) });
         expect(created[0].title.length).toBeLessThanOrEqual(250);
         expect(created[0].body).not.toContain('a'.repeat(201));
-        expect(created[0].body).not.toContain('c'.repeat(41));
     });
 
     it('does not cut an emoji in half at the cap', async () => {
@@ -171,7 +177,6 @@ describe('/report-data rejects malformed input before touching GitHub', () => {
         ['file with newline', { playlist_file: 'a\nb.json' }],
         ['file too long', { playlist_file: `${'a'.repeat(400)}.json` }],
         ['file object', { playlist_file: {} }],
-        ['reporter object', { reporter: {} }],
     ])('%s', async (_name, over) => {
         expect((await report(over)).status).toBe(400);
         expect(fetch).not.toHaveBeenCalled();
