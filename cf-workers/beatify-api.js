@@ -25,7 +25,6 @@
 const BE_MAX_BODY_CHARS = 16384;
 const BE_MAX_ARTIST = 200;
 const BE_MAX_SONG_TITLE = 200;
-const BE_MAX_REPORTER = 40;
 const BE_MAX_PLAYLIST_FILE = 300;
 const BE_MAX_PLAYLIST_NAME = 200;
 const BE_MAX_SPOTIFY_URL = 300;
@@ -183,12 +182,10 @@ async function handleReportData(request, env, corsHeaders) {
   if (yearText === null || playlistFile === null) {
     return Response.json({ success: false, error: 'INVALID_FIELDS' }, { status: 400, headers: corsHeaders });
   }
-  if (body.reporter !== undefined && body.reporter !== null && typeof body.reporter !== 'string') {
-    return Response.json({ success: false, error: 'INVALID_FIELDS' }, { status: 400, headers: corsHeaders });
-  }
   const songArtist = beEsc(body.artist, BE_MAX_ARTIST);
   const songTitle = beEsc(body.title, BE_MAX_SONG_TITLE);
-  const reporter = beEsc(body.reporter, BE_MAX_REPORTER) || 'unknown';
+  // #3943: the issue is public, so the guest's player name never goes in it.
+  // Installs from before v5.1.4 still send `reporter`; it is ignored.
 
   const issueTitle = beReportTitle(
     beTitleText(body.artist, BE_MAX_ARTIST),
@@ -207,7 +204,7 @@ async function handleReportData(request, env, corsHeaders) {
     `| **Song** | ${songArtist} \u2013 ${songTitle} |`,
     `| **Year in playlist** | ${yearText} |`,
     `| **Playlist file** | \`${playlistFile}\` |`,
-    `| **Reported by** | ${reporter} |`, '',
+    '',
     '### Next steps', `Look up the correct release year and update \`${playlistFile}\`.`,
     '', '---', '*Auto-reported by Beatify in-game data quality flag (Issue #911)*',
   ].join('\n');
