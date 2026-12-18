@@ -25,7 +25,6 @@ from custom_components.beatify.const import (
     ERR_SESSION_TAKEOVER,
     ERR_UNAUTHORIZED,
     REACTION_THROTTLE_SECONDS,
-    ROUND_WATCHDOG_GRACE_SECONDS,
 )
 from custom_components.beatify.game.state import GamePhase, GameState
 from custom_components.beatify.server.serializers import build_state_message
@@ -316,42 +315,23 @@ async def handle_round_timeout(
     data: dict,
     game_state: GameState,
 ) -> None:
-    """Watchdog: a client's round countdown reached zero.
+    """Client countdown reached zero: answer with a state resync, nothing more.
 
-    The server's round timer is a single asyncio task — if it is cancelled or
-    dies, the round freezes on PLAYING forever with no way out. Every player's
-    browser also counts the round down independently; when one reports the
-    deadline has passed while the round is still PLAYING, force the transition
-    to REVEAL. end_round() is idempotent (it no-ops once the phase has moved
-    on), so the server timer firing and nudges from several clients all racing
-    is harmless. The WARNING is intentional — it is the breadcrumb that the
-    server-side round timer failed to fire.
-
-    #3758: the client countdown and the server timer hit the deadline within
-    tens of milliseconds of each other, so a request that lands just past it
-    is normally the server timer about to finish. Inside
-    ``ROUND_WATCHDOG_GRACE_SECONDS`` the request is ignored (DEBUG only); the
-    server backstop (``force_end_round_if_overdue``) still covers a dead timer.
+    #3945: the server round timer is the only authority that advances
+    PLAYING -> REVEAL. This message used to force ``end_round`` itself, so the
+    client watchdog and the server timer could race under latency. Now the
+    requesting client just gets the current state back, which fixes a client
+    that missed the REVEAL broadcast (dropped socket) and changes no phase. A
+    round whose timer task died is still ended by the server-side backstop
+    (``force_end_round_if_overdue``, #1865), a periodic tick that does not
+    depend on any browser being open.
     """
-    if game_state.phase == GamePhase.PLAYING and game_state.is_deadline_passed():
-        deadline = game_state.deadline
-        if deadline is not None:
-            overdue = (int(game_state._round_manager._now() * 1000) - deadline) / 1000.0
-            if overdue < ROUND_WATCHDOG_GRACE_SECONDS:
-                _LOGGER.debug(
-                    "Round %d %.3fs past its deadline — client watchdog yields "
-                    "to the server round timer (#3758)",
-                    game_state.round,
-                    overdue,
-                )
-                return
-        _LOGGER.warning(
-            "Round %d still PLAYING past its deadline — client watchdog "
-            "forcing end_round (the server round timer did not fire)",
-            game_state.round,
-        )
-        await game_state.end_round()
-        await handler.broadcast_state()
+    state_msg = build_state_message(game_state)
+    if state_msg:
+        try:
+            await _send_state_to(handler, ws, state_msg, game_state)
+        except (ConnectionError, RuntimeError) as err:
+            _LOGGER.debug("Failed to resync state after round_timeout: %s", err)
 
 
 async def handle_ping(
