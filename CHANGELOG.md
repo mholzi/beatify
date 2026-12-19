@@ -4,6 +4,24 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.4-rc2] - 2026-12-19
+
+Second candidate for 5.1.4: host controls where they are needed, and connections that no longer stall the room.
+
+### Added
+- **Host controls on the admin page** (#3947): close calls, party lights and the next playlist appear at their moment, as on the host's phone.
+- **Streak shield** (#3937): players see their own shield in the reveal standings.
+- **TV end screen** (#3950): one line under the podium says what happens next.
+
+### Fixed
+- **Stalled phones** (#3938): a client that stops reading no longer blocks the room or the host's taps.
+- **Shared address** (#3940): a full party behind one proxied address can join.
+- **Lost connection** (#3941): a host tap without a connection shows the reconnect screen at once.
+- **Certifications** (#3948) follow the game language.
+- **Starting screen** (#3942) no longer tells guests to grab a buzzer.
+- **Sudden Death end screen** (#3971): the header no longer overlaps the podium.
+- **Playlist updates** (#3976): playlists changed since 5.1.3 now reach existing installations.
+
 ## [5.1.4-rc1] - 2026-12-19
 
 First candidate for 5.1.4: more of the game in your language, and steadier rounds.
