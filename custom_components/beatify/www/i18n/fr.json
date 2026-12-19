@@ -263,7 +263,9 @@
     "chip": {
       "betWon": "Pari gagné · ×3",
       "betLost": "Pari perdu",
-      "streakBonus": "Série de {count} · +{bonus}"
+      "streakBonus": "Série de {count} · +{bonus}",
+      "shield": "Bouclier",
+      "shieldAria": "Bouclier de série : ta prochaine erreur ne brisera pas ta série"
     },
     "breakdown": {
       "title": "Détail des points",

@@ -2259,6 +2259,13 @@ export function renderRevealStandings(data) {
         if (p.streak && p.streak >= 2) {
             chips.push('<span class="rstand-chip rstand-chip--fire">🔥 ' + p.streak + '</span>');
         }
+        // #3937: the holder sees their unspent shield, in their own row only.
+        // It drops by itself once spent (the server clears streak_shield).
+        if (isMe && p.streak_shield === true) {
+            chips.push('<span class="rstand-chip rstand-chip--fire rstand-chip--shield" aria-label="' +
+                escapeHtml(utils.t('reveal.chip.shieldAria') || "Streak shield: your next miss won't break your streak") +
+                '">🛡️ ' + escapeHtml(utils.t('reveal.chip.shield') || 'Shield') + '</span>');
+        }
         if (p.stole_from) {
             chips.push('<span class="rstand-chip rstand-chip--steal">🥷 ' +
                 escapeHtml(utils.t('steal.stolenFrom', { name: p.stole_from }) || ('stole ' + p.stole_from)) + '</span>');

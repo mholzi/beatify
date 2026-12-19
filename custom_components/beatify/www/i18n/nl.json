@@ -263,7 +263,9 @@
     "chip": {
       "betWon": "Weddenschap gewonnen · ×3",
       "betLost": "Weddenschap verloren",
-      "streakBonus": "{count}-reeks · +{bonus}"
+      "streakBonus": "{count}-reeks · +{bonus}",
+      "shield": "Schild",
+      "shieldAria": "Reeksschild: je volgende misser breekt je reeks niet"
     },
     "breakdown": {
       "title": "Puntenverdeling",
