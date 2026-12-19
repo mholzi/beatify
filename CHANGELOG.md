@@ -4,6 +4,24 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.4-rc1] - 2026-12-19
+
+First candidate for 5.1.4: more of the game in your language, and steadier rounds.
+
+### Changed
+- **Movie quiz in German** (#3946): German games show German film titles where they differ (Vaiana, not Moana).
+- **Italian fun facts** (#3944): 5,956 songs gained an Italian fun fact.
+- **TV dashboard language** (#3949): the TV follows the game or household language instead of the browser.
+
+### Fixed
+- **Round end** (#3945): only the server's round timer ends a round; a phone's timer can no longer end it early.
+- **Wrong-year reports** (#3943) no longer carry the player's name.
+- **TV playback** (#3939): hardened who can take over TV playback.
+- **Playlist data** (#3973): 23 Apple Music region links in Disco Funk Classics.
+
+### Internal
+- README scoring numbers and player limit corrected (#3934), vendored JS libraries recorded (#3935), CI actions pinned to commit SHAs (#3936).
+
 ## [5.1.3] - 2026-12-18
 
 A calmer screen for hosts and guests, and a way back into every game.
