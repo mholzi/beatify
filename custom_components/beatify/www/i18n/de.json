@@ -223,6 +223,17 @@
     "funFact": "Fun Fact",
     "funFactMore": "mehr",
     "funFactLess": "weniger",
+    "certGold": "Gold",
+    "certPlatinum": "Platin",
+    "certDiamond": "Diamant",
+    "certSilver": "Silber",
+    "certMultiPlatinum": "Multi-Platin",
+    "certCountryGermany": "Deutschland",
+    "certCountryFrance": "Frankreich",
+    "certCountryAustralia": "Australien",
+    "certCountryCanada": "Kanada",
+    "certCountryItaly": "Italien",
+    "certCountryWorldwide": "Weltweit",
     "collection": {
       "title": "Deine Sammlung",
       "count": "{count} behalten"

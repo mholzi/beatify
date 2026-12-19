@@ -1530,11 +1530,48 @@ function renderCertificationBadges(certifications) {
         badges.push(
             '<span class="song-badge ' + badgeClass + '">' +
             '<span class="song-badge-icon">' + icon + '</span>' +
-            escapeHtml(cert) +
+            escapeHtml(localizeCertification(cert)) +
             '</span>'
         );
     }
     return badges;
+}
+
+// #3948: certifications arrive as English data ("2x Platinum (UK)"). Level and
+// country names go through i18n; the count and country codes stay as they are.
+var CERT_LEVELS = {
+    'multi-platinum': { key: 'reveal.certMultiPlatinum', en: 'Multi-Platinum' },
+    'diamond': { key: 'reveal.certDiamond', en: 'Diamond' },
+    'platinum': { key: 'reveal.certPlatinum', en: 'Platinum' },
+    'gold': { key: 'reveal.certGold', en: 'Gold' },
+    'silver': { key: 'reveal.certSilver', en: 'Silver' }
+};
+var CERT_COUNTRIES = {
+    'germany': { key: 'reveal.certCountryGermany', en: 'Germany' },
+    'france': { key: 'reveal.certCountryFrance', en: 'France' },
+    'australia': { key: 'reveal.certCountryAustralia', en: 'Australia' },
+    'canada': { key: 'reveal.certCountryCanada', en: 'Canada' },
+    'italy': { key: 'reveal.certCountryItaly', en: 'Italy' },
+    'worldwide': { key: 'reveal.certCountryWorldwide', en: 'Worldwide' }
+};
+var CERT_PATTERN = /^\s*(?:(\d+)\s*[x\u00d7]\s*)?(Multi-Platinum|Diamond|Platinum|Gold|Silver)(?:\s*\((.+)\))?\s*$/i;
+
+/**
+ * Turn "2x Platinum (UK)" into "2× Platin (UK)" in the player's language.
+ * Anything that does not parse is returned unchanged.
+ * @param {string} cert - Raw certification string
+ * @returns {string} Localized text (not yet HTML-escaped)
+ */
+function localizeCertification(cert) {
+    var m = CERT_PATTERN.exec(String(cert));
+    if (!m) return cert;
+    var level = CERT_LEVELS[m[2].toLowerCase()];
+    var text = (m[1] ? m[1] + '\u00d7 ' : '') + _tOr(level.key, level.en);
+    if (m[3]) {
+        var country = CERT_COUNTRIES[m[3].trim().toLowerCase()];
+        text += ' (' + (country ? _tOr(country.key, country.en) : m[3]) + ')';
+    }
+    return text;
 }
 
 /**

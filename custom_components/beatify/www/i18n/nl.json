@@ -223,6 +223,17 @@
     "funFact": "Leuk weetje",
     "funFactMore": "meer",
     "funFactLess": "minder",
+    "certGold": "Goud",
+    "certPlatinum": "Platina",
+    "certDiamond": "Diamant",
+    "certSilver": "Zilver",
+    "certMultiPlatinum": "Multiplatina",
+    "certCountryGermany": "Duitsland",
+    "certCountryFrance": "Frankrijk",
+    "certCountryAustralia": "Australië",
+    "certCountryCanada": "Canada",
+    "certCountryItaly": "Italië",
+    "certCountryWorldwide": "Wereldwijd",
     "collection": {
       "title": "Jouw verzameling",
       "count": "{count} bewaard"
