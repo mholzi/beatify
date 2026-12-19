@@ -182,6 +182,8 @@ describe('TV end view (#3117)', () => {
             renderStatsComparison: () => {},
             renderSuperlatives: () => {},
             renderHighlights: () => {},
+            renderEndNextStep: () => {},
+            playEndNextStep: () => {},
             endAvatarGradient: () => '',
             triggerConfetti: confetti,
             setTimeout: (fn) => fn(),

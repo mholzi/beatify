@@ -487,6 +487,8 @@ describe('#3365 podium', () => {
             renderStatsComparison: () => {},
             renderSuperlatives: () => {},
             renderHighlights: () => {},
+            renderEndNextStep: () => {},
+            playEndNextStep: (at) => (gate.nextStep = gate.nextStep || []).push(at),
             endAvatarGradient: () => '',
             triggerConfetti: confetti,
             setTimeout: (fn, ms) => { timers.push(ms); fn(); },
@@ -507,6 +509,8 @@ describe('#3365 podium', () => {
         expect(gate.spy).toHaveBeenCalledTimes(1);
         expect(timers).toEqual([2320]);
         expect(confetti).toHaveBeenCalledTimes(1);
+        // #3950: the next-step line fades in with the build, once.
+        expect(gate.nextStep).toEqual([0]);
     });
 
     it('shows a late client the podium as it stands', () => {
@@ -518,6 +522,7 @@ describe('#3365 podium', () => {
         endView(gate, confetti, timers)(END);
         expect(gate.spy).not.toHaveBeenCalled();
         expect(timers).toEqual([]);
+        expect(gate.nextStep).toBeUndefined();   // #3950: shown at once
     });
 });
 

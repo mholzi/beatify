@@ -3646,6 +3646,94 @@
         });
     }
 
+    // #3950: the line under the podium comes once the winner stands (the last
+    // stand is up at 2.32 s), opacity only.
+    var END_NEXT_STEP_AT_MS = 2800;
+    var END_NEXT_STEP_FADE_MS = 300;
+
+    /**
+     * #3950: who picks the next playlist. Same rule as hostNameOf in
+     * player-end.js (an ES module the dashboard bundle cannot import): the
+     * leaderboard entry flagged is_admin, or '' when the host runs the game
+     * from the admin page and is not on the board.
+     * @param {Array} leaderboard
+     * @returns {string}
+     */
+    function endHostName(leaderboard) {
+        var entries = Array.isArray(leaderboard) ? leaderboard : [];
+        for (var i = 0; i < entries.length; i++) {
+            if (entries[i] && entries[i].is_admin && entries[i].name) {
+                return String(entries[i].name);
+            }
+        }
+        return '';
+    }
+
+    /**
+     * #3950: the sentence the guest phones show while the host picks
+     * (leaderboard.hostPicking / hostPickingNoName), cut into segments so the
+     * name can be set bold. The name goes in as a marker and the translated
+     * sentence is split on it, so it lands wherever the language puts it and
+     * is never run through String.replace patterns.
+     * @param {string} hostName - '' when the host is not on the board
+     * @returns {Array<{text: string, name: boolean}>}
+     */
+    function endNextStepSegments(hostName) {
+        if (!hostName) {
+            var plain = utils.t('leaderboard.hostPickingNoName');
+            if (!plain || plain === 'leaderboard.hostPickingNoName') {
+                plain = 'The host is picking the next playlist — stay put';
+            }
+            return [{ text: String(plain), name: false }];
+        }
+        var MARK = '\u0001';
+        var tpl = utils.t('leaderboard.hostPicking', { name: MARK });
+        if (!tpl || String(tpl).indexOf(MARK) === -1) {
+            tpl = MARK + ' is picking the next playlist — stay put';
+        }
+        var segments = [];
+        String(tpl).split(MARK).forEach(function(part, i) {
+            if (i > 0) segments.push({ text: hostName, name: true });
+            if (part) segments.push({ text: part, name: false });
+        });
+        return segments;
+    }
+
+    /**
+     * #3950: write the line under the podium. Nodes, not innerHTML: the name
+     * is player data.
+     * @param {Array} leaderboard
+     */
+    function renderEndNextStep(leaderboard) {
+        var line = document.getElementById('end-next-step');
+        if (!line) return;
+        line.textContent = '';
+        endNextStepSegments(endHostName(leaderboard)).forEach(function(seg) {
+            if (seg.name) {
+                var b = document.createElement('b');
+                b.className = 'end-next-step__name';
+                b.textContent = seg.text;
+                line.appendChild(b);
+            } else {
+                line.appendChild(document.createTextNode(seg.text));
+            }
+        });
+    }
+
+    /**
+     * #3950: fade the line in after the podium. It rests visible, so a cut,
+     * reduced motion or a reload shows it at once.
+     * @param {number} startAt - ms until the stage is uncovered
+     */
+    function playEndNextStep(startAt) {
+        var line = document.getElementById('end-next-step');
+        if (!line || !line.animate) return;
+        line.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { delay: startAt + END_NEXT_STEP_AT_MS, duration: END_NEXT_STEP_FADE_MS, easing: 'ease-out', fill: 'backwards' }
+        );
+    }
+
     // #3117: renderEndView runs on every END frame; the winner confetti is a
     // one-time effect of reaching the podium, so it keys on the game too.
     var endConfettiPlayedFor = null;
@@ -3882,6 +3970,11 @@
         // #3365: once per game, and only for a TV that came here from a round.
         var podiumBuilds = !!(_motionGate && _motionGate.once('podium'));
         if (podiumBuilds) playPodiumBuild(stageAt);
+
+        // #3950: under the podium, what the guest phones say about the next
+        // game. Written on every frame; faded in only with the podium build.
+        renderEndNextStep(leaderboard);
+        if (podiumBuilds) playEndNextStep(stageAt);
 
         // Issue #827: Sudden-Death "Last One Standing" hero above the podium.
         renderSuddenDeathLastStanding(data);
