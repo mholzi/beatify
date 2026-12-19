@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.4-rc3] - 2026-12-19
+
+Third candidate for 5.1.4, with one fix on top of rc2.
+
+### Fixed
+- **My Music** (#3979): a game from the full library starts again. The setup wizard no longer saves a built-in playlist for My Music, and setups that already contain one play from the scanned library. Thanks to **@jansen10** for the report.
+
 ## [5.1.4-rc2] - 2026-12-19
 
 Second candidate for 5.1.4: host controls where they are needed, and connections that no longer stall the room.
