@@ -17,11 +17,14 @@ import { renderArtistReveal, renderMovieReveal } from './player-game.js';
 import { renderVoidedBanner } from './round-end-choice.js';
 // #2586: the row and sheet for timer and difficulty, shared with admin.js.
 import { setupRoundSettings, renderRoundSettings } from './round-settings.js';
+// #3947: the Crowd Court cards and their countdown, shared with the admin page.
+import {
+    taOutcomeCardHtml, taVoteStructureKey, taVoteCardsHtml, updateTaTallies,
+    createTaVoteCountdown
+} from './title-artist-vote.js';
 
 var utils = window.BeatifyUtils || {};
 
-var VOTE_WINDOW_SECONDS = 30;  // mirrors TITLE_ARTIST_VOTE_WINDOW_SECONDS
-var _taVoteCountdownTimer = null;
 
 // #1706: cache the last art URL applied to the reveal cover + backdrop. REVEAL
 // broadcasts fire for every reaction/vote/override; without these guards each
@@ -2987,78 +2990,6 @@ function _taOwnVerdict(own, votingOpen) {
     return _taVerdictForCount((GOT[ts] ? 1 : 0) + (GOT[as] ? 1 : 0));
 }
 
-/**
- * Render one resolved near-miss verdict card for the post-voting "decided"
- * view: avatar, who · field, the guess, the final 👍/👎 tally, and a verdict
- * badge (green ✓ +points when accepted, red ✗ when rejected). (#1180, #1243)
- * @param {Object} o - a near_miss_outcomes entry
- * @param {function} fieldLabel - maps "title"/"artist" to a localized label
- */
-function _taOutcomeCard(o, fieldLabel) {
-    var accepted = !!o.accepted;
-    var initial = ((o.player || '?').trim().charAt(0) || '?').toUpperCase();
-    var verdict = accepted
-        ? '✓ +' + (o.points || 0)
-        : '✗';
-    return '<div class="ta-outcome-card ta-outcome-card--' + (accepted ? 'accepted' : 'rejected') + '">' +
-        '<span class="ta-outcome-avatar" aria-hidden="true">' + escapeHtml(initial) + '</span>' +
-        '<div class="ta-outcome-main">' +
-            '<div class="ta-outcome-who">' + escapeHtml(o.player) +
-                ' <span class="ta-outcome-field">· ' + escapeHtml(fieldLabel(o.field)) + '</span></div>' +
-            '<div class="ta-outcome-guess">“' + escapeHtml(o.guess || '—') + '”</div>' +
-            '<div class="ta-outcome-tally">👍 ' + (o.votes_yes || 0) + ' · 👎 ' + (o.votes_no || 0) + '</div>' +
-        '</div>' +
-        '<span class="ta-outcome-verdict ta-outcome-verdict--' + (accepted ? 'accepted' : 'rejected') + '">' +
-            verdict + '</span>' +
-    '</div>';
-}
-
-/**
- * #3379: everything about the vote cards except the tallies. While this stays
- * the same between two frames, the cards are updated in place.
- */
-function taVoteStructureKey(nearMisses, votingOpen, isHost, fieldLabel) {
-    return JSON.stringify([votingOpen, isHost, utils.t('titleArtist.youVoted') || '', nearMisses.map(function(nm) {
-        var myVote = state.taMyVotes ? state.taMyVotes[nm.id] : undefined;
-        return [nm.id, nm.player, nm.guess, fieldLabel(nm.field), nm.player === state.playerName,
-            myVote === true ? 1 : (myVote === false ? 0 : -1)];
-    })]);
-}
-
-/**
- * #3379: write the new tallies into the cards already on screen. Returns false
- * when the cards are not the ones expected, and the caller rebuilds them.
- */
-function updateTaTallies(cardsEl, nearMisses) {
-    var cards = cardsEl.children || [];
-    if (cards.length !== nearMisses.length) return false;
-    var parts = [];
-    for (var i = 0; i < nearMisses.length; i++) {
-        var card = cards[i];
-        if (!card || !card.querySelector) return false;
-        var p = {
-            yesText: card.querySelector('.ta-tally-yes'),
-            noText: card.querySelector('.ta-tally-no'),
-            yesFill: card.querySelector('.ta-tally-fill--yes'),
-            noFill: card.querySelector('.ta-tally-fill--no')
-        };
-        if (!p.yesText || !p.noText || !p.yesFill || !p.noFill) return false;
-        parts.push(p);
-    }
-    nearMisses.forEach(function(nm, idx) {
-        var yes = nm.votes_yes || 0;
-        var no = nm.votes_no || 0;
-        var pct = utils.taTallyPercents ? utils.taTallyPercents(yes, no) : null;
-        var yesPct = pct ? pct.yes : ((yes + no) ? Math.round((yes / (yes + no)) * 100) : 0);
-        var noPct = pct ? pct.no : ((yes + no) ? 100 - yesPct : 0);
-        parts[idx].yesText.textContent = '👍 ' + yes;
-        parts[idx].noText.textContent = '👎 ' + no;
-        parts[idx].yesFill.style.width = yesPct + '%';
-        parts[idx].noFill.style.width = noPct + '%';
-    });
-    return true;
-}
-
 /** #3379: the decided verdicts land like a stamp, one card after the other. */
 function stampTaVerdicts(cardsEl) {
     if (prefersReducedMotion() || !cardsEl.querySelectorAll) return;
@@ -3194,12 +3125,6 @@ export function renderTitleArtistReveal(ta, currentPlayer) {
 
     if (!votingWrap || !cardsEl) { _stopTaVoteCountdown(); return; }
 
-    var fieldLabel = function(field) {
-        return field === 'artist'
-            ? (utils.t('titleArtist.artistLabel') || 'Artist')
-            : (utils.t('titleArtist.titleLabel') || 'Song title');
-    };
-
     // Voting closed + verdicts available → the resolution moment: each near-miss
     // shown as accepted ✓ +points / rejected ✗, with its final tally.
     if (!votingOpen && outcomes.length > 0) {
@@ -3209,7 +3134,7 @@ export function renderTitleArtistReveal(ta, currentPlayer) {
             titleEl.textContent = utils.t('titleArtist.closeCallsDecided') || 'Close calls — decided';
         }
         if (countdownEl) { countdownEl.textContent = ''; countdownEl.classList.add('hidden'); }
-        var outcomeHtml = outcomes.map(function(o) { return _taOutcomeCard(o, fieldLabel); }).join('');
+        var outcomeHtml = outcomes.map(taOutcomeCardHtml).join('');
         // #3379: a repeated frame leaves the decided cards (and a running stamp) alone.
         if (cardsEl._taHtml !== outcomeHtml) {
             cardsEl.innerHTML = outcomeHtml;
@@ -3244,81 +3169,20 @@ export function renderTitleArtistReveal(ta, currentPlayer) {
     // #3379: while nothing but the tallies changed, update them in place so the
     // bars grow with each vote (the width transition in styles.css). Any other
     // change (a new card, your own vote, the host role) rebuilds the cards.
-    var structureKey = taVoteStructureKey(nearMisses, votingOpen, isHost, fieldLabel);
+    var cardOpts = {
+        votingOpen: votingOpen,
+        isHost: isHost,
+        myName: state.playerName,
+        myVotes: state.taMyVotes,
+        canVote: true
+    };
+    var structureKey = taVoteStructureKey(nearMisses, cardOpts);
     if (cardsEl._taKey === structureKey && updateTaTallies(cardsEl, nearMisses)) {
         _startTaVoteCountdownIfOpen(votingOpen, ta);
         return;
     }
 
-    var html = '';
-    nearMisses.forEach(function(nm) {
-        // The owner of the near-miss never votes on it.
-        var isOwn = nm.player === state.playerName;
-        var yes = nm.votes_yes || 0;
-        var no = nm.votes_no || 0;
-        // Crowd Court tally bars: split the track by share of votes cast.
-        var total = yes + no;
-        var yesPct = total ? Math.round((yes / total) * 100) : 0;
-        var noPct = total ? 100 - yesPct : 0;
-        var initial = ((nm.player || '?').trim().charAt(0) || '?').toUpperCase();
-
-        html += '<div class="ta-vote-card' + (isOwn ? ' ta-vote-card--mine' : '') +
-            '" data-nearmiss-id="' + escapeHtml(nm.id) + '">' +
-            '<div class="ta-vote-card-head">' +
-                '<span class="ta-vote-avatar" aria-hidden="true">' + escapeHtml(initial) + '</span>' +
-                '<span class="ta-vote-who">' + escapeHtml(nm.player) + '</span>' +
-                '<span class="ta-vote-field">' + escapeHtml(fieldLabel(nm.field)) + '</span>' +
-            '</div>' +
-            '<div class="ta-vote-guess">“' + escapeHtml(nm.guess || '—') + '”</div>' +
-            '<div class="ta-vote-tally">' +
-                '<div class="ta-tally-row">' +
-                    '<span class="ta-tally-yes">👍 ' + yes + '</span>' +
-                    '<span class="ta-tally-track"><span class="ta-tally-fill ta-tally-fill--yes" style="width:' + yesPct + '%"></span></span>' +
-                '</div>' +
-                '<div class="ta-tally-row">' +
-                    '<span class="ta-tally-no">👎 ' + no + '</span>' +
-                    '<span class="ta-tally-track"><span class="ta-tally-fill ta-tally-fill--no" style="width:' + noPct + '%"></span></span>' +
-                '</div>' +
-            '</div>';
-
-        if (isOwn) {
-            html += '<div class="ta-vote-own-note">' +
-                escapeHtml(utils.t('titleArtist.yourCloseCall') || 'Your close call — others decide') + '</div>';
-        } else if (votingOpen) {
-            // Restore this player's choice across re-renders: chosen button
-            // stays lit, the other dims, and a caption confirms (re-voting is
-            // allowed, so both buttons remain tappable).
-            var myVote = state.taMyVotes[nm.id];
-            var hasVoted = (myVote === true || myVote === false);
-            html += '<div class="ta-vote-actions' + (hasVoted ? ' ta-vote-actions--voted' : '') + '">' +
-                '<button type="button" class="ta-vote-btn ta-vote-btn--yes' + (myVote === true ? ' is-chosen' : '') + '" ' +
-                    'data-nearmiss-id="' + escapeHtml(nm.id) + '" data-accept="1">👍</button>' +
-                '<button type="button" class="ta-vote-btn ta-vote-btn--no' + (myVote === false ? ' is-chosen' : '') + '" ' +
-                    'data-nearmiss-id="' + escapeHtml(nm.id) + '" data-accept="0">👎</button>' +
-            '</div>';
-            if (hasVoted) {
-                html += '<div class="ta-voted-caption">' +
-                    escapeHtml(utils.t('titleArtist.youVoted') || 'You voted') + ' ' +
-                    (myVote ? '👍' : '👎') + ' · ' +
-                    escapeHtml(utils.t('titleArtist.tapToChange') || 'tap to change') + '</div>';
-            }
-        }
-
-        // Host override row (always shown to host while voting is open).
-        if (isHost && votingOpen) {
-            html += '<div class="ta-override-actions">' +
-                '<span class="ta-override-label">' + escapeHtml(utils.t('titleArtist.hostOverride') || 'Host decides') + '</span>' +
-                '<button type="button" class="ta-override-btn ta-override-btn--accept" ' +
-                    'data-nearmiss-id="' + escapeHtml(nm.id) + '" data-accept="1" ' +
-                    'data-i18n="titleArtist.accept">Accept</button>' +
-                '<button type="button" class="ta-override-btn ta-override-btn--reject" ' +
-                    'data-nearmiss-id="' + escapeHtml(nm.id) + '" data-accept="0" ' +
-                    'data-i18n="titleArtist.reject">Reject</button>' +
-            '</div>';
-        }
-
-        html += '</div>';
-    });
+    var html = taVoteCardsHtml(nearMisses, cardOpts);
     cardsEl.innerHTML = html;
     cardsEl._taHtml = null;
     cardsEl._taKey = structureKey;
@@ -3327,63 +3191,17 @@ export function renderTitleArtistReveal(ta, currentPlayer) {
     _startTaVoteCountdownIfOpen(votingOpen, ta);
 }
 
+// The vote countdown ring (#3947: shared with the admin page).
+var _taVoteCountdown = createTaVoteCountdown(function() {
+    return document.getElementById('ta-voting-countdown');
+});
+
 function _startTaVoteCountdownIfOpen(votingOpen, ta) {
-    if (votingOpen) {
-        _startTaVoteCountdown(ta);
-    } else {
-        _stopTaVoteCountdown();
-        var cd = document.getElementById('ta-voting-countdown');
-        if (cd) {
-            cd.textContent = utils.t('titleArtist.voteClosed') || 'Voting closed';
-            cd.removeAttribute('aria-label');
-            cd.classList.add('ta-voting-countdown--closed');
-        }
-    }
-}
-
-/**
- * Start the voting countdown from the server's authoritative
- * ``vote_seconds_remaining`` (re-synced on every broadcast), ticking down
- * locally between broadcasts. Anchoring to a server-computed remaining instead
- * of comparing a server epoch to the client clock avoids clock-skew drift.
- * Falls back to VOTE_WINDOW_SECONDS only if the field is absent.
- * @param {Object} ta - title_artist_challenge dict
- */
-function _startTaVoteCountdown(ta) {
-    _stopTaVoteCountdown();
-    var cd = document.getElementById('ta-voting-countdown');
-    if (!cd) return;
-
-    var serverRemaining = (ta && typeof ta.vote_seconds_remaining === 'number')
-        ? ta.vote_seconds_remaining
-        : VOTE_WINDOW_SECONDS;
-    // Anchor to the client's own clock from the moment we received the server's
-    // remaining — purely relative, so no cross-machine epoch comparison.
-    var endAt = Date.now() + serverRemaining * 1000;
-
-    function paint() {
-        var remaining = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
-        // Crowd Court ring: bare number inside the circle, with a conic arc that
-        // drains as the window closes. aria-label keeps the full phrase for SR.
-        cd.textContent = String(remaining);
-        cd.setAttribute('aria-label', utils.t('titleArtist.voteCountdown', { seconds: remaining })
-            || (remaining + 's'));
-        cd.style.setProperty('--ta-vote-progress',
-            (remaining / VOTE_WINDOW_SECONDS * 360) + 'deg');
-        cd.classList.remove('ta-voting-countdown--closed');
-        if (remaining <= 0) {
-            _stopTaVoteCountdown();
-        }
-    }
-    paint();
-    _taVoteCountdownTimer = setInterval(paint, 500);
+    _taVoteCountdown.sync(votingOpen, ta);
 }
 
 function _stopTaVoteCountdown() {
-    if (_taVoteCountdownTimer) {
-        clearInterval(_taVoteCountdownTimer);
-        _taVoteCountdownTimer = null;
-    }
+    _taVoteCountdown.stop();
 }
 
 /**

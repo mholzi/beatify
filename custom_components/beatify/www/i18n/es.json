@@ -464,9 +464,6 @@
     "endGameConfirm": "¿Terminar partida?",
     "endGameWarning": "Todos los jugadores serán desconectados.",
     "rematch": "Revancha",
-    "rematchConfirmTitle": "¿Iniciar revancha?",
-    "rematchConfirmMessage": "Todos los puntos se reiniciarán. Los jugadores permanecen conectados.",
-    "rematchConfirm": "Iniciar revancha",
     "moreActions": "Más acciones",
     "reset": {
       "tooltip": "Reiniciar sesión de Beatify",

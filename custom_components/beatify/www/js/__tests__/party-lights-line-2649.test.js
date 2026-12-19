@@ -47,6 +47,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const BEATIFY = join(__dirname, '..', '..', '..');
 const PLAYER_HTML = readFileSync(join(BEATIFY, 'www', 'player.html'), 'utf8');
 const PLAYER_GAME = readFileSync(join(BEATIFY, 'www', 'js', 'player-game.js'), 'utf8');
+// #3947: the line's wording rule moved into the module the admin page shares.
+const LIGHTS_LINE = readFileSync(join(BEATIFY, 'www', 'js', 'party-lights-line.js'), 'utf8');
 
 const LOCALES = ['en', 'de', 'es', 'fr', 'it', 'nl'];
 const locale = (code) =>
@@ -140,9 +142,10 @@ describe('#2649 the line and the row', () => {
     });
 
     it('names the rooms only while they still fit on a line', () => {
-        const fn = PLAYER_GAME.match(
-            /export function renderPartyLightsLine\(data\)[\s\S]*?\n}/
+        const fn = LIGHTS_LINE.match(
+            /export function partyLightsLineHtml\(lights\)[\s\S]*?\n}/
         );
+        expect(fn).not.toBeNull();
         expect(fn[0]).toMatch(/names\.length <= 3/);
     });
 });

@@ -1238,6 +1238,22 @@
                 <div id="admin-pause-reason-tiles" class="pause-reasons"></div>
             </div>
             <div class="game-container">
+                <!-- #3947 (design A2): the party-lights line above the round, as
+                     on the host's phone. Shown only when lights were configured;
+                     a tap opens the Off / Subtle / Full show switch in place.
+                     Filled by js/admin/sections/host-controls.js. -->
+                <div id="admin-party-lights" class="admin-party-lights hidden">
+                    <button type="button" id="admin-party-lights-line" class="party-lights-line"
+                            aria-expanded="false" aria-controls="admin-party-lights-panel">
+                        <span class="party-lights-line__glow" aria-hidden="true"></span>
+                        <span class="party-lights-line__text" id="admin-party-lights-text"></span>
+                        <span class="party-lights-line__chev" aria-hidden="true">›</span>
+                    </button>
+                    <div id="admin-party-lights-panel" class="admin-party-lights__panel" hidden>
+                        <div id="admin-party-lights-seg"></div>
+                        <p id="admin-party-lights-sub" class="admin-party-lights__sub"></p>
+                    </div>
+                </div>
                 <!-- Game Header (matches player game-header-compact) -->
                 <div class="game-header-compact">
                     <div class="game-header-left">
@@ -1471,6 +1487,20 @@
                     </div>
                 </div>
 
+                <!-- #3947 (design A1): Title & Artist close calls, decided right on the
+                     card like on the host's phone: tally, "Host decides · Accept ·
+                     Reject" and the vote countdown. Absent when there is nothing
+                     to decide. Filled by js/admin/sections/host-controls.js. -->
+                <section id="admin-ta-voting" class="card-section admin-ta-voting hidden">
+                    <div class="ta-voting">
+                        <div class="ta-voting-header">
+                            <span id="admin-ta-voting-title" data-i18n="titleArtist.voteHeader">Close calls — vote 👍/👎</span>
+                            <span id="admin-ta-voting-countdown" class="ta-voting-countdown" aria-live="polite"></span>
+                        </div>
+                        <div id="admin-ta-voting-cards" class="ta-voting-cards"></div>
+                    </div>
+                </section>
+
                 <!-- Year Reveal with Emotion (matches player reveal-year-section) -->
                 <div class="reveal-year-section">
                     <div id="admin-reveal-emotion" class="reveal-emotion-inline hidden" aria-live="polite"></div>
@@ -1616,21 +1646,30 @@
                     </div>
                 </div>
 
-                <!-- Full leaderboard -->
-                <div class="final-leaderboard">
-                    <div class="final-leaderboard-header" data-i18n="leaderboard.title">Leaderboard</div>
-                    <div id="admin-end-leaderboard" class="final-leaderboard-list"></div>
-                </div>
-
-                <!-- Admin controls -->
+                <!-- Admin controls — #3947 (design A3): the phone's #2648 picker
+                     between podium and the one pink button. The button names
+                     the playlist it starts; "Start New Game" is the quiet way
+                     back to setup, as "Open the admin page" is on the phone.
+                     Grid, search and results keep the phone's ids, which
+                     js/player-next-playlist.js fills on both pages. -->
                 <div class="end-admin-controls">
+                    <div class="next-playlist-title" data-i18n="leaderboard.nextTitle">What's next?</div>
+                    <div id="next-playlist-grid" class="next-playlist-grid"></div>
+                    <div id="next-playlist-search" class="next-playlist-search hidden">
+                        <input id="next-playlist-search-input" type="search" class="next-search-input"
+                               autocomplete="off" data-i18n-placeholder="leaderboard.nextSearchPlaceholder"
+                               placeholder="Search playlists">
+                        <div id="next-playlist-results" class="next-playlist-results"></div>
+                    </div>
                     <button id="admin-rematch" class="btn btn-primary btn-large btn-full-width" data-i18n="admin.rematch">Rematch</button>
-                    <!-- #2503: carried over from the option that lost the design
-                         gate. Nothing on this screen said that Rematch sets every
-                         score back to zero; the host had to know. One line, and it
-                         is true whether or not the encore ships. -->
-                    <p class="end-action-hint" data-i18n="admin.rematchHint">Every score back to 0</p>
-                    <button id="admin-new-game" class="new-game-btn" data-i18n="admin.startNewGame">Start New Game</button>
+                    <!-- #2503 + #2648: what the button costs and what it keeps,
+                         two existing sentences on one line. -->
+                    <p class="end-action-hint">
+                        <span data-i18n="leaderboard.nextEveryoneStays">Everyone stays connected</span>
+                        <span aria-hidden="true">·</span>
+                        <span data-i18n="admin.rematchHint">Every score back to 0</span>
+                    </p>
+                    <button id="admin-new-game" class="next-playlist-admin-link" type="button" data-i18n="admin.startNewGame">Start New Game</button>
                     <!-- GitHub star hint: from the third finished game on this
                          device, until dismissed (js/admin/star-hint.js). -->
                     <p id="admin-star-hint" class="admin-star-hint" hidden>
@@ -1642,6 +1681,12 @@
                         <button type="button" id="admin-star-hint-dismiss" class="admin-star-hint-dismiss"
                                 aria-label="Dismiss hint" data-i18n-aria-label="admin.starHintDismiss">✕</button>
                     </p>
+                </div>
+
+                <!-- Full leaderboard -->
+                <div class="final-leaderboard">
+                    <div class="final-leaderboard-header" data-i18n="leaderboard.title">Leaderboard</div>
+                    <div id="admin-end-leaderboard" class="final-leaderboard-list"></div>
                 </div>
             </div>
         </div>
@@ -1746,19 +1791,6 @@
             <div class="modal-actions">
                 <button id="end-game-confirm-btn" class="btn btn-danger" data-i18n="admin.endGame">End Game</button>
                 <button id="end-game-cancel-btn" class="btn btn-secondary" data-i18n="common.cancel">Cancel</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Issue #108: Rematch confirmation modal -->
-    <div id="rematch-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rematch-modal-title">
-        <div class="modal-backdrop"></div>
-        <div class="modal-content">
-            <h2 id="rematch-modal-title" data-i18n="admin.rematchConfirmTitle">Start Rematch?</h2>
-            <p data-i18n="admin.rematchConfirmMessage">All scores will reset. Players stay connected.</p>
-            <div class="modal-actions">
-                <button id="rematch-confirm-btn" class="btn btn-primary" data-i18n="admin.rematchConfirm">Start Rematch</button>
-                <button id="rematch-cancel-btn" class="btn btn-secondary" data-i18n="common.cancel">Cancel</button>
             </div>
         </div>
     </div>

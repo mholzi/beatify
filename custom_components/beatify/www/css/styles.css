@@ -7166,7 +7166,7 @@ body.theme-dark .result-value.is-bet-lost {
     text-decoration: underline;
     cursor: pointer;
     min-width: auto;
-    min-height: auto;
+    min-height: 44px;
 }
 
 .end-waiting-line {
@@ -8280,6 +8280,40 @@ body.theme-dark .card-score {
 .party-lights-line__text { flex: 1; min-width: 0; line-height: 1.35; }
 .party-lights-line__text b { color: var(--color-text-white); font-weight: 600; }
 .party-lights-line__chev { color: var(--color-text-light); }
+
+/* #3947 (design A2): the same line on the admin page, where it opens the
+   Off / Subtle / Full show switch in place instead of a drawer. The wrapper
+   carries the line's card, so line and switch read as one control. */
+.admin-party-lights {
+    margin-bottom: var(--space-sm);
+    background: var(--color-dark-surface);
+    border: 1px solid var(--color-border-neon);
+    border-radius: var(--radius-md);
+}
+
+.admin-party-lights.hidden { display: none; }
+
+.admin-party-lights .party-lights-line {
+    margin-bottom: 0;
+    background: none;
+    border: 0;
+}
+
+.admin-party-lights .party-lights-line__chev { transition: transform var(--transition-fast); }
+
+.admin-party-lights .party-lights-line[aria-expanded="true"] .party-lights-line__chev {
+    transform: rotate(90deg);
+}
+
+.admin-party-lights__panel { padding: 0 var(--space-sm) var(--space-sm); }
+
+.admin-party-lights__panel[hidden] { display: none; }
+
+.admin-party-lights__sub {
+    margin: 0;
+    color: var(--color-text-neon-muted);
+    font-size: var(--font-size-xs);
+}
 
 /* ============================================
    Sudden Death standing line (#2723)
@@ -16592,6 +16626,8 @@ body.theme-dark .your-result-stats .stat-value {
     margin-top: var(--space-lg, 24px);
 }
 .ta-voting.hidden { display: none; }
+/* #3947: on the admin reveal the vote is its own card, not under "The answer was". */
+.admin-ta-voting .ta-voting { margin-top: 0; }
 .ta-voting-header {
     display: flex;
     align-items: center;
@@ -17324,7 +17360,9 @@ body.theme-dark .your-result-stats .stat-value {
 
 /* --- Title & Artist vote cards float as glass chips --- */
 #reveal-view .ta-vote-card,
-#reveal-view .ta-outcome-card {
+#reveal-view .ta-outcome-card,
+#admin-reveal-section .ta-vote-card,
+#admin-reveal-section .ta-outcome-card {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
     -webkit-backdrop-filter: blur(12px);
