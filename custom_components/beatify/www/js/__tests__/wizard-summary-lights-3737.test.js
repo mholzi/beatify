@@ -3,7 +3,7 @@
  * was selected (the game then gets party_lights: null).
  */
 import { describe, it, expect } from 'vitest';
-import { doneSummaryHtml, roundsSummaryPart, sampleSummaryPart } from '../wizard.js';
+import { doneSummaryHtml, roundsSummaryPart, sampleSummaryPart, playlistSummaryLabel, playlistPathsForProvider } from '../wizard.js';
 import { declaration, evaluate, readSource, locale } from './helpers/js-source.js';
 
 const pack = locale('en');
@@ -24,6 +24,8 @@ function render(levelUps, lightIds) {
         chosenLevelUps: levelUps,
         chosenLightEntityIds: new Set(lightIds),
         chosenPlaylists: new Set(),
+        _chosenPlaylistPaths: () => playlistPathsForProvider(undefined, new Set()),
+        playlistSummaryLabel,
         _playlistName: (p) => p,
         chosenTitleArtistMode: false,
         chosenTitleArtistRaceMode: false,

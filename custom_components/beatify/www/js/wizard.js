@@ -465,6 +465,47 @@ function _setProgress(step, animate) {
 
 let _wizLibraryInst = null;
 
+/**
+ * #3983: the playlists that describe the game. My Music (ma_library) plays
+ * from the library pool and has no playlist picker, so a pick left over from
+ * another service (or the hub's hidden preselection) must not feed the round
+ * count, the "How long?" options or the summary. `chosenPlaylists` itself is
+ * left alone, so switching back to another service shows the earlier pick.
+ *
+ * @param {string|null} provider
+ * @param {Iterable<string>} chosen
+ * @returns {string[]}
+ */
+export function playlistPathsForProvider(provider, chosen) {
+    return provider === 'ma_library' ? [] : Array.from(chosen || []);
+}
+
+/**
+ * #3983: the Playlist line of the finished summary. My Music shows its own
+ * name, never the playlist picked before.
+ *
+ * @param {string|null} provider
+ * @param {string[]} paths  already provider-filtered paths
+ * @param {(path: string) => string} nameOf
+ * @param {Function} t
+ * @returns {string}
+ */
+export function playlistSummaryLabel(provider, paths, nameOf, t) {
+    if (provider === 'ma_library') return t('admin.providerMyLibrary', 'My Music');
+    if (paths.length === 1) return nameOf(paths[0]);
+    if (paths.length > 1) {
+        return t('wizard.summary.playlistsPicked', '{n} picked · {first} + more', {
+            n: String(paths.length),
+            first: nameOf(paths[0]),
+        });
+    }
+    return '—';
+}
+
+function _chosenPlaylistPaths() {
+    return playlistPathsForProvider(chosenProvider, chosenPlaylists);
+}
+
 function _isLibraryProvider() {
     return chosenProvider === 'ma_library';
 }
@@ -2160,7 +2201,7 @@ export function stepRoundCount(current, direction, pool) {
 function _renderRounds() {
     const el = document.getElementById('wiz-rounds');
     if (!el) return;
-    const pool = availableSongs(Array.from(chosenPlaylists), (cachedStatus && cachedStatus.playlists) || []);
+    const pool = availableSongs(_chosenPlaylistPaths(), (cachedStatus && cachedStatus.playlists) || []);
 
     el.querySelectorAll('[data-rounds-step]').forEach((btn) => {
         const dir = parseInt(btn.dataset.roundsStep, 10);
@@ -2173,7 +2214,7 @@ function _renderRounds() {
         if (btn.dataset.wired) return;
         btn.dataset.wired = '1';
         btn.addEventListener('click', () => {
-            const p = availableSongs(Array.from(chosenPlaylists), (cachedStatus && cachedStatus.playlists) || []);
+            const p = availableSongs(_chosenPlaylistPaths(), (cachedStatus && cachedStatus.playlists) || []);
             chosenMaxRounds = stepRoundCount(chosenMaxRounds, dir, p);
             _renderGameMode();
         });
@@ -2196,7 +2237,7 @@ function _renderRounds() {
                 // turns a half-entered "2" (heading for 25) into 10 and eats
                 // the next digit.
                 input.addEventListener('change', () => {
-                    const p = availableSongs(Array.from(chosenPlaylists), (cachedStatus && cachedStatus.playlists) || []);
+                    const p = availableSongs(_chosenPlaylistPaths(), (cachedStatus && cachedStatus.playlists) || []);
                     chosenMaxRounds = clampRoundCount(input.value, p);
                     _renderGameMode();
                 });
@@ -2267,7 +2308,7 @@ export function howLongOptions(pool, duration, maxRounds, customOpen, t) {
 function _renderHowLong() {
     const el = document.getElementById('wiz-howlong');
     if (!el) return;
-    const pool = availableSongs(Array.from(chosenPlaylists), (cachedStatus && cachedStatus.playlists) || []);
+    const pool = availableSongs(_chosenPlaylistPaths(), (cachedStatus && cachedStatus.playlists) || []);
     const options = howLongOptions(pool, chosenDuration, chosenMaxRounds, false, _t);
     el.innerHTML = options.map((o) => {
         const label = o.label ? ` aria-label="${escapeAttr(`${o.top} · ${o.label}`)}" title="${escapeAttr(o.label)}"` : '';
@@ -2319,7 +2360,7 @@ export function step4SummaryText({
 function _renderMoreSummary() {
     const el = document.getElementById('wiz-more-summary');
     if (!el) return;
-    const pool = availableSongs(Array.from(chosenPlaylists), (cachedStatus && cachedStatus.playlists) || []);
+    const pool = availableSongs(_chosenPlaylistPaths(), (cachedStatus && cachedStatus.playlists) || []);
     const roundsShown = howLongOptions(pool, chosenDuration, chosenMaxRounds, false, _t)
         .some((o) => o.active);
     el.innerHTML = summarySegmentsHtml(step4SummaryText({
@@ -2845,16 +2886,7 @@ function _renderDoneSummary() {
     const atmosphere = extras.length ? extras.join(' + ') : _t('wizard.summary.atmosphereNone', 'none');
 
     // Playlists: compact single name when one picked, count + preview when many
-    let playlistLabel = '—';
-    if (chosenPlaylists.size === 1) {
-        playlistLabel = _playlistName(Array.from(chosenPlaylists)[0]);
-    } else if (chosenPlaylists.size > 1) {
-        const first = _playlistName(Array.from(chosenPlaylists)[0]);
-        playlistLabel = _t('wizard.summary.playlistsPicked', '{n} picked · {first} + more', {
-            n: String(chosenPlaylists.size),
-            first,
-        });
-    }
+    const playlistLabel = playlistSummaryLabel(chosenProvider, _chosenPlaylistPaths(), _playlistName, _t);
 
     // #1180: lead the mode line with the core game mode so the host can confirm
     // Title & Artist vs Year at a glance. Difficulty is year-only, so it's
