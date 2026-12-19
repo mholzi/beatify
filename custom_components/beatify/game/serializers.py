@@ -18,6 +18,7 @@ import time
 from typing import TYPE_CHECKING, Any
 
 from .playlist import get_playback_uri
+from .song_facts import song_facts
 from .scoring import bet_win_multiplier
 
 if TYPE_CHECKING:
@@ -463,6 +464,12 @@ class GameStateSerializer:
                 "fun_fact_nl": gs.current_song.get("fun_fact_nl", ""),
                 "fun_fact_it": gs.current_song.get("fun_fact_it", ""),
             }
+            # #3982: chart position, certification and award count for the
+            # reveal. REVEAL only: a chart peak or a "Diamond" is a clue to the
+            # year, so it must not exist in any frame while the song is guessed.
+            facts = song_facts(gs.current_song)
+            if facts:
+                state["song"]["facts"] = facts
         # Include reveal-specific player data (guesses, round_score, missed)
         state["players"] = GameStateSerializer.get_reveal_players_state(gs)
         # #2721: names that just received a Comeback Token. REVEAL only, and

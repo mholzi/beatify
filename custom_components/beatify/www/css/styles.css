@@ -5217,11 +5217,6 @@ body.theme-dark .movie-reveal-section {
     margin-bottom: var(--space-sm);
 }
 
-.fun-fact-section .song-rich-info {
-    font-size: 0.75rem;
-    color: var(--color-text-neon-muted);
-}
-
 /* Consistent section content padding */
 .section-content-padded {
     padding: 0 var(--space-md) var(--space-md);
@@ -5436,131 +5431,6 @@ body.theme-dark .movie-reveal-section {
 .fun-fact-header:empty,
 .fun-fact-text:empty {
     display: none;
-}
-
-/* ============================================
-   Rich Song Info (Story 14.3) - inside fun fact box
-   ============================================ */
-
-.song-rich-info {
-    text-align: left;
-}
-
-.song-rich-info:empty {
-    display: none;
-}
-
-/* ============================================
-   Song Info Badges - Unified Design
-   All badges centered with consistent styling
-   ============================================ */
-
-/* Shared badge container - centers all badge rows */
-.song-badges-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-sm);
-    margin-top: var(--space-sm);
-    padding-top: var(--space-sm);
-    border-top: 1px solid rgba(120, 53, 15, 0.15);
-}
-
-.song-badges-row:first-child {
-    border-top: none;
-    padding-top: 0;
-}
-
-/* Base badge style - shared by all badge types */
-.song-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-semibold);
-    border-radius: 20px;
-    border: 1px solid;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    white-space: nowrap;
-}
-
-.song-badge-icon {
-    font-size: 14px;
-    line-height: 1;
-}
-
-/* Chart position badge - blue theme */
-.song-badge--chart {
-    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
-    color: #1e40af;
-    border-color: #93c5fd;
-}
-
-.song-badge--chart .chart-weeks {
-    font-weight: normal;
-    opacity: 0.8;
-    font-size: 11px;
-}
-
-/* Certification badges */
-.song-badge--platinum {
-    background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
-    color: #475569;
-    border-color: #cbd5e1;
-}
-
-.song-badge--gold {
-    background: linear-gradient(135deg, #fef3c7, #fde68a);
-    color: #92400e;
-    border-color: #fcd34d;
-}
-
-.song-badge--diamond {
-    background: linear-gradient(135deg, #e0f2fe, #bae6fd);
-    color: #0369a1;
-    border-color: #7dd3fc;
-}
-
-/* Award badges - warm orange/amber theme */
-.song-badge--award {
-    background: linear-gradient(135deg, #ffedd5, #fed7aa);
-    color: #9a3412;
-    border-color: #fdba74;
-}
-
-/* Special award variants */
-.song-badge--grammy {
-    background: linear-gradient(135deg, #fef3c7, #fde68a);
-    color: #78350f;
-    border-color: #f59e0b;
-}
-
-.song-badge--eurovision {
-    background: linear-gradient(135deg, #ede9fe, #ddd6fe);
-    color: #5b21b6;
-    border-color: #a78bfa;
-}
-
-.song-badge--oscar,
-.song-badge--academy {
-    background: linear-gradient(135deg, #fef3c7, #fde68a);
-    color: #78350f;
-    border-color: #f59e0b;
-}
-
-.song-badge--halloffame {
-    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
-    color: #1e40af;
-    border-color: #60a5fa;
-}
-
-/* More awards indicator */
-.song-badges-more {
-    font-size: var(--font-size-xs);
-    color: #78350f;
-    font-style: italic;
-    opacity: 0.8;
 }
 
 /* ============================================
@@ -17649,36 +17519,26 @@ body.theme-dark .your-result-stats .stat-value {
     flex-direction: column;
     gap: 11px;
 }
-#reveal-view .song-rich-info .song-badges-row {
+#reveal-view .song-facts {
     display: flex;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 6px;
 }
-#reveal-view .song-rich-info .song-badge {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    padding: 11px 6px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    font-family: var(--font-body);
+#reveal-view .song-facts:empty { display: none; }
+#reveal-view .song-fact {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 5px 11px;
+    border-radius: var(--radius-full);
+    background: var(--color-dark-surface);
+    border: 1px solid var(--color-border-neon);
     font-size: 11px;
-    font-weight: 700;
-    line-height: 1.2;
-    text-align: center;
-    white-space: normal;
-}
-#reveal-view .song-rich-info .song-badge .song-badge-icon { font-size: 20px; }
-#reveal-view .song-rich-info .song-badges-more {
-    flex: 0 0 auto;
-    align-self: center;
-    font-size: 11px;
+    line-height: 1.3;
     color: var(--color-text-neon-muted);
 }
+#reveal-view .song-fact b { color: var(--color-text-white); }
 #reveal-view #fun-fact .fun-fact-text,
 #reveal-view .fun-fact-text {
     font-size: 12px;

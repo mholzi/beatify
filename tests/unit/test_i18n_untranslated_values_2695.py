@@ -41,11 +41,9 @@ ALLOWED_IDENTICAL = {
     "beatify admin",
     "beatify analytics",
     "beatify team",
-    "billboard hot 100",
     "smart playlist mixer",  # the mix feature's product name
     "spotify playlist url",
     "sudden death",  # kept in English in every locale, like "Highlights"
-    "uk charts",
     "youtube music",
 }
 
