@@ -2994,7 +2994,14 @@ function _persistGameSettings() {
             sabotageRefill: chosenSabotageRefill,         // #3887, read by applySavedSettings (#3881)
             playStyle: detectPlayStyle(),                 // null = hand-picked
         };
-        if (chosenPlaylists.size > 0) {
+        if (merged.provider === 'ma_library') {
+            // #3979: My Music generates its songs from the library pool and has
+            // no playlist picker in the wizard. The hidden Playlist Hub still
+            // preselects a built-in playlist (or a pick survives from another
+            // service); saving it made start-game filter that playlist for
+            // library songs instead of using the pool.
+            delete merged.selectedPlaylists;
+        } else if (chosenPlaylists.size > 0) {
             // admin.js stores selectedPlaylists as [{ path, songCount }]; include minimally.
             merged.selectedPlaylists = Array.from(chosenPlaylists).map((path) => ({ path }));
         }

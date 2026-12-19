@@ -394,10 +394,36 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
         # Load and validate playlists -- or, for the library provider, sample a
         # fresh playlist from the enriched library pool (no files involved).
         songs: list[dict[str, Any]] = []
+        # #2648: the read/validate/tag loop moved to game/playlist.py so the
+        # rematch's playlist swap runs the very same one — including the
+        # path-traversal guard and the #1766 reuse of the memoised discovery
+        # parse. Two copies of that would have been two things to keep in step.
+        file_songs: list[dict[str, Any]] = []
+        warnings: list[str] = []
+        if playlist_paths:
+            file_songs, warnings = await async_load_songs_from_paths(
+                self.hass, playlist_paths
+            )
+        if provider == PROVIDER_MA_LIBRARY and playlist_paths:
+            # #3979: My Music plays library songs only. A built-in playlist in
+            # the request (a leftover pick from another provider, or a
+            # preselected suggestion the wizard saved into setup.json) carries
+            # no uri_ma_library, so it can never be played here. Keep what is
+            # library-sourced (a saved Crate Digger playlist) and, when nothing
+            # is left, treat the request as "no playlists picked" so the songs
+            # come from the pool, as the wizard promises.
+            file_songs = [s for s in file_songs if s.get("uri_ma_library")]
+            if not file_songs:
+                _LOGGER.info(
+                    "Library game: ignoring %d selected playlist(s) without "
+                    "library songs -> generating fresh songs",
+                    len(playlist_paths),
+                )
+                playlist_paths = []
         if provider == PROVIDER_MA_LIBRARY and not playlist_paths:
             # No playlists picked -> fresh mix sampled from the library pool.
             # (Saved Crate Digger playlists, when selected, load through the
-            # normal file path below -- their songs carry uri_ma_library.)
+            # normal file path above -- their songs carry uri_ma_library.)
             _LOGGER.info(
                 "Library game: no playlists selected -> generating fresh songs"
             )
@@ -406,7 +432,7 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
             )
             if err_resp is not None:
                 return err_resp
-        if provider == PROVIDER_MA_LIBRARY and playlist_paths:
+        elif provider == PROVIDER_MA_LIBRARY:
             import time as _time
 
             self.hass.data.setdefault(DOMAIN, {})["library_last_generate"] = {
@@ -418,13 +444,6 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
                 "(popularity/genre settings do not apply to saved playlists)",
                 len(playlist_paths),
             )
-        # #2648: the read/validate/tag loop moved to game/playlist.py so the
-        # rematch's playlist swap runs the very same one — including the
-        # path-traversal guard and the #1766 reuse of the memoised discovery
-        # parse. Two copies of that would have been two things to keep in step.
-        file_songs, warnings = await async_load_songs_from_paths(
-            self.hass, playlist_paths
-        )
         songs.extend(file_songs)
 
         if not songs:
