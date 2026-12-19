@@ -19,6 +19,7 @@ from custom_components.beatify.const import (
     ERR_UNAUTHORIZED,
     LOBBY_DISCONNECT_GRACE_PERIOD,
     MAX_GUESS_LEN,
+    MAX_PLAYERS,
 )
 from custom_components.beatify.events import fire_round_revealed, round_revealed_key
 from custom_components.beatify.server.companion_auth import extract_request_meta
@@ -101,6 +102,13 @@ class BeatifyWebSocketHandler:
     # aiohttp's heartbeat sends ping frames automatically
     HEARTBEAT_INTERVAL = 30
     RATE_LIMIT_CONNECTIONS = 10
+    # #3940: through Nabu Casa or a reverse proxy every guest can arrive from
+    # the same address, so 10 per address turned the 11th phone away. A
+    # proxied upgrade gets room for a full party — every player plus the TV
+    # and admin pages — each connecting and reconnecting once per window.
+    # Still a fixed cap: a direct client that fakes a forwarding header gets
+    # this bound, not an open door.
+    RATE_LIMIT_CONNECTIONS_PROXIED = 2 * (MAX_PLAYERS + 5)
     RATE_LIMIT_WINDOW = 60  # seconds
     # #3938: longest a single broadcast send may take. A phone that lost Wi-Fi
     # mid-send stops reading; without a bound its send held broadcast() — and
@@ -302,8 +310,13 @@ class BeatifyWebSocketHandler:
     # Rate limiting
     # ------------------------------------------------------------------
 
-    def _check_connection_rate_limit(self, ip: str) -> bool:
-        """Check if IP is within WebSocket connection rate limit."""
+    def _check_connection_rate_limit(self, ip: str, *, proxied: bool = False) -> bool:
+        """Check if IP is within WebSocket connection rate limit.
+
+        ``proxied`` (#3940) is the upgrade's proxy/cloud verdict
+        (``is_proxied_request``): ``ip`` may then stand for a whole party, so
+        the higher ``RATE_LIMIT_CONNECTIONS_PROXIED`` applies.
+        """
         now = time.time()
         cutoff = now - self.RATE_LIMIT_WINDOW
         if now - self._last_rate_sweep > 300:
@@ -315,7 +328,12 @@ class BeatifyWebSocketHandler:
             self._last_rate_sweep = now
         times = [t for t in self._connection_rate_limits.get(ip, []) if t > cutoff]
         self._connection_rate_limits[ip] = times
-        if len(times) >= self.RATE_LIMIT_CONNECTIONS:
+        limit = (
+            self.RATE_LIMIT_CONNECTIONS_PROXIED
+            if proxied
+            else self.RATE_LIMIT_CONNECTIONS
+        )
+        if len(times) >= limit:
             return False
         times.append(now)
         return True
@@ -335,18 +353,22 @@ class BeatifyWebSocketHandler:
             WebSocket response
 
         """
-        client_ip = request.remote or "unknown"
-        if not self._check_connection_rate_limit(client_ip):
-            return web.Response(status=429, text="Too many connections")
-
-        # heartbeat parameter enables automatic ping/pong to prevent proxy timeouts
-        ws = web.WebSocketResponse(heartbeat=self.HEARTBEAT_INTERVAL)
         # Stash the request's UA + remote so ws_handlers._is_ha_authenticated
         # can re-evaluate the HA Android Companion trust signature on the
         # admin_connect message. Scoped per-connection (#1131). #3202: the
         # proxy/cloud verdict is taken here, while the request still exists,
         # and travels in the meta so the WS path shares the HTTP decision.
-        ws.beatify_request_meta = extract_request_meta(request, self.hass)
+        # #3940: the same verdict picks the per-address connection limit.
+        request_meta = extract_request_meta(request, self.hass)
+        client_ip = request.remote or "unknown"
+        if not self._check_connection_rate_limit(
+            client_ip, proxied=bool(request_meta.get("proxied"))
+        ):
+            return web.Response(status=429, text="Too many connections")
+
+        # heartbeat parameter enables automatic ping/pong to prevent proxy timeouts
+        ws = web.WebSocketResponse(heartbeat=self.HEARTBEAT_INTERVAL)
+        ws.beatify_request_meta = request_meta
         ua_at_upgrade = ws.beatify_request_meta["ua"]
         await ws.prepare(request)
 
