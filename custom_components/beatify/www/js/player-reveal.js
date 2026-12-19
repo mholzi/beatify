@@ -426,13 +426,13 @@ export function updateRevealView(data) {
         }
     }
 
-    renderRichSongInfo(song);
+    renderSongFacts(song);
 
     renderSongDifficulty(data.song_difficulty);
 
     if (funFactContainer) {
-        var richInfo = document.getElementById('song-rich-info');
-        var hasRichInfo = richInfo && richInfo.innerHTML.trim() !== '';
+        var factsRow = document.getElementById('song-facts');
+        var hasRichInfo = factsRow && factsRow.innerHTML.trim() !== '';
         var hasFunFact = localizedFunFact && localizedFunFact.trim() !== '';
         funFactContainer.classList.toggle('hidden', !hasFunFact && !hasRichInfo);
     }
@@ -1401,255 +1401,84 @@ function renderSongDifficulty(difficulty) {
 }
 
 // ============================================
-// Rich Song Info (Story 14.3)
+// Song facts (#3982): chart, certification, awards
 // ============================================
 
+// The server sends a small language-neutral object in `song.facts` (REVEAL
+// only): { chart: {pos, countries}, cert: {level, count, country}, awards }.
+// The words come from i18n. Everything is validated here too, because a
+// malformed frame must not break the reveal; what cannot be read is left out.
+var FACT_CERT_KEYS = {
+    diamond: 'reveal.certDiamond',
+    multiplatinum: 'reveal.certMultiPlatinum',
+    platinum: 'reveal.certPlatinum',
+    gold: 'reveal.certGold',
+    silver: 'reveal.certSilver'
+};
+var FACT_CERT_FALLBACK = {
+    diamond: 'Diamond', multiplatinum: 'Multi-Platinum',
+    platinum: 'Platinum', gold: 'Gold', silver: 'Silver'
+};
+
+function _factInt(value, min) {
+    return typeof value === 'number' && isFinite(value) && Math.floor(value) === value && value >= min;
+}
+
+/** Country codes are shown as written ("DE", "UK"); "US" reads "USA". */
+function _factCountry(code) {
+    if (code === 'ESC') return _tOr('reveal.chartEurovision', 'Eurovision');
+    if (typeof code !== 'string' || !/^[A-Z]{2}$/.test(code)) return '';
+    return code === 'US' ? 'USA' : code;
+}
+
+function _factPill(strong, rest) {
+    return '<span class="song-fact"><b>' + escapeHtml(strong) + '</b>' +
+        (rest ? ' ' + escapeHtml(rest) : '') + '</span>';
+}
+
 /**
- * Render rich song info (chart position, certifications, awards)
- * @param {Object} song - Song data with optional chart_info, certifications, awards
+ * Build the pill list (best chart position, best certification, awards).
+ * @param {*} facts - song.facts from the server, anything else is ignored
+ * @returns {string[]} HTML of zero to three pills
  */
-function renderRichSongInfo(song) {
-    var container = document.getElementById('song-rich-info');
+function buildFactPills(facts) {
+    var pills = [];
+    if (!facts || typeof facts !== 'object') return pills;
+
+    var chart = facts.chart;
+    if (chart && typeof chart === 'object' && _factInt(chart.pos, 1)) {
+        var countries = Array.isArray(chart.countries)
+            ? chart.countries.filter(function(c) { return typeof c === 'string' && c; })
+            : [];
+        var where = '';
+        if (countries.length === 1) where = _factCountry(countries[0]);
+        else if (countries.length > 1) where = utils.t('reveal.factChartCountries', { count: countries.length });
+        pills.push(_factPill(utils.t('reveal.factChartPos', { pos: chart.pos }), where));
+    }
+
+    var cert = facts.cert;
+    if (cert && typeof cert === 'object' && Object.prototype.hasOwnProperty.call(FACT_CERT_KEYS, cert.level)) {
+        var level = _tOr(FACT_CERT_KEYS[cert.level], FACT_CERT_FALLBACK[cert.level]);
+        if (_factInt(cert.count, 2)) level = cert.count + '\u00d7 ' + level;
+        pills.push(_factPill(level, _factCountry(cert.country)));
+    }
+
+    if (_factInt(facts.awards, 1)) {
+        var noun = utils.t(facts.awards === 1 ? 'reveal.factAwardOne' : 'reveal.factAwardMany');
+        pills.push(_factPill(String(facts.awards), noun));
+    }
+    return pills;
+}
+
+/**
+ * Render the fact pills above the fun fact; an empty row leaves no gap.
+ * @param {Object} song - REVEAL song card, optional `facts`
+ */
+function renderSongFacts(song) {
+    var container = document.getElementById('song-facts');
     if (!container) return;
-
-    var badges = [];
-
-    var chartBadges = renderChartBadges(song.chart_info || {});
-    if (chartBadges.length > 0) badges = badges.concat(chartBadges);
-
-    var certBadges = renderCertificationBadges(song.certifications || []);
-    if (certBadges.length > 0) badges = badges.concat(certBadges);
-
-    var localizedAwards = utils.getLocalizedSongField(song, 'awards') || [];
-    var awardBadges = renderAwardBadges(localizedAwards);
-    if (awardBadges.length > 0) badges = badges.concat(awardBadges);
-
-    if (badges.length > 0) {
-        container.innerHTML = '<div class="song-badges-row">' + badges.join('') + '</div>';
-    } else {
-        container.innerHTML = '';
-    }
-}
-
-/**
- * Render chart info as badges
- * @param {Object} chartInfo - Chart info data
- * @returns {Array} Array of badge HTML strings
- */
-function renderChartBadges(chartInfo) {
-    if (!chartInfo) return [];
-
-    var badges = [];
-
-    if (chartInfo.billboard_peak && chartInfo.billboard_peak > 0) {
-        var weeksText = chartInfo.weeks_on_chart
-            ? ' <span class="chart-weeks">· ' + chartInfo.weeks_on_chart + ' ' + utils.t('reveal.weeksShort') + '</span>'
-            : '';
-        badges.push(
-            '<span class="song-badge song-badge--chart">' +
-            '<span class="song-badge-icon">📊</span>' +
-            '#' + chartInfo.billboard_peak + ' ' + utils.t('reveal.chartBillboard') + weeksText +
-            '</span>'
-        );
-    }
-
-    if (chartInfo.german_peak && chartInfo.german_peak > 0 && !chartInfo.billboard_peak) {
-        badges.push(
-            '<span class="song-badge song-badge--chart">' +
-            '<span class="song-badge-icon">📊</span>' +
-            '#' + chartInfo.german_peak + ' ' + utils.t('reveal.chartGerman') +
-            '</span>'
-        );
-    }
-
-    // Charts outside the three big ones. Unlike the UK and German badges above,
-    // these are NOT suppressed by a primary peak: a song that charted at #5 in
-    // the US and #1 in Austria says something with both numbers, and for a
-    // German-speaking party the second one is often the more interesting.
-    // 46 songs in the catalogue carry one of these; 7 have nothing else.
-    var secondary = [
-        ['austrian_peak', 'reveal.chartAustria'],
-        ['swiss_peak', 'reveal.chartSwitzerland'],
-        ['it_peak', 'reveal.chartItaly'],
-        ['fr_peak', 'reveal.chartFrance'],
-        ['spain_peak', 'reveal.chartSpain']
-    ];
-    for (var si = 0; si < secondary.length; si++) {
-        var peak = chartInfo[secondary[si][0]];
-        if (!peak || peak <= 0) continue;
-        badges.push(
-            '<span class="song-badge song-badge--chart">' +
-            '<span class="song-badge-icon">📊</span>' +
-            '#' + peak + ' ' + utils.t(secondary[si][1]) +
-            '</span>'
-        );
-    }
-
-    // Eurovision placements live in their own fields (eurovision-winners.json
-    // carries position, points and country for 72 songs). They are not a chart
-    // peak, so they get their own badge instead of being folded into one of the
-    // three above — and they show alongside a chart peak rather than instead of
-    // it, because a song can have both.
-    if (chartInfo.eurovision_position && chartInfo.eurovision_position > 0) {
-        var evCountry = chartInfo.country
-            ? ' <span class="chart-weeks">· ' + escapeHtml(chartInfo.country) + '</span>'
-            : '';
-        var evPoints = chartInfo.eurovision_points
-            ? ' <span class="chart-weeks">· ' + chartInfo.eurovision_points + ' ' + utils.t('reveal.pointsShort') + '</span>'
-            : '';
-        badges.push(
-            '<span class="song-badge song-badge--chart">' +
-            '<span class="song-badge-icon">🏆</span>' +
-            '#' + chartInfo.eurovision_position + ' ' + utils.t('reveal.chartEurovision') + evCountry + evPoints +
-            '</span>'
-        );
-    }
-
-    if (chartInfo.uk_peak && chartInfo.uk_peak > 0 && !chartInfo.billboard_peak) {
-        badges.push(
-            '<span class="song-badge song-badge--chart">' +
-            '<span class="song-badge-icon">📊</span>' +
-            '#' + chartInfo.uk_peak + ' ' + utils.t('reveal.chartUK') +
-            '</span>'
-        );
-    }
-
-    return badges;
-}
-
-/**
- * Render certifications as badges
- * @param {Array} certifications - Array of certification strings
- * @returns {Array} Array of badge HTML strings
- */
-function renderCertificationBadges(certifications) {
-    if (!certifications || certifications.length === 0) return [];
-
-    var badges = [];
-    for (var i = 0; i < certifications.length; i++) {
-        var cert = certifications[i];
-        var badgeClass = getCertificationBadgeClass(cert);
-        var icon = getCertificationIcon(cert);
-        badges.push(
-            '<span class="song-badge ' + badgeClass + '">' +
-            '<span class="song-badge-icon">' + icon + '</span>' +
-            escapeHtml(localizeCertification(cert)) +
-            '</span>'
-        );
-    }
-    return badges;
-}
-
-// #3948: certifications arrive as English data ("2x Platinum (UK)"). Level and
-// country names go through i18n; the count and country codes stay as they are.
-var CERT_LEVELS = {
-    'multi-platinum': { key: 'reveal.certMultiPlatinum', en: 'Multi-Platinum' },
-    'diamond': { key: 'reveal.certDiamond', en: 'Diamond' },
-    'platinum': { key: 'reveal.certPlatinum', en: 'Platinum' },
-    'gold': { key: 'reveal.certGold', en: 'Gold' },
-    'silver': { key: 'reveal.certSilver', en: 'Silver' }
-};
-var CERT_COUNTRIES = {
-    'germany': { key: 'reveal.certCountryGermany', en: 'Germany' },
-    'france': { key: 'reveal.certCountryFrance', en: 'France' },
-    'australia': { key: 'reveal.certCountryAustralia', en: 'Australia' },
-    'canada': { key: 'reveal.certCountryCanada', en: 'Canada' },
-    'italy': { key: 'reveal.certCountryItaly', en: 'Italy' },
-    'worldwide': { key: 'reveal.certCountryWorldwide', en: 'Worldwide' }
-};
-var CERT_PATTERN = /^\s*(?:(\d+)\s*[x\u00d7]\s*)?(Multi-Platinum|Diamond|Platinum|Gold|Silver)(?:\s*\((.+)\))?\s*$/i;
-
-/**
- * Turn "2x Platinum (UK)" into "2× Platin (UK)" in the player's language.
- * Anything that does not parse is returned unchanged.
- * @param {string} cert - Raw certification string
- * @returns {string} Localized text (not yet HTML-escaped)
- */
-function localizeCertification(cert) {
-    var m = CERT_PATTERN.exec(String(cert));
-    if (!m) return cert;
-    var level = CERT_LEVELS[m[2].toLowerCase()];
-    var text = (m[1] ? m[1] + '\u00d7 ' : '') + _tOr(level.key, level.en);
-    if (m[3]) {
-        var country = CERT_COUNTRIES[m[3].trim().toLowerCase()];
-        text += ' (' + (country ? _tOr(country.key, country.en) : m[3]) + ')';
-    }
-    return text;
-}
-
-/**
- * Get CSS class for certification type
- */
-function getCertificationBadgeClass(cert) {
-    var certLower = cert.toLowerCase();
-    if (certLower.indexOf('diamond') !== -1) return 'song-badge--diamond';
-    if (certLower.indexOf('platinum') !== -1) return 'song-badge--platinum';
-    if (certLower.indexOf('gold') !== -1) return 'song-badge--gold';
-    return 'song-badge--platinum';
-}
-
-/**
- * Get icon for certification type
- */
-function getCertificationIcon(cert) {
-    var certLower = cert.toLowerCase();
-    if (certLower.indexOf('diamond') !== -1) return '💎';
-    if (certLower.indexOf('platinum') !== -1) return '💿';
-    if (certLower.indexOf('gold') !== -1) return '🥇';
-    return '💿';
-}
-
-/**
- * Render awards as badges (max 3)
- * @param {Array} awards - Array of award strings
- * @returns {Array} Array of badge HTML strings
- */
-function renderAwardBadges(awards) {
-    if (!awards || awards.length === 0) return [];
-
-    var badges = [];
-    var displayAwards = awards.slice(0, 3);
-
-    for (var i = 0; i < displayAwards.length; i++) {
-        var award = displayAwards[i];
-        var badgeClass = getAwardBadgeClass(award);
-        var icon = getAwardIcon(award);
-        badges.push(
-            '<span class="song-badge ' + badgeClass + '">' +
-            '<span class="song-badge-icon">' + icon + '</span>' +
-            escapeHtml(award) +
-            '</span>'
-        );
-    }
-
-    if (awards.length > 3) {
-        badges.push('<span class="song-badges-more">' + escapeHtml(utils.t('dashboard.standingsMore', { count: awards.length - 3 })) + '</span>');
-    }
-
-    return badges;
-}
-
-/**
- * Get CSS class for award type
- */
-function getAwardBadgeClass(award) {
-    var awardLower = award.toLowerCase();
-    if (awardLower.indexOf('grammy') !== -1) return 'song-badge--grammy';
-    if (awardLower.indexOf('eurovision') !== -1) return 'song-badge--eurovision';
-    if (awardLower.indexOf('oscar') !== -1 || awardLower.indexOf('academy award') !== -1) return 'song-badge--oscar';
-    if (awardLower.indexOf('hall of fame') !== -1) return 'song-badge--halloffame';
-    return 'song-badge--award';
-}
-
-/**
- * Get icon for award type
- */
-function getAwardIcon(award) {
-    var awardLower = award.toLowerCase();
-    if (awardLower.indexOf('eurovision') !== -1) return '🎤';
-    if (awardLower.indexOf('grammy') !== -1) return '🏆';
-    if (awardLower.indexOf('hall of fame') !== -1) return '⭐';
-    return '🏆';
+    var pills = buildFactPills(song && song.facts);
+    container.innerHTML = pills.length ? pills.join('') : '';
 }
 
 // ============================================
