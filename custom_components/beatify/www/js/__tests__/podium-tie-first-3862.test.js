@@ -51,6 +51,8 @@ function renderEnd(leaderboard, { screen = endScreen(), ...extra } = {}) {
         renderStatsComparison: noop,
         renderSuperlatives: noop,
         renderHighlights: noop,
+        renderEndNextStep: noop,
+        playEndNextStep: noop,
         triggerConfetti: noop,
         endAvatarGradient: () => 'linear-gradient(#000,#fff)',
     })({ leaderboard, ...extra });
