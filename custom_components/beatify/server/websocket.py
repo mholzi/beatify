@@ -102,6 +102,10 @@ class BeatifyWebSocketHandler:
     HEARTBEAT_INTERVAL = 30
     RATE_LIMIT_CONNECTIONS = 10
     RATE_LIMIT_WINDOW = 60  # seconds
+    # #3938: longest a single broadcast send may take. A phone that lost Wi-Fi
+    # mid-send stops reading; without a bound its send held broadcast() — and
+    # the caller's socket reader, e.g. the host's taps — for up to ~45 s.
+    SEND_TIMEOUT = 3.0  # seconds
 
     def __init__(
         self,
@@ -138,6 +142,8 @@ class BeatifyWebSocketHandler:
         self._admin_disconnect_task: asyncio.Task | None = None
         # #3562: handler tasks that must outlive their socket (round starts).
         self._dispatch_tasks: set[asyncio.Task] = set()
+        # #3938: background closes of sockets whose send timed out.
+        self._close_tasks: set[asyncio.Task] = set()
         # #3562: round-start dispatches run one after another. Only they take
         # it; every other message is dispatched without it.
         self._round_start_dispatch_lock = asyncio.Lock()
@@ -747,9 +753,37 @@ class BeatifyWebSocketHandler:
 
         """
         try:
-            await ws.send_str(message)
+            # #3938: bounded, so one stalled client cannot hold the broadcast.
+            await asyncio.wait_for(ws.send_str(message), timeout=self.SEND_TIMEOUT)
+        except TimeoutError:
+            _LOGGER.warning(
+                "WebSocket send stalled for %.0fs; dropping the connection",
+                self.SEND_TIMEOUT,
+            )
+            self._drop_stalled_socket(ws)
         except (ConnectionError, RuntimeError) as err:
             _LOGGER.warning("Failed to send to WebSocket: %s", err)
+
+    def _drop_stalled_socket(self, ws: web.WebSocketResponse) -> None:
+        """Stop sending to a socket whose send timed out and close it (#3938).
+
+        The socket leaves ``connections`` at once, so the next broadcast skips
+        it. The close runs as its own task, bounded like the send: a client
+        that stopped reading would stall the close frame too, and a timed-out
+        close makes aiohttp drop the transport. The socket's reader then ends
+        and ``handle`` runs the normal disconnect path (grace period, rejoin).
+        """
+        self.connections.discard(ws)
+
+        async def _close() -> None:
+            with contextlib.suppress(Exception):
+                await asyncio.wait_for(
+                    ws.close(code=WSCloseCode.GOING_AWAY), timeout=self.SEND_TIMEOUT
+                )
+
+        task = asyncio.create_task(_close())
+        self._close_tasks.add(task)
+        task.add_done_callback(self._close_tasks.discard)
 
     async def debounced_broadcast_state(self) -> None:
         """
