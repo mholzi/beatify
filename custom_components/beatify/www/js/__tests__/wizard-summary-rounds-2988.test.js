@@ -7,7 +7,7 @@
  * #2958 ("All songs") — no new strings.
  */
 import { describe, it, expect } from 'vitest';
-import { roundsSummaryPart, doneSummaryHtml, sampleSummaryPart } from '../wizard.js';
+import { roundsSummaryPart, doneSummaryHtml, sampleSummaryPart, playlistSummaryLabel, playlistPathsForProvider } from '../wizard.js';
 import { declaration, evaluate, readSource, locale } from './helpers/js-source.js';
 
 const LANGS = ['de', 'en', 'es', 'fr', 'it', 'nl'];
@@ -52,6 +52,8 @@ describe('the summary mode line carries the round count (#2988)', () => {
             chosenProvider: 'spotify',
             chosenLevelUps: { lights: false, tts: false },
             chosenPlaylists: new Set(),
+            _chosenPlaylistPaths: () => playlistPathsForProvider(undefined, new Set()),
+            playlistSummaryLabel,
             _playlistName: (p) => p,
             chosenTitleArtistMode: titleArtist,
             chosenTitleArtistRaceMode: race,  // #3557

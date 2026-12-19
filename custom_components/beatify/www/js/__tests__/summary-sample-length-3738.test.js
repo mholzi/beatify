@@ -5,7 +5,7 @@
  * nothing when the song plays for the whole round.
  */
 import { describe, it, expect } from 'vitest';
-import { doneSummaryHtml, roundsSummaryPart, sampleSummaryPart } from '../wizard.js';
+import { doneSummaryHtml, roundsSummaryPart, sampleSummaryPart, playlistSummaryLabel, playlistPathsForProvider } from '../wizard.js';
 import { buildHomeMeta, activeSampleDuration } from '../admin/util.js';
 import { declaration, evaluate, readSource, locale } from './helpers/js-source.js';
 
@@ -31,6 +31,8 @@ function modeLine(sample, duration = 15, lang = 'en') {
         chosenLevelUps: { lights: false, tts: false },
         chosenLightEntityIds: new Set(),
         chosenPlaylists: new Set(),
+        _chosenPlaylistPaths: () => playlistPathsForProvider(undefined, new Set()),
+        playlistSummaryLabel,
         _playlistName: (p) => p,
         chosenTitleArtistMode: false,
         chosenTitleArtistRaceMode: false,
