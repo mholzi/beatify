@@ -146,6 +146,11 @@ let startPending = false;
 // "Cannot remove a connected player" — the guest reconnected between the
 // render that offered the tile and the tap.
 let kickPending = null;
+// #3947: a `rematch_game` is in flight. The end screen's button now names a
+// playlist, and the server can refuse it (a playlist with nothing playable on
+// this speaker). Same shape as the two above: without it the refusal lands in
+// the catch-all and the button stays on its spinner.
+let rematchPending = false;
 
 // --- WS accessors (used by admin.js view code instead of touching adminWs) -
 
@@ -175,6 +180,9 @@ export function sendAdminWs(payload) {
         // branch can say WHO could not be removed.
         if (payload && payload.action === 'kick_player') {
             kickPending = payload.player_name || '';
+        }
+        if (payload && payload.action === 'rematch_game') {
+            rematchPending = true;
         }
         adminWs.send(JSON.stringify(payload));
         return true;
@@ -370,6 +378,7 @@ export function handleAdminWsMessage(data) {
             // #2718: the kick broadcasts state on success, so a state frame
             // disarms the pending kick exactly as it disarms a pending start.
             kickPending = null;
+            rematchPending = false;
             deps.handleAdminStateUpdate(data);
             break;
 
@@ -502,6 +511,11 @@ export function handleAdminWsMessage(data) {
                     joinBtn.textContent =
                         (window.BeatifyI18n && BeatifyI18n.t('admin.join')) || 'Join';
                 }
+            } else if (rematchPending) {
+                // #3947: the rematch was refused; the finished game stands.
+                // Hand the button back and say why.
+                rematchPending = false;
+                if (deps.onRematchError) deps.onRematchError(localizedErrorMessage(data));
             } else if (kickPending !== null) {
                 // #2718: a kick_player rejection. Non-blocking toast naming the
                 // guest — the home Start button is not involved, so nothing

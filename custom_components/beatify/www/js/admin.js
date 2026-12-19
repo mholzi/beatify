@@ -59,6 +59,16 @@ import { createSongNotice } from './admin/song-notice.js';
 import { updateStarHint, setupStarHint } from './admin/star-hint.js';
 // #3800: the ⋯ menu in the header (Stats, Install app, End game, Reset).
 import { setupHostMenu } from './admin/host-menu.js';
+// #3947: the host controls the phone had and this page did not — close calls
+// on the reveal, party lights while a round runs ...
+import {
+    renderAdminCloseCalls, setupAdminCloseCalls, renderAdminPartyLights, setupAdminPartyLights
+} from './admin/sections/host-controls.js';
+// ... and the end screen's "What's next?" picker, the phone's own module.
+import {
+    setGoButtonId, bindSearchInput, loadNextPlaylists, invalidateNextPlaylists,
+    selectedPlaylists, markGoButtonBusy, resetGoButton, releaseGoButtonOnError
+} from './player-next-playlist.js';
 
 // #2645: the host's pause and its announcement — shared with the player page's
 // drawer so a reason added once shows up on every surface.
@@ -415,6 +425,12 @@ initAdminApi({
     onSongStopped: () => _songNotice.showStopped(),
     // #3843: same landing as a successful REST end-game.
     onGameEnded: () => { adminState.cachedQRUrl = null; showSetupView(); },
+    // #3947: a refused rematch (e.g. nothing playable in the picked playlist).
+    onRematchError: (msg) => {
+        rematchInProgress = false;
+        releaseGoButtonOnError();
+        showError(msg || tr('admin.startRematchFailed', 'Failed to start rematch'));
+    },
     debug: (...args) => debug(...args),
     getCurrentGame: () => adminState.currentGame,
     getCurrentView: () => adminState.currentView,
@@ -1042,7 +1058,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
     // #2586: timer and difficulty for the next round.
     setupRoundSettings({ doc: document, send: sendAdminCommand, nextButtonId: 'admin-next-round' });
-    document.getElementById('admin-rematch')?.addEventListener('click', showRematchModal);
+    // #3947: the end screen's pink button starts the playlist the picker names.
+    // No confirmation dialog, as on the phone: the line under it says what it
+    // keeps and what it resets, and it lands in the lobby, not in a round.
+    setGoButtonId('admin-rematch');
+    document.getElementById('admin-rematch')?.addEventListener('click', startNextGame);
+    setupAdminCloseCalls(sendAdminCommand);
+    setupAdminPartyLights(sendAdminCommand);
     document.getElementById('admin-new-game')?.addEventListener('click', adminDismissGame);
     setupStarHint();
 
@@ -1057,9 +1079,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // End game modal setup (Story 9.10)
     setupEndGameModal();
-
-    // Issue #108: Rematch modal setup
-    setupRematchModal();
 
     // #1719: "Start New Game" confirmation modal setup
     setupNewGameModal();
@@ -2111,58 +2130,51 @@ function setupEndGameModal() {
 var rematchInProgress = false;  // Debounce flag
 
 /**
- * Show rematch confirmation modal
+ * #3947: start the next game from the end screen — the playlist the picker
+ * names, or the same music again when the selection is the one just played
+ * (`selectedPlaylists()` returns null then, the historic rematch).
  */
-function showRematchModal() {
-    var modal = document.getElementById('rematch-modal');
-    if (modal) {
-        modal.classList.remove('hidden');
-        activateModalFocus('rematch-modal', 'rematch-cancel-btn'); // #1716
-    }
-}
-
-/**
- * Close rematch confirmation modal
- */
-function closeRematchModal() {
-    var modal = document.getElementById('rematch-modal');
-    if (modal) {
-        modal.classList.add('hidden');
-        deactivateModalFocus('rematch-modal'); // #1716
-    }
-}
-
-/**
- * Confirm rematch - calls API and transitions to setup
- */
-async function confirmRematch() {
+async function startNextGame() {
     if (rematchInProgress) return;  // Debounce
     rematchInProgress = true;
 
     // #1396 (same defect class as #1122/#1207): acquire the wake lock
-    // SYNCHRONOUSLY here, inside the rematch-confirm tap's user-activation
-    // window. The WS path below just sends `rematch_game` and returns — the lock
-    // would otherwise only be re-requested once the LOBBY broadcast arrives in
+    // SYNCHRONOUSLY here, inside the tap's user-activation window. The WS path
+    // below just sends `rematch_game` and returns — the lock would otherwise
+    // only be re-requested once the LOBBY broadcast arrives in
     // handleAdminStateUpdate(), long after the gesture is consumed, so on iOS
     // the Layer 2 NoSleep video.play() silently fails and the rematch runs with
     // a sleeping host screen. The later handleAdminStateUpdate call stays as the
     // idempotent re-affirm (guarded by _noSleepActive).
     acquireWakeLockFirst(_requestWakeLock);
 
-    closeRematchModal();
+    var goBtn = document.getElementById('admin-rematch');
+    if (goBtn) {
+        goBtn.disabled = true;
+        goBtn.textContent = '⏳';
+    }
+    markGoButtonBusy();  // #3117: survive the next END frame's refreshPicker
+
+    // Only a real change puts a `playlists` field on the wire.
+    var playlists = selectedPlaylists();
+    var body = playlists ? { playlists: playlists } : {};
 
     // Issue #477: Prefer WS for rematch
     if (isAdminWsOpen()) {
-        sendAdminWs({ type: 'admin', action: 'rematch_game' });
-        // WS broadcast will trigger lobby view transition
+        sendAdminWs(Object.assign({ type: 'admin', action: 'rematch_game' }, body));
+        // WS broadcast will trigger lobby view transition; a refusal comes back
+        // through onRematchError.
         rematchInProgress = false;
         return;
     }
 
     try {
-        var response = await BeatifyAuth.fetch('/beatify/api/rematch-game', { method: 'POST' });
+        var response = await BeatifyAuth.fetch('/beatify/api/rematch-game', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        });
         if (response.ok) {
-            var data = await response.json();
             await loadStatus();
         } else {
             var errData = await response.json();
@@ -2173,29 +2185,15 @@ async function confirmRematch() {
                 window.BeatifyI18n ? BeatifyI18n.t.bind(BeatifyI18n) : null,
                 (window.BeatifyI18n && BeatifyI18n.t('admin.startRematchFailed')) || 'Failed to start rematch'
             ).message);
+            resetGoButton();
         }
     } catch (error) {
         console.error('Rematch failed:', error);
         showToast((window.BeatifyI18n && BeatifyI18n.t('admin.startRematchFailed')) || 'Failed to start rematch');
+        resetGoButton();
     } finally {
         rematchInProgress = false;
     }
-}
-
-/**
- * Setup rematch modal event listeners (Issue #108)
- */
-function setupRematchModal() {
-    var confirmBtn = document.getElementById('rematch-confirm-btn');
-    var cancelBtn = document.getElementById('rematch-cancel-btn');
-    var backdrop = document.querySelector('#rematch-modal .modal-backdrop');
-
-    confirmBtn?.addEventListener('click', confirmRematch);
-    cancelBtn?.addEventListener('click', closeRematchModal);
-    backdrop?.addEventListener('click', closeRematchModal);
-
-    // #1402 B7: Escape handled by the consolidated setupModalEscapeHandler().
-    registerModalClose('rematch-modal', closeRematchModal);
 }
 
 /**
@@ -2990,7 +2988,11 @@ function renderAdminState(data) {
     if (data.phase !== 'REVEAL') {
         _stopRevealAdvanceCountdown();
         closeRoundSettings();  // #2586
+        renderAdminCloseCalls(null);  // #3947: hide the close calls, stop the ring
     }
+    // #3947: the next end screen asks for fresh tiles — by then the playlist
+    // just played is a different one.
+    if (data.phase !== 'END') invalidateNextPlaylists();
 
     // Also hide setup sections
     setupSections.forEach(function(id) {
@@ -3166,6 +3168,9 @@ function showAdminPlayingView(data) {
 
     // #2621: invite button in the round header — only once a join URL is known.
     syncInviteTriggers();
+
+    // #3947: the party-lights line above the round (only when configured).
+    renderAdminPartyLights(data);
 
     // Round info (player-style separate spans)
     var roundEl = document.getElementById('admin-current-round');
@@ -3738,6 +3743,12 @@ function showAdminRevealView(data) {
     _renderSuddenDeathLiveToggle(data);
     _renderSuddenDeathRevealChips(data);
 
+    // #3947: Title & Artist close calls, decided on the card. A host who also
+    // plays sees their own card without a vote, and still decides it.
+    renderAdminCloseCalls(data, {
+        myName: adminState.isPlaying ? adminState.adminPlayerName : null
+    });
+
     // All guesses grid (player-style result cards)
     renderAdminResultCards(data.players, data.closest_wins_mode, data.song ? data.song.year : null,
         data.title_artist_mode ? data.title_artist_challenge : null);
@@ -3965,6 +3976,11 @@ function showAdminEndView(data) {
     if (data.leaderboard) {
         renderAdminLeaderboard(data.leaderboard, 'admin-end-leaderboard');
     }
+
+    // #3947: "What's next?" — the phone's picker. Loads once per end screen;
+    // later END frames only repaint it, so a picked tile is kept.
+    bindSearchInput();
+    loadNextPlaylists();
 
     // GitHub star hint: from the third finished game on this device, counted
     // once per game_id, until the host dismisses it (admin/star-hint.js).

@@ -45,6 +45,19 @@ var picker = {
     busy: false,
 };
 
+/**
+ * #3947: the primary button the picker labels. The phone's is
+ * `player-rematch-btn`; the admin page shows the same picker and names its own
+ * button through `setGoButtonId`. Grid, search box and results keep the same
+ * ids on both pages, which never share a document.
+ */
+var goButtonId = 'player-rematch-btn';
+
+/** #3947: point the picker at the page's own primary button. */
+export function setGoButtonId(id) {
+    goButtonId = id || 'player-rematch-btn';
+}
+
 /** i18n lookup with a real fallback: `t()` returns the KEY on a miss (#1402-B8). */
 function tx(key, paramsOrFallback, fallback) {
     var s = typeof utils.t === 'function' ? utils.t(key, paramsOrFallback) : '';
@@ -260,7 +273,7 @@ export function refreshPicker() {
     var panel = document.getElementById('next-playlist-search');
     var input = document.getElementById('next-playlist-search-input');
     var results = document.getElementById('next-playlist-results');
-    var goBtn = document.getElementById('player-rematch-btn');
+    var goBtn = document.getElementById(goButtonId);
 
     renderTiles(grid, picker.tiles, picker.selected, function(tile) {
         if (!tile) {
@@ -301,7 +314,7 @@ export function refreshPicker() {
  */
 export async function loadNextPlaylists(fetchJson) {
     var grid = document.getElementById('next-playlist-grid');
-    var goBtn = document.getElementById('player-rematch-btn');
+    var goBtn = document.getElementById(goButtonId);
     // `updateEndView` runs again on every state broadcast that reaches the end
     // screen — a guest closing their tab is enough. Re-fetching there would
     // reset `selected` back to the first tile, so a host who had already
@@ -375,7 +388,7 @@ export function releaseGoButtonOnError() {
 /** Put the primary button back after a rematch attempt (spinner → label). */
 export function resetGoButton() {
     picker.busy = false;
-    var goBtn = document.getElementById('player-rematch-btn');
+    var goBtn = document.getElementById(goButtonId);
     if (!goBtn) return;
     goBtn.disabled = false;
     goBtn.textContent = goLabel(selectedTile());

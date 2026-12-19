@@ -59,6 +59,13 @@ import { showToast, showUndoToast } from './notify.js';
 import { shouldAskBeforeEnding, askBeforeEndingRound as askRoundEnd, makeRoundEndT } from './round-end-choice.js';
 // #3304: the host's guest list (sit out / bring back) behind a drawer row.
 import { renderHostGuests, hideHostGuests } from './player-game/host-guests.js';
+// #2649/#3947: the party-lights line and switch, shared with the admin page.
+// The payload and the entity-id prettifier are re-exported because the phone's
+// tests and callers have always imported them from here.
+export { partyLightPayload, prettifyEntityId } from './party-lights-line.js';
+import {
+    partyLightPayload, partyLightSegmentHtml, partyLightSubText, partyLightsLineHtml
+} from './party-lights-line.js';
 
 var utils = window.BeatifyUtils || {};
 var debug = utils.debug || function() {};
@@ -2657,35 +2664,14 @@ function _renderPartyLightsRow(data) {
         body.appendChild(row);
     }
 
-    var current = !lights.active ? 'off' : (lights.intensity === 'subtle' ? 'subtle' : 'party');
-    var steps = [
-        { key: 'off', label: utils.t('admin.lightsOff') || 'Off' },
-        { key: 'subtle', label: utils.t('admin.lightsSubtle') || 'Subtle' },
-        { key: 'party', label: utils.t('admin.lightsFull') || 'Full show' }
-    ];
-
-    var subKey = current === 'off'
-        ? 'admin.lightsOffSub'
-        : (current === 'subtle' ? 'admin.lightsSubtleSub' : 'admin.lightsFullSub');
-    var subFallback = current === 'off'
-        ? 'Lights stay as they were'
-        : (current === 'subtle' ? 'Only on the reveal, at half brightness' : 'Every beat, full brightness');
-
     row.innerHTML =
         '<span class="host-drawer__row-icon">💡</span>' +
         '<span class="host-drawer__row-text">' +
             '<span class="host-drawer__row-title">' +
                 escapeHtml(utils.t('admin.lightsRowTitle') || 'Party Lights') +
             '</span>' +
-            '<span class="host-drawer__seg">' +
-                steps.map(function(st) {
-                    return '<button type="button" class="host-drawer__seg-btn' +
-                        (st.key === current ? ' is-on' : '') +
-                        '" data-light-step="' + st.key + '">' +
-                        escapeHtml(st.label) + '</button>';
-                }).join('') +
-            '</span>' +
-            '<span class="host-drawer__row-sub">' + escapeHtml(utils.t(subKey) || subFallback) + '</span>' +
+            partyLightSegmentHtml(lights) +
+            '<span class="host-drawer__row-sub">' + escapeHtml(partyLightSubText(lights)) + '</span>' +
         '</span>';
 
     row.querySelectorAll('[data-light-step]').forEach(function(btn) {
@@ -2708,37 +2694,6 @@ function _setPartyLightStep(step, lights) {
 }
 
 /**
- * The WebSocket message for one party-light step (#2649).
- *
- * Pure and exported because the interesting part is not the click, it is that
- * the two "on" steps carry the entity list back to the server. Turning the
- * lights off drops the service and with it the entities; without re-sending
- * them, "off" would be a one-way door and the host could not get the lights
- * back mid-game — which is the situation the issue describes, only inverted.
- *
- * @param {'off'|'subtle'|'party'} step
- * @param {{entity_ids?: string[]}} lights - the server's party_lights block
- */
-export function partyLightPayload(step, lights) {
-    if (step === 'off') {
-        return {
-            type: 'admin',
-            action: 'set_party_lights',
-            enabled: false
-        };
-    }
-    return {
-        type: 'admin',
-        action: 'set_party_lights',
-        enabled: true,
-        entity_ids: (lights && lights.entity_ids) || [],
-        // Anything that is not the middle step is the full show — a typo in a
-        // step name must not silently produce a third, undefined intensity.
-        intensity: step === 'subtle' ? 'subtle' : 'party'
-    };
-}
-
-/**
  * #2649: the line above the round that says what the lights are doing.
  *
  * It exists because of the order of the questions. A host who does not know
@@ -2758,23 +2713,10 @@ export function renderPartyLightsLine(data) {
         return;
     }
 
-    var ids = lights.entity_ids || [];
-    var names = ids.map(prettifyEntityId);
     var textEl = document.getElementById('party-lights-line-text');
-    if (textEl) {
-        if (!lights.active) {
-            // Plain text on purpose: a translated string carrying markup is a
-            // trap for the next locale that gets it slightly wrong.
-            textEl.textContent = utils.t('admin.lightsLineOff')
-                || 'Lights are off for the rest of the game';
-        } else if (names.length && names.length <= 3) {
-            textEl.innerHTML = '<b>' + escapeHtml(names.join(', ')) + '</b> ' +
-                escapeHtml(utils.t('admin.lightsLineOnRooms') || 'flash on every reveal');
-        } else {
-            textEl.textContent = utils.t('admin.lightsLineOnCount', { count: names.length })
-                || (names.length + ' lights flash on every reveal');
-        }
-    }
+    // #3947: the rooms-or-count rule lives in party-lights-line.js, shared
+    // with the admin page.
+    if (textEl) textEl.innerHTML = partyLightsLineHtml(lights);
     el.classList.toggle('is-off', !lights.active);
     el.classList.remove('hidden');
 
@@ -2791,19 +2733,6 @@ export function renderPartyLightsLine(data) {
             if (grip) grip.setAttribute('aria-expanded', 'true');
         });
     }
-}
-
-/**
- * `light.wohnzimmer_decke` → `Wohnzimmer decke`.
- *
- * Deliberately not a friendly-name lookup: that would mean a second request
- * from the player page for a line that is read once an evening. The object id
- * is what the host named the lamp, so it is close enough to recognise — and
- * where it is not, the count line takes over anyway.
- */
-export function prettifyEntityId(entityId) {
-    var raw = String(entityId || '').split('.').pop().replace(/_/g, ' ').trim();
-    return raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : '';
 }
 
 /** Wire the grip once. Idempotent — renderHostDrawer runs on every broadcast. */

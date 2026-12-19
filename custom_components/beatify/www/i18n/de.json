@@ -464,9 +464,6 @@
     "endGameConfirm": "Spiel beenden?",
     "endGameWarning": "Alle Spieler werden getrennt.",
     "rematch": "Revanche",
-    "rematchConfirmTitle": "Revanche starten?",
-    "rematchConfirmMessage": "Alle Punkte werden zurückgesetzt. Spieler bleiben verbunden.",
-    "rematchConfirm": "Revanche starten",
     "moreActions": "Weitere Aktionen",
     "reset": {
       "tooltip": "Beatify zurücksetzen",

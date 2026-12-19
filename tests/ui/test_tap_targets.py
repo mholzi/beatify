@@ -98,7 +98,6 @@ SIZE_EXEMPT: dict[str, tuple[int, str]] = {
     # render a pixel or two smaller.
     "home-dashboard-url": (26, "TV link on the admin home, once per evening"),
     "player-dashboard-url": (28, "Cast to TV link in the guest lobby"),
-    "new-game-btn": (20, "host-only link on the guest end screen"),
     "paused-admin-link": (16, "host-only link in the pause view"),
     "admin-star-hint-dismiss": (24, "x of a one-time hint"),
     "next-playlist-search-input": (36, "search field on the guest end screen"),

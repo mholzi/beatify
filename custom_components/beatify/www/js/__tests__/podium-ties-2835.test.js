@@ -184,6 +184,8 @@ function renderAdmin(leaderboard) {
         adminState: {},
         renderAdminLeaderboard: (lb) => { rankings = lb; },
         updateStarHint: noop,
+        bindSearchInput: noop,  // #3947: the end screen's playlist picker
+        loadNextPlaylists: noop,
         countdownInterval: null,
         clearInterval: noop,
     })({ leaderboard });
