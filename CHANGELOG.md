@@ -4,6 +4,16 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.4-rc4] - 2026-12-19
+
+Fourth candidate for 5.1.4: the reveal tells you how big a hit was, and the setup wizard describes My Music correctly.
+
+### Added
+- **Song facts in the reveal** (#3982): best chart position, highest certification and number of awards appear above the fun fact, in the game language. Songs without this data look as before.
+
+### Fixed
+- **My Music in the setup wizard** (#3983): the rounds step and the "Ready to play" card no longer show the playlist picked earlier for another service.
+
 ## [5.1.4-rc3] - 2026-12-19
 
 Third candidate for 5.1.4, with one fix on top of rc2.
