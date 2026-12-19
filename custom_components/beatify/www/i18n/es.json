@@ -263,7 +263,9 @@
     "chip": {
       "betWon": "Apuesta ganada · ×3",
       "betLost": "Apuesta perdida",
-      "streakBonus": "Racha de {count} · +{bonus}"
+      "streakBonus": "Racha de {count} · +{bonus}",
+      "shield": "Escudo",
+      "shieldAria": "Escudo de racha: tu próximo fallo no romperá tu racha"
     },
     "breakdown": {
       "title": "Desglose de puntos",

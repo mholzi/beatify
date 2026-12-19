@@ -263,7 +263,9 @@
     "chip": {
       "betWon": "Bet won · ×3",
       "betLost": "Bet lost",
-      "streakBonus": "{count}-streak · +{bonus}"
+      "streakBonus": "{count}-streak · +{bonus}",
+      "shield": "Shield",
+      "shieldAria": "Streak shield: your next miss won't break your streak"
     },
     "breakdown": {
       "title": "Points breakdown",

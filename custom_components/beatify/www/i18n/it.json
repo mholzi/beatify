@@ -263,7 +263,9 @@
     "chip": {
       "betWon": "Scommessa vinta · ×3",
       "betLost": "Scommessa persa",
-      "streakBonus": "Serie di {count} · +{bonus}"
+      "streakBonus": "Serie di {count} · +{bonus}",
+      "shield": "Scudo",
+      "shieldAria": "Scudo serie: il tuo prossimo errore non interromperà la serie"
     },
     "breakdown": {
       "title": "Dettaglio dei punti",
