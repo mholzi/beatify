@@ -650,6 +650,10 @@ export function _showFrame(n, opts = {}) {
         } else frame.setAttribute('hidden', '');
     });
     currentStep = n;
+    // #3987: step 4 shows numbers that depend on the service and playlist
+    // picked on the way here (song count, minutes, round presets, summary).
+    // Draw it on every entry, also when resuming from localStorage.
+    if (n === 4) _renderGameMode();
     if (n === 3) {
         _syncStep3Mode();
     } else {
