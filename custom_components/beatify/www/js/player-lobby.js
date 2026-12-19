@@ -465,15 +465,14 @@ export function setupAdminControls() {
     var startBtn = document.getElementById('start-game-btn');
 
     startBtn?.addEventListener('click', function() {
-        if (!state.ws || state.ws.readyState !== WebSocket.OPEN) return;
+        // #3941: a closed socket shows the reconnect overlay; the button stays as it is.
+        if (!state.sendOrReconnect || !state.sendOrReconnect({
+            type: 'admin',
+            action: 'start_game'
+        })) return;
 
         startBtn.disabled = true;
         startBtn.textContent = utils.t('game.starting');
-
-        state.ws.send(JSON.stringify({
-            type: 'admin',
-            action: 'start_game'
-        }));
     });
 }
 

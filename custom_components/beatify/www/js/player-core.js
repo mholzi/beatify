@@ -370,7 +370,7 @@ var reconnectOverlay = utils.createReconnectOverlay
         unsignal: cancelOverlayBack,
         reduced: function() { return prefersReducedMotion(); }
     })
-    : { lost: putOverlayOnScreen, back: takeOverlayOffScreen, stop: takeOverlayOffScreen };
+    : { lost: putOverlayOnScreen, now: putOverlayOnScreen, back: takeOverlayOffScreen, stop: takeOverlayOffScreen };
 
 function showReconnectingOverlay() {
     reconnectOverlay.lost();
@@ -963,6 +963,50 @@ function connectWebSocket(name) {
 // Set on state so end module can call without circular dep
 state.connectWithSession = connectWithSession;
 state.connectWebSocket = connectWebSocket;
+
+// #3941: host taps (Start Game, volume) go through here. A closed socket shows
+// the reconnect overlay at once instead of swallowing the tap; a silent dropout
+// without a tap keeps the one-second wait from #3367.
+function reconnectPending() {
+    if (state.isReconnecting) return true;
+    var ws = state.ws;
+    return !!ws && (ws.readyState === WebSocket.CONNECTING || ws.readyState === WebSocket.CLOSING);
+}
+
+function reconnectAfterTap() {
+    // The onclose ladder only retries with a name. Without one there is nothing
+    // to retry: the existing connection-lost view with its retry button.
+    if (!state.playerName) {
+        reconnectOverlay.stop();
+        showConnectionLostView();
+        return;
+    }
+    state.isReconnecting = true;
+    if (getSessionCookie()) {
+        connectWithSession();
+    } else {
+        connectWebSocket(state.playerName);
+    }
+}
+
+var tapDeps = {
+    getWs: function() { return state.ws; },
+    showNow: function() { reconnectOverlay.now(); },
+    reconnectPending: reconnectPending,
+    reconnect: reconnectAfterTap
+};
+
+state.sendOrReconnect = function(msg) {
+    if (utils.sendOrReconnect) return utils.sendOrReconnect(msg, tapDeps);
+    // Fallback if utils failed to load: the same contract, inline.
+    if (state.ws && state.ws.readyState === WebSocket.OPEN) {
+        state.ws.send(JSON.stringify(msg));
+        return true;
+    }
+    tapDeps.showNow();
+    if (!reconnectPending()) reconnectAfterTap();
+    return false;
+};
 
 // ============================================
 // Server Message Handler

@@ -3473,13 +3473,13 @@ function handleVolumeUp() {
         return;
     }
     if (!debounceAdminAction()) return;
-    if (!state.ws || state.ws.readyState !== WebSocket.OPEN) return;
-
-    state.ws.send(JSON.stringify({
+    // #3941: a closed socket shows the reconnect overlay instead of nothing.
+    if (!state.sendOrReconnect) return;
+    state.sendOrReconnect({
         type: 'admin',
         action: 'set_volume',
         direction: 'up'
-    }));
+    });
 }
 
 /**
@@ -3491,13 +3491,13 @@ function handleVolumeDown() {
         return;
     }
     if (!debounceAdminAction()) return;
-    if (!state.ws || state.ws.readyState !== WebSocket.OPEN) return;
-
-    state.ws.send(JSON.stringify({
+    // #3941: a closed socket shows the reconnect overlay instead of nothing.
+    if (!state.sendOrReconnect) return;
+    state.sendOrReconnect({
         type: 'admin',
         action: 'set_volume',
         direction: 'down'
-    }));
+    });
 }
 
 /**

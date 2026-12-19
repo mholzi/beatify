@@ -820,6 +820,21 @@ window.BeatifyUtils = (function() {
                     }, deps.signal());
                 }
             },
+            /**
+             * #3941: a tap hit a closed socket. The person is waiting on this
+             * screen, so the overlay comes now, without the one-second wait.
+             */
+            now: function() {
+                if (current === 'visible') return;
+                var wasSignal = current === 'signal';
+                clear();
+                current = 'visible';
+                if (wasSignal) {
+                    if (deps.unsignal) deps.unsignal();
+                } else {
+                    deps.show();
+                }
+            },
             /** Giving up or a takeover: no wait and no signal. */
             stop: function() {
                 clear();
@@ -828,6 +843,33 @@ window.BeatifyUtils = (function() {
             },
             state: function() { return current; }
         };
+    }
+
+    /**
+     * A host tap that needs the socket (#3941). An open socket sends as before.
+     * A closed one drops the tap, puts the reconnect overlay up at once and,
+     * when no reconnect is under way, starts one. Before this the tap returned
+     * silently and the button looked broken.
+     *
+     * @param {Object} msg - the frame to send, JSON-encoded here
+     * @param {Object} deps
+     * @param {Function} deps.getWs - () => the current socket or null
+     * @param {Function} deps.showNow - puts the overlay on screen at once
+     * @param {Function} deps.reconnectPending - () => true while a retry is
+     *   scheduled or a socket is still connecting/closing
+     * @param {Function} deps.reconnect - starts a reconnect attempt
+     * @returns {boolean} true when the frame was sent
+     */
+    function sendOrReconnect(msg, deps) {
+        var ws = deps.getWs();
+        var OPEN = (typeof WebSocket !== 'undefined' && WebSocket.OPEN) || 1;
+        if (ws && ws.readyState === OPEN) {
+            ws.send(JSON.stringify(msg));
+            return true;
+        }
+        deps.showNow();
+        if (!deps.reconnectPending()) deps.reconnect();
+        return false;
     }
 
     /**
@@ -1630,6 +1672,7 @@ window.BeatifyUtils = (function() {
         setCountedText: setCountedText,
         toggleCollapsibleSection: toggleCollapsibleSection,
         createReconnectOverlay: createReconnectOverlay,
+        sendOrReconnect: sendOrReconnect,
         yearReelDigits: yearReelDigits,
         rollYear: rollYear,
         tvYearReelStopMs: tvYearReelStopMs,

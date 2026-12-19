@@ -43,7 +43,10 @@ export var state = {
     gameId: new URLSearchParams(window.location.search).get('game'),
     // Connection functions set by core module (avoids circular deps)
     connectWithSession: null,
-    connectWebSocket: null
+    connectWebSocket: null,
+    // #3941: (msg) => boolean, set by core. Sends on an open socket; otherwise
+    // shows the reconnect overlay at once, starts a reconnect, drops the tap.
+    sendOrReconnect: null
 };
 
 // ============================================
