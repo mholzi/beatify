@@ -1,6 +1,6 @@
 {
   "name": "Tomorrowland Top 1000",
-  "version": "0.77",
+  "version": "0.78",
   "tags": [
     "edm",
     "electronic",
@@ -3363,7 +3363,8 @@
       ],
       "uri_apple_music_by_region": {
         "de": "applemusic://track/715929921"
-      }
+      },
+      "uri_apple_music": "applemusic://track/1817743491"
     },
     {
       "artist": "Armin van Buuren",
