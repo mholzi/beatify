@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.4-rc5] - 2026-12-20
+
+Fifth candidate for 5.1.4, with one fix on top of rc4.
+
+### Fixed
+- **Setup wizard** (#3987): the "How long?" step always shows the song count, time and round options of the current service and playlist. Until now it kept the numbers of an earlier selection.
+
 ## [5.1.4-rc4] - 2026-12-19
 
 Fourth candidate for 5.1.4: the reveal tells you how big a hit was, and the setup wizard describes My Music correctly.
