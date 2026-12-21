@@ -113,6 +113,7 @@ if TYPE_CHECKING:
         _finale_playoff_rounds: int
         _finale_playoff_active: bool
         comeback_granted_this_round: list[str]
+        sabotage_refilled_this_round: list[str]
         _tts_pre_round_delay: float
 
         # --- Output settings

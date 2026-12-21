@@ -164,8 +164,13 @@ class RoundLifecycleMixin(GameStateBase):
         never punished for waiting for the right target. Eliminated players and
         a solo game (#3491) get nothing.
 
-        Returns the names handed a token this call.
+        Returns the names handed a token this call, and records them in
+        ``sabotage_refilled_this_round`` for the reveal (#4002).
         """
+        # #4002: cleared first, on every call, like the comeback list (#2721):
+        # the refill is a one-round event, and a value left over from round 7
+        # would put the TV pill back up in rounds 8, 9 and so on.
+        self.sabotage_refilled_this_round = []
         if not (self.sabotage_enabled and self.sabotage_refill_enabled):
             return []
         if self.round <= 0 or self.round % SABOTAGE_REFILL_EVERY_SONGS != 0:
@@ -178,6 +183,7 @@ class RoundLifecycleMixin(GameStateBase):
                 continue
             if player.refill_sabotage():
                 granted.append(player.name)
+        self.sabotage_refilled_this_round = list(granted)
         if granted:
             _LOGGER.info(
                 "Sabotage refill after round %d: %s", self.round, ", ".join(granted)
