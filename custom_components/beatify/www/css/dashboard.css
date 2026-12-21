@@ -3734,6 +3734,27 @@ body.join-corner-open #dashboard-reveal {
 }
 #dashboard-reveal.reveal-axis-mode .reveal-song-info .dashboard-fun-fact.hidden { display: none; }
 
+/* #4003 (design variant A): the phone's cover hint (#2588) before the fun fact,
+   same sentence, same cyan edge, muted. It explains the second year in the fact,
+   so it reads before it and stays quieter than it; the year in the band stays
+   the one loud number. Order 3 like the fact, and placed before it in the DOM. */
+#dashboard-reveal .dashboard-cover-hint {
+    margin-top: 12px;
+    border-left: 3px solid var(--color-accent-secondary);
+    padding-left: 12px;
+    font-size: var(--font-size-lg);
+    line-height: 1.35;
+    color: var(--color-text-neon-muted);
+}
+#dashboard-reveal .dashboard-cover-hint.hidden { display: none; }
+#dashboard-reveal.reveal-axis-mode .reveal-song-info .dashboard-cover-hint { order: 3; }
+/* The 350 px song card has no room for a two-line title, the hint and a
+   two-line fact. The draft's space rule: the fact gives way first and keeps
+   one line; the hint stays whole. */
+#dashboard-reveal.reveal-axis-mode .reveal-song-info .dashboard-cover-hint:not(.hidden) + .dashboard-fun-fact .fun-fact-text {
+    -webkit-line-clamp: 1;
+}
+
 /* Standings: plain 34 px rows instead of the tall cards, 24 px type. */
 #dashboard-reveal.reveal-axis-mode .reveal-standings-card { padding: 18px 26px; }
 #dashboard-reveal.reveal-axis-mode .reveal-standings-card .leaderboard-title { margin: 0 0 6px; }
