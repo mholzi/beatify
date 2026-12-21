@@ -8,6 +8,7 @@ library nobody is tracking.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 VENDOR = (
@@ -52,3 +53,19 @@ def test_qrcode_ships_its_mit_notice():
     assert "MIT License" in notice
     assert "davidshimjs" in notice
     assert "Permission is hereby granted" in notice
+
+
+def test_every_vendored_js_starts_with_a_license_notice_4004():
+    """#4004: MIT/ISC require the copyright notice to travel with the code."""
+    for path in sorted(VENDOR.glob("*.js")):
+        head = path.read_text(encoding="utf-8")[:1000].lower()
+        assert head.startswith("/*!"), f"{path.name} lacks a preserved /*! header"
+        assert re.search(r"\b(mit|isc|bsd|apache)\b", head), (
+            f"{path.name} header names no license"
+        )
+
+
+def test_qrcode_header_carries_copyright_4004():
+    head = (VENDOR / "qrcode.min.js").read_text(encoding="utf-8")[:1000]
+    assert "Copyright (c) 2012 davidshimjs" in head
+    assert "Kazuhiko Arase" in head

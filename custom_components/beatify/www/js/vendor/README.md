@@ -21,3 +21,7 @@ Other files in this folder:
 
 Replace the file and its `.gz`, then update the row above. Do not hand-edit the
 library code.
+
+Each `.js` file starts with a preserved `/*! ... */` notice carrying its
+copyright and license (`tests/unit/test_vendor_readme_3935.py` checks this).
+The notice is the only addition; the library code is untouched.

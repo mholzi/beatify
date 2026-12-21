@@ -1,3 +1,4 @@
+/*! canvas-confetti (https://github.com/catdad/canvas-confetti) - ISC License. Copyright (c) 2020, Kiril Vatev. Full text: confetti.browser.LICENSE. */
 // canvas-confetti v1.9.2 built on 2023-11-25T06:01:06.267Z
 !(function (window, module) {
 // source content
