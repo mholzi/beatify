@@ -1002,7 +1002,9 @@
     "betting": "Inzetten",
     "chart": "Grafiek",
     "none": "Geen",
-    "pagination": "Pagina {current} van {total}"
+    "pagination": "Pagina {current} van {total}",
+    "lastGames": "Laatste spellen",
+    "lastGamesEmpty": "Nog geen afgeronde spellen"
   },
   "dashboard": {
     "nowPlaying": "Nu speelt",
@@ -1041,7 +1043,9 @@
       "title": "Muziek speelt via dit scherm",
       "button": "Geluid aan",
       "hint": "Bevestig één keer met de afstandsbediening"
-    }
+    },
+    "lastGameWon": "Vorige keer: {name} won met {score} punten",
+    "lastGameTied": "Vorige keer: {names} gelijk met {score} punten"
   },
   "launcher": {
     "title": "Beatify",

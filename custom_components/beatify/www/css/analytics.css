@@ -1096,6 +1096,80 @@
     opacity: 0.6;
 }
 
+/* #4009: "Last games". One row per game: date, playlist and players on the
+   left, winner and score on the right. The newest game gets the gold edge —
+   gold is the winner's colour (DESIGN.md). */
+.section-collapsible.hidden {
+    display: none;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.history-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-xs) var(--space-sm);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+}
+
+.history-row--latest {
+    border-color: var(--color-winner-gold);
+}
+
+.history-date {
+    flex-shrink: 0;
+    width: 64px;
+    color: var(--color-text-neon-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.history-game {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.history-playlist,
+.history-winner-name {
+    color: var(--color-text-white);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.history-meta {
+    color: var(--color-text-neon-muted);
+}
+
+.history-winner {
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 45%;
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+}
+
+.history-score {
+    flex-shrink: 0;
+    font-weight: 700;
+    color: var(--color-accent-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
 /* Compact Chart */
 .chart-container--compact {
     max-height: 150px;

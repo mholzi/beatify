@@ -12,6 +12,7 @@ from homeassistant.components.http import HomeAssistantView
 
 from custom_components.beatify.const import DOMAIN
 from custom_components.beatify.server.companion_auth import non_admin_host_allowed
+from custom_components.beatify.services.game_history import async_history_with_names
 from custom_components.beatify.server.base import (
     RateLimitMixin,
     _apply_html_lang,
@@ -59,8 +60,8 @@ class StatsView(HomeAssistantView):
     name = "beatify:api:stats"
     # #998: stats are host data. The old #386 "admin token when a game is
     # active" check is retired along with the per-game token — HA login is
-    # the gate now. No Beatify page fetches this endpoint, so gating it
-    # breaks nothing.
+    # the gate now. #4009: the analytics page's "Last games" list reads it
+    # with the host's HA token (ha-auth.js); the gate stays as it is.
     requires_auth = True
 
     def __init__(self, hass: HomeAssistant) -> None:
@@ -94,7 +95,11 @@ class StatsView(HomeAssistantView):
             )
 
         summary = await stats_service.get_summary()
-        history = await stats_service.get_history(limit=10)
+        # #4009: each entry also gets the playlist's display name, so the
+        # "Last games" list says "80s Hits" instead of the file name.
+        history = await async_history_with_names(
+            self.hass, await stats_service.get_history(limit=10)
+        )
 
         return web.json_response(
             {

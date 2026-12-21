@@ -1002,7 +1002,9 @@
     "betting": "Betting",
     "chart": "Chart",
     "none": "None",
-    "pagination": "Page {current} of {total}"
+    "pagination": "Page {current} of {total}",
+    "lastGames": "Last games",
+    "lastGamesEmpty": "No finished games yet"
   },
   "dashboard": {
     "nowPlaying": "Now Playing",
@@ -1041,7 +1043,9 @@
       "title": "Music plays through this screen",
       "button": "Sound on",
       "hint": "Confirm once with the remote"
-    }
+    },
+    "lastGameWon": "Last time: {name} won with {score} points",
+    "lastGameTied": "Last time: {names} tied on {score} points"
   },
   "launcher": {
     "title": "Beatify",

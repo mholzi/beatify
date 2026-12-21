@@ -1243,6 +1243,10 @@
         // words; utils owns the wording so they cannot drift.
         utils.renderLobbyBrief(document.getElementById('dashboard-lobby-brief'), data);
 
+        // #4009: who won last time. TV only — the guests' phones get the same
+        // field in their lobby state and deliberately do not render it.
+        renderLastGameLine(document.getElementById('dashboard-last-game'), data.last_game);
+
         // #2959: the count heads the name wall ("4 players in"). It replaces
         // both the "Players" heading and the "N players joined" line under the
         // QR (#1402-B8), so the number is said once, next to the names.
@@ -1250,6 +1254,109 @@
 
         // Render the name wall
         renderPlayerList(players);
+    }
+
+    /**
+     * #4009: "Mia & Tom", "Mia, Tom & Lisa". The server stores a tie as one
+     * "Mia, Tom" string and splits it; this only joins the names for reading.
+     * @param {Array<string>} names
+     * @returns {string}
+     */
+    function joinWinnerNames(names) {
+        if (names.length <= 1) return names.join('');
+        return names.slice(0, -1).join(', ') + ' & ' + names[names.length - 1];
+    }
+
+    /**
+     * #4009: when the last game was. The weekday ("Friday") while it is less
+     * than a week back, the day and month ("04.12.") after that — a bare
+     * weekday a week or more ago would point at the wrong day.
+     * @param {string} iso - stored game date (UTC ISO)
+     * @param {string} lang - UI language
+     * @param {Date} now
+     * @returns {string} '' when the date cannot be read
+     */
+    function lastGameWhen(iso, lang, now) {
+        var played = new Date(iso);
+        if (isNaN(played.getTime())) return '';
+        var dayStart = function(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+        var days = Math.round((dayStart(now) - dayStart(played)) / 86400000);
+        try {
+            if (days >= 0 && days < 7) {
+                return new Intl.DateTimeFormat(lang, { weekday: 'long' }).format(played);
+            }
+            return new Intl.DateTimeFormat(lang, { day: '2-digit', month: '2-digit' }).format(played);
+        } catch (e) {
+            return '';
+        }
+    }
+
+    /**
+     * #4009: the lobby line about the last party game, as text segments.
+     *
+     * "🏆 Last time: Lisa won with 142 points · 80s Hits · Friday". Gold
+     * trophy, white name, cyan points, the rest muted (DESIGN.md: gold is the
+     * winner's, cyan the numbers'). Segments rather than HTML so a player name
+     * can never be markup. Returns null when there is nothing to say: the
+     * server leaves `last_game` out for no party game yet, a game older than
+     * 30 days or one without a winner.
+     *
+     * @param {?Object} lastGame - state.last_game: {winners, score, playlist, date}
+     * @param {function(string, Object=): string} translate
+     * @param {string} lang
+     * @param {Date} now
+     * @returns {?Array<{text: string, cls: string}>}
+     */
+    function lastGameSegments(lastGame, translate, lang, now) {
+        if (!lastGame || !Array.isArray(lastGame.winners)) return null;
+        var names = lastGame.winners.filter(function(n) { return typeof n === 'string' && n; });
+        if (!names.length) return null;
+        var tied = names.length > 1;
+        var template = translate(tied ? 'dashboard.lastGameTied' : 'dashboard.lastGameWon');
+        var slots = {
+            '{name}': { text: names[0], cls: 'last-game-name' },
+            '{names}': { text: joinWinnerNames(names), cls: 'last-game-name' },
+            '{score}': { text: String(lastGame.score || 0), cls: 'last-game-score' },
+        };
+        var segments = [{ text: '🏆', cls: 'last-game-trophy' }, { text: ' ', cls: '' }];
+        template.split(/(\{names?\}|\{score\})/).forEach(function(part) {
+            if (!part) return;
+            segments.push(slots[part] || { text: part, cls: '' });
+        });
+        var tail = [];
+        if (typeof lastGame.playlist === 'string' && lastGame.playlist) tail.push(lastGame.playlist);
+        var when = lastGameWhen(lastGame.date, lang, now);
+        if (when) tail.push(when);
+        if (tail.length) segments.push({ text: ' · ' + tail.join(' · '), cls: '' });
+        return segments;
+    }
+
+    /**
+     * #4009: write the "Last time" line into the lobby, or hide it.
+     * @param {?Element} el
+     * @param {?Object} lastGame - state.last_game
+     */
+    function renderLastGameLine(el, lastGame) {
+        if (!el) return;
+        var lang = (typeof BeatifyI18n !== 'undefined' && BeatifyI18n.getLanguage) ? BeatifyI18n.getLanguage() : 'en';
+        var segments = lastGameSegments(lastGame, utils.t, lang, new Date());
+        el.textContent = '';
+        if (!segments) {
+            el.classList.add('hidden');
+            return;
+        }
+        segments.forEach(function(seg) {
+            if (!seg.cls) {
+                el.appendChild(document.createTextNode(seg.text));
+                return;
+            }
+            var span = document.createElement('span');
+            span.className = seg.cls;
+            if (seg.cls === 'last-game-trophy') span.setAttribute('aria-hidden', 'true');
+            span.textContent = seg.text;
+            el.appendChild(span);
+        });
+        el.classList.remove('hidden');
     }
 
     /**

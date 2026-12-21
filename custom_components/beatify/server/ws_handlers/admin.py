@@ -46,6 +46,7 @@ from custom_components.beatify.game.state import (
 )
 from custom_components.beatify.game.state_setup import NoPlayableSongsError
 from custom_components.beatify.server.serializers import build_state_message
+from custom_components.beatify.services.game_history import async_refresh_last_game
 from custom_components.beatify.server.ws_handlers._helpers import (
     _is_ha_authenticated,
     finalize_and_end,
@@ -874,6 +875,9 @@ async def admin_rematch_game(
     # rejected playlist swap returns above, and that path must not leave the
     # still-running game with its grace timer cancelled.
     await handler.cleanup_game_tasks()
+
+    # #4009: the new lobby names the game that just ended.
+    await async_refresh_last_game(handler.hass, game_state)
 
     # Issue #841 Phase 3: announce the rematch (use case 20). TTS survives
     # rematch_game() — only end_game() tears the service down.

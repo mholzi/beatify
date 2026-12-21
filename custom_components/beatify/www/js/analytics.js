@@ -9,6 +9,7 @@
 
     var API_URL = '/beatify/api/analytics';
     var SONG_STATS_API_URL = '/beatify/api/analytics/songs';
+    var STATS_API_URL = '/beatify/api/stats'; // #4009: admin-only
     var currentPeriod = '30d';
     var retryCount = 0;
     var maxRetries = 3;
@@ -51,6 +52,126 @@
             } else {
                 showError();
             }
+        }
+    }
+
+    // =====================================================
+    // #4009: Last games
+    // =====================================================
+
+    /**
+     * One display row per stored game, newest first.
+     *
+     * `history` is /beatify/api/stats' list: the stored entries plus the
+     * playlist's display name (`playlist_name`, null for library games). A
+     * tie is stored as "Mia, Tom" and reads "Mia & Tom"; a game without a
+     * winner shows a dash.
+     *
+     * @param {Array<Object>} history
+     * @param {function(string, Object=): string} translate
+     * @param {string} lang
+     * @returns {Array<{date: string, playlist: string, meta: string, winner: string, score: string, latest: boolean}>}
+     */
+    function historyRows(history, translate, lang) {
+        if (!Array.isArray(history)) return [];
+        return history.filter(function(g) { return g && typeof g === 'object'; }).map(function(game, i) {
+            var date = '';
+            var played = new Date(game.date);
+            if (!isNaN(played.getTime())) {
+                try {
+                    date = new Intl.DateTimeFormat(lang, { day: '2-digit', month: '2-digit' }).format(played)
+                        + ' ' + new Intl.DateTimeFormat(lang, { weekday: 'short' }).format(played);
+                } catch (e) {
+                    date = played.toISOString().slice(0, 10);
+                }
+            }
+            var meta = [];
+            if (typeof game.player_count === 'number' && game.player_count > 0) {
+                meta.push(game.player_count + ' ' + translate(game.player_count === 1 ? 'lobby.player' : 'lobby.players'));
+            }
+            if (typeof game.rounds === 'number' && game.rounds > 0) {
+                meta.push(game.rounds === 1
+                    ? translate('lobby.brief.roundsOne')
+                    : translate('lobby.brief.rounds', { n: game.rounds }));
+            }
+            var names = typeof game.winner === 'string' && game.winner !== 'Unknown'
+                ? game.winner.split(', ').filter(Boolean)
+                : [];
+            var winner = names.length <= 1
+                ? (names[0] || '–')
+                : names.slice(0, -1).join(', ') + ' & ' + names[names.length - 1];
+            return {
+                date: date,
+                playlist: typeof game.playlist_name === 'string' ? game.playlist_name : '',
+                meta: meta.join(' · '),
+                winner: winner,
+                score: names.length ? String(game.winner_score || 0) : '',
+                latest: i === 0,
+            };
+        });
+    }
+
+    function historySpan(cls, text) {
+        var span = document.createElement('span');
+        span.className = cls;
+        span.textContent = text;
+        return span;
+    }
+
+    /**
+     * Fill the "Last games" section. Text nodes only — the names are typed by
+     * guests.
+     * @param {Array<Object>} history
+     */
+    function renderGameHistory(history) {
+        var section = document.getElementById('history-section');
+        var list = document.getElementById('history-list');
+        var empty = document.getElementById('history-empty');
+        var summary = document.getElementById('history-summary');
+        if (!section || !list) return;
+        var lang = (window.BeatifyI18n && BeatifyI18n.getLanguage) ? BeatifyI18n.getLanguage() : 'en';
+        var rows = historyRows(history, function(key, params) { return BeatifyI18n.t(key, params); }, lang);
+
+        list.textContent = '';
+        rows.forEach(function(row) {
+            var li = document.createElement('li');
+            li.className = 'history-row' + (row.latest ? ' history-row--latest' : '');
+            li.appendChild(historySpan('history-date', row.date));
+            var game = document.createElement('span');
+            game.className = 'history-game';
+            if (row.playlist) game.appendChild(historySpan('history-playlist', row.playlist));
+            if (row.meta) game.appendChild(historySpan('history-meta', row.meta));
+            li.appendChild(game);
+            var winner = document.createElement('span');
+            winner.className = 'history-winner';
+            winner.appendChild(historySpan('history-winner-name', (row.latest && row.score ? '🏆 ' : '') + row.winner));
+            if (row.score) winner.appendChild(historySpan('history-score', row.score));
+            li.appendChild(winner);
+            list.appendChild(li);
+        });
+        if (summary) summary.textContent = String(rows.length);
+        if (empty) empty.classList.toggle('hidden', rows.length > 0);
+        section.classList.remove('hidden');
+    }
+
+    /**
+     * Load the last games. /beatify/api/stats is host data behind the HA admin
+     * login (#998, #3723), so this goes through BeatifyAuth like the admin
+     * page. Without a login the section simply stays hidden: init() is called
+     * without requireAuth, so a visitor is never bounced to the HA login from
+     * here, and a refused request (403) hides nothing else on the page.
+     */
+    async function loadGameHistory() {
+        if (!window.BeatifyAuth) return;
+        try {
+            var authed = await BeatifyAuth.init({ requireAuth: false });
+            if (!authed) return;
+            var response = await BeatifyAuth.fetch(STATS_API_URL);
+            if (!response.ok) return;
+            var data = await response.json();
+            renderGameHistory((data && data.history) || []);
+        } catch (err) {
+            console.error('Game history error:', err);
         }
     }
 
@@ -1057,6 +1178,7 @@
         // Initial load
         loadAnalytics(currentPeriod);
         loadSongStats(); // Story 19.7
+        loadGameHistory(); // #4009
     }
 
     // Initialize when DOM is ready

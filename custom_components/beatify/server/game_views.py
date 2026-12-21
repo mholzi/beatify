@@ -77,6 +77,7 @@ from custom_components.beatify.server.serializers import (
 )
 from custom_components.beatify.server.setup_state import clear_setup
 from custom_components.beatify.services.browser_player import is_browser_target
+from custom_components.beatify.services.game_history import async_refresh_last_game
 from custom_components.beatify.services.media_player import (
     async_get_native_twin_remap,
     get_platform_capabilities,
@@ -551,6 +552,9 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
             _LOGGER.warning("create_game rejected the request: %s", err)
             return _json_error(str(err), 400, code="INVALID_REQUEST")
 
+        # #4009: the TV lobby's "Last time" line.
+        await async_refresh_last_game(self.hass, game_state)
+
         # Crate Digger: install the pre-start hook so the songs
         # are regenerated from the CURRENT settings on the LOBBY -> first
         # round transition, and the persisted output settings re-applied.
@@ -1010,6 +1014,9 @@ class RematchGameView(HomeAssistantView):
                 message_key="NO_PLAYABLE_FOR_PROVIDER",
                 details={"provider": err.provider},
             )
+
+        # #4009: the new lobby names the game that just ended.
+        await async_refresh_last_game(self.hass, game_state)
 
         # Broadcast to WebSocket clients
         ws_handler = data.get("ws_handler")

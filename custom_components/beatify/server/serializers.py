@@ -119,6 +119,12 @@ _PLAYER_VISIBLE_ROUND = frozenset(
         # A setting everyone is about to play under, nothing about the song.
         "round_settings_notice",
         "join_url",
+        # #4009: the TV lobby's "Last time" line — winner name(s), score,
+        # playlist name and date of the last party game, nothing else from the
+        # history. The TV prints it for the whole room, so a guest's phone
+        # holding the same four values reveals nothing new; phones do not
+        # render it. Says nothing about the song being played.
+        "last_game",
         "round",
         "total_rounds",
         "last_round",
