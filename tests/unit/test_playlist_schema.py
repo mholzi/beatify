@@ -154,3 +154,20 @@ def test_fun_fact_it_is_optional_and_typed() -> None:
     )
     # Wrong type: rejected, so a null does not slip in unnoticed.
     assert list(validator.iter_errors(_playlist(_song(fun_fact_it=None))))
+
+
+def test_every_song_has_italian_fun_fact() -> None:
+    """#4006: every shipped song carries ``fun_fact_it`` (rest of #3944).
+
+    Without it Italian games fall back to the English paragraph on the reveal.
+    The field stays optional in the schema; this test guards the catalogue.
+    """
+    missing = [
+        f"{path.name}:{index}"
+        for path in PLAYLIST_FILES
+        for index, song in enumerate(
+            json.loads(path.read_text(encoding="utf-8"))["songs"]
+        )
+        if "fun_fact_it" not in song
+    ]
+    assert not missing, f"{len(missing)} songs lack fun_fact_it, e.g. {missing[:5]}"
