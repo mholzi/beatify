@@ -127,7 +127,7 @@
       "movie_choices_es": [
         "Goldfinger",
         "Operación Trueno",
-        "Agente 007 contra el Dr. No"
+        "Dr. No"
       ],
       "movie_choices_fr": [
         "Goldfinger",
@@ -136,7 +136,7 @@
       ],
       "movie_choices_it": [
         "Goldfinger",
-        "Thunderball",
+        "Agente 007 - Thunderball (Operazione tuono)",
         "Agente 007 - Licenza di uccidere"
       ],
       "movie_choices_nl": [
@@ -206,7 +206,7 @@
       "movie_choices_it": [
         "Pearl Harbor",
         "Il paziente inglese",
-        "Titanic"
+        "Titanic (film 1997)"
       ],
       "movie_choices_nl": [
         "Pearl Harbor",
@@ -286,24 +286,24 @@
         "Star Wars: Episode IV – Eine neue Hoffnung"
       ],
       "movie_choices_es": [
-        "Superman",
-        "Encuentros en la tercera fase",
+        "Superman: la película",
+        "Close Encounters of the Third Kind",
         "Star Wars: Episodio IV - Una nueva esperanza"
       ],
       "movie_choices_fr": [
         "Superman",
         "Rencontres du troisième type",
-        "Star Wars : Épisode IV - Un nouvel espoir"
+        "La Guerre des étoiles"
       ],
       "movie_choices_it": [
         "Superman",
         "Incontri ravvicinati del terzo tipo",
-        "Star Wars: Episodio IV - Una nuova speranza"
+        "Guerre stellari"
       ],
       "movie_choices_nl": [
         "Superman",
         "Close Encounters of the Third Kind",
-        "Star Wars: A New Hope"
+        "Star Wars: Episode IV: A New Hope"
       ],
       "uri_tidal": "tidal://track/88078731",
       "uri_deezer": "deezer://track/193402301",
@@ -425,7 +425,7 @@
         "Spiel mir das Lied vom Tod"
       ],
       "movie_choices_es": [
-        "El bueno, el feo y el malo",
+        "El Bueno, el Malo y el Feo",
         "Por un puñado de dólares",
         "Hasta que llegó su hora"
       ],
@@ -500,7 +500,7 @@
         "Road to Perdition"
       ],
       "movie_choices_es": [
-        "Cadena perpetua",
+        "The Shawshank Redemption",
         "American Beauty",
         "Camino a la perdición"
       ],
@@ -569,7 +569,7 @@
         "Cast Away – Verschollen"
       ],
       "movie_choices_es": [
-        "The Polar Express",
+        "El Expreso Polar",
         "Forrest Gump",
         "Náufrago"
       ],
@@ -579,7 +579,7 @@
         "Seul au monde"
       ],
       "movie_choices_it": [
-        "The Polar Express",
+        "Polar Express",
         "Forrest Gump",
         "Cast Away"
       ],
@@ -752,7 +752,7 @@
         "Charade"
       ],
       "movie_choices_es": [
-        "Un disparo en la oscuridad",
+        "A Shot in the Dark",
         "La pantera rosa",
         "Charada"
       ],
@@ -762,7 +762,7 @@
         "Charade"
       ],
       "movie_choices_it": [
-        "A Shot in the Dark",
+        "Uno sparo nel buio",
         "La Pantera Rosa",
         "Sciarada"
       ],
@@ -822,9 +822,9 @@
         "Die Bourne Verschwörung"
       ],
       "movie_choices_es": [
-        "El caso Bourne",
+        "The Bourne Identity",
         "Misión: Imposible",
-        "El mito de Bourne"
+        "The Bourne Supremacy"
       ],
       "movie_choices_fr": [
         "La Mémoire dans la peau",
@@ -891,12 +891,12 @@
       "movie_choices_es": [
         "El padrino",
         "Uno de los nuestros",
-        "El padrino. Parte II"
+        "El padrino II"
       ],
       "movie_choices_fr": [
         "Le Parrain",
         "Les Affranchis",
-        "Le Parrain, 2e partie"
+        "Le Parrain 2"
       ],
       "movie_choices_it": [
         "Il padrino",
@@ -974,18 +974,18 @@
         "Jenseits von Afrika"
       ],
       "movie_choices_es": [
-        "Nacida libre",
+        "Born Free",
         "The Lion",
-        "Memorias de África"
+        "Out of Africa"
       ],
       "movie_choices_fr": [
         "Vivre libre",
-        "The Lion",
+        "Le Lion",
         "Out of Africa"
       ],
       "movie_choices_it": [
         "Nata libera",
-        "The Lion",
+        "Il leone",
         "La mia Africa"
       ],
       "movie_choices_nl": [
@@ -1079,7 +1079,7 @@
       "movie_choices_nl": [
         "Tarzan",
         "Jungle Boek",
-        "De Leeuwenkoning"
+        "The Lion King"
       ],
       "uri_tidal": "tidal://track/34186753",
       "uri_deezer": "deezer://track/24307571",
@@ -1154,7 +1154,7 @@
       ],
       "movie_choices_fr": [
         "Raging Bull",
-        "Rocky II",
+        "Rocky 2",
         "Rocky"
       ],
       "movie_choices_it": [
@@ -1243,8 +1243,8 @@
         "Lawrence de Arabia"
       ],
       "movie_choices_fr": [
-        "Docteur Jivago",
-        "Anna Karénine",
+        "Le Docteur Jivago",
+        "Anna Karenina",
         "Lawrence d'Arabie"
       ],
       "movie_choices_it": [
@@ -1312,8 +1312,8 @@
       ],
       "movie_choices_es": [
         "Los siete magníficos",
-        "La gran evasión",
-        "Los doce del patíbulo"
+        "The Great Escape",
+        "The Dirty Dozen"
       ],
       "movie_choices_fr": [
         "Les Sept Mercenaires",
@@ -1375,13 +1375,13 @@
       ],
       "movie_choices_es": [
         "Descalzos por el parque",
-        "El apartamento",
+        "The Apartment",
         "La extraña pareja"
       ],
       "movie_choices_fr": [
         "Pieds nus dans le parc",
         "La Garçonnière",
-        "Le Couple étrange"
+        "Drôle de couple"
       ],
       "movie_choices_it": [
         "A piedi nudi nel parco",
@@ -1470,9 +1470,9 @@
         "Dead Man Walking"
       ],
       "movie_choices_es": [
-        "Cadena perpetua",
-        "La milla verde",
-        "Pena de muerte"
+        "The Shawshank Redemption",
+        "The Green Mile",
+        "Dead Man Walking"
       ],
       "movie_choices_fr": [
         "Les Évadés",
@@ -1482,7 +1482,7 @@
       "movie_choices_it": [
         "Le ali della libertà",
         "Il miglio verde",
-        "Dead Man Walking"
+        "Dead Man Walking - Condannato a morte"
       ],
       "movie_choices_nl": [
         "The Shawshank Redemption",
@@ -1594,7 +1594,7 @@
         "Die Reifeprüfung"
       ],
       "movie_choices_es": [
-        "Dos hombres y un destino",
+        "Butch Cassidy and the Sundance Kid",
         "Easy Rider",
         "El graduado"
       ],
@@ -1605,7 +1605,7 @@
       ],
       "movie_choices_it": [
         "Butch Cassidy",
-        "Easy Rider",
+        "Easy Rider - Libertà e paura",
         "Il laureato"
       ],
       "movie_choices_nl": [
@@ -1667,7 +1667,7 @@
         "Babel"
       ],
       "movie_choices_es": [
-        "Birdman",
+        "Birdman o",
         "El renacido",
         "Babel"
       ],
@@ -1739,8 +1739,8 @@
       ],
       "movie_choices_es": [
         "Beowulf",
-        "The Polar Express",
-        "Regreso al futuro"
+        "El Expreso Polar",
+        "Back to the Future"
       ],
       "movie_choices_fr": [
         "La Légende de Beowulf",
@@ -1748,8 +1748,8 @@
         "Retour vers le futur"
       ],
       "movie_choices_it": [
-        "Beowulf",
-        "The Polar Express",
+        "La leggenda di Beowulf",
+        "Polar Express",
         "Ritorno al futuro"
       ],
       "movie_choices_nl": [
@@ -1802,7 +1802,7 @@
       ],
       "movie_choices_es": [
         "La espía que me amó",
-        "007: Al servicio secreto de su majestad",
+        "On Her Majesty's Secret Service",
         "Goldfinger"
       ],
       "movie_choices_fr": [
@@ -1812,7 +1812,7 @@
       ],
       "movie_choices_it": [
         "La spia che mi amava",
-        "007 - Al servizio segreto di Sua Maestà",
+        "Agente 007 - Al servizio segreto di Sua Maestà",
         "Goldfinger"
       ],
       "movie_choices_nl": [
@@ -1885,12 +1885,12 @@
       "movie_choices_it": [
         "Love Story",
         "Un uomo, una donna",
-        "The Umbrellas of Cherbourg"
+        "Les Parapluies de Cherbourg"
       ],
       "movie_choices_nl": [
         "Love Story",
-        "A Man and a Woman",
-        "The Umbrellas of Cherbourg"
+        "Un homme et une femme",
+        "Les Parapluies de Cherbourg"
       ],
       "uri_deezer": "deezer://track/49634641",
       "fun_fact_nl": "Francis Lai's A Man and a Woman theme werd een wereldwijde hit. De eenvoudige melodie met scatzang won de Palme d'Or in Cannes.",
@@ -1941,14 +1941,14 @@
         "Mr. & Mrs. Smith"
       ],
       "movie_choices_es": [
-        "Noche y día",
-        "El caso Bourne",
+        "Knight & Day",
+        "The Bourne Identity",
         "Sr. y Sra. Smith"
       ],
       "movie_choices_fr": [
         "Night and Day",
         "La Mémoire dans la peau",
-        "Mr. & Mrs. Smith"
+        "Mr. et Mrs. Smith"
       ],
       "movie_choices_it": [
         "Innocenti bugie",
@@ -2033,7 +2033,7 @@
       "movie_choices_fr": [
         "Le Roi lion",
         "Mulan",
-        "Pocahontas"
+        "Pocahontas : Une légende indienne"
       ],
       "movie_choices_it": [
         "Il re leone",
@@ -2041,7 +2041,7 @@
         "Pocahontas"
       ],
       "movie_choices_nl": [
-        "De Leeuwenkoning",
+        "The Lion King",
         "Mulan",
         "Pocahontas"
       ],
@@ -2115,7 +2115,7 @@
       ],
       "movie_choices_es": [
         "El golpe",
-        "Dos hombres y un destino",
+        "Butch Cassidy and the Sundance Kid",
         "El graduado"
       ],
       "movie_choices_fr": [
@@ -2185,7 +2185,7 @@
       "movie_choices_es": [
         "Easy Rider",
         "Bonnie y Clyde",
-        "Grupo salvaje"
+        "The Wild Bunch"
       ],
       "movie_choices_fr": [
         "Easy Rider",
@@ -2193,7 +2193,7 @@
         "La Horde sauvage"
       ],
       "movie_choices_it": [
-        "Easy Rider",
+        "Easy Rider - Libertà e paura",
         "Gangster Story",
         "Il mucchio selvaggio"
       ],
@@ -2249,10 +2249,10 @@
       "movie_choices_es": [
         "The French Connection",
         "Taxi Driver",
-        "Cowboy de medianoche"
+        "Midnight Cowboy"
       ],
       "movie_choices_fr": [
-        "The French Connection",
+        "French Connection",
         "Taxi Driver",
         "Macadam Cowboy"
       ],
@@ -2329,7 +2329,7 @@
         "Der weiße Hai"
       ],
       "movie_choices_es": [
-        "Encuentros en la tercera fase",
+        "Close Encounters of the Third Kind",
         "E.T., el extraterrestre",
         "Tiburón"
       ],
@@ -2537,8 +2537,8 @@
       ],
       "movie_choices_es": [
         "Toy Story",
-        "Monstruos, S.A.",
-        "Bichos"
+        "Monsters, Inc.",
+        "Bichos: Una aventura en miniatura"
       ],
       "movie_choices_fr": [
         "Toy Story",
@@ -2546,14 +2546,14 @@
         "1001 pattes"
       ],
       "movie_choices_it": [
-        "Toy Story",
+        "Toy Story - Il mondo dei giocattoli",
         "Monsters & Co.",
         "A Bug's Life - Megaminimondo"
       ],
       "movie_choices_nl": [
         "Toy Story",
-        "Monsters, Inc.",
-        "A Bug's Life"
+        "Monsters en co.",
+        "Een Luizenleven"
       ],
       "uri_tidal": "tidal://track/34186766",
       "uri_deezer": "deezer://track/696962792",
@@ -2645,7 +2645,7 @@
       ],
       "movie_choices_es": [
         "Sonrisas y lágrimas",
-        "The Music Man",
+        "Vivir de ilusión",
         "¡Hello, Dolly!"
       ],
       "movie_choices_fr": [
@@ -2754,22 +2754,22 @@
       ],
       "movie_choices_es": [
         "El fugitivo",
-        "James Bond: GoldenEye",
+        "GoldenEye",
         "Misión: Imposible"
       ],
       "movie_choices_fr": [
         "Le Fugitif",
-        "James Bond: GoldenEye",
+        "GoldenEye",
         "Mission: Impossible"
       ],
       "movie_choices_it": [
         "Il fuggitivo",
-        "James Bond: GoldenEye",
+        "GoldenEye",
         "Mission: Impossible"
       ],
       "movie_choices_nl": [
         "The Fugitive",
-        "James Bond: GoldenEye",
+        "GoldenEye",
         "Mission: Impossible"
       ],
       "uri_tidal": "tidal://track/63235194",
@@ -2853,8 +2853,8 @@
         "Die glorreichen Sieben"
       ],
       "movie_choices_es": [
-        "La gran evasión",
-        "Los doce del patíbulo",
+        "The Great Escape",
+        "The Dirty Dozen",
         "Los siete magníficos"
       ],
       "movie_choices_fr": [
@@ -2923,19 +2923,19 @@
         "Versprochen ist versprochen"
       ],
       "movie_choices_es": [
-        "Solo en casa 2: Perdido en Nueva York",
-        "Solo en casa",
+        "Home Alone 2: Lost in New York",
+        "Home Alone",
         "Jingle All the Way"
       ],
       "movie_choices_fr": [
         "Maman, j'ai encore raté l'avion !",
         "Maman, j'ai raté l'avion !",
-        "Jingle All the Way"
+        "La Course au jouet"
       ],
       "movie_choices_it": [
         "Mamma, ho riperso l'aereo - Mi sono smarrito a New York",
         "Mamma, ho perso l'aereo",
-        "Jingle All the Way"
+        "Una promessa è una promessa"
       ],
       "movie_choices_nl": [
         "Home Alone 2: Lost in New York",
@@ -3008,7 +3008,7 @@
       "movie_choices_es": [
         "Bonnie y Clyde",
         "Bullitt",
-        "El caso de Thomas Crown"
+        "The Thomas Crown Affair"
       ],
       "movie_choices_fr": [
         "Bonnie et Clyde",
@@ -3081,21 +3081,21 @@
       ],
       "movie_choices_es": [
         "Star Wars: Episodio IV - Una nueva esperanza",
-        "En busca del arca perdida",
-        "Indiana Jones y el templo maldito"
+        "Raiders of the Lost Ark",
+        "Indiana Jones and the Temple of Doom"
       ],
       "movie_choices_fr": [
-        "Star Wars : Épisode IV - Un nouvel espoir",
+        "La Guerre des étoiles",
         "Les Aventuriers de l'arche perdue",
         "Indiana Jones et le Temple maudit"
       ],
       "movie_choices_it": [
-        "Star Wars: Episodio IV - Una nuova speranza",
+        "Guerre stellari",
         "I predatori dell'arca perduta",
         "Indiana Jones e il tempio maledetto"
       ],
       "movie_choices_nl": [
-        "Star Wars: A New Hope",
+        "Star Wars: Episode IV: A New Hope",
         "Raiders of the Lost Ark",
         "Indiana Jones and the Temple of Doom"
       ],
@@ -3153,9 +3153,9 @@
         "Ace Ventura – Ein tierischer Detektiv"
       ],
       "movie_choices_es": [
-        "Dos tontos muy tontos",
+        "Dumb and Dumber",
         "La máscara",
-        "Ace Ventura: Un detective diferente"
+        "Ace Ventura Latin"
       ],
       "movie_choices_fr": [
         "Dumb and Dumber",
@@ -3168,7 +3168,7 @@
         "Ace Ventura - L'acchiappanimali"
       ],
       "movie_choices_nl": [
-        "Dumb and Dumber",
+        "Dumb & Dumber",
         "The Mask",
         "Ace Ventura: Pet Detective"
       ],
@@ -3216,19 +3216,19 @@
         "633 Squadron"
       ],
       "movie_choices_es": [
-        "La batalla de Inglaterra",
-        "The Dam Busters",
+        "Why We Fight, 4",
+        "Los destructores de diques",
         "Escuadrón 633"
       ],
       "movie_choices_fr": [
-        "La Bataille d'Angleterre",
+        "The Battle of Britain",
         "Les Briseurs de barrages",
-        "633 Squadron"
+        "Mission 633"
       ],
       "movie_choices_it": [
         "La battaglia d'Inghilterra",
-        "I distruttori di dighe",
-        "633 Squadron"
+        "I guastatori delle dighe",
+        "Squadriglia 633"
       ],
       "movie_choices_nl": [
         "The Battle of Britain",
@@ -3354,7 +3354,7 @@
         "Für eine Handvoll Dollar"
       ],
       "movie_choices_es": [
-        "El bueno, el feo y el malo",
+        "El Bueno, el Malo y el Feo",
         "Hasta que llegó su hora",
         "Por un puñado de dólares"
       ],
@@ -3467,7 +3467,7 @@
       "movie_choices_es": [
         "Ghost",
         "Dirty Dancing",
-        "Oficial y caballero"
+        "An Officer and a Gentleman"
       ],
       "movie_choices_fr": [
         "Ghost",
@@ -3476,7 +3476,7 @@
       ],
       "movie_choices_it": [
         "Ghost - Fantasma",
-        "Dirty Dancing",
+        "Dirty Dancing (Balli proibiti)",
         "Ufficiale e gentiluomo"
       ],
       "movie_choices_nl": [
@@ -3552,11 +3552,11 @@
       ],
       "movie_choices_it": [
         "Un uomo, una donna",
-        "Romeo e Giulietta",
+        "Romeo and Juliet",
         "Love Story"
       ],
       "movie_choices_nl": [
-        "A Man and a Woman",
+        "Un homme et une femme",
         "Romeo and Juliet",
         "Love Story"
       ],
@@ -3627,7 +3627,7 @@
       ],
       "movie_choices_es": [
         "Vacaciones en Roma",
-        "Desayuno con diamantes",
+        "Breakfast at Tiffany's",
         "Charada"
       ],
       "movie_choices_fr": [
@@ -3708,8 +3708,8 @@
         "American Beauty"
       ],
       "movie_choices_es": [
-        "La milla verde",
-        "Cadena perpetua",
+        "The Green Mile",
+        "The Shawshank Redemption",
         "American Beauty"
       ],
       "movie_choices_fr": [
@@ -3898,11 +3898,11 @@
       "movie_choices_es": [
         "Esplendor en la hierba",
         "A Summer Place",
-        "Los inmorales"
+        "Peyton Place"
       ],
       "movie_choices_fr": [
         "La Fièvre dans le sang",
-        "A Summer Place",
+        "Ils n'ont que vingt ans",
         "Les Plaisirs de l'enfer"
       ],
       "movie_choices_it": [
@@ -4001,7 +4001,7 @@
       ],
       "movie_choices_es": [
         "La pantera rosa",
-        "Un disparo en la oscuridad",
+        "A Shot in the Dark",
         "Charada"
       ],
       "movie_choices_fr": [
@@ -4011,7 +4011,7 @@
       ],
       "movie_choices_it": [
         "La Pantera Rosa",
-        "A Shot in the Dark",
+        "Uno sparo nel buio",
         "Sciarada"
       ],
       "movie_choices_nl": [
@@ -4209,18 +4209,18 @@
         "Funny Girl"
       ],
       "movie_choices_es": [
-        "Tal como éramos",
-        "Ha nacido una estrella",
+        "The Way We Were",
+        "A Star Is Born",
         "Funny Girl"
       ],
       "movie_choices_fr": [
         "Nos plus belles années",
-        "Une étoile est née",
+        "A Star Is Born",
         "Funny Girl"
       ],
       "movie_choices_it": [
         "Come eravamo",
-        "È nata una stella",
+        "A Star Is Born",
         "Funny Girl"
       ],
       "movie_choices_nl": [
@@ -4286,20 +4286,20 @@
       "movie_choices_es": [
         "Star Wars: Episodio IV - Una nueva esperanza",
         "Flash Gordon",
-        "Superman"
+        "Superman: la película"
       ],
       "movie_choices_fr": [
-        "Star Wars : Épisode IV - Un nouvel espoir",
+        "La Guerre des étoiles",
         "Flash Gordon",
         "Superman"
       ],
       "movie_choices_it": [
-        "Star Wars: Episodio IV - Una nuova speranza",
+        "Guerre stellari",
         "Flash Gordon",
         "Superman"
       ],
       "movie_choices_nl": [
-        "Star Wars: A New Hope",
+        "Star Wars: Episode IV: A New Hope",
         "Flash Gordon",
         "Superman"
       ],
@@ -4553,13 +4553,13 @@
         "Bullitt"
       ],
       "movie_choices_fr": [
-        "The French Connection",
+        "French Connection",
         "L'Inspecteur Harry",
         "Bullitt"
       ],
       "movie_choices_it": [
         "Il braccio violento della legge",
-        "Dirty Harry",
+        "Ispettore Callaghan: il caso Scorpio è tuo!",
         "Bullitt"
       ],
       "movie_choices_nl": [
@@ -4749,21 +4749,21 @@
       "movie_choices_es": [
         "E.T., el extraterrestre",
         "Star Wars: Episodio IV - Una nueva esperanza",
-        "Superman"
+        "Superman: la película"
       ],
       "movie_choices_fr": [
         "E.T. l'extra-terrestre",
-        "Star Wars : Épisode IV - Un nouvel espoir",
+        "La Guerre des étoiles",
         "Superman"
       ],
       "movie_choices_it": [
         "E.T. l'extra-terrestre",
-        "Star Wars: Episodio IV - Una nuova speranza",
+        "Guerre stellari",
         "Superman"
       ],
       "movie_choices_nl": [
         "E.T. the Extra-Terrestrial",
-        "Star Wars: A New Hope",
+        "Star Wars: Episode IV: A New Hope",
         "Superman"
       ],
       "uri_tidal": "tidal://track/206418",
@@ -4943,13 +4943,13 @@
         "Aliens"
       ],
       "movie_choices_es": [
-        "Mad Max 2, el guerrero de la carretera",
+        "Mad Max 2",
         "Mad Max, más allá de la cúpula del trueno",
         "Aliens: El regreso"
       ],
       "movie_choices_fr": [
         "Mad Max 2 : Le Défi",
-        "Mad Max 3 : Au-delà du dôme du tonnerre",
+        "Mad Max : Au-delà du dôme du tonnerre",
         "Aliens, le retour"
       ],
       "movie_choices_it": [
@@ -4958,7 +4958,7 @@
         "Aliens - Scontro finale"
       ],
       "movie_choices_nl": [
-        "Mad Max 2: The Road Warrior",
+        "Mad Max 2",
         "Mad Max Beyond Thunderdome",
         "Aliens"
       ],
@@ -5016,7 +5016,7 @@
       "movie_choices_es": [
         "Goldfinger",
         "Operación Trueno",
-        "Agente 007 contra el Dr. No"
+        "Dr. No"
       ],
       "movie_choices_fr": [
         "Goldfinger",
@@ -5025,7 +5025,7 @@
       ],
       "movie_choices_it": [
         "Goldfinger",
-        "Thunderball",
+        "Agente 007 - Thunderball (Operazione tuono)",
         "Agente 007 - Licenza di uccidere"
       ],
       "movie_choices_nl": [
@@ -5079,17 +5079,17 @@
       ],
       "movie_choices_es": [
         "Halloween",
-        "Viernes 13",
-        "Pesadilla en Elm Street"
+        "Friday the 13th",
+        "A Nightmare on Elm Street"
       ],
       "movie_choices_fr": [
-        "Halloween, la nuit des masques",
-        "Vendredi 13",
+        "Halloween",
+        "Friday the 13th",
         "Les Griffes de la nuit"
       ],
       "movie_choices_it": [
-        "Halloween - La notte delle streghe",
-        "Venerdì 13",
+        "Halloween",
+        "Friday the 13th",
         "Nightmare - Dal profondo della notte"
       ],
       "movie_choices_nl": [
@@ -5248,22 +5248,22 @@
         "Mission: Impossible"
       ],
       "movie_choices_es": [
-        "James Bond: GoldenEye",
+        "GoldenEye",
         "El fugitivo",
         "Misión: Imposible"
       ],
       "movie_choices_fr": [
-        "James Bond: GoldenEye",
+        "GoldenEye",
         "Le Fugitif",
         "Mission: Impossible"
       ],
       "movie_choices_it": [
-        "James Bond: GoldenEye",
+        "GoldenEye",
         "Il fuggitivo",
         "Mission: Impossible"
       ],
       "movie_choices_nl": [
-        "James Bond: GoldenEye",
+        "GoldenEye",
         "The Fugitive",
         "Mission: Impossible"
       ],
@@ -5314,8 +5314,8 @@
         "Interstellar"
       ],
       "movie_choices_es": [
-        "2001: Una odisea del espacio",
-        "Encuentros en la tercera fase",
+        "2001: A Space Odyssey",
+        "Close Encounters of the Third Kind",
         "Interstellar"
       ],
       "movie_choices_fr": [
@@ -5400,12 +5400,12 @@
       "movie_choices_fr": [
         "Exodus",
         "Ben-Hur",
-        "Les Dix Commandements"
+        "The Ten Commandments"
       ],
       "movie_choices_it": [
         "Exodus",
         "Ben-Hur",
-        "I dieci comandamenti"
+        "The Ten Commandments"
       ],
       "movie_choices_nl": [
         "Exodus",
@@ -5473,17 +5473,17 @@
       ],
       "movie_choices_fr": [
         "Star Wars : Épisode III - La Revanche des Sith",
-        "Star Wars : Épisode IV - Un nouvel espoir",
+        "La Guerre des étoiles",
         "Star Wars : Épisode I - La Menace fantôme"
       ],
       "movie_choices_it": [
         "Star Wars: Episodio III - La vendetta dei Sith",
-        "Star Wars: Episodio IV - Una nuova speranza",
+        "Guerre stellari",
         "Star Wars: Episodio I - La minaccia fantasma"
       ],
       "movie_choices_nl": [
-        "Star Wars: Revenge of the Sith",
-        "Star Wars: A New Hope",
+        "Star Wars: Episode III: Revenge of the Sith",
+        "Star Wars: Episode IV: A New Hope",
         "Star Wars: Episode I – The Phantom Menace"
       ],
       "uri_tidal": "tidal://track/88078827",
@@ -5617,7 +5617,7 @@
       ],
       "movie_choices_es": [
         "Top Gun",
-        "Oficial y caballero",
+        "An Officer and a Gentleman",
         "Top Gun: Maverick"
       ],
       "movie_choices_fr": [
@@ -5675,8 +5675,8 @@
       ],
       "movie_choices_es": [
         "Por un puñado de dólares",
-        "El bueno, el feo y el malo",
-        "La muerte tenía un precio"
+        "El Bueno, el Malo y el Feo",
+        "Per qualche dollaro in più"
       ],
       "movie_choices_fr": [
         "Pour une poignée de dollars",
@@ -5817,13 +5817,13 @@
       ],
       "movie_choices_es": [
         "Gremlins",
-        "Regreso al futuro",
-        "Los cazafantasmas"
+        "Back to the Future",
+        "Ghostbusters"
       ],
       "movie_choices_fr": [
         "Gremlins",
         "Retour vers le futur",
-        "SOS Fantômes"
+        "Ghostbusters"
       ],
       "movie_choices_it": [
         "Gremlins",
@@ -5901,9 +5901,9 @@
         "Butch Cassidy und Sundance Kid"
       ],
       "movie_choices_es": [
-        "El gran Gatsby",
+        "The Great Gatsby",
         "El golpe",
-        "Dos hombres y un destino"
+        "Butch Cassidy and the Sundance Kid"
       ],
       "movie_choices_fr": [
         "Gatsby le Magnifique",
@@ -5970,8 +5970,8 @@
       ],
       "movie_choices_es": [
         "La espía que me amó",
-        "Panorama para matar",
-        "Alta tensión"
+        "A View to a Kill",
+        "The Living Daylights"
       ],
       "movie_choices_fr": [
         "L'Espion qui m'aimait",
@@ -6034,11 +6034,11 @@
       ],
       "movie_choices_es": [
         "Psicosis",
-        "Con la muerte en los talones",
+        "North by Northwest",
         "Vértigo"
       ],
       "movie_choices_fr": [
-        "Psycho",
+        "Psychose",
         "La Mort aux trousses",
         "Sueurs froides"
       ],
@@ -6050,7 +6050,7 @@
       "movie_choices_nl": [
         "Psycho",
         "North by Northwest",
-        "Vertigo"
+        "Vertigho"
       ],
       "uri_tidal": "tidal://track/37075407",
       "uri_deezer": "deezer://track/123339850",
@@ -6101,7 +6101,7 @@
         "Casino Royale"
       ],
       "movie_choices_es": [
-        "Agente 007 contra el Dr. No",
+        "Dr. No",
         "La pantera rosa",
         "Casino Royale"
       ],
@@ -6113,7 +6113,7 @@
       "movie_choices_it": [
         "Agente 007 - Licenza di uccidere",
         "La Pantera Rosa",
-        "Casino Royale"
+        "James Bond 007 - Casino Royale"
       ],
       "movie_choices_nl": [
         "Dr. No",
@@ -6182,7 +6182,7 @@
       "movie_choices_es": [
         "E.T., el extraterrestre",
         "Tiburón",
-        "Encuentros en la tercera fase"
+        "Close Encounters of the Third Kind"
       ],
       "movie_choices_fr": [
         "E.T. l'extra-terrestre",
@@ -6258,12 +6258,12 @@
       "movie_choices_fr": [
         "Terminator 2 : Le Jugement dernier",
         "RoboCop",
-        "The Terminator"
+        "Terminator"
       ],
       "movie_choices_it": [
         "Terminator 2 - Il giorno del giudizio",
         "RoboCop",
-        "The Terminator"
+        "Terminator"
       ],
       "movie_choices_nl": [
         "Terminator 2: Judgment Day",
@@ -6322,11 +6322,11 @@
       ],
       "movie_choices_es": [
         "Southern Comfort",
-        "Defensa",
+        "Deliverance",
         "La leyenda del indomable"
       ],
       "movie_choices_fr": [
-        "Sans retour",
+        "Southern Comfort",
         "Délivrance",
         "Luke la main froide"
       ],
@@ -6425,11 +6425,11 @@
       "movie_choices_es": [
         "Cantando bajo la lluvia",
         "Sombrero de copa",
-        "Un americano en París"
+        "An american in Paris"
       ],
       "movie_choices_fr": [
         "Chantons sous la pluie",
-        "Top Hat",
+        "Le Danseur du dessus",
         "Un Américain à Paris"
       ],
       "movie_choices_it": [
@@ -6496,8 +6496,8 @@
         "Verblendung"
       ],
       "movie_choices_es": [
-        "Perdida",
-        "La red social",
+        "Gone girl",
+        "The Social Network",
         "The Girl with the Dragon Tattoo"
       ],
       "movie_choices_fr": [
@@ -6555,17 +6555,17 @@
         "Alien"
       ],
       "movie_choices_es": [
-        "La mosca",
-        "La cosa",
+        "The Fly",
+        "The Thing",
         "Alien, el octavo pasajero"
       ],
       "movie_choices_fr": [
-        "La Mouche",
+        "The Fly",
         "The Thing",
-        "Alien, le huitième passager"
+        "Alien"
       ],
       "movie_choices_it": [
-        "La mosca",
+        "The Fly",
         "La cosa",
         "Alien"
       ],
@@ -6624,7 +6624,7 @@
       "movie_choices_es": [
         "Soup for One",
         "Annie Hall",
-        "Armas de mujer"
+        "Working Girl"
       ],
       "movie_choices_fr": [
         "Soup for One",
@@ -6682,7 +6682,7 @@
       "movie_choices_es": [
         "La ventana indiscreta",
         "Vértigo",
-        "Con la muerte en los talones"
+        "North by Northwest"
       ],
       "movie_choices_fr": [
         "Fenêtre sur cour",
@@ -6696,7 +6696,7 @@
       ],
       "movie_choices_nl": [
         "Rear Window",
-        "Vertigo",
+        "Vertigho",
         "North by Northwest"
       ],
       "uri_tidal": "tidal://track/105619276",
@@ -6771,9 +6771,9 @@
         "Peter Pan"
       ],
       "movie_choices_it": [
-        "Alice nel Paese delle Meraviglie",
+        "Alice in Wonderland",
         "Il mago di Oz",
-        "Peter Pan"
+        "Le avventure di Peter Pan"
       ],
       "movie_choices_nl": [
         "Alice in Wonderland",
@@ -6873,7 +6873,7 @@
       ],
       "movie_choices_es": [
         "Hasta que llegó su hora",
-        "El bueno, el feo y el malo",
+        "El Bueno, el Malo y el Feo",
         "Por un puñado de dólares"
       ],
       "movie_choices_fr": [
@@ -6925,18 +6925,18 @@
         "The Warriors"
       ],
       "movie_choices_es": [
-        "Rescate en Nueva York",
+        "Escape from New York",
         "The Wanderers",
-        "Los amos de la noche"
+        "The Warriors"
       ],
       "movie_choices_fr": [
         "New York 1997",
-        "The Wanderers",
+        "Les Seigneurs",
         "Les Guerriers de la nuit"
       ],
       "movie_choices_it": [
         "1997: fuga da New York",
-        "The Wanderers",
+        "The Wanderers - I nuovi guerrieri",
         "I guerrieri della notte"
       ],
       "movie_choices_nl": [
@@ -6984,7 +6984,7 @@
         "Los pájaros"
       ],
       "movie_choices_fr": [
-        "Psycho",
+        "Psychose",
         "Sueurs froides",
         "Les Oiseaux"
       ],
@@ -6995,7 +6995,7 @@
       ],
       "movie_choices_nl": [
         "Psycho",
-        "Vertigo",
+        "Vertigho",
         "The Birds"
       ],
       "uri_tidal": "tidal://track/35119917",
@@ -7066,7 +7066,7 @@
         "Tant qu'il y aura des hommes"
       ],
       "movie_choices_it": [
-        "Love Is a Many-Splendored Thing",
+        "L'amore è una cosa meravigliosa",
         "Un amore splendido",
         "Da qui all'eternità"
       ],
@@ -7136,7 +7136,7 @@
       ],
       "movie_choices_fr": [
         "Il faut sauver le soldat Ryan",
-        "The Terminal",
+        "Le Terminal",
         "Arrête-moi si tu peux"
       ],
       "movie_choices_it": [
@@ -7212,8 +7212,8 @@
         "Der Exorzist"
       ],
       "movie_choices_es": [
-        "La profecía",
-        "La semilla del diablo",
+        "The Omen",
+        "Rosemary's Baby",
         "El exorcista"
       ],
       "movie_choices_fr": [
@@ -7222,8 +7222,8 @@
         "L'Exorciste"
       ],
       "movie_choices_it": [
-        "Il presagio",
-        "Rosemary's Baby",
+        "The Omen",
+        "Rosemary's Baby - Nastro rosso a New York",
         "L'esorcista"
       ],
       "movie_choices_nl": [
@@ -7336,8 +7336,8 @@
       ],
       "movie_choices_es": [
         "Atracción fatal",
-        "Instinto básico",
-        "Desafío total"
+        "Basic Instinct",
+        "Total Recall"
       ],
       "movie_choices_fr": [
         "Liaison fatale",
@@ -7347,7 +7347,7 @@
       "movie_choices_it": [
         "Attrazione fatale",
         "Basic Instinct",
-        "Atto di forza"
+        "Total Recall"
       ],
       "movie_choices_nl": [
         "Fatal Attraction",
@@ -7410,7 +7410,7 @@
       ],
       "movie_choices_fr": [
         "Le Pont de la rivière Kwaï",
-        "Docteur Jivago",
+        "Le Docteur Jivago",
         "Lawrence d'Arabie"
       ],
       "movie_choices_it": [
@@ -7512,8 +7512,8 @@
         "Für eine Handvoll Dollar"
       ],
       "movie_choices_es": [
-        "El bueno, el feo y el malo",
-        "La muerte tenía un precio",
+        "El Bueno, el Malo y el Feo",
+        "Per qualche dollaro in più",
         "Por un puñado de dólares"
       ],
       "movie_choices_fr": [
@@ -7582,7 +7582,7 @@
       "movie_choices_es": [
         "Goldfinger",
         "Operación Trueno",
-        "Diamantes para la eternidad"
+        "Diamonds Are Forever"
       ],
       "movie_choices_fr": [
         "Goldfinger",
@@ -7591,8 +7591,8 @@
       ],
       "movie_choices_it": [
         "Goldfinger",
-        "Thunderball",
-        "Una cascata di diamanti"
+        "Agente 007 - Thunderball (Operazione tuono)",
+        "Agente 007 - Una cascata di diamanti"
       ],
       "movie_choices_nl": [
         "Goldfinger",
@@ -7644,7 +7644,7 @@
         "Platoon"
       ],
       "movie_choices_es": [
-        "El cazador",
+        "The Deer Hunter",
         "Apocalypse Now",
         "Platoon"
       ],
@@ -7719,8 +7719,8 @@
         "Die glorreichen Sieben"
       ],
       "movie_choices_es": [
-        "Matar a un ruiseñor",
-        "La gran evasión",
+        "Para matar a un ruiseñor",
+        "The Great Escape",
         "Los siete magníficos"
       ],
       "movie_choices_fr": [
@@ -7914,7 +7914,7 @@
         "Bambi"
       ],
       "movie_choices_nl": [
-        "De Leeuwenkoning",
+        "The Lion King",
         "Jungle Boek",
         "Bambi"
       ],
@@ -8130,16 +8130,16 @@
       ],
       "movie_choices_es": [
         "El resplandor",
-        "2001: Una odisea del espacio",
+        "2001: A Space Odyssey",
         "La naranja mecánica"
       ],
       "movie_choices_fr": [
-        "The Shining",
+        "Shining",
         "2001, l'Odyssée de l'espace",
         "Orange mécanique"
       ],
       "movie_choices_it": [
-        "The Shining",
+        "Shining",
         "2001: Odissea nello spazio",
         "Arancia meccanica"
       ],
@@ -8276,7 +8276,7 @@
       ],
       "movie_choices_es": [
         "Troya",
-        "El reino de los cielos",
+        "Kingdom of Heaven",
         "Gladiator"
       ],
       "movie_choices_fr": [
@@ -8286,7 +8286,7 @@
       ],
       "movie_choices_it": [
         "Troy",
-        "Kingdom of Heaven",
+        "Le crociate - Kingdom of Heaven",
         "Il gladiatore"
       ],
       "movie_choices_nl": [
@@ -8418,12 +8418,12 @@
       ],
       "movie_choices_fr": [
         "Oklahoma!",
-        "Calamity Jane",
+        "La Blonde du Far-West",
         "Les Sept Femmes de Barbe-Rousse"
       ],
       "movie_choices_it": [
         "Oklahoma!",
-        "Calamity Jane",
+        "Non sparare, baciami!",
         "Sette spose per sette fratelli"
       ],
       "movie_choices_nl": [
@@ -8483,17 +8483,17 @@
       ],
       "movie_choices_es": [
         "Alien, el octavo pasajero",
-        "La fuga de Logan",
+        "Logan's Run",
         "El planeta de los simios"
       ],
       "movie_choices_fr": [
-        "Alien, le huitième passager",
+        "Alien",
         "L'Âge de cristal",
         "La Planète des singes"
       ],
       "movie_choices_it": [
         "Alien",
-        "Logan's Run",
+        "La fuga di Logan",
         "Il pianeta delle scimmie"
       ],
       "movie_choices_nl": [
@@ -8564,7 +8564,7 @@
         "Der rosarote Panther"
       ],
       "movie_choices_es": [
-        "¿Qué tal, Pussycat?",
+        "What's New Pussycat?",
         "Casino Royale",
         "La pantera rosa"
       ],
@@ -8574,8 +8574,8 @@
         "La Panthère rose"
       ],
       "movie_choices_it": [
-        "What's New Pussycat?",
-        "Casino Royale",
+        "Ciao Pussycat",
+        "James Bond 007 - Casino Royale",
         "La Pantera Rosa"
       ],
       "movie_choices_nl": [
@@ -8642,7 +8642,7 @@
       "movie_choices_es": [
         "El puente sobre el río Kwai",
         "Lawrence de Arabia",
-        "La gran evasión"
+        "The Great Escape"
       ],
       "movie_choices_fr": [
         "Le Pont de la rivière Kwaï",
@@ -8694,16 +8694,16 @@
       ],
       "movie_choices_es": [
         "El resplandor",
-        "2001: Una odisea del espacio",
+        "2001: A Space Odyssey",
         "La naranja mecánica"
       ],
       "movie_choices_fr": [
-        "The Shining",
+        "Shining",
         "2001, l'Odyssée de l'espace",
         "Orange mécanique"
       ],
       "movie_choices_it": [
-        "The Shining",
+        "Shining",
         "2001: Odissea nello spazio",
         "Arancia meccanica"
       ],
@@ -8758,16 +8758,16 @@
       "movie_choices_es": [
         "Bullitt",
         "The Italian Job",
-        "El caso de Thomas Crown"
+        "The Thomas Crown Affair"
       ],
       "movie_choices_fr": [
         "Bullitt",
-        "The Italian Job",
+        "L'or se barre",
         "L'Affaire Thomas Crown"
       ],
       "movie_choices_it": [
         "Bullitt",
-        "The Italian Job",
+        "Un colpo all'italiana",
         "Il caso Thomas Crown"
       ],
       "movie_choices_nl": [
@@ -8852,7 +8852,7 @@
       ],
       "movie_choices_it": [
         "Mary Poppins",
-        "Chitty Chitty Bang Bang",
+        "Citty Citty Bang Bang",
         "Tutti insieme appassionatamente"
       ],
       "movie_choices_nl": [
@@ -8923,17 +8923,17 @@
       "movie_choices_es": [
         "Yellow Submarine",
         "¡Help!",
-        "¡Qué noche la de aquel día!"
+        "A Hard Day's Night"
       ],
       "movie_choices_fr": [
         "Yellow Submarine",
-        "Au secours !",
+        "Help!",
         "Quatre garçons dans le vent"
       ],
       "movie_choices_it": [
         "Yellow Submarine",
         "Aiuto!",
-        "A Hard Day's Night"
+        "Tutti per uno"
       ],
       "movie_choices_nl": [
         "Yellow Submarine",
@@ -9042,7 +9042,7 @@
         "West Side Story"
       ],
       "movie_choices_es": [
-        "La ley del silencio",
+        "On the Waterfront",
         "Un tranvía llamado Deseo",
         "West Side Story"
       ],
@@ -9111,17 +9111,17 @@
         "Eine total, total verrückte Welt"
       ],
       "movie_choices_es": [
-        "The Great Race",
-        "Esos chalados en sus locos cacharros",
-        "Ese loco, loco, loco, loco mundo"
+        "La carrera del siglo",
+        "Those Magnificent Men in their Flying Machines",
+        "El mundo está loco, loco, loco"
       ],
       "movie_choices_fr": [
-        "The Great Race",
+        "La Grande Course autour du monde",
         "Ces merveilleux fous volants dans leurs drôles de machines",
         "Un monde fou, fou, fou, fou"
       ],
       "movie_choices_it": [
-        "The Great Race",
+        "La grande corsa",
         "Quei temerari sulle macchine volanti",
         "Questo pazzo, pazzo, pazzo, pazzo mondo"
       ],
@@ -9190,7 +9190,7 @@
         "Hatari!"
       ],
       "movie_choices_es": [
-        "Desayuno con diamantes",
+        "Breakfast at Tiffany's",
         "La pantera rosa",
         "Hatari"
       ],
@@ -9260,8 +9260,8 @@
       ],
       "movie_choices_es": [
         "El Señor de los Anillos: La Comunidad del Anillo",
-        "Seven",
-        "El silencio de los corderos"
+        "Se7en",
+        "The Silence of the Lambs"
       ],
       "movie_choices_fr": [
         "Le Seigneur des anneaux : La Communauté de l'anneau",
@@ -9270,7 +9270,7 @@
       ],
       "movie_choices_it": [
         "Il Signore degli Anelli - La Compagnia dell'Anello",
-        "Seven",
+        "Se7en",
         "Il silenzio degli innocenti"
       ],
       "movie_choices_nl": [
@@ -9338,7 +9338,7 @@
       ],
       "movie_choices_es": [
         "Sonrisas y lágrimas",
-        "Carousel",
+        "Carrusel",
         "¡Oklahoma!"
       ],
       "movie_choices_fr": [
@@ -9407,11 +9407,11 @@
       "movie_choices_fr": [
         "Bullitt",
         "L'Inspecteur Harry",
-        "The French Connection"
+        "French Connection"
       ],
       "movie_choices_it": [
         "Bullitt",
-        "Dirty Harry",
+        "Ispettore Callaghan: il caso Scorpio è tuo!",
         "Il braccio violento della legge"
       ],
       "movie_choices_nl": [
@@ -9464,7 +9464,7 @@
       ],
       "movie_choices_es": [
         "Rebelde sin causa",
-        "Al este del Edén",
+        "East of Eden",
         "Gigante"
       ],
       "movie_choices_fr": [
@@ -9534,20 +9534,20 @@
       "movie_choices_es": [
         "Star Wars: Episodio IV - Una nueva esperanza",
         "E.T., el extraterrestre",
-        "Encuentros en la tercera fase"
+        "Close Encounters of the Third Kind"
       ],
       "movie_choices_fr": [
-        "Star Wars : Épisode IV - Un nouvel espoir",
+        "La Guerre des étoiles",
         "E.T. l'extra-terrestre",
         "Rencontres du troisième type"
       ],
       "movie_choices_it": [
-        "Star Wars: Episodio IV - Una nuova speranza",
+        "Guerre stellari",
         "E.T. l'extra-terrestre",
         "Incontri ravvicinati del terzo tipo"
       ],
       "movie_choices_nl": [
-        "Star Wars: A New Hope",
+        "Star Wars: Episode IV: A New Hope",
         "E.T. the Extra-Terrestrial",
         "Close Encounters of the Third Kind"
       ],
@@ -9600,9 +9600,9 @@
         "Das Appartement"
       ],
       "movie_choices_es": [
-        "Los caballeros las prefieren rubias",
-        "Con faldas y a lo loco",
-        "El apartamento"
+        "Gentlemen Prefer Blondes",
+        "Some Like It Hot",
+        "The Apartment"
       ],
       "movie_choices_fr": [
         "Les hommes préfèrent les blondes",
@@ -9659,7 +9659,7 @@
       ],
       "movie_choices_es": [
         "Platoon",
-        "El cazador",
+        "The Deer Hunter",
         "Apocalypse Now"
       ],
       "movie_choices_fr": [
@@ -9795,7 +9795,7 @@
         "American Graffiti"
       ],
       "movie_choices_es": [
-        "Tal como éramos",
+        "The Way We Were",
         "Verano del 42",
         "American Graffiti"
       ],
@@ -9806,7 +9806,7 @@
       ],
       "movie_choices_it": [
         "Come eravamo",
-        "Un'estate del '42",
+        "Quell'estate del '42",
         "American Graffiti"
       ],
       "movie_choices_nl": [
@@ -9857,18 +9857,18 @@
       ],
       "movie_choices_es": [
         "La aventura del Poseidón",
-        "Viaje al fondo del mar",
-        "20.000 leguas de viaje submarino"
+        "Voyage to the Bottom of the Sea",
+        "20,000 Leagues Under the Sea"
       ],
       "movie_choices_fr": [
         "L'Aventure du Poséidon",
-        "Voyage au fond des mers",
-        "20 000 lieues sous les mers"
+        "Le Sous-marin de l'apocalypse",
+        "20,000 Leagues Under the Sea"
       ],
       "movie_choices_it": [
         "L'avventura del Poseidon",
         "Viaggio in fondo al mare",
-        "20.000 leghe sotto i mari"
+        "20,000 Leagues Under the Sea"
       ],
       "movie_choices_nl": [
         "The Poseidon Adventure",
@@ -9923,13 +9923,13 @@
         "Das Bourne Ultimatum"
       ],
       "movie_choices_es": [
-        "El caso Bourne",
-        "Misión: Imposible III",
-        "El ultimátum de Bourne"
+        "The Bourne Identity",
+        "Misión imposible 3",
+        "The Bourne Ultimatum"
       ],
       "movie_choices_fr": [
         "La Mémoire dans la peau",
-        "Mission: Impossible III",
+        "Mission impossible 3",
         "La Vengeance dans la peau"
       ],
       "movie_choices_it": [
@@ -10015,7 +10015,7 @@
         "L'Espion qui m'aimait"
       ],
       "movie_choices_it": [
-        "Vivi e lascia morire",
+        "Agente 007 - Vivi e lascia morire",
         "Goldfinger",
         "La spia che mi amava"
       ],
@@ -10076,7 +10076,7 @@
       "movie_choices_es": [
         "Hasta que llegó su hora",
         "Por un puñado de dólares",
-        "El bueno, el feo y el malo"
+        "El Bueno, el Malo y el Feo"
       ],
       "movie_choices_fr": [
         "Il était une fois dans l'Ouest",
@@ -10140,10 +10140,10 @@
       "movie_choices_es": [
         "Revolutionary Road",
         "American Beauty",
-        "Cadena perpetua"
+        "The Shawshank Redemption"
       ],
       "movie_choices_fr": [
-        "Revolutionary Road",
+        "Les Noces rebelles",
         "American Beauty",
         "Les Évadés"
       ],
@@ -10218,13 +10218,13 @@
         "Splendor in the Grass"
       ],
       "movie_choices_es": [
-        "Los inmorales",
+        "Peyton Place",
         "A Summer Place",
         "Esplendor en la hierba"
       ],
       "movie_choices_fr": [
         "Les Plaisirs de l'enfer",
-        "A Summer Place",
+        "Ils n'ont que vingt ans",
         "La Fièvre dans le sang"
       ],
       "movie_choices_it": [
@@ -10303,7 +10303,7 @@
         "Titanic"
       ],
       "movie_choices_es": [
-        "El diario de Noa",
+        "The Notebook",
         "Pearl Harbor",
         "Titanic"
       ],
@@ -10315,7 +10315,7 @@
       "movie_choices_it": [
         "Le pagine della nostra vita",
         "Pearl Harbor",
-        "Titanic"
+        "Titanic (film 1997)"
       ],
       "movie_choices_nl": [
         "The Notebook",
@@ -10379,7 +10379,7 @@
         "Der Spion, der mich liebte"
       ],
       "movie_choices_es": [
-        "007: Al servicio secreto de su majestad",
+        "On Her Majesty's Secret Service",
         "Sólo se vive dos veces",
         "La espía que me amó"
       ],
@@ -10389,8 +10389,8 @@
         "L'Espion qui m'aimait"
       ],
       "movie_choices_it": [
-        "007 - Al servizio segreto di Sua Maestà",
-        "Si vive solo due volte",
+        "Agente 007 - Al servizio segreto di Sua Maestà",
+        "Agente 007 - Si vive solo due volte",
         "La spia che mi amava"
       ],
       "movie_choices_nl": [
@@ -10544,7 +10544,7 @@
         "Goldfinger"
       ],
       "movie_choices_es": [
-        "Agente 007 contra el Dr. No",
+        "Dr. No",
         "Desde Rusia con amor",
         "Goldfinger"
       ],
@@ -10604,17 +10604,17 @@
       "movie_choices_es": [
         "A Christmas Carol",
         "¡Qué bello es vivir!",
-        "Milagro en la calle 34"
+        "Miracle on 34th Street"
       ],
       "movie_choices_fr": [
-        "A Christmas Carol",
+        "Le Drôle de Noël de Scrooge",
         "La vie est belle",
-        "Miracle sur la 34e rue"
+        "Miracle on 34th Street"
       ],
       "movie_choices_it": [
         "A Christmas Carol",
         "La vita è meravigliosa",
-        "Miracolo nella 34ª strada"
+        "Miracle on 34th Street"
       ],
       "movie_choices_nl": [
         "A Christmas Carol",
@@ -10682,18 +10682,18 @@
         "Holiday Inn"
       ],
       "movie_choices_es": [
-        "Easter Parade",
-        "Navidades blancas",
+        "Desfile de Pascua",
+        "White Christmas",
         "Holiday Inn"
       ],
       "movie_choices_fr": [
         "Parade de printemps",
-        "Noël blanc",
-        "Holiday Inn"
+        "White Christmas",
+        "L'amour chante et danse"
       ],
       "movie_choices_it": [
-        "Easter Parade",
-        "Bianco Natale",
+        "Ti amavo senza saperlo",
+        "White Christmas",
         "La taverna dell'allegria"
       ],
       "movie_choices_nl": [
@@ -12979,17 +12979,17 @@
       ],
       "movie_choices_es": [
         "Dirty Dancing",
-        "La ciudad de los ángeles",
+        "City of Angels",
         "Notting Hill"
       ],
       "movie_choices_fr": [
         "Dirty Dancing",
         "La Cité des anges",
-        "Notting Hill"
+        "Coup de foudre à Notting Hill"
       ],
       "movie_choices_it": [
-        "Dirty Dancing",
-        "La città degli angeli",
+        "Dirty Dancing (Balli proibiti)",
+        "City of Angels - La città degli angeli",
         "Notting Hill"
       ],
       "movie_choices_nl": [
@@ -13132,12 +13132,12 @@
       ],
       "movie_choices_fr": [
         "Titanic",
-        "The Bodyguard",
+        "Bodyguard",
         "Grease"
       ],
       "movie_choices_it": [
-        "Titanic",
-        "The Bodyguard",
+        "Titanic (film 1997)",
+        "Guardia del corpo",
         "Grease"
       ],
       "movie_choices_nl": [
@@ -13316,8 +13316,8 @@
       ],
       "movie_choices_es": [
         "Pretty Woman",
-        "Ella es única",
-        "El gran showman"
+        "Ella es así",
+        "The Greatest Showman"
       ],
       "movie_choices_fr": [
         "Pretty Woman",
@@ -13326,7 +13326,7 @@
       ],
       "movie_choices_it": [
         "Pretty Woman",
-        "She's All That",
+        "Kiss Me",
         "The Greatest Showman"
       ],
       "movie_choices_nl": [
@@ -13395,7 +13395,7 @@
         "Aladdin"
       ],
       "movie_choices_nl": [
-        "De Leeuwenkoning",
+        "The Lion King",
         "Belle en het Beest",
         "Aladdin"
       ],
@@ -13529,7 +13529,7 @@
       ],
       "movie_choices_es": [
         "Toy Story",
-        "Gru, mi villano favorito 2",
+        "Despicable Me 2",
         "Shrek 2"
       ],
       "movie_choices_fr": [
@@ -13538,13 +13538,13 @@
         "Shrek 2"
       ],
       "movie_choices_it": [
-        "Toy Story",
+        "Toy Story - Il mondo dei giocattoli",
         "Cattivissimo me 2",
         "Shrek 2"
       ],
       "movie_choices_nl": [
         "Toy Story",
-        "Verschrikkelijke Ikke 2",
+        "Despicable Me 2",
         "Shrek 2"
       ],
       "fun_fact": "“Accidentally In Love - From \"Shrek 2\" Soundtrack” by Counting Crows is associated with film “Shrek 2”. The track was first released in 2003.",
@@ -13594,18 +13594,18 @@
         "The Wiz – Das zauberhafte Land"
       ],
       "movie_choices_es": [
-        "Ha nacido una estrella (2018)",
+        "A Star Is Born (2018)",
         "Titanic",
         "The Wiz"
       ],
       "movie_choices_fr": [
-        "Une étoile est née (2018)",
+        "A Star Is Born (2018)",
         "Titanic",
         "The Wiz"
       ],
       "movie_choices_it": [
         "A Star Is Born (2018)",
-        "Titanic",
+        "Titanic (film 1997)",
         "The Wiz"
       ],
       "movie_choices_nl": [
@@ -13660,12 +13660,12 @@
         "La La Land"
       ],
       "movie_choices_es": [
-        "Ha nacido una estrella (2018)",
+        "A Star Is Born (2018)",
         "Sonrisas y lágrimas",
         "La La Land"
       ],
       "movie_choices_fr": [
-        "Une étoile est née (2018)",
+        "A Star Is Born (2018)",
         "La Mélodie du bonheur",
         "La La Land"
       ],
@@ -13726,13 +13726,13 @@
         "Ich – Einfach unverbesserlich 2"
       ],
       "movie_choices_es": [
-        "La LEGO película",
+        "The Lego Movie",
         "Trolls",
-        "Gru, mi villano favorito 2"
+        "Despicable Me 2"
       ],
       "movie_choices_fr": [
         "La Grande Aventure Lego",
-        "Trolls",
+        "Les Trolls",
         "Moi, moche et méchant 2"
       ],
       "movie_choices_it": [
@@ -13743,7 +13743,7 @@
       "movie_choices_nl": [
         "The Lego Movie",
         "Trolls",
-        "Verschrikkelijke Ikke 2"
+        "Despicable Me 2"
       ],
       "fun_fact": "“Happy - From \"Despicable Me 2\"” by Pharrell Williams is associated with film “Despicable Me 2”. The track was first released in 2013.",
       "fun_fact_de": "„Happy - From \"Despicable Me 2\"“ von Pharrell Williams ist mit dem Film „Despicable Me 2“ verbunden. Die Aufnahme erschien erstmals 2013.",
@@ -13833,13 +13833,13 @@
         "Die Hochzeit meines besten Freundes"
       ],
       "movie_choices_es": [
-        "El gran showman",
-        "Ha nacido una estrella (2018)",
+        "The Greatest Showman",
+        "A Star Is Born (2018)",
         "La boda de mi mejor amigo"
       ],
       "movie_choices_fr": [
         "The Greatest Showman",
-        "Une étoile est née (2018)",
+        "A Star Is Born (2018)",
         "Le Mariage de mon meilleur ami"
       ],
       "movie_choices_it": [
@@ -13898,8 +13898,8 @@
         "Shrek"
       ],
       "movie_choices_es": [
-        "Gru, mi villano favorito 2",
-        "Sing: ¡Ven y canta!",
+        "Despicable Me 2",
+        "Sing",
         "Shrek"
       ],
       "movie_choices_fr": [
@@ -13913,7 +13913,7 @@
         "Shrek"
       ],
       "movie_choices_nl": [
-        "Verschrikkelijke Ikke 2",
+        "Despicable Me 2",
         "Sing",
         "Shrek"
       ],
@@ -14154,12 +14154,12 @@
         "Der große Gatsby"
       ],
       "movie_choices_es": [
-        "Ha nacido una estrella (2018)",
-        "El gran showman",
-        "El gran Gatsby"
+        "A Star Is Born (2018)",
+        "The Greatest Showman",
+        "The Great Gatsby"
       ],
       "movie_choices_fr": [
-        "Une étoile est née (2018)",
+        "A Star Is Born (2018)",
         "The Greatest Showman",
         "Gatsby le Magnifique"
       ],
@@ -14220,18 +14220,18 @@
         "Philadelphia"
       ],
       "movie_choices_es": [
-        "Ha nacido una estrella (2018)",
+        "A Star Is Born (2018)",
         "El guardaespaldas",
         "Philadelphia"
       ],
       "movie_choices_fr": [
-        "Une étoile est née (2018)",
-        "The Bodyguard",
+        "A Star Is Born (2018)",
+        "Bodyguard",
         "Philadelphia"
       ],
       "movie_choices_it": [
         "A Star Is Born (2018)",
-        "The Bodyguard",
+        "Guardia del corpo",
         "Philadelphia"
       ],
       "movie_choices_nl": [
@@ -14370,15 +14370,15 @@
       "movie_choices_es": [
         "El guardaespaldas",
         "Pulp Fiction",
-        "Ha nacido una estrella (2018)"
+        "A Star Is Born (2018)"
       ],
       "movie_choices_fr": [
-        "The Bodyguard",
+        "Bodyguard",
         "Pulp Fiction",
-        "Une étoile est née (2018)"
+        "A Star Is Born (2018)"
       ],
       "movie_choices_it": [
-        "The Bodyguard",
+        "Guardia del corpo",
         "Pulp Fiction",
         "A Star Is Born (2018)"
       ],
@@ -14424,14 +14424,14 @@
         "A Star Is Born (2018)"
       ],
       "movie_choices_es": [
-        "Fast & Furious 7",
+        "Furious 7",
         "Notting Hill",
-        "Ha nacido una estrella (2018)"
+        "A Star Is Born (2018)"
       ],
       "movie_choices_fr": [
-        "Fast & Furious 7",
-        "Notting Hill",
-        "Une étoile est née (2018)"
+        "Fast and Furious 7",
+        "Coup de foudre à Notting Hill",
+        "A Star Is Born (2018)"
       ],
       "movie_choices_it": [
         "Fast & Furious 7",
@@ -14439,7 +14439,7 @@
         "A Star Is Born (2018)"
       ],
       "movie_choices_nl": [
-        "Furious 7",
+        "Fast & Furious 7",
         "Notting Hill",
         "A Star Is Born (2018)"
       ],
@@ -14618,14 +14618,14 @@
         "Dirty Dancing"
       ],
       "movie_choices_fr": [
-        "The Bodyguard",
+        "Bodyguard",
         "Le Prince d'Égypte",
         "Dirty Dancing"
       ],
       "movie_choices_it": [
-        "The Bodyguard",
+        "Guardia del corpo",
         "Il principe d'Egitto",
-        "Dirty Dancing"
+        "Dirty Dancing (Balli proibiti)"
       ],
       "movie_choices_nl": [
         "The Bodyguard",
@@ -14762,13 +14762,13 @@
       ],
       "movie_choices_es": [
         "La La Land",
-        "El gran showman",
-        "Los ángeles de Charlie"
+        "The Greatest Showman",
+        "Charlie's Angels"
       ],
       "movie_choices_fr": [
         "La La Land",
         "The Greatest Showman",
-        "Drôles de dames"
+        "Charlie's Angels"
       ],
       "movie_choices_it": [
         "La La Land",
@@ -14867,18 +14867,18 @@
       ],
       "movie_choices_es": [
         "El guardaespaldas",
-        "Una rubia muy legal",
+        "Legally Blonde",
         "Dirty Dancing"
       ],
       "movie_choices_fr": [
-        "The Bodyguard",
+        "Bodyguard",
         "La Revanche d'une blonde",
         "Dirty Dancing"
       ],
       "movie_choices_it": [
-        "The Bodyguard",
+        "Guardia del corpo",
         "La rivincita delle bionde",
-        "Dirty Dancing"
+        "Dirty Dancing (Balli proibiti)"
       ],
       "movie_choices_nl": [
         "The Bodyguard",
@@ -14931,18 +14931,18 @@
         "A Star Is Born (2018)"
       ],
       "movie_choices_es": [
-        "Willy Wonka y la fábrica de chocolate",
+        "Willy Wonka & the Chocolate Factory",
         "Titanic",
-        "Ha nacido una estrella (2018)"
+        "A Star Is Born (2018)"
       ],
       "movie_choices_fr": [
-        "Willy Wonka et la Chocolaterie",
+        "Charlie et la Chocolaterie",
         "Titanic",
-        "Une étoile est née (2018)"
+        "A Star Is Born (2018)"
       ],
       "movie_choices_it": [
         "Willy Wonka e la fabbrica di cioccolato",
-        "Titanic",
+        "Titanic (film 1997)",
         "A Star Is Born (2018)"
       ],
       "movie_choices_nl": [
@@ -14998,7 +14998,7 @@
         "Der Super Mario Bros. Film"
       ],
       "movie_choices_es": [
-        "Zootrópolis 2",
+        "Zootopia 2",
         "Kung Fu Panda",
         "Super Mario Bros: La película"
       ],
@@ -15105,7 +15105,7 @@
         "La La Land"
       ],
       "movie_choices_es": [
-        "Minecraft: La película",
+        "Una pélicula de Minecraft",
         "Moulin Rouge!",
         "La La Land"
       ],
@@ -15253,9 +15253,9 @@
         "KPop Demon Hunters"
       ],
       "movie_choices_es": [
-        "Gru, mi villano favorito 2",
-        "Sing: ¡Ven y canta!",
-        "KPop Demon Hunters"
+        "Despicable Me 2",
+        "Sing",
+        "Las guerreras K-pop"
       ],
       "movie_choices_fr": [
         "Moi, moche et méchant 2",
@@ -15268,7 +15268,7 @@
         "KPop Demon Hunters"
       ],
       "movie_choices_nl": [
-        "Verschrikkelijke Ikke 2",
+        "Despicable Me 2",
         "Sing",
         "KPop Demon Hunters"
       ],
@@ -15321,10 +15321,10 @@
       "movie_choices_es": [
         "Trolls",
         "Super Mario Bros: La película",
-        "Sing: ¡Ven y canta!"
+        "Sing"
       ],
       "movie_choices_fr": [
-        "Trolls",
+        "Les Trolls",
         "Super Mario Bros., le film",
         "Tous en scène"
       ],
@@ -15426,9 +15426,9 @@
         "Ich – Einfach unverbesserlich 2"
       ],
       "movie_choices_es": [
-        "La LEGO película",
-        "KPop Demon Hunters",
-        "Gru, mi villano favorito 2"
+        "The Lego Movie",
+        "Las guerreras K-pop",
+        "Despicable Me 2"
       ],
       "movie_choices_fr": [
         "La Grande Aventure Lego",
@@ -15443,7 +15443,7 @@
       "movie_choices_nl": [
         "The Lego Movie",
         "KPop Demon Hunters",
-        "Verschrikkelijke Ikke 2"
+        "Despicable Me 2"
       ],
       "fun_fact": "\"Your Idol\" is a song performed by Andrew Choi, Neckwav, Danny Chung, Kevin Woo and samUIL Lee as the fictional K-pop boy group the Saja Boys in the 2025 animated musical fantasy film, KPop Demon Hunters.",
       "fun_fact_de": "„Your Idol“ von Saja Boys, Andrew Choi, Neckwav, Danny Chung, KEVIN WOO, samUIL Lee, KPop Demon Hunters Cast ist mit dem Film „KPop Demon Hunters“ verbunden. Die Aufnahme erschien erstmals 2025.",
@@ -15531,9 +15531,9 @@
         "Sing"
       ],
       "movie_choices_es": [
-        "Sing 2: ¡Ven y canta de nuevo!",
+        "Sing 2",
         "Super Mario Bros: La película",
-        "Sing: ¡Ven y canta!"
+        "Sing"
       ],
       "movie_choices_fr": [
         "Tous en scène 2",
@@ -15541,7 +15541,7 @@
         "Tous en scène"
       ],
       "movie_choices_it": [
-        "Sing 2",
+        "Sing 2 - Sempre più forte",
         "Super Mario Bros. - Il film",
         "Sing"
       ],
@@ -15663,18 +15663,18 @@
         "Wonka"
       ],
       "movie_choices_es": [
-        "El gran showman",
+        "The Greatest Showman",
         "El guardaespaldas",
         "Wonka"
       ],
       "movie_choices_fr": [
         "The Greatest Showman",
-        "The Bodyguard",
+        "Bodyguard",
         "Wonka"
       ],
       "movie_choices_it": [
         "The Greatest Showman",
-        "The Bodyguard",
+        "Guardia del corpo",
         "Wonka"
       ],
       "movie_choices_nl": [
@@ -15729,7 +15729,7 @@
         "Die Schöne und das Biest"
       ],
       "movie_choices_es": [
-        "Frozen: El reino del hielo",
+        "Frozen",
         "Aladdín",
         "La bella y la bestia"
       ],
@@ -15877,8 +15877,8 @@
         "Arielle, die Meerjungfrau"
       ],
       "movie_choices_es": [
-        "Vaiana 2",
-        "Vaiana",
+        "Moana 2",
+        "Moana",
         "La sirenita"
       ],
       "movie_choices_fr": [
@@ -15947,18 +15947,18 @@
       ],
       "movie_choices_fr": [
         "Titanic",
-        "Notting Hill",
+        "Coup de foudre à Notting Hill",
         "Bob l'éponge, le film : Éponge en eaux troubles"
       ],
       "movie_choices_it": [
-        "Titanic",
+        "Titanic (film 1997)",
         "Notting Hill",
         "SpongeBob - Amici in fuga"
       ],
       "movie_choices_nl": [
         "Titanic",
         "Notting Hill",
-        "The SpongeBob Movie: Sponge on the Run"
+        "The SpongeBob Movie: It's a Wonderful Sponge"
       ],
       "fun_fact": "“Agua (with J Balvin)” by Tainy, J Balvin is associated with film “The SpongeBob Movie: Sponge on the Run”. The track was first released in 2020.",
       "fun_fact_de": "„Agua (with J Balvin)“ von Tainy, J Balvin ist mit dem Film „The SpongeBob Movie: Sponge on the Run“ verbunden. Die Aufnahme erschien erstmals 2020.",
@@ -16008,9 +16008,9 @@
         "Ich – Einfach unverbesserlich 2"
       ],
       "movie_choices_es": [
-        "La LEGO película",
+        "The Lego Movie",
         "Elemental",
-        "Gru, mi villano favorito 2"
+        "Despicable Me 2"
       ],
       "movie_choices_fr": [
         "La Grande Aventure Lego",
@@ -16025,7 +16025,7 @@
       "movie_choices_nl": [
         "The Lego Movie",
         "Elemental",
-        "Verschrikkelijke Ikke 2"
+        "Despicable Me 2"
       ],
       "fun_fact": "\"Steal The Show\" is a song by American singer-songwriter Lauv, from the soundtrack to Pixar's 2023 film Elemental. The film's composer Thomas Newman and Michael Matosic respectively handled the music and lyrics with Lauv.",
       "fun_fact_de": "„Steal The Show“ von Lauv ist mit dem Film „Elemental“ verbunden. Die Aufnahme erschien erstmals 2023.",
@@ -16110,12 +16110,12 @@
       ],
       "movie_choices_es": [
         "Shrek 2",
-        "Trolls 2: Gira mundial",
+        "Trolls World Tour",
         "Super Mario Bros: La película"
       ],
       "movie_choices_fr": [
         "Shrek 2",
-        "Trolls 2 : Tournée mondiale",
+        "Les Trolls 2 : Tournée mondiale",
         "Super Mario Bros., le film"
       ],
       "movie_choices_it": [
@@ -16175,9 +16175,9 @@
         "Ich – Einfach unverbesserlich 2"
       ],
       "movie_choices_es": [
-        "Sing: ¡Ven y canta!",
+        "Sing",
         "Shrek 2",
-        "Gru, mi villano favorito 2"
+        "Despicable Me 2"
       ],
       "movie_choices_fr": [
         "Tous en scène",
@@ -16192,7 +16192,7 @@
       "movie_choices_nl": [
         "Sing",
         "Shrek 2",
-        "Verschrikkelijke Ikke 2"
+        "Despicable Me 2"
       ],
       "fun_fact": "\"Just a Cloud Away\" is a song written, produced, and performed by American musician Pharrell Williams from the soundtrack album for the film Despicable Me 2, released on July 2, 2013.",
       "fun_fact_de": "„Just a Cloud Away“ von Pharrell Williams ist mit dem Film „Despicable Me 2“ verbunden. Die Aufnahme erschien erstmals 2013.",
@@ -16242,7 +16242,7 @@
       ],
       "movie_choices_es": [
         "La sirenita",
-        "Frozen 2",
+        "Frozen II",
         "Encanto"
       ],
       "movie_choices_fr": [
@@ -16252,7 +16252,7 @@
       ],
       "movie_choices_it": [
         "La sirenetta",
-        "Frozen 2 - Il segreto di Arendelle",
+        "Frozen II - Il segreto di Arendelle",
         "Encanto"
       ],
       "movie_choices_nl": [
@@ -16301,14 +16301,14 @@
         "Trolls World Tour"
       ],
       "movie_choices_es": [
-        "La LEGO película",
-        "Gru, mi villano favorito 2",
-        "Trolls 2: Gira mundial"
+        "The Lego Movie",
+        "Despicable Me 2",
+        "Trolls World Tour"
       ],
       "movie_choices_fr": [
         "La Grande Aventure Lego",
         "Moi, moche et méchant 2",
-        "Trolls 2 : Tournée mondiale"
+        "Les Trolls 2 : Tournée mondiale"
       ],
       "movie_choices_it": [
         "The Lego Movie",
@@ -16317,7 +16317,7 @@
       ],
       "movie_choices_nl": [
         "The Lego Movie",
-        "Verschrikkelijke Ikke 2",
+        "Despicable Me 2",
         "Trolls World Tour"
       ],
       "fun_fact": "“Just Sing” by Justin Timberlake, Anna Kendrick, Kelly Clarkson, Mary J. Blige, Anderson .Paak, Kenan Thompson is associated with film “Trolls World Tour”. The track was first released in 2020.",
@@ -16367,24 +16367,24 @@
         "Ich – Einfach unverbesserlich 2"
       ],
       "movie_choices_es": [
-        "Home: No hay lugar como el hogar",
+        "Home",
         "Super Mario Bros: La película",
-        "Gru, mi villano favorito 2"
+        "Despicable Me 2"
       ],
       "movie_choices_fr": [
-        "Home : Chez nous",
+        "Home",
         "Super Mario Bros., le film",
         "Moi, moche et méchant 2"
       ],
       "movie_choices_it": [
-        "Home - A casa",
+        "Home",
         "Super Mario Bros. - Il film",
         "Cattivissimo me 2"
       ],
       "movie_choices_nl": [
         "Home",
         "The Super Mario Bros. Movie",
-        "Verschrikkelijke Ikke 2"
+        "Despicable Me 2"
       ],
       "fun_fact": "“Dancing In The Dark - From The \"Home\" Soundtrack” by Rihanna is associated with film “Home”. The track was first released in 2013.",
       "fun_fact_de": "„Dancing In The Dark - From The \"Home\" Soundtrack“ von Rihanna ist mit dem Film „Home“ verbunden. Die Aufnahme erschien erstmals 2013.",
@@ -16433,7 +16433,7 @@
       ],
       "movie_choices_es": [
         "Big Hero 6",
-        "Sing: ¡Ven y canta!",
+        "Sing",
         "Kung Fu Panda"
       ],
       "movie_choices_fr": [
@@ -16540,7 +16540,7 @@
       "movie_choices_it": [
         "Pretty Woman",
         "Ribelle - The Brave",
-        "Dirty Dancing"
+        "Dirty Dancing (Balli proibiti)"
       ],
       "movie_choices_nl": [
         "Pretty Woman",
@@ -16628,13 +16628,13 @@
         "Ralph reicht's"
       ],
       "movie_choices_es": [
-        "Gru, mi villano favorito 2",
+        "Despicable Me 2",
         "Trolls",
-        "Rompe Ralph"
+        "Wreck-It Ralph"
       ],
       "movie_choices_fr": [
         "Moi, moche et méchant 2",
-        "Trolls",
+        "Les Trolls",
         "Les Mondes de Ralph"
       ],
       "movie_choices_it": [
@@ -16643,7 +16643,7 @@
         "Ralph Spaccatutto"
       ],
       "movie_choices_nl": [
-        "Verschrikkelijke Ikke 2",
+        "Despicable Me 2",
         "Trolls",
         "Wreck-It Ralph"
       ],
@@ -16694,7 +16694,7 @@
         "Der König der Löwen"
       ],
       "movie_choices_es": [
-        "Frozen 2",
+        "Frozen II",
         "La bella y la bestia",
         "El rey león"
       ],
@@ -16704,14 +16704,14 @@
         "Le Roi lion"
       ],
       "movie_choices_it": [
-        "Frozen 2 - Il segreto di Arendelle",
+        "Frozen II - Il segreto di Arendelle",
         "La bella e la bestia",
         "Il re leone"
       ],
       "movie_choices_nl": [
         "Frozen 2",
         "Belle en het Beest",
-        "De Leeuwenkoning"
+        "The Lion King"
       ],
       "fun_fact": "“Into the Unknown - Panic! At The Disco Version” by Panic! At The Disco is associated with film “Frozen 2”. The track was first released in 2019.",
       "fun_fact_de": "„Into the Unknown - Panic! At The Disco Version“ von Panic! At The Disco ist mit dem Film „Frozen 2“ verbunden. Die Aufnahme erschien erstmals 2019.",
@@ -16754,12 +16754,12 @@
         "Shrek 2"
       ],
       "movie_choices_es": [
-        "Trolls 2: Gira mundial",
-        "Gru, mi villano favorito 2",
+        "Trolls World Tour",
+        "Despicable Me 2",
         "Shrek 2"
       ],
       "movie_choices_fr": [
-        "Trolls 2 : Tournée mondiale",
+        "Les Trolls 2 : Tournée mondiale",
         "Moi, moche et méchant 2",
         "Shrek 2"
       ],
@@ -16770,7 +16770,7 @@
       ],
       "movie_choices_nl": [
         "Trolls World Tour",
-        "Verschrikkelijke Ikke 2",
+        "Despicable Me 2",
         "Shrek 2"
       ],
       "fun_fact": "“Don't Slack (from Trolls World Tour)” by Anderson .Paak, Justin Timberlake is associated with film “Trolls World Tour”. The track was first released in 2020.",
@@ -16903,7 +16903,7 @@
       ],
       "movie_choices_es": [
         "Kung Fu Panda",
-        "Gru, mi villano favorito 2",
+        "Despicable Me 2",
         "Toy Story"
       ],
       "movie_choices_fr": [
@@ -16914,11 +16914,11 @@
       "movie_choices_it": [
         "Kung Fu Panda",
         "Cattivissimo me 2",
-        "Toy Story"
+        "Toy Story - Il mondo dei giocattoli"
       ],
       "movie_choices_nl": [
         "Kung Fu Panda",
-        "Verschrikkelijke Ikke 2",
+        "Despicable Me 2",
         "Toy Story"
       ],
       "fun_fact": "“Kung Fu Fighting - From \"Kung Fu Panda\"” by CeeLo Green, Jack Black is associated with film “Kung Fu Panda”. The track was first released in 2008.",
@@ -16968,7 +16968,7 @@
         "La La Land"
       ],
       "movie_choices_es": [
-        "Monstruos, S.A.",
+        "Monsters, Inc.",
         "Pretty Woman",
         "La La Land"
       ],
@@ -16983,7 +16983,7 @@
         "La La Land"
       ],
       "movie_choices_nl": [
-        "Monsters, Inc.",
+        "Monsters en co.",
         "Pretty Woman",
         "La La Land"
       ],
@@ -17147,13 +17147,13 @@
       ],
       "movie_choices_fr": [
         "Stranger Things",
-        "Notting Hill",
-        "The Bodyguard"
+        "Coup de foudre à Notting Hill",
+        "Bodyguard"
       ],
       "movie_choices_it": [
         "Stranger Things",
         "Notting Hill",
-        "The Bodyguard"
+        "Guardia del corpo"
       ],
       "movie_choices_nl": [
         "Stranger Things",
@@ -17290,7 +17290,7 @@
       ],
       "movie_choices_es": [
         "Titanic",
-        "Piratas del Caribe: La maldición de la Perla Negra",
+        "Pirates of the Caribbean: The Curse of the Black Pearl",
         "La La Land"
       ],
       "movie_choices_fr": [
@@ -17299,13 +17299,13 @@
         "La La Land"
       ],
       "movie_choices_it": [
-        "Titanic",
-        "Pirati dei Caraibi - La maledizione della prima luna",
+        "Titanic (film 1997)",
+        "La maledizione della prima luna",
         "La La Land"
       ],
       "movie_choices_nl": [
         "Titanic",
-        "Pirates of the Caribbean: De Vloek van de Black Pearl",
+        "Pirates of the Caribbean: The Curse of the Black Pearl",
         "La La Land"
       ],
       "fun_fact": "“He's a Pirate” by Klaus Badelt is associated with film “Pirates of the Caribbean: The Curse of the Black Pearl”. The track was first released in 2003.",
@@ -17357,15 +17357,15 @@
       "movie_choices_es": [
         "El guardaespaldas",
         "Pretty Woman",
-        "Origen"
+        "Inception"
       ],
       "movie_choices_fr": [
-        "The Bodyguard",
+        "Bodyguard",
         "Pretty Woman",
         "Inception"
       ],
       "movie_choices_it": [
-        "The Bodyguard",
+        "Guardia del corpo",
         "Pretty Woman",
         "Inception"
       ],
@@ -17433,10 +17433,10 @@
       "movie_choices_it": [
         "Il favoloso mondo di Amélie",
         "Moulin Rouge!",
-        "Titanic"
+        "Titanic (film 1997)"
       ],
       "movie_choices_nl": [
-        "Amélie",
+        "Le Fabuleux Destin d'Amélie Poulain",
         "Moulin Rouge!",
         "Titanic"
       ],
@@ -17553,19 +17553,19 @@
         "Bodyguard"
       ],
       "movie_choices_es": [
-        "Regreso al futuro",
+        "Back to the Future",
         "Dirty Dancing",
         "El guardaespaldas"
       ],
       "movie_choices_fr": [
         "Retour vers le futur",
         "Dirty Dancing",
-        "The Bodyguard"
+        "Bodyguard"
       ],
       "movie_choices_it": [
         "Ritorno al futuro",
-        "Dirty Dancing",
-        "The Bodyguard"
+        "Dirty Dancing (Balli proibiti)",
+        "Guardia del corpo"
       ],
       "movie_choices_nl": [
         "Back to the Future",
@@ -17620,7 +17620,7 @@
       "movie_choices_es": [
         "El rey león",
         "Enredados",
-        "Vaiana"
+        "Moana"
       ],
       "movie_choices_fr": [
         "Le Roi lion",
@@ -17633,7 +17633,7 @@
         "Oceania"
       ],
       "movie_choices_nl": [
-        "De Leeuwenkoning",
+        "The Lion King",
         "Rapunzel",
         "Vaiana"
       ],
@@ -17686,7 +17686,7 @@
       "movie_choices_es": [
         "El Señor de los Anillos: La Comunidad del Anillo",
         "Star Wars",
-        "Las crónicas de Narnia: El león, la bruja y el armario"
+        "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe"
       ],
       "movie_choices_fr": [
         "Le Seigneur des anneaux : La Communauté de l'anneau",
@@ -17750,13 +17750,13 @@
         "La La Land"
       ],
       "movie_choices_es": [
-        "La teoría del todo",
-        "Ha nacido una estrella (2018)",
+        "The Theory of Everything",
+        "A Star Is Born (2018)",
         "La La Land"
       ],
       "movie_choices_fr": [
         "Une merveilleuse histoire du temps",
-        "Une étoile est née (2018)",
+        "A Star Is Born (2018)",
         "La La Land"
       ],
       "movie_choices_it": [
@@ -17895,7 +17895,7 @@
       "movie_choices_fr": [
         "La La Land",
         "Robin des Bois, prince des voleurs",
-        "Notting Hill"
+        "Coup de foudre à Notting Hill"
       ],
       "movie_choices_it": [
         "La La Land",
@@ -17961,12 +17961,12 @@
       "movie_choices_fr": [
         "Il faut sauver le soldat Ryan",
         "Titanic",
-        "The Bodyguard"
+        "Bodyguard"
       ],
       "movie_choices_it": [
         "Salvate il soldato Ryan",
-        "Titanic",
-        "The Bodyguard"
+        "Titanic (film 1997)",
+        "Guardia del corpo"
       ],
       "movie_choices_nl": [
         "Saving Private Ryan",
@@ -18020,7 +18020,7 @@
         "Der Herr der Ringe: Die Gefährten"
       ],
       "movie_choices_es": [
-        "La historia interminable",
+        "Die unendliche Geschichte",
         "El hobbit: Un viaje inesperado",
         "El Señor de los Anillos: La Comunidad del Anillo"
       ],
@@ -18138,8 +18138,8 @@
       ],
       "movie_choices_it": [
         "La La Land",
-        "Schindler's List",
-        "Dirty Dancing"
+        "Schindler's List - La lista di Schindler",
+        "Dirty Dancing (Balli proibiti)"
       ],
       "movie_choices_nl": [
         "La La Land",
@@ -18234,7 +18234,7 @@
         "Moulin Rouge!"
       ],
       "movie_choices_es": [
-        "Cadena perpetua",
+        "The Shawshank Redemption",
         "Titanic",
         "Moulin Rouge!"
       ],
@@ -18245,7 +18245,7 @@
       ],
       "movie_choices_it": [
         "Le ali della libertà",
-        "Titanic",
+        "Titanic (film 1997)",
         "Moulin Rouge!"
       ],
       "movie_choices_nl": [
@@ -18302,7 +18302,7 @@
       "movie_choices_es": [
         "Dirty Dancing",
         "Náufrago",
-        "El gran showman"
+        "The Greatest Showman"
       ],
       "movie_choices_fr": [
         "Dirty Dancing",
@@ -18310,7 +18310,7 @@
         "The Greatest Showman"
       ],
       "movie_choices_it": [
-        "Dirty Dancing",
+        "Dirty Dancing (Balli proibiti)",
         "Cast Away",
         "The Greatest Showman"
       ],
@@ -18356,19 +18356,19 @@
         "Bodyguard"
       ],
       "movie_choices_es": [
-        "La vuelta al mundo en 80 días",
+        "Around the World in 80 Days",
         "Notting Hill",
         "El guardaespaldas"
       ],
       "movie_choices_fr": [
         "Le Tour du monde en quatre-vingts jours",
-        "Notting Hill",
-        "The Bodyguard"
+        "Coup de foudre à Notting Hill",
+        "Bodyguard"
       ],
       "movie_choices_it": [
         "Il giro del mondo in 80 giorni",
         "Notting Hill",
-        "The Bodyguard"
+        "Guardia del corpo"
       ],
       "movie_choices_nl": [
         "Around the World in 80 Days",
@@ -18463,7 +18463,7 @@
         "La La Land"
       ],
       "movie_choices_es": [
-        "El gran showman",
+        "The Greatest Showman",
         "Los siete magníficos",
         "La La Land"
       ],
@@ -18530,8 +18530,8 @@
       ],
       "movie_choices_es": [
         "Los Simpson",
-        "Expediente X",
-        "Eduardo Manostijeras"
+        "The X-Files",
+        "Edward Scissorhands"
       ],
       "movie_choices_fr": [
         "Les Simpson",
@@ -18540,7 +18540,7 @@
       ],
       "movie_choices_it": [
         "I Simpson",
-        "The X-Files",
+        "X-Files",
         "Edward mani di forbice"
       ],
       "movie_choices_nl": [
@@ -18708,8 +18708,8 @@
         "Friends"
       ],
       "movie_choices_es": [
-        "Modern Family",
-        "Los Dukes de Hazzard",
+        "Familia Moderna",
+        "The Dukes of Hazzard",
         "Friends"
       ],
       "movie_choices_fr": [
@@ -18774,19 +18774,19 @@
         "Full House"
       ],
       "movie_choices_es": [
-        "Expediente X",
-        "Anatomía de Grey",
-        "Padres forzosos"
+        "The X-Files",
+        "Grey's Anatomy",
+        "Full House"
       ],
       "movie_choices_fr": [
         "X-Files : Aux frontières du réel",
         "Grey's Anatomy",
-        "La Fête à la maison"
+        "Full House"
       ],
       "movie_choices_it": [
-        "The X-Files",
+        "X-Files",
         "Grey's Anatomy",
-        "Gli amici di papà"
+        "Full House"
       ],
       "movie_choices_nl": [
         "The X-Files",
@@ -18840,7 +18840,7 @@
         "The Office (US)"
       ],
       "movie_choices_es": [
-        "Anatomía de Grey",
+        "Grey's Anatomy",
         "Los Simpson",
         "The Office (US)"
       ],
@@ -18857,7 +18857,7 @@
       "movie_choices_nl": [
         "Grey's Anatomy",
         "The Simpsons",
-        "The Office (US)"
+        "The Office US (US)"
       ],
       "fun_fact": "“The Simpsons Main Title Theme (Extended Version)” by The Simpsons is associated with TV series “The Simpsons”. The track was first released in 1997.",
       "fun_fact_de": "„The Simpsons Main Title Theme (Extended Version)“ von The Simpsons ist mit der Fernsehserie „The Simpsons“ verbunden. Die Aufnahme erschien erstmals 1997.",
@@ -19047,9 +19047,9 @@
         "Love Boat"
       ],
       "movie_choices_es": [
-        "Urgencias",
+        "ER",
         "Scrubs",
-        "Vacaciones en el mar"
+        "The Love Boat"
       ],
       "movie_choices_fr": [
         "Urgences",
@@ -19058,8 +19058,8 @@
       ],
       "movie_choices_it": [
         "E.R. - Medici in prima linea",
-        "Scrubs",
-        "The Love Boat"
+        "Scrubs - Medici ai primi ferri",
+        "Love Boat"
       ],
       "movie_choices_nl": [
         "ER",
@@ -19104,7 +19104,7 @@
       ],
       "movie_choices_es": [
         "The Big Bang Theory",
-        "Las chicas de oro",
+        "The Golden Girls",
         "Los Simpson"
       ],
       "movie_choices_fr": [
@@ -19170,7 +19170,7 @@
       ],
       "movie_choices_es": [
         "The Big Bang Theory",
-        "Modern Family",
+        "Familia Moderna",
         "Matrimonio con hijos"
       ],
       "movie_choices_fr": [
@@ -19225,7 +19225,7 @@
         "Die Simpsons"
       ],
       "movie_choices_es": [
-        "Salvados por la campana",
+        "Saved by the Bell",
         "Cheers",
         "Los Simpson"
       ],
@@ -19236,7 +19236,7 @@
       ],
       "movie_choices_it": [
         "Bayside School",
-        "Cheers",
+        "Cin cin",
         "I Simpson"
       ],
       "movie_choices_nl": [
@@ -19292,18 +19292,18 @@
       ],
       "movie_choices_es": [
         "Friends",
-        "Padres forzosos",
-        "El equipo A"
+        "Full House",
+        "The A-Team"
       ],
       "movie_choices_fr": [
         "Friends",
-        "La Fête à la maison",
+        "Full House",
         "L'Agence tous risques"
       ],
       "movie_choices_it": [
         "Friends",
-        "Gli amici di papà",
-        "The A-Team"
+        "Full House",
+        "A-Team"
       ],
       "movie_choices_nl": [
         "Friends",
@@ -19430,11 +19430,11 @@
       "movie_choices_it": [
         "I Simpson",
         "The Office (US)",
-        "Cheers"
+        "Cin cin"
       ],
       "movie_choices_nl": [
         "The Simpsons",
-        "The Office (US)",
+        "The Office US (US)",
         "Cheers"
       ],
       "fun_fact": "“(Theme from ''Cheers'') Where Everybody Knows Your Name” by Gary Portnoy is associated with TV series “Cheers”. The track was first released in 1982.",
@@ -19486,7 +19486,7 @@
       "movie_choices_es": [
         "Los Simpson",
         "The Office (US)",
-        "La familia Addams"
+        "The Addams Family"
       ],
       "movie_choices_fr": [
         "Les Simpson",
@@ -19500,7 +19500,7 @@
       ],
       "movie_choices_nl": [
         "The Simpsons",
-        "The Office (US)",
+        "The Office US (US)",
         "The Addams Family"
       ],
       "fun_fact": "“The Addams Family” by The City of Prague Philharmonic Orchestra is associated with TV series “The Addams Family”. The track was first released in 1997.",
@@ -19551,7 +19551,7 @@
       ],
       "movie_choices_es": [
         "Los vengadores",
-        "Modern Family",
+        "Familia Moderna",
         "The Big Bang Theory"
       ],
       "movie_choices_fr": [
@@ -19560,7 +19560,7 @@
         "The Big Bang Theory"
       ],
       "movie_choices_it": [
-        "Agente speciale",
+        "The Avengers (TV series)",
         "Modern Family",
         "The Big Bang Theory"
       ],
@@ -19813,7 +19813,7 @@
       "movie_choices_es": [
         "Westworld",
         "Seinfeld",
-        "Expediente X"
+        "The X-Files"
       ],
       "movie_choices_fr": [
         "Westworld",
@@ -19823,7 +19823,7 @@
       "movie_choices_it": [
         "Westworld",
         "Seinfeld",
-        "The X-Files"
+        "X-Files"
       ],
       "movie_choices_nl": [
         "Westworld",
@@ -19983,19 +19983,19 @@
         "Scrubs"
       ],
       "movie_choices_es": [
-        "Padres forzosos",
+        "Full House",
         "Ángeles y demonios",
         "Scrubs"
       ],
       "movie_choices_fr": [
-        "La Fête à la maison",
+        "Full House",
         "Anges et Démons",
         "Scrubs"
       ],
       "movie_choices_it": [
-        "Gli amici di papà",
+        "Full House",
         "Angeli e demoni",
-        "Scrubs"
+        "Scrubs - Medici ai primi ferri"
       ],
       "movie_choices_nl": [
         "Full House",
@@ -20090,7 +20090,7 @@
         "Aladdin"
       ],
       "movie_choices_es": [
-        "Frozen: El reino del hielo",
+        "Frozen",
         "La sirenita",
         "Aladdín"
       ],
@@ -20258,14 +20258,14 @@
         "Pocahontas"
       ],
       "movie_choices_es": [
-        "Vaiana",
+        "Moana",
         "La bella y la bestia",
         "Pocahontas"
       ],
       "movie_choices_fr": [
         "Vaiana : La Légende du bout du monde",
         "La Belle et la Bête",
-        "Pocahontas"
+        "Pocahontas : Une légende indienne"
       ],
       "movie_choices_it": [
         "Oceania",
@@ -20325,7 +20325,7 @@
       ],
       "movie_choices_es": [
         "Animales fantásticos: Los crímenes de Grindelwald",
-        "La historia interminable",
+        "Die unendliche Geschichte",
         "Harry Potter y la piedra filosofal"
       ],
       "movie_choices_fr": [
@@ -20400,9 +20400,9 @@
         "Les Indestructibles"
       ],
       "movie_choices_it": [
-        "Titanic",
+        "Titanic (film 1997)",
         "La La Land",
-        "Gli Incredibili"
+        "Gli Incredibili - Una \"normale\" famiglia di supereroi"
       ],
       "movie_choices_nl": [
         "Titanic",
@@ -20540,12 +20540,12 @@
       "movie_choices_es": [
         "Cincuenta sombras de Grey",
         "Notting Hill",
-        "Ha nacido una estrella (2018)"
+        "A Star Is Born (2018)"
       ],
       "movie_choices_fr": [
         "Cinquante Nuances de Grey",
-        "Notting Hill",
-        "Une étoile est née (2018)"
+        "Coup de foudre à Notting Hill",
+        "A Star Is Born (2018)"
       ],
       "movie_choices_it": [
         "Cinquanta sfumature di grigio",
@@ -20605,11 +20605,11 @@
       ],
       "movie_choices_es": [
         "Notting Hill",
-        "El gran showman",
+        "The Greatest Showman",
         "Los juegos del hambre: Sinsajo - Parte 1"
       ],
       "movie_choices_fr": [
-        "Notting Hill",
+        "Coup de foudre à Notting Hill",
         "The Greatest Showman",
         "Hunger Games : La Révolte, partie 1"
       ],
@@ -20659,7 +20659,7 @@
         "Die Simpsons"
       ],
       "movie_choices_es": [
-        "Expediente X",
+        "The X-Files",
         "Scrubs",
         "Los Simpson"
       ],
@@ -20669,8 +20669,8 @@
         "Les Simpson"
       ],
       "movie_choices_it": [
-        "The X-Files",
-        "Scrubs",
+        "X-Files",
+        "Scrubs - Medici ai primi ferri",
         "I Simpson"
       ],
       "movie_choices_nl": [
@@ -20737,8 +20737,8 @@
       ],
       "movie_choices_it": [
         "Lo squalo",
-        "Cheers",
-        "Scrubs"
+        "Cin cin",
+        "Scrubs - Medici ai primi ferri"
       ],
       "movie_choices_nl": [
         "Jaws",
@@ -20792,12 +20792,12 @@
         "Pretty Woman"
       ],
       "movie_choices_es": [
-        "Ha nacido una estrella (2018)",
+        "A Star Is Born (2018)",
         "Up",
         "Pretty Woman"
       ],
       "movie_choices_fr": [
-        "Une étoile est née (2018)",
+        "A Star Is Born (2018)",
         "Là-haut",
         "Pretty Woman"
       ],
@@ -20939,22 +20939,22 @@
         "Bodyguard"
       ],
       "movie_choices_es": [
-        "Pesadilla antes de Navidad",
+        "The Nightmare Before Christmas",
         "Pretty Woman",
         "El guardaespaldas"
       ],
       "movie_choices_fr": [
         "L'Étrange Noël de monsieur Jack",
         "Pretty Woman",
-        "The Bodyguard"
+        "Bodyguard"
       ],
       "movie_choices_it": [
         "Nightmare Before Christmas",
         "Pretty Woman",
-        "The Bodyguard"
+        "Guardia del corpo"
       ],
       "movie_choices_nl": [
-        "The Nightmare Before Christmas",
+        "Tim Burton's The Nightmare Before Christmas",
         "Pretty Woman",
         "The Bodyguard"
       ],
@@ -21005,9 +21005,9 @@
         "ER"
       ],
       "movie_choices_es": [
-        "Eduardo Manostijeras",
-        "Modern Family",
-        "Urgencias"
+        "Edward Scissorhands",
+        "Familia Moderna",
+        "ER"
       ],
       "movie_choices_fr": [
         "Edward aux mains d'argent",
@@ -21071,12 +21071,12 @@
         "Corpse Bride – Hochzeit mit einer Leiche"
       ],
       "movie_choices_es": [
-        "Ha nacido una estrella (2018)",
-        "El gran showman",
-        "La novia cadáver"
+        "A Star Is Born (2018)",
+        "The Greatest Showman",
+        "Corpse Bride"
       ],
       "movie_choices_fr": [
-        "Une étoile est née (2018)",
+        "A Star Is Born (2018)",
         "The Greatest Showman",
         "Les Noces funèbres"
       ],
@@ -21137,7 +21137,7 @@
         "Iron Man"
       ],
       "movie_choices_es": [
-        "Muere otro día",
+        "Die Another Day",
         "Misión: Imposible",
         "Iron Man"
       ],
@@ -21204,12 +21204,12 @@
       ],
       "movie_choices_es": [
         "La La Land",
-        "Ha nacido una estrella (2018)",
-        "Pesadilla antes de Navidad"
+        "A Star Is Born (2018)",
+        "The Nightmare Before Christmas"
       ],
       "movie_choices_fr": [
         "La La Land",
-        "Une étoile est née (2018)",
+        "A Star Is Born (2018)",
         "L'Étrange Noël de monsieur Jack"
       ],
       "movie_choices_it": [
@@ -21220,7 +21220,7 @@
       "movie_choices_nl": [
         "La La Land",
         "A Star Is Born (2018)",
-        "The Nightmare Before Christmas"
+        "Tim Burton's The Nightmare Before Christmas"
       ],
       "fun_fact": "\"This Is Halloween\" is a song from the 1993 film The Nightmare Before Christmas composed and written by Danny Elfman.",
       "fun_fact_de": "„This is Halloween“ von Danny Elfman ist mit dem Film „The Nightmare Before Christmas“ verbunden. Die Aufnahme erschien erstmals 1996.",
@@ -21270,8 +21270,8 @@
       ],
       "movie_choices_es": [
         "Dirty Dancing",
-        "El gran showman",
-        "La novia cadáver"
+        "The Greatest Showman",
+        "Corpse Bride"
       ],
       "movie_choices_fr": [
         "Dirty Dancing",
@@ -21279,7 +21279,7 @@
         "Les Noces funèbres"
       ],
       "movie_choices_it": [
-        "Dirty Dancing",
+        "Dirty Dancing (Balli proibiti)",
         "The Greatest Showman",
         "La sposa cadavere"
       ],
@@ -21336,7 +21336,7 @@
       ],
       "movie_choices_es": [
         "Charlie y la fábrica de chocolate",
-        "El gran showman",
+        "The Greatest Showman",
         "Pretty Woman"
       ],
       "movie_choices_fr": [
@@ -21350,7 +21350,7 @@
         "Pretty Woman"
       ],
       "movie_choices_nl": [
-        "Charlie en de chocoladefabriek",
+        "Charlie and the Chocolate Factory",
         "The Greatest Showman",
         "Pretty Woman"
       ],
@@ -21401,7 +21401,7 @@
         "Fifty Shades of Grey – Geheimes Verlangen"
       ],
       "movie_choices_es": [
-        "El gran showman",
+        "The Greatest Showman",
         "Titanic",
         "Cincuenta sombras de Grey"
       ],
@@ -21412,7 +21412,7 @@
       ],
       "movie_choices_it": [
         "The Greatest Showman",
-        "Titanic",
+        "Titanic (film 1997)",
         "Cinquanta sfumature di grigio"
       ],
       "movie_choices_nl": [
@@ -21472,14 +21472,14 @@
         "El guardaespaldas"
       ],
       "movie_choices_fr": [
-        "Notting Hill",
+        "Coup de foudre à Notting Hill",
         "Daredevil",
-        "The Bodyguard"
+        "Bodyguard"
       ],
       "movie_choices_it": [
         "Notting Hill",
         "Daredevil",
-        "The Bodyguard"
+        "Guardia del corpo"
       ],
       "movie_choices_nl": [
         "Notting Hill",
@@ -21574,18 +21574,18 @@
       ],
       "movie_choices_es": [
         "El guardaespaldas",
-        "La familia Addams (1991)",
+        "The Addams Family (1991)",
         "Dirty Dancing"
       ],
       "movie_choices_fr": [
-        "The Bodyguard",
+        "Bodyguard",
         "La Famille Addams (1991)",
         "Dirty Dancing"
       ],
       "movie_choices_it": [
-        "The Bodyguard",
+        "Guardia del corpo",
         "La famiglia Addams (1991)",
-        "Dirty Dancing"
+        "Dirty Dancing (Balli proibiti)"
       ],
       "movie_choices_nl": [
         "The Bodyguard",
@@ -21641,7 +21641,7 @@
       "movie_choices_es": [
         "Batman (1989)",
         "Skyfall",
-        "Muere otro día"
+        "Die Another Day"
       ],
       "movie_choices_fr": [
         "Batman (1989)",
@@ -21706,16 +21706,16 @@
       ],
       "movie_choices_es": [
         "El guardaespaldas",
-        "Ha nacido una estrella (2018)",
+        "A Star Is Born (2018)",
         "Barbie"
       ],
       "movie_choices_fr": [
-        "The Bodyguard",
-        "Une étoile est née (2018)",
+        "Bodyguard",
+        "A Star Is Born (2018)",
         "Barbie"
       ],
       "movie_choices_it": [
-        "The Bodyguard",
+        "Guardia del corpo",
         "A Star Is Born (2018)",
         "Barbie"
       ],
@@ -21771,7 +21771,7 @@
         "Die Schöne und das Biest (2017)"
       ],
       "movie_choices_es": [
-        "Frozen: El reino del hielo",
+        "Frozen",
         "La sirenita",
         "La bella y la bestia (2017)"
       ],
@@ -21839,7 +21839,7 @@
       "movie_choices_es": [
         "Mulan",
         "La bella y la bestia (2017)",
-        "Frozen: El reino del hielo"
+        "Frozen"
       ],
       "movie_choices_fr": [
         "Mulan",
@@ -22063,12 +22063,12 @@
       "movie_choices_fr": [
         "Goldfinger",
         "Dirty Dancing",
-        "The Bodyguard"
+        "Bodyguard"
       ],
       "movie_choices_it": [
         "Goldfinger",
-        "Dirty Dancing",
-        "The Bodyguard"
+        "Dirty Dancing (Balli proibiti)",
+        "Guardia del corpo"
       ],
       "movie_choices_nl": [
         "Goldfinger",
@@ -22122,7 +22122,7 @@
         "Rapunzel – Neu verföhnt"
       ],
       "movie_choices_es": [
-        "Frozen: El reino del hielo",
+        "Frozen",
         "La sirenita",
         "Enredados"
       ],
@@ -22190,7 +22190,7 @@
       "movie_choices_es": [
         "La bella y la bestia",
         "La sirenita",
-        "Frozen: El reino del hielo"
+        "Frozen"
       ],
       "movie_choices_fr": [
         "La Belle et la Bête",
@@ -22284,23 +22284,23 @@
       ],
       "movie_choices_es": [
         "Los Simpson",
-        "Padres forzosos",
+        "Full House",
         "The Office (US)"
       ],
       "movie_choices_fr": [
         "Les Simpson",
-        "La Fête à la maison",
+        "Full House",
         "The Office (US)"
       ],
       "movie_choices_it": [
         "I Simpson",
-        "Gli amici di papà",
+        "Full House",
         "The Office (US)"
       ],
       "movie_choices_nl": [
         "The Simpsons",
         "Full House",
-        "The Office (US)"
+        "The Office US (US)"
       ],
       "fun_fact": "“The Simpsons” by The Alf Clausen Orchestra is associated with TV series “The Simpsons”. The track was first released in 2007.",
       "fun_fact_de": "„The Simpsons“ von The Alf Clausen Orchestra ist mit der Fernsehserie „The Simpsons“ verbunden. Die Aufnahme erschien erstmals 2007.",
@@ -22350,13 +22350,13 @@
         "La La Land"
       ],
       "movie_choices_es": [
-        "Blancanieves y los siete enanitos",
+        "Snow White and the Seven Dwarfs",
         "Notting Hill",
         "La La Land"
       ],
       "movie_choices_fr": [
         "Blanche-Neige et les Sept Nains",
-        "Notting Hill",
+        "Coup de foudre à Notting Hill",
         "La La Land"
       ],
       "movie_choices_it": [
@@ -22416,19 +22416,19 @@
         "Dirty Dancing"
       ],
       "movie_choices_es": [
-        "La niñera",
+        "The Nanny",
         "Notting Hill",
         "Dirty Dancing"
       ],
       "movie_choices_fr": [
         "Une nounou d'enfer",
-        "Notting Hill",
+        "Coup de foudre à Notting Hill",
         "Dirty Dancing"
       ],
       "movie_choices_it": [
         "La tata",
         "Notting Hill",
-        "Dirty Dancing"
+        "Dirty Dancing (Balli proibiti)"
       ],
       "movie_choices_nl": [
         "The Nanny",
@@ -22487,14 +22487,14 @@
         "El guardaespaldas"
       ],
       "movie_choices_fr": [
-        "Les Sentinelles de l'air",
+        "Thunderbirds",
         "Pretty Woman",
-        "The Bodyguard"
+        "Bodyguard"
       ],
       "movie_choices_it": [
         "Thunderbirds",
         "Pretty Woman",
-        "The Bodyguard"
+        "Guardia del corpo"
       ],
       "movie_choices_nl": [
         "Thunderbirds",
@@ -22631,7 +22631,7 @@
       ],
       "movie_choices_es": [
         "Animales fantásticos: Los crímenes de Grindelwald",
-        "Las crónicas de Narnia: El león, la bruja y el armario",
+        "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
         "El Señor de los Anillos: La Comunidad del Anillo"
       ],
       "movie_choices_fr": [
@@ -22782,13 +22782,13 @@
         "Angel"
       ],
       "movie_choices_fr": [
-        "The Bodyguard",
+        "Bodyguard",
         "Titanic",
         "Angel"
       ],
       "movie_choices_it": [
-        "The Bodyguard",
-        "Titanic",
+        "Guardia del corpo",
+        "Titanic (film 1997)",
         "Angel"
       ],
       "movie_choices_nl": [
@@ -22848,12 +22848,12 @@
         "Pretty Woman"
       ],
       "movie_choices_fr": [
-        "The Bodyguard",
+        "Bodyguard",
         "Mes parrains sont magiques",
         "Pretty Woman"
       ],
       "movie_choices_it": [
-        "The Bodyguard",
+        "Guardia del corpo",
         "Due fantagenitori",
         "Pretty Woman"
       ],
@@ -22926,7 +22926,7 @@
       "movie_choices_nl": [
         "Aladdin",
         "Rapunzel",
-        "De kleine zeemeermin (2023)"
+        "The Little Mermaid (2023)"
       ],
       "fun_fact": "“Under the Sea” by Daveed Diggs, Cast - The Little Mermaid, Disney is associated with film “The Little Mermaid (2023)”. The track was first released in 2023.",
       "fun_fact_de": "„Under the Sea“ von Daveed Diggs, Cast - The Little Mermaid, Disney ist mit dem Film „The Little Mermaid (2023)“ verbunden. Die Aufnahme erschien erstmals 2023.",
@@ -22974,7 +22974,7 @@
         "Mulan"
       ],
       "movie_choices_es": [
-        "Vaiana",
+        "Moana",
         "El rey león",
         "Mulan"
       ],
@@ -22990,7 +22990,7 @@
       ],
       "movie_choices_nl": [
         "Vaiana",
-        "De Leeuwenkoning",
+        "The Lion King",
         "Mulan"
       ],
       "fun_fact": "“You're Welcome - From \"Moana\"/Soundtrack Version” by Dwayne Johnson, Disney is associated with film “Moana”. The track was first released in 2016.",
@@ -23042,8 +23042,8 @@
       ],
       "movie_choices_es": [
         "Aladdín",
-        "Frozen 2",
-        "Vaiana"
+        "Frozen II",
+        "Moana"
       ],
       "movie_choices_fr": [
         "Aladdin",
@@ -23052,7 +23052,7 @@
       ],
       "movie_choices_it": [
         "Aladdin",
-        "Frozen 2 - Il segreto di Arendelle",
+        "Frozen II - Il segreto di Arendelle",
         "Oceania"
       ],
       "movie_choices_nl": [
@@ -23150,7 +23150,7 @@
       "movie_choices_es": [
         "Mulan",
         "El rey león",
-        "Vaiana"
+        "Moana"
       ],
       "movie_choices_fr": [
         "Mulan",
@@ -23164,7 +23164,7 @@
       ],
       "movie_choices_nl": [
         "Mulan",
-        "De Leeuwenkoning",
+        "The Lion King",
         "Vaiana"
       ],
       "fun_fact": "\"Reflection\" is a song written and produced by Matthew Wilder and David Zippel for the soundtrack of Disney's 1998 animated film Mulan.",
@@ -23221,7 +23221,7 @@
       "movie_choices_fr": [
         "Raiponce",
         "Aladdin",
-        "Pocahontas"
+        "Pocahontas : Une légende indienne"
       ],
       "movie_choices_it": [
         "Rapunzel - L'intreccio della torre",
@@ -23280,23 +23280,23 @@
         "Moulin Rouge!"
       ],
       "movie_choices_es": [
-        "Ha nacido una estrella (2018)",
+        "A Star Is Born (2018)",
         "Winnie the Pooh",
         "Moulin Rouge!"
       ],
       "movie_choices_fr": [
-        "Une étoile est née (2018)",
+        "A Star Is Born (2018)",
         "Winnie l'ourson",
         "Moulin Rouge!"
       ],
       "movie_choices_it": [
         "A Star Is Born (2018)",
-        "Winnie the Pooh",
+        "Winnie the Pooh - Nuove avventure nel Bosco dei 100 Acri",
         "Moulin Rouge!"
       ],
       "movie_choices_nl": [
         "A Star Is Born (2018)",
-        "Winnie the Pooh",
+        "Winnie de Poeh",
         "Moulin Rouge!"
       ],
       "fun_fact": "“Winnie the Pooh - From \"Winnie the Pooh and the Honey Tree\"” by Disney Studio Chorus is associated with film “Winnie the Pooh”. The track was first released in 1987.",
@@ -23388,12 +23388,12 @@
       "movie_choices_fr": [
         "Peter Pan",
         "Pretty Woman",
-        "The Bodyguard"
+        "Bodyguard"
       ],
       "movie_choices_it": [
-        "Peter Pan",
+        "Le avventure di Peter Pan",
         "Pretty Woman",
-        "The Bodyguard"
+        "Guardia del corpo"
       ],
       "movie_choices_nl": [
         "Peter Pan",
@@ -23449,16 +23449,16 @@
       "movie_choices_es": [
         "Notting Hill",
         "The Lizzie McGuire Movie",
-        "Ha nacido una estrella (2018)"
+        "A Star Is Born (2018)"
       ],
       "movie_choices_fr": [
-        "Notting Hill",
-        "The Lizzie McGuire Movie",
-        "Une étoile est née (2018)"
+        "Coup de foudre à Notting Hill",
+        "Lizzie McGuire, le film",
+        "A Star Is Born (2018)"
       ],
       "movie_choices_it": [
         "Notting Hill",
-        "The Lizzie McGuire Movie",
+        "Lizzie McGuire - Da liceale a popstar",
         "A Star Is Born (2018)"
       ],
       "movie_choices_nl": [
@@ -23565,8 +23565,8 @@
       ],
       "movie_choices_it": [
         "Moulin Rouge!",
-        "La carica dei 101",
-        "Titanic"
+        "La carica dei cento e uno",
+        "Titanic (film 1997)"
       ],
       "movie_choices_nl": [
         "Moulin Rouge!",
@@ -23620,19 +23620,19 @@
         "Bodyguard"
       ],
       "movie_choices_es": [
-        "Ha nacido una estrella (2018)",
-        "Magnum",
+        "A Star Is Born (2018)",
+        "Magnum P.I.",
         "El guardaespaldas"
       ],
       "movie_choices_fr": [
-        "Une étoile est née (2018)",
-        "Magnum, P.I.",
-        "The Bodyguard"
+        "A Star Is Born (2018)",
+        "Magnum",
+        "Bodyguard"
       ],
       "movie_choices_it": [
         "A Star Is Born (2018)",
         "Magnum, P.I.",
-        "The Bodyguard"
+        "Guardia del corpo"
       ],
       "movie_choices_nl": [
         "A Star Is Born (2018)",
@@ -23684,19 +23684,19 @@
         "Bodyguard"
       ],
       "movie_choices_es": [
-        "Airwolf",
+        "Lobo del Aire",
         "Pretty Woman",
         "El guardaespaldas"
       ],
       "movie_choices_fr": [
         "Supercopter",
         "Pretty Woman",
-        "The Bodyguard"
+        "Bodyguard"
       ],
       "movie_choices_it": [
         "Airwolf",
         "Pretty Woman",
-        "The Bodyguard"
+        "Guardia del corpo"
       ],
       "movie_choices_nl": [
         "Airwolf",
@@ -23750,16 +23750,16 @@
       ],
       "movie_choices_es": [
         "Dirty Dancing",
-        "Ha nacido una estrella (2018)",
-        "Los ángeles de Charlie"
+        "A Star Is Born (2018)",
+        "Charlie's Angels"
       ],
       "movie_choices_fr": [
         "Dirty Dancing",
-        "Une étoile est née (2018)",
-        "Drôles de dames"
+        "A Star Is Born (2018)",
+        "Charlie's Angels"
       ],
       "movie_choices_it": [
-        "Dirty Dancing",
+        "Dirty Dancing (Balli proibiti)",
         "A Star Is Born (2018)",
         "Charlie's Angels"
       ],
@@ -23907,7 +23907,7 @@
       ],
       "movie_choices_es": [
         "Friends",
-        "Expediente X",
+        "The X-Files",
         "MacGyver"
       ],
       "movie_choices_fr": [
@@ -23917,7 +23917,7 @@
       ],
       "movie_choices_it": [
         "Friends",
-        "The X-Files",
+        "X-Files",
         "MacGyver"
       ],
       "movie_choices_nl": [
@@ -24014,7 +24014,7 @@
       "movie_choices_it": [
         "Lo squalo",
         "Seinfeld",
-        "Cheers"
+        "Cin cin"
       ],
       "movie_choices_nl": [
         "Jaws",
@@ -24140,7 +24140,7 @@
       ],
       "movie_choices_es": [
         "Los Picapiedra",
-        "Urgencias",
+        "ER",
         "Los Simpson"
       ],
       "movie_choices_fr": [
@@ -24247,18 +24247,18 @@
       ],
       "movie_choices_es": [
         "The Big Bang Theory",
-        "Vacaciones en el mar",
-        "Padres forzosos"
+        "The Love Boat",
+        "Full House"
       ],
       "movie_choices_fr": [
         "The Big Bang Theory",
         "La Croisière s'amuse",
-        "La Fête à la maison"
+        "Full House"
       ],
       "movie_choices_it": [
         "The Big Bang Theory",
-        "The Love Boat",
-        "Gli amici di papà"
+        "Love Boat",
+        "Full House"
       ],
       "movie_choices_nl": [
         "The Big Bang Theory",
@@ -24354,7 +24354,7 @@
       "movie_choices_es": [
         "Battlestar Galactica",
         "Los Simpson",
-        "Modern Family"
+        "Familia Moderna"
       ],
       "movie_choices_fr": [
         "Battlestar Galactica",
@@ -24511,8 +24511,8 @@
         "Die Simpsons"
       ],
       "movie_choices_es": [
-        "House",
-        "Urgencias",
+        "House M. D.",
+        "ER",
         "Los Simpson"
       ],
       "movie_choices_fr": [
@@ -24526,7 +24526,7 @@
         "I Simpson"
       ],
       "movie_choices_nl": [
-        "House M.D.",
+        "House",
         "ER",
         "The Simpsons"
       ],
@@ -24599,8 +24599,8 @@
       ],
       "movie_choices_es": [
         "Los Simpson",
-        "Expediente X",
-        "Anatomía de Grey"
+        "The X-Files",
+        "Grey's Anatomy"
       ],
       "movie_choices_fr": [
         "Les Simpson",
@@ -24609,7 +24609,7 @@
       ],
       "movie_choices_it": [
         "I Simpson",
-        "The X-Files",
+        "X-Files",
         "Grey's Anatomy"
       ],
       "movie_choices_nl": [
@@ -24664,18 +24664,18 @@
         "Die Simpsons"
       ],
       "movie_choices_es": [
-        "Ley y orden",
-        "Padres forzosos",
+        "Law & Order",
+        "Full House",
         "Los Simpson"
       ],
       "movie_choices_fr": [
         "New York, police judiciaire",
-        "La Fête à la maison",
+        "Full House",
         "Les Simpson"
       ],
       "movie_choices_it": [
         "Law & Order - I due volti della giustizia",
-        "Gli amici di papà",
+        "Full House",
         "I Simpson"
       ],
       "movie_choices_nl": [
@@ -24772,7 +24772,7 @@
       ],
       "movie_choices_es": [
         "Luther",
-        "Urgencias",
+        "ER",
         "Los Simpson"
       ],
       "movie_choices_fr": [
@@ -24877,9 +24877,9 @@
         "How I Met Your Mother"
       ],
       "movie_choices_es": [
-        "Perdidos",
-        "Expediente X",
-        "Cómo conocí a vuestra madre"
+        "Lost",
+        "The X-Files",
+        "How I Met Your Mother"
       ],
       "movie_choices_fr": [
         "Lost : Les Disparus",
@@ -24888,7 +24888,7 @@
       ],
       "movie_choices_it": [
         "Lost",
-        "The X-Files",
+        "X-Files",
         "How I Met Your Mother"
       ],
       "movie_choices_nl": [
@@ -25025,7 +25025,7 @@
         "Friends"
       ],
       "movie_choices_es": [
-        "Expediente X",
+        "The X-Files",
         "Luke Cage",
         "Friends"
       ],
@@ -25035,7 +25035,7 @@
         "Friends"
       ],
       "movie_choices_it": [
-        "The X-Files",
+        "X-Files",
         "Luke Cage",
         "Friends"
       ],
@@ -25286,7 +25286,7 @@
       "movie_choices_es": [
         "Cheers",
         "The O.C.",
-        "Modern Family"
+        "Familia Moderna"
       ],
       "movie_choices_fr": [
         "Cheers",
@@ -25294,7 +25294,7 @@
         "Modern Family"
       ],
       "movie_choices_it": [
-        "Cheers",
+        "Cin cin",
         "The O.C.",
         "Modern Family"
       ],
@@ -25472,8 +25472,8 @@
       ],
       "movie_choices_es": [
         "Scrubs",
-        "Cómo conocí a vuestra madre",
-        "Aquellos maravillosos años"
+        "How I Met Your Mother",
+        "The Wonder Years"
       ],
       "movie_choices_fr": [
         "Scrubs",
@@ -25481,9 +25481,9 @@
         "Les Années coup de cœur"
       ],
       "movie_choices_it": [
-        "Scrubs",
+        "Scrubs - Medici ai primi ferri",
         "How I Met Your Mother",
-        "The Wonder Years"
+        "Blue Jeans"
       ],
       "movie_choices_nl": [
         "Scrubs",
@@ -25711,7 +25711,7 @@
       ],
       "movie_choices_es": [
         "The Big Bang Theory",
-        "Expediente X",
+        "The X-Files",
         "Monk"
       ],
       "movie_choices_fr": [
@@ -25721,8 +25721,8 @@
       ],
       "movie_choices_it": [
         "The Big Bang Theory",
-        "The X-Files",
-        "Monk"
+        "X-Files",
+        "Detective Monk"
       ],
       "movie_choices_nl": [
         "The Big Bang Theory",
@@ -26068,7 +26068,7 @@
       ],
       "movie_choices_es": [
         "The Big Bang Theory",
-        "DuckTales",
+        "Patoaventuras",
         "Scrubs"
       ],
       "movie_choices_fr": [
@@ -26078,8 +26078,8 @@
       ],
       "movie_choices_it": [
         "The Big Bang Theory",
-        "DuckTales",
-        "Scrubs"
+        "DuckTales - Avventure di paperi",
+        "Scrubs - Medici ai primi ferri"
       ],
       "movie_choices_nl": [
         "The Big Bang Theory",
@@ -26154,9 +26154,9 @@
         "ER"
       ],
       "movie_choices_es": [
-        "Las Supernenas",
+        "The Powerpuff Girls",
         "Friends",
-        "Urgencias"
+        "ER"
       ],
       "movie_choices_fr": [
         "Les Supers Nanas",
@@ -26221,7 +26221,7 @@
       "movie_choices_it": [
         "I Simpson",
         "Il laboratorio di Dexter",
-        "Scrubs"
+        "Scrubs - Medici ai primi ferri"
       ],
       "movie_choices_nl": [
         "The Simpsons",
@@ -26277,7 +26277,7 @@
       "movie_choices_es": [
         "Los Simpson",
         "Jackass",
-        "Anatomía de Grey"
+        "Grey's Anatomy"
       ],
       "movie_choices_fr": [
         "Les Simpson",
@@ -26401,19 +26401,19 @@
         "Akte X"
       ],
       "movie_choices_es": [
-        "Padres forzosos",
+        "Full House",
         "Frasier",
-        "Expediente X"
+        "The X-Files"
       ],
       "movie_choices_fr": [
-        "La Fête à la maison",
+        "Full House",
         "Frasier",
         "X-Files : Aux frontières du réel"
       ],
       "movie_choices_it": [
-        "Gli amici di papà",
+        "Full House",
         "Frasier",
-        "The X-Files"
+        "X-Files"
       ],
       "movie_choices_nl": [
         "Full House",
@@ -26469,8 +26469,8 @@
       ],
       "movie_choices_es": [
         "Scrubs",
-        "Expediente X",
-        "Urgencias"
+        "The X-Files",
+        "ER"
       ],
       "movie_choices_fr": [
         "Scrubs",
@@ -26478,8 +26478,8 @@
         "Urgences"
       ],
       "movie_choices_it": [
-        "Scrubs",
-        "The X-Files",
+        "Scrubs - Medici ai primi ferri",
+        "X-Files",
         "E.R. - Medici in prima linea"
       ],
       "movie_choices_nl": [
@@ -26536,7 +26536,7 @@
       "movie_choices_es": [
         "Entourage",
         "Scrubs",
-        "Expediente X"
+        "The X-Files"
       ],
       "movie_choices_fr": [
         "Entourage",
@@ -26545,8 +26545,8 @@
       ],
       "movie_choices_it": [
         "Entourage",
-        "Scrubs",
-        "The X-Files"
+        "Scrubs - Medici ai primi ferri",
+        "X-Files"
       ],
       "movie_choices_nl": [
         "Entourage",
@@ -26631,7 +26631,7 @@
       "movie_choices_es": [
         "The Office (US)",
         "The IT Crowd",
-        "Expediente X"
+        "The X-Files"
       ],
       "movie_choices_fr": [
         "The Office (US)",
@@ -26640,11 +26640,11 @@
       ],
       "movie_choices_it": [
         "The Office (US)",
-        "The IT Crowd",
-        "The X-Files"
+        "IT Crowd",
+        "X-Files"
       ],
       "movie_choices_nl": [
-        "The Office (US)",
+        "The Office US (US)",
         "The IT Crowd",
         "The X-Files"
       ],
@@ -26894,19 +26894,19 @@
         "Scrubs"
       ],
       "movie_choices_es": [
-        "Padres forzosos",
-        "Un chapuzas en casa",
+        "Full House",
+        "Home Improvement",
         "Scrubs"
       ],
       "movie_choices_fr": [
-        "La Fête à la maison",
+        "Full House",
         "Papa bricole",
         "Scrubs"
       ],
       "movie_choices_it": [
-        "Gli amici di papà",
+        "Full House",
         "Quell'uragano di papà",
-        "Scrubs"
+        "Scrubs - Medici ai primi ferri"
       ],
       "movie_choices_nl": [
         "Full House",
@@ -26961,7 +26961,7 @@
       "movie_choices_es": [
         "Who's the Boss?",
         "Cheers",
-        "Anatomía de Grey"
+        "Grey's Anatomy"
       ],
       "movie_choices_fr": [
         "Madame est servie",
@@ -26969,8 +26969,8 @@
         "Grey's Anatomy"
       ],
       "movie_choices_it": [
-        "Who's the Boss?",
-        "Cheers",
+        "Casalingo Superpiù",
+        "Cin cin",
         "Grey's Anatomy"
       ],
       "movie_choices_nl": [
@@ -27017,16 +27017,16 @@
       "movie_choices_es": [
         "Seinfeld",
         "The Cosby Show",
-        "Urgencias"
+        "ER"
       ],
       "movie_choices_fr": [
         "Seinfeld",
-        "The Cosby Show",
+        "Cosby Show",
         "Urgences"
       ],
       "movie_choices_it": [
         "Seinfeld",
-        "The Cosby Show",
+        "I Robinson",
         "E.R. - Medici in prima linea"
       ],
       "movie_choices_nl": [
@@ -27080,7 +27080,7 @@
         "Cheers"
       ],
       "movie_choices_es": [
-        "Expediente X",
+        "The X-Files",
         "American Horror Story",
         "Cheers"
       ],
@@ -27090,9 +27090,9 @@
         "Cheers"
       ],
       "movie_choices_it": [
-        "The X-Files",
+        "X-Files",
         "American Horror Story",
-        "Cheers"
+        "Cin cin"
       ],
       "movie_choices_nl": [
         "The X-Files",
@@ -27351,7 +27351,7 @@
       ],
       "movie_choices_es": [
         "The Office (US)",
-        "Expediente X",
+        "The X-Files",
         "Roswell"
       ],
       "movie_choices_fr": [
@@ -27361,13 +27361,13 @@
       ],
       "movie_choices_it": [
         "The Office (US)",
-        "The X-Files",
+        "X-Files",
         "Roswell"
       ],
       "movie_choices_nl": [
-        "The Office (US)",
+        "The Office US (US)",
         "The X-Files",
-        "Roswell"
+        "Roswell High"
       ],
       "fun_fact": "\"Here with Me\" is a song by English singer-songwriter Dido. It was the first single she released from her 1999 debut studio album, No Angel.",
       "fun_fact_de": "„Here With Me“ von Dido ist mit der Fernsehserie „Roswell“ verbunden. Die Aufnahme erschien erstmals 1999.",
@@ -27406,18 +27406,18 @@
         "California High School"
       ],
       "movie_choices_es": [
-        "Anatomía de Grey",
-        "Padres forzosos",
-        "Salvados por la campana"
+        "Grey's Anatomy",
+        "Full House",
+        "Saved by the Bell"
       ],
       "movie_choices_fr": [
         "Grey's Anatomy",
-        "La Fête à la maison",
+        "Full House",
         "Sauvés par le gong"
       ],
       "movie_choices_it": [
         "Grey's Anatomy",
-        "Gli amici di papà",
+        "Full House",
         "Bayside School"
       ],
       "movie_choices_nl": [
@@ -27471,18 +27471,18 @@
         "The Big Bang Theory"
       ],
       "movie_choices_es": [
-        "Expediente X",
+        "The X-Files",
         "Mighty Morphin Power Rangers",
         "The Big Bang Theory"
       ],
       "movie_choices_fr": [
         "X-Files : Aux frontières du réel",
-        "Mighty Morphin Power Rangers",
+        "Power Rangers : Mighty Morphin",
         "The Big Bang Theory"
       ],
       "movie_choices_it": [
-        "The X-Files",
-        "Mighty Morphin Power Rangers",
+        "X-Files",
+        "Power Rangers",
         "The Big Bang Theory"
       ],
       "movie_choices_nl": [
@@ -27761,9 +27761,9 @@
         "Charmed – Zauberhafte Hexen"
       ],
       "movie_choices_es": [
-        "Urgencias",
+        "ER",
         "The Office (US)",
-        "Embrujadas"
+        "Charmed"
       ],
       "movie_choices_fr": [
         "Urgences",
@@ -27777,7 +27777,7 @@
       ],
       "movie_choices_nl": [
         "ER",
-        "The Office (US)",
+        "The Office US (US)",
         "Charmed"
       ],
       "fun_fact": "“How Soon Is Now - Theme from \"Charmed\"” by Music Factory is associated with TV series “Charmed”. The track was first released in 2012.",
@@ -28040,12 +28040,12 @@
       "movie_choices_fr": [
         "Pretty Woman",
         "Ghost",
-        "The Bodyguard"
+        "Bodyguard"
       ],
       "movie_choices_it": [
         "Pretty Woman",
         "Ghost - Fantasma",
-        "The Bodyguard"
+        "Guardia del corpo"
       ],
       "movie_choices_nl": [
         "Pretty Woman",
@@ -28115,7 +28115,7 @@
       "movie_choices_nl": [
         "Encanto",
         "Rapunzel",
-        "De Leeuwenkoning"
+        "The Lion King"
       ],
       "fun_fact": "“Can You Feel the Love Tonight - End Title” by Elton John is associated with film “The Lion King”. The track was first released in 1994.",
       "fun_fact_de": "„Can You Feel the Love Tonight - End Title“ von Elton John ist mit dem Film „The Lion King“ verbunden. Die Aufnahme erschien erstmals 1994.",
@@ -28203,13 +28203,13 @@
         "Robin Hood, príncipe de los ladrones"
       ],
       "movie_choices_fr": [
-        "Notting Hill",
+        "Coup de foudre à Notting Hill",
         "Dirty Dancing",
         "Robin des Bois, prince des voleurs"
       ],
       "movie_choices_it": [
         "Notting Hill",
-        "Dirty Dancing",
+        "Dirty Dancing (Balli proibiti)",
         "Robin Hood - Principe dei ladri"
       ],
       "movie_choices_nl": [
@@ -28372,19 +28372,19 @@
         "Bodyguard"
       ],
       "movie_choices_es": [
-        "Crueles intenciones",
+        "Cruel Intentions",
         "Notting Hill",
         "El guardaespaldas"
       ],
       "movie_choices_fr": [
         "Sexe Intentions",
-        "Notting Hill",
-        "The Bodyguard"
+        "Coup de foudre à Notting Hill",
+        "Bodyguard"
       ],
       "movie_choices_it": [
-        "Cruel Intentions",
+        "Cruel Intentions - Prima regola non innamorarsi",
         "Notting Hill",
-        "The Bodyguard"
+        "Guardia del corpo"
       ],
       "movie_choices_nl": [
         "Cruel Intentions",
@@ -28442,13 +28442,13 @@
       ],
       "movie_choices_fr": [
         "La La Land",
-        "Notting Hill",
+        "Coup de foudre à Notting Hill",
         "Cinquante Nuances plus sombres"
       ],
       "movie_choices_it": [
         "La La Land",
         "Notting Hill",
-        "Cinquanta sfumature di nero"
+        "Fifty Shades Darker"
       ],
       "movie_choices_nl": [
         "La La Land",
@@ -28502,19 +28502,19 @@
         "Bodyguard"
       ],
       "movie_choices_es": [
-        "El gran showman",
+        "The Greatest Showman",
         "Dirty Dancing",
         "El guardaespaldas"
       ],
       "movie_choices_fr": [
         "The Greatest Showman",
         "Dirty Dancing",
-        "The Bodyguard"
+        "Bodyguard"
       ],
       "movie_choices_it": [
         "The Greatest Showman",
-        "Dirty Dancing",
-        "The Bodyguard"
+        "Dirty Dancing (Balli proibiti)",
+        "Guardia del corpo"
       ],
       "movie_choices_nl": [
         "The Greatest Showman",
@@ -28575,12 +28575,12 @@
       "movie_choices_fr": [
         "Dirty Dancing",
         "Jerry Maguire",
-        "The Bodyguard"
+        "Bodyguard"
       ],
       "movie_choices_it": [
-        "Dirty Dancing",
+        "Dirty Dancing (Balli proibiti)",
         "Jerry Maguire",
-        "The Bodyguard"
+        "Guardia del corpo"
       ],
       "movie_choices_nl": [
         "Dirty Dancing",
@@ -28716,7 +28716,7 @@
         "Hannah Montana – Der Film"
       ],
       "movie_choices_es": [
-        "El gran showman",
+        "The Greatest Showman",
         "Moulin Rouge!",
         "Hannah Montana: La película"
       ],
