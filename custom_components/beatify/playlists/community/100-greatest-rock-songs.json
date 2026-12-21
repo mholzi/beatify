@@ -1452,6 +1452,26 @@
         "Friends",
         "Die Schöne und das Biest",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Friends",
+        "La bella y la bestia",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "Friends",
+        "La Belle et la Bête",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Friends",
+        "La bella e la bestia",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Friends",
+        "Belle en het Beest",
+        "Rapunzel"
       ]
     },
     {

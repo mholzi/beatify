@@ -10260,6 +10260,26 @@
         "Hi-Hi-Hilfe!",
         "A Hard Day's Night"
       ],
+      "movie_choices_es": [
+        "Yellow Submarine",
+        "¡Help!",
+        "¡Qué noche la de aquel día!"
+      ],
+      "movie_choices_fr": [
+        "Yellow Submarine",
+        "Au secours !",
+        "Quatre garçons dans le vent"
+      ],
+      "movie_choices_it": [
+        "Yellow Submarine",
+        "Aiuto!",
+        "A Hard Day's Night"
+      ],
+      "movie_choices_nl": [
+        "Yellow Submarine",
+        "Help!",
+        "A Hard Day's Night"
+      ],
       "uri_tidal": "tidal://track/55130682",
       "uri_deezer": "deezer://track/116348672",
       "fun_fact_nl": "The Beatles schreven Help! voor hun tweede film. Het titelnummer werd een van John Lennons meest persoonlijke composities.",
@@ -11289,6 +11309,26 @@
         "Footloose",
         "Die Schöne und das Biest",
         "Spider-Man 2"
+      ],
+      "movie_choices_es": [
+        "Footloose",
+        "La bella y la bestia",
+        "Spider-Man 2"
+      ],
+      "movie_choices_fr": [
+        "Footloose",
+        "La Belle et la Bête",
+        "Spider-Man 2"
+      ],
+      "movie_choices_it": [
+        "Footloose",
+        "La bella e la bestia",
+        "Spider-Man 2"
+      ],
+      "movie_choices_nl": [
+        "Footloose",
+        "Belle en het Beest",
+        "Spider-Man 2"
       ]
     },
     {
@@ -11334,6 +11374,26 @@
       "movie_choices_de": [
         "Gremlins",
         "Zurück in die Zukunft",
+        "Ghostbusters"
+      ],
+      "movie_choices_es": [
+        "Gremlins",
+        "Regreso al futuro",
+        "Los cazafantasmas"
+      ],
+      "movie_choices_fr": [
+        "Gremlins",
+        "Retour vers le futur",
+        "SOS Fantômes"
+      ],
+      "movie_choices_it": [
+        "Gremlins",
+        "Ritorno al futuro",
+        "Ghostbusters"
+      ],
+      "movie_choices_nl": [
+        "Gremlins",
+        "Back to the Future",
         "Ghostbusters"
       ],
       "uri_tidal": "tidal://track/62274690",
@@ -12814,6 +12874,26 @@
         "A Star Is Born",
         "Grease",
         "Der Zauberer von Oz"
+      ],
+      "movie_choices_es": [
+        "Ha nacido una estrella",
+        "Grease",
+        "El mago de Oz"
+      ],
+      "movie_choices_fr": [
+        "Une étoile est née",
+        "Grease",
+        "Le Magicien d'Oz"
+      ],
+      "movie_choices_it": [
+        "È nata una stella",
+        "Grease",
+        "Il mago di Oz"
+      ],
+      "movie_choices_nl": [
+        "A Star Is Born",
+        "Grease",
+        "The Wizard of Oz"
       ]
     },
     {
@@ -14020,6 +14100,26 @@
       ],
       "movie_choices_de": [
         "Wie ein einziger Tag",
+        "Pearl Harbor",
+        "Titanic"
+      ],
+      "movie_choices_es": [
+        "El diario de Noa",
+        "Pearl Harbor",
+        "Titanic"
+      ],
+      "movie_choices_fr": [
+        "N'oublie jamais",
+        "Pearl Harbor",
+        "Titanic"
+      ],
+      "movie_choices_it": [
+        "Le pagine della nostra vita",
+        "Pearl Harbor",
+        "Titanic"
+      ],
+      "movie_choices_nl": [
+        "The Notebook",
         "Pearl Harbor",
         "Titanic"
       ],

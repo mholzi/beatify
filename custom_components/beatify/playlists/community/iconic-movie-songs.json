@@ -56,6 +56,26 @@
         "Einfach zu haben",
         "Vaiana",
         "Walking on Sunshine"
+      ],
+      "movie_choices_es": [
+        "Easy A",
+        "Vaiana",
+        "Walking on Sunshine"
+      ],
+      "movie_choices_fr": [
+        "Easy A",
+        "Vaiana : La Légende du bout du monde",
+        "Walking on Sunshine"
+      ],
+      "movie_choices_it": [
+        "Easy Girl",
+        "Oceania",
+        "Walking on Sunshine"
+      ],
+      "movie_choices_nl": [
+        "Easy A",
+        "Vaiana",
+        "Walking on Sunshine"
       ]
     },
     {
@@ -141,6 +161,26 @@
         "Rocky III",
         "Der Zauberer von Oz",
         "Die Schöne und das Biest"
+      ],
+      "movie_choices_es": [
+        "Rocky III",
+        "El mago de Oz",
+        "La bella y la bestia"
+      ],
+      "movie_choices_fr": [
+        "Rocky III",
+        "Le Magicien d'Oz",
+        "La Belle et la Bête"
+      ],
+      "movie_choices_it": [
+        "Rocky III",
+        "Il mago di Oz",
+        "La bella e la bestia"
+      ],
+      "movie_choices_nl": [
+        "Rocky III",
+        "The Wizard of Oz",
+        "Belle en het Beest"
       ]
     },
     {
@@ -226,6 +266,26 @@
         "Titanic",
         "Pitch Perfect",
         "Zurück in die Zukunft"
+      ],
+      "movie_choices_es": [
+        "Titanic",
+        "Dando la nota",
+        "Regreso al futuro"
+      ],
+      "movie_choices_fr": [
+        "Titanic",
+        "Pitch Perfect",
+        "Retour vers le futur"
+      ],
+      "movie_choices_it": [
+        "Titanic",
+        "Pitch Perfect",
+        "Ritorno al futuro"
+      ],
+      "movie_choices_nl": [
+        "Titanic",
+        "Pitch Perfect",
+        "Back to the Future"
       ]
     },
     {
@@ -270,6 +330,26 @@
       "movie_choices_de": [
         "Footloose",
         "Die Schöne und das Biest",
+        "Spider-Man 2"
+      ],
+      "movie_choices_es": [
+        "Footloose",
+        "La bella y la bestia",
+        "Spider-Man 2"
+      ],
+      "movie_choices_fr": [
+        "Footloose",
+        "La Belle et la Bête",
+        "Spider-Man 2"
+      ],
+      "movie_choices_it": [
+        "Footloose",
+        "La bella e la bestia",
+        "Spider-Man 2"
+      ],
+      "movie_choices_nl": [
+        "Footloose",
+        "Belle en het Beest",
         "Spider-Man 2"
       ]
     },
@@ -316,6 +396,26 @@
         "Frühstück bei Tiffany",
         "Die Tribute von Panem – Mockingjay",
         "Bodyguard"
+      ],
+      "movie_choices_es": [
+        "Desayuno con diamantes",
+        "Los juegos del hambre: Sinsajo",
+        "El guardaespaldas"
+      ],
+      "movie_choices_fr": [
+        "Diamants sur canapé",
+        "Hunger Games : La Révolte",
+        "The Bodyguard"
+      ],
+      "movie_choices_it": [
+        "Colazione da Tiffany",
+        "Hunger Games - Il canto della rivolta",
+        "The Bodyguard"
+      ],
+      "movie_choices_nl": [
+        "Breakfast at Tiffany's",
+        "The Hunger Games: Mockingjay",
+        "The Bodyguard"
       ]
     },
     {
@@ -361,6 +461,26 @@
         "A Star Is Born",
         "Grease",
         "Der Zauberer von Oz"
+      ],
+      "movie_choices_es": [
+        "Ha nacido una estrella",
+        "Grease",
+        "El mago de Oz"
+      ],
+      "movie_choices_fr": [
+        "Une étoile est née",
+        "Grease",
+        "Le Magicien d'Oz"
+      ],
+      "movie_choices_it": [
+        "È nata una stella",
+        "Grease",
+        "Il mago di Oz"
+      ],
+      "movie_choices_nl": [
+        "A Star Is Born",
+        "Grease",
+        "The Wizard of Oz"
       ]
     },
     {
@@ -404,6 +524,26 @@
       ],
       "movie_choices_de": [
         "Der Zauberer von Oz",
+        "Grease",
+        "Coco"
+      ],
+      "movie_choices_es": [
+        "El mago de Oz",
+        "Grease",
+        "Coco"
+      ],
+      "movie_choices_fr": [
+        "Le Magicien d'Oz",
+        "Grease",
+        "Coco"
+      ],
+      "movie_choices_it": [
+        "Il mago di Oz",
+        "Grease",
+        "Coco"
+      ],
+      "movie_choices_nl": [
+        "The Wizard of Oz",
         "Grease",
         "Coco"
       ]
@@ -451,6 +591,26 @@
         "Die Schöne und das Biest",
         "Arielle, die Meerjungfrau",
         "Thriller"
+      ],
+      "movie_choices_es": [
+        "La bella y la bestia",
+        "La sirenita",
+        "Thriller"
+      ],
+      "movie_choices_fr": [
+        "La Belle et la Bête",
+        "La Petite Sirène",
+        "Thriller"
+      ],
+      "movie_choices_it": [
+        "La bella e la bestia",
+        "La sirenetta",
+        "Thriller"
+      ],
+      "movie_choices_nl": [
+        "Belle en het Beest",
+        "De kleine zeemeermin",
+        "Thriller"
       ]
     },
     {
@@ -495,6 +655,26 @@
       "movie_choices_de": [
         "Grease",
         "Einfach zu haben",
+        "La La Land"
+      ],
+      "movie_choices_es": [
+        "Grease",
+        "Easy A",
+        "La La Land"
+      ],
+      "movie_choices_fr": [
+        "Grease",
+        "Easy A",
+        "La La Land"
+      ],
+      "movie_choices_it": [
+        "Grease",
+        "Easy Girl",
+        "La La Land"
+      ],
+      "movie_choices_nl": [
+        "Grease",
+        "Easy A",
         "La La Land"
       ]
     },
@@ -541,6 +721,26 @@
         "Pinocchio",
         "Spider-Man 2",
         "Schneewittchen und die sieben Zwerge"
+      ],
+      "movie_choices_es": [
+        "Pinocho",
+        "Spider-Man 2",
+        "Blancanieves y los siete enanitos"
+      ],
+      "movie_choices_fr": [
+        "Pinocchio",
+        "Spider-Man 2",
+        "Blanche-Neige et les Sept Nains"
+      ],
+      "movie_choices_it": [
+        "Pinocchio",
+        "Spider-Man 2",
+        "Biancaneve e i sette nani"
+      ],
+      "movie_choices_nl": [
+        "Pinocchio",
+        "Spider-Man 2",
+        "Sneeuwwitje en de zeven dwergen"
       ]
     },
     {
@@ -584,6 +784,26 @@
       ],
       "movie_choices_de": [
         "Meine Lieder, meine Träume",
+        "Titanic",
+        "Aladdin"
+      ],
+      "movie_choices_es": [
+        "Sonrisas y lágrimas",
+        "Titanic",
+        "Aladdín"
+      ],
+      "movie_choices_fr": [
+        "La Mélodie du bonheur",
+        "Titanic",
+        "Aladdin"
+      ],
+      "movie_choices_it": [
+        "Tutti insieme appassionatamente",
+        "Titanic",
+        "Aladdin"
+      ],
+      "movie_choices_nl": [
+        "The Sound of Music",
         "Titanic",
         "Aladdin"
       ]
@@ -631,6 +851,26 @@
         "Zurück in die Zukunft",
         "Girls Just Want to Have Fun",
         "Anyone But You"
+      ],
+      "movie_choices_es": [
+        "Regreso al futuro",
+        "Girls Just Want to Have Fun",
+        "Cualquiera menos tú"
+      ],
+      "movie_choices_fr": [
+        "Retour vers le futur",
+        "Girls Just Want to Have Fun",
+        "Tout sauf toi"
+      ],
+      "movie_choices_it": [
+        "Ritorno al futuro",
+        "Girls Just Want to Have Fun",
+        "Tutti tranne te"
+      ],
+      "movie_choices_nl": [
+        "Back to the Future",
+        "Girls Just Want to Have Fun",
+        "Anyone But You"
       ]
     },
     {
@@ -675,6 +915,26 @@
       "movie_choices_de": [
         "Der König der Löwen",
         "Bodyguard",
+        "Mulan"
+      ],
+      "movie_choices_es": [
+        "El rey león",
+        "El guardaespaldas",
+        "Mulan"
+      ],
+      "movie_choices_fr": [
+        "Le Roi lion",
+        "The Bodyguard",
+        "Mulan"
+      ],
+      "movie_choices_it": [
+        "Il re leone",
+        "The Bodyguard",
+        "Mulan"
+      ],
+      "movie_choices_nl": [
+        "De Leeuwenkoning",
+        "The Bodyguard",
         "Mulan"
       ]
     },
@@ -721,6 +981,26 @@
         "Meine Lieder, meine Träume",
         "La La Land",
         "Zurück in die Zukunft"
+      ],
+      "movie_choices_es": [
+        "Sonrisas y lágrimas",
+        "La La Land",
+        "Regreso al futuro"
+      ],
+      "movie_choices_fr": [
+        "La Mélodie du bonheur",
+        "La La Land",
+        "Retour vers le futur"
+      ],
+      "movie_choices_it": [
+        "Tutti insieme appassionatamente",
+        "La La Land",
+        "Ritorno al futuro"
+      ],
+      "movie_choices_nl": [
+        "The Sound of Music",
+        "La La Land",
+        "Back to the Future"
       ]
     },
     {
@@ -766,6 +1046,26 @@
         "Grease",
         "Hairspray",
         "Der Zauberer von Oz"
+      ],
+      "movie_choices_es": [
+        "Grease",
+        "Hairspray",
+        "El mago de Oz"
+      ],
+      "movie_choices_fr": [
+        "Grease",
+        "Hairspray",
+        "Le Magicien d'Oz"
+      ],
+      "movie_choices_it": [
+        "Grease",
+        "Hairspray",
+        "Il mago di Oz"
+      ],
+      "movie_choices_nl": [
+        "Grease",
+        "Hairspray",
+        "The Wizard of Oz"
       ]
     },
     {
@@ -811,6 +1111,26 @@
         "Bodyguard",
         "Pitch Perfect",
         "La La Land"
+      ],
+      "movie_choices_es": [
+        "El guardaespaldas",
+        "Dando la nota",
+        "La La Land"
+      ],
+      "movie_choices_fr": [
+        "The Bodyguard",
+        "Pitch Perfect",
+        "La La Land"
+      ],
+      "movie_choices_it": [
+        "The Bodyguard",
+        "Pitch Perfect",
+        "La La Land"
+      ],
+      "movie_choices_nl": [
+        "The Bodyguard",
+        "Pitch Perfect",
+        "La La Land"
       ]
     },
     {
@@ -853,6 +1173,26 @@
         "Moana"
       ],
       "movie_choices_de": [
+        "Jailhouse Rock",
+        "La La Land",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "El rock de la cárcel",
+        "La La Land",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Le Rock du bagne",
+        "La La Land",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Il delinquente del rock and roll",
+        "La La Land",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
         "Jailhouse Rock",
         "La La Land",
         "Vaiana"
@@ -901,6 +1241,26 @@
         "Schneewittchen und die sieben Zwerge",
         "Der Zauberer von Oz",
         "Grease"
+      ],
+      "movie_choices_es": [
+        "Blancanieves y los siete enanitos",
+        "El mago de Oz",
+        "Grease"
+      ],
+      "movie_choices_fr": [
+        "Blanche-Neige et les Sept Nains",
+        "Le Magicien d'Oz",
+        "Grease"
+      ],
+      "movie_choices_it": [
+        "Biancaneve e i sette nani",
+        "Il mago di Oz",
+        "Grease"
+      ],
+      "movie_choices_nl": [
+        "Sneeuwwitje en de zeven dwergen",
+        "The Wizard of Oz",
+        "Grease"
       ]
     },
     {
@@ -945,6 +1305,26 @@
       "movie_choices_de": [
         "Blondinen bevorzugt",
         "Schneewittchen und die sieben Zwerge",
+        "Mamma Mia! Here We Go Again"
+      ],
+      "movie_choices_es": [
+        "Los caballeros las prefieren rubias",
+        "Blancanieves y los siete enanitos",
+        "Mamma Mia! Una y otra vez"
+      ],
+      "movie_choices_fr": [
+        "Les hommes préfèrent les blondes",
+        "Blanche-Neige et les Sept Nains",
+        "Mamma Mia! Here We Go Again"
+      ],
+      "movie_choices_it": [
+        "Gli uomini preferiscono le bionde",
+        "Biancaneve e i sette nani",
+        "Mamma Mia! Here We Go Again"
+      ],
+      "movie_choices_nl": [
+        "Gentlemen Prefer Blondes",
+        "Sneeuwwitje en de zeven dwergen",
         "Mamma Mia! Here We Go Again"
       ]
     },
@@ -991,6 +1371,26 @@
         "Saturday Night Fever",
         "Mamma Mia!",
         "Blondinen bevorzugt"
+      ],
+      "movie_choices_es": [
+        "Fiebre del sábado noche",
+        "Mamma Mia!",
+        "Los caballeros las prefieren rubias"
+      ],
+      "movie_choices_fr": [
+        "La Fièvre du samedi soir",
+        "Mamma Mia!",
+        "Les hommes préfèrent les blondes"
+      ],
+      "movie_choices_it": [
+        "La febbre del sabato sera",
+        "Mamma Mia!",
+        "Gli uomini preferiscono le bionde"
+      ],
+      "movie_choices_nl": [
+        "Saturday Night Fever",
+        "Mamma Mia!",
+        "Gentlemen Prefer Blondes"
       ]
     },
     {
@@ -1036,6 +1436,26 @@
         "Meine Lieder, meine Träume",
         "Girls Just Want to Have Fun",
         "Die Eiskönigin"
+      ],
+      "movie_choices_es": [
+        "Sonrisas y lágrimas",
+        "Girls Just Want to Have Fun",
+        "Frozen: El reino del hielo"
+      ],
+      "movie_choices_fr": [
+        "La Mélodie du bonheur",
+        "Girls Just Want to Have Fun",
+        "La Reine des neiges"
+      ],
+      "movie_choices_it": [
+        "Tutti insieme appassionatamente",
+        "Girls Just Want to Have Fun",
+        "Frozen - Il regno di ghiaccio"
+      ],
+      "movie_choices_nl": [
+        "The Sound of Music",
+        "Girls Just Want to Have Fun",
+        "Frozen"
       ]
     },
     {
@@ -1080,6 +1500,26 @@
       "movie_choices_de": [
         "Die Tribute von Panem – The Hunger Games",
         "Frühstück bei Tiffany",
+        "Saturday Night Fever"
+      ],
+      "movie_choices_es": [
+        "Los juegos del hambre",
+        "Desayuno con diamantes",
+        "Fiebre del sábado noche"
+      ],
+      "movie_choices_fr": [
+        "Hunger Games",
+        "Diamants sur canapé",
+        "La Fièvre du samedi soir"
+      ],
+      "movie_choices_it": [
+        "The Hunger Games",
+        "Colazione da Tiffany",
+        "La febbre del sabato sera"
+      ],
+      "movie_choices_nl": [
+        "The Hunger Games",
+        "Breakfast at Tiffany's",
         "Saturday Night Fever"
       ]
     },
@@ -1126,6 +1566,26 @@
         "La La Land",
         "Pitch Perfect",
         "Einfach zu haben"
+      ],
+      "movie_choices_es": [
+        "La La Land",
+        "Dando la nota",
+        "Easy A"
+      ],
+      "movie_choices_fr": [
+        "La La Land",
+        "Pitch Perfect",
+        "Easy A"
+      ],
+      "movie_choices_it": [
+        "La La Land",
+        "Pitch Perfect",
+        "Easy Girl"
+      ],
+      "movie_choices_nl": [
+        "La La Land",
+        "Pitch Perfect",
+        "Easy A"
       ]
     },
     {
@@ -1170,6 +1630,26 @@
       "movie_choices_de": [
         "La La Land",
         "Schneewittchen und die sieben Zwerge",
+        "Aladdin"
+      ],
+      "movie_choices_es": [
+        "La La Land",
+        "Blancanieves y los siete enanitos",
+        "Aladdín"
+      ],
+      "movie_choices_fr": [
+        "La La Land",
+        "Blanche-Neige et les Sept Nains",
+        "Aladdin"
+      ],
+      "movie_choices_it": [
+        "La La Land",
+        "Biancaneve e i sette nani",
+        "Aladdin"
+      ],
+      "movie_choices_nl": [
+        "La La Land",
+        "Sneeuwwitje en de zeven dwergen",
         "Aladdin"
       ]
     },
@@ -1256,6 +1736,26 @@
         "Twilight: Biss zum Ende der Nacht",
         "Rocky III",
         "Mamma Mia!"
+      ],
+      "movie_choices_es": [
+        "The Twilight Saga: Breaking Dawn",
+        "Rocky III",
+        "Mamma Mia!"
+      ],
+      "movie_choices_fr": [
+        "The Twilight Saga: Breaking Dawn",
+        "Rocky III",
+        "Mamma Mia!"
+      ],
+      "movie_choices_it": [
+        "The Twilight Saga: Breaking Dawn",
+        "Rocky III",
+        "Mamma Mia!"
+      ],
+      "movie_choices_nl": [
+        "The Twilight Saga: Breaking Dawn",
+        "Rocky III",
+        "Mamma Mia!"
       ]
     },
     {
@@ -1300,6 +1800,26 @@
       "movie_choices_de": [
         "Shrek 2",
         "Blondinen bevorzugt",
+        "Rocky III"
+      ],
+      "movie_choices_es": [
+        "Shrek 2",
+        "Los caballeros las prefieren rubias",
+        "Rocky III"
+      ],
+      "movie_choices_fr": [
+        "Shrek 2",
+        "Les hommes préfèrent les blondes",
+        "Rocky III"
+      ],
+      "movie_choices_it": [
+        "Shrek 2",
+        "Gli uomini preferiscono le bionde",
+        "Rocky III"
+      ],
+      "movie_choices_nl": [
+        "Shrek 2",
+        "Gentlemen Prefer Blondes",
         "Rocky III"
       ]
     },
@@ -1346,6 +1866,26 @@
         "La La Land",
         "Twilight: Biss zum Ende der Nacht",
         "Walking on Sunshine"
+      ],
+      "movie_choices_es": [
+        "La La Land",
+        "The Twilight Saga: Breaking Dawn",
+        "Walking on Sunshine"
+      ],
+      "movie_choices_fr": [
+        "La La Land",
+        "The Twilight Saga: Breaking Dawn",
+        "Walking on Sunshine"
+      ],
+      "movie_choices_it": [
+        "La La Land",
+        "The Twilight Saga: Breaking Dawn",
+        "Walking on Sunshine"
+      ],
+      "movie_choices_nl": [
+        "La La Land",
+        "The Twilight Saga: Breaking Dawn",
+        "Walking on Sunshine"
       ]
     },
     {
@@ -1390,6 +1930,26 @@
       "movie_choices_de": [
         "Ich – Einfach unverbesserlich 2",
         "Die Tribute von Panem – Mockingjay",
+        "Dirty Dancing"
+      ],
+      "movie_choices_es": [
+        "Gru, mi villano favorito 2",
+        "Los juegos del hambre: Sinsajo",
+        "Dirty Dancing"
+      ],
+      "movie_choices_fr": [
+        "Moi, moche et méchant 2",
+        "Hunger Games : La Révolte",
+        "Dirty Dancing"
+      ],
+      "movie_choices_it": [
+        "Cattivissimo me 2",
+        "Hunger Games - Il canto della rivolta",
+        "Dirty Dancing"
+      ],
+      "movie_choices_nl": [
+        "Verschrikkelijke Ikke 2",
+        "The Hunger Games: Mockingjay",
         "Dirty Dancing"
       ]
     },
@@ -1436,6 +1996,26 @@
         "Die Eiskönigin",
         "Die Schöne und das Biest",
         "Einfach zu haben"
+      ],
+      "movie_choices_es": [
+        "Frozen: El reino del hielo",
+        "La bella y la bestia",
+        "Easy A"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges",
+        "La Belle et la Bête",
+        "Easy A"
+      ],
+      "movie_choices_it": [
+        "Frozen - Il regno di ghiaccio",
+        "La bella e la bestia",
+        "Easy Girl"
+      ],
+      "movie_choices_nl": [
+        "Frozen",
+        "Belle en het Beest",
+        "Easy A"
       ]
     },
     {
@@ -1481,6 +2061,26 @@
         "Anyone But You",
         "High School Musical",
         "Ich – Einfach unverbesserlich 2"
+      ],
+      "movie_choices_es": [
+        "Cualquiera menos tú",
+        "High School Musical",
+        "Gru, mi villano favorito 2"
+      ],
+      "movie_choices_fr": [
+        "Tout sauf toi",
+        "High School Musical",
+        "Moi, moche et méchant 2"
+      ],
+      "movie_choices_it": [
+        "Tutti tranne te",
+        "High School Musical",
+        "Cattivissimo me 2"
+      ],
+      "movie_choices_nl": [
+        "Anyone But You",
+        "High School Musical",
+        "Verschrikkelijke Ikke 2"
       ]
     },
     {
@@ -1525,6 +2125,26 @@
       "movie_choices_de": [
         "Thriller",
         "Bodyguard",
+        "Hairspray"
+      ],
+      "movie_choices_es": [
+        "Thriller",
+        "El guardaespaldas",
+        "Hairspray"
+      ],
+      "movie_choices_fr": [
+        "Thriller",
+        "The Bodyguard",
+        "Hairspray"
+      ],
+      "movie_choices_it": [
+        "Thriller",
+        "The Bodyguard",
+        "Hairspray"
+      ],
+      "movie_choices_nl": [
+        "Thriller",
+        "The Bodyguard",
         "Hairspray"
       ]
     },
@@ -1571,6 +2191,26 @@
         "Vaiana",
         "Hairspray",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Vaiana",
+        "Hairspray",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "Vaiana : La Légende du bout du monde",
+        "Hairspray",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Oceania",
+        "Hairspray",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Vaiana",
+        "Hairspray",
+        "Rapunzel"
       ]
     },
     {
@@ -1616,6 +2256,26 @@
         "Arielle, die Meerjungfrau",
         "Rocky III",
         "Bodyguard"
+      ],
+      "movie_choices_es": [
+        "La sirenita",
+        "Rocky III",
+        "El guardaespaldas"
+      ],
+      "movie_choices_fr": [
+        "La Petite Sirène",
+        "Rocky III",
+        "The Bodyguard"
+      ],
+      "movie_choices_it": [
+        "La sirenetta",
+        "Rocky III",
+        "The Bodyguard"
+      ],
+      "movie_choices_nl": [
+        "De kleine zeemeermin",
+        "Rocky III",
+        "The Bodyguard"
       ]
     },
     {
@@ -1661,6 +2321,26 @@
         "The Greatest Showman",
         "Vaiana",
         "Hannah Montana – Der Film"
+      ],
+      "movie_choices_es": [
+        "El gran showman",
+        "Vaiana",
+        "Hannah Montana: La película"
+      ],
+      "movie_choices_fr": [
+        "The Greatest Showman",
+        "Vaiana : La Légende du bout du monde",
+        "Hannah Montana, le film"
+      ],
+      "movie_choices_it": [
+        "The Greatest Showman",
+        "Oceania",
+        "Hannah Montana: The Movie"
+      ],
+      "movie_choices_nl": [
+        "The Greatest Showman",
+        "Vaiana",
+        "Hannah Montana: The Movie"
       ]
     },
     {
@@ -1746,6 +2426,26 @@
         "Toy Story",
         "Anyone But You",
         "Der König der Löwen"
+      ],
+      "movie_choices_es": [
+        "Toy Story",
+        "Cualquiera menos tú",
+        "El rey león"
+      ],
+      "movie_choices_fr": [
+        "Toy Story",
+        "Tout sauf toi",
+        "Le Roi lion"
+      ],
+      "movie_choices_it": [
+        "Toy Story",
+        "Tutti tranne te",
+        "Il re leone"
+      ],
+      "movie_choices_nl": [
+        "Toy Story",
+        "Anyone But You",
+        "De Leeuwenkoning"
       ]
     },
     {
@@ -1831,6 +2531,26 @@
         "Hannah Montana – Der Film",
         "Die Tribute von Panem – The Hunger Games",
         "Mulan"
+      ],
+      "movie_choices_es": [
+        "Hannah Montana: La película",
+        "Los juegos del hambre",
+        "Mulan"
+      ],
+      "movie_choices_fr": [
+        "Hannah Montana, le film",
+        "Hunger Games",
+        "Mulan"
+      ],
+      "movie_choices_it": [
+        "Hannah Montana: The Movie",
+        "The Hunger Games",
+        "Mulan"
+      ],
+      "movie_choices_nl": [
+        "Hannah Montana: The Movie",
+        "The Hunger Games",
+        "Mulan"
       ]
     },
     {
@@ -1875,6 +2595,26 @@
       "movie_choices_de": [
         "Aladdin",
         "Blondinen bevorzugt",
+        "Rocky III"
+      ],
+      "movie_choices_es": [
+        "Aladdín",
+        "Los caballeros las prefieren rubias",
+        "Rocky III"
+      ],
+      "movie_choices_fr": [
+        "Aladdin",
+        "Les hommes préfèrent les blondes",
+        "Rocky III"
+      ],
+      "movie_choices_it": [
+        "Aladdin",
+        "Gli uomini preferiscono le bionde",
+        "Rocky III"
+      ],
+      "movie_choices_nl": [
+        "Aladdin",
+        "Gentlemen Prefer Blondes",
         "Rocky III"
       ]
     },
@@ -1921,6 +2661,26 @@
         "Aladdin",
         "Ich – Einfach unverbesserlich 2",
         "La La Land"
+      ],
+      "movie_choices_es": [
+        "Aladdín",
+        "Gru, mi villano favorito 2",
+        "La La Land"
+      ],
+      "movie_choices_fr": [
+        "Aladdin",
+        "Moi, moche et méchant 2",
+        "La La Land"
+      ],
+      "movie_choices_it": [
+        "Aladdin",
+        "Cattivissimo me 2",
+        "La La Land"
+      ],
+      "movie_choices_nl": [
+        "Aladdin",
+        "Verschrikkelijke Ikke 2",
+        "La La Land"
       ]
     },
     {
@@ -1966,6 +2726,26 @@
         "Aladdin",
         "Hannah Montana – Der Film",
         "Blondinen bevorzugt"
+      ],
+      "movie_choices_es": [
+        "Aladdín",
+        "Hannah Montana: La película",
+        "Los caballeros las prefieren rubias"
+      ],
+      "movie_choices_fr": [
+        "Aladdin",
+        "Hannah Montana, le film",
+        "Les hommes préfèrent les blondes"
+      ],
+      "movie_choices_it": [
+        "Aladdin",
+        "Hannah Montana: The Movie",
+        "Gli uomini preferiscono le bionde"
+      ],
+      "movie_choices_nl": [
+        "Aladdin",
+        "Hannah Montana: The Movie",
+        "Gentlemen Prefer Blondes"
       ]
     },
     {
@@ -2011,6 +2791,26 @@
         "Coco",
         "The Greatest Showman",
         "Die Schöne und das Biest"
+      ],
+      "movie_choices_es": [
+        "Coco",
+        "El gran showman",
+        "La bella y la bestia"
+      ],
+      "movie_choices_fr": [
+        "Coco",
+        "The Greatest Showman",
+        "La Belle et la Bête"
+      ],
+      "movie_choices_it": [
+        "Coco",
+        "The Greatest Showman",
+        "La bella e la bestia"
+      ],
+      "movie_choices_nl": [
+        "Coco",
+        "The Greatest Showman",
+        "Belle en het Beest"
       ]
     },
     {
@@ -2056,6 +2856,26 @@
         "Rapunzel – Neu verföhnt",
         "Toy Story",
         "Der König der Löwen"
+      ],
+      "movie_choices_es": [
+        "Enredados",
+        "Toy Story",
+        "El rey león"
+      ],
+      "movie_choices_fr": [
+        "Raiponce",
+        "Toy Story",
+        "Le Roi lion"
+      ],
+      "movie_choices_it": [
+        "Rapunzel - L'intreccio della torre",
+        "Toy Story",
+        "Il re leone"
+      ],
+      "movie_choices_nl": [
+        "Rapunzel",
+        "Toy Story",
+        "De Leeuwenkoning"
       ]
     },
     {
@@ -2099,6 +2919,26 @@
       ],
       "movie_choices_de": [
         "Die Eiskönigin",
+        "Full House",
+        "Coco"
+      ],
+      "movie_choices_es": [
+        "Frozen: El reino del hielo",
+        "Padres forzosos",
+        "Coco"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges",
+        "La Fête à la maison",
+        "Coco"
+      ],
+      "movie_choices_it": [
+        "Frozen - Il regno di ghiaccio",
+        "Gli amici di papà",
+        "Coco"
+      ],
+      "movie_choices_nl": [
+        "Frozen",
         "Full House",
         "Coco"
       ]
@@ -2146,6 +2986,26 @@
         "Die Tribute von Panem – Mockingjay",
         "Walking on Sunshine",
         "Bodyguard"
+      ],
+      "movie_choices_es": [
+        "Los juegos del hambre: Sinsajo",
+        "Walking on Sunshine",
+        "El guardaespaldas"
+      ],
+      "movie_choices_fr": [
+        "Hunger Games : La Révolte",
+        "Walking on Sunshine",
+        "The Bodyguard"
+      ],
+      "movie_choices_it": [
+        "Hunger Games - Il canto della rivolta",
+        "Walking on Sunshine",
+        "The Bodyguard"
+      ],
+      "movie_choices_nl": [
+        "The Hunger Games: Mockingjay",
+        "Walking on Sunshine",
+        "The Bodyguard"
       ]
     },
     {
@@ -2191,6 +3051,26 @@
         "The Breakfast Club",
         "Blondinen bevorzugt",
         "Twilight: Biss zum Ende der Nacht"
+      ],
+      "movie_choices_es": [
+        "El club de los cinco",
+        "Los caballeros las prefieren rubias",
+        "The Twilight Saga: Breaking Dawn"
+      ],
+      "movie_choices_fr": [
+        "The Breakfast Club",
+        "Les hommes préfèrent les blondes",
+        "The Twilight Saga: Breaking Dawn"
+      ],
+      "movie_choices_it": [
+        "The Breakfast Club",
+        "Gli uomini preferiscono le bionde",
+        "The Twilight Saga: Breaking Dawn"
+      ],
+      "movie_choices_nl": [
+        "The Breakfast Club",
+        "Gentlemen Prefer Blondes",
+        "The Twilight Saga: Breaking Dawn"
       ]
     },
     {
@@ -2276,6 +3156,26 @@
         "Mamma Mia!",
         "Friends",
         "Blondinen bevorzugt"
+      ],
+      "movie_choices_es": [
+        "Mamma Mia!",
+        "Friends",
+        "Los caballeros las prefieren rubias"
+      ],
+      "movie_choices_fr": [
+        "Mamma Mia!",
+        "Friends",
+        "Les hommes préfèrent les blondes"
+      ],
+      "movie_choices_it": [
+        "Mamma Mia!",
+        "Friends",
+        "Gli uomini preferiscono le bionde"
+      ],
+      "movie_choices_nl": [
+        "Mamma Mia!",
+        "Friends",
+        "Gentlemen Prefer Blondes"
       ]
     },
     {
@@ -2361,6 +3261,26 @@
         "Mamma Mia!",
         "Die Tribute von Panem – The Hunger Games",
         "Schneewittchen und die sieben Zwerge"
+      ],
+      "movie_choices_es": [
+        "Mamma Mia!",
+        "Los juegos del hambre",
+        "Blancanieves y los siete enanitos"
+      ],
+      "movie_choices_fr": [
+        "Mamma Mia!",
+        "Hunger Games",
+        "Blanche-Neige et les Sept Nains"
+      ],
+      "movie_choices_it": [
+        "Mamma Mia!",
+        "The Hunger Games",
+        "Biancaneve e i sette nani"
+      ],
+      "movie_choices_nl": [
+        "Mamma Mia!",
+        "The Hunger Games",
+        "Sneeuwwitje en de zeven dwergen"
       ]
     },
     {
@@ -2446,6 +3366,26 @@
         "Mamma Mia!",
         "Grease",
         "Die Tribute von Panem – Mockingjay"
+      ],
+      "movie_choices_es": [
+        "Mamma Mia!",
+        "Grease",
+        "Los juegos del hambre: Sinsajo"
+      ],
+      "movie_choices_fr": [
+        "Mamma Mia!",
+        "Grease",
+        "Hunger Games : La Révolte"
+      ],
+      "movie_choices_it": [
+        "Mamma Mia!",
+        "Grease",
+        "Hunger Games - Il canto della rivolta"
+      ],
+      "movie_choices_nl": [
+        "Mamma Mia!",
+        "Grease",
+        "The Hunger Games: Mockingjay"
       ]
     },
     {
@@ -2531,6 +3471,26 @@
         "Grease",
         "Jailhouse Rock",
         "Zurück in die Zukunft"
+      ],
+      "movie_choices_es": [
+        "Grease",
+        "El rock de la cárcel",
+        "Regreso al futuro"
+      ],
+      "movie_choices_fr": [
+        "Grease",
+        "Le Rock du bagne",
+        "Retour vers le futur"
+      ],
+      "movie_choices_it": [
+        "Grease",
+        "Il delinquente del rock and roll",
+        "Ritorno al futuro"
+      ],
+      "movie_choices_nl": [
+        "Grease",
+        "Jailhouse Rock",
+        "Back to the Future"
       ]
     },
     {
@@ -2576,6 +3536,26 @@
         "Hairspray",
         "Grease",
         "Blondinen bevorzugt"
+      ],
+      "movie_choices_es": [
+        "Hairspray",
+        "Grease",
+        "Los caballeros las prefieren rubias"
+      ],
+      "movie_choices_fr": [
+        "Hairspray",
+        "Grease",
+        "Les hommes préfèrent les blondes"
+      ],
+      "movie_choices_it": [
+        "Hairspray",
+        "Grease",
+        "Gli uomini preferiscono le bionde"
+      ],
+      "movie_choices_nl": [
+        "Hairspray",
+        "Grease",
+        "Gentlemen Prefer Blondes"
       ]
     },
     {
@@ -2621,6 +3601,26 @@
         "Pitch Perfect",
         "Vaiana",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Dando la nota",
+        "Vaiana",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "Pitch Perfect",
+        "Vaiana : La Légende du bout du monde",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Pitch Perfect",
+        "Oceania",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Pitch Perfect",
+        "Vaiana",
+        "Rapunzel"
       ]
     },
     {
@@ -2666,6 +3666,26 @@
         "Walking on Sunshine",
         "Rapunzel – Neu verföhnt",
         "Zurück in die Zukunft"
+      ],
+      "movie_choices_es": [
+        "Walking on Sunshine",
+        "Enredados",
+        "Regreso al futuro"
+      ],
+      "movie_choices_fr": [
+        "Walking on Sunshine",
+        "Raiponce",
+        "Retour vers le futur"
+      ],
+      "movie_choices_it": [
+        "Walking on Sunshine",
+        "Rapunzel - L'intreccio della torre",
+        "Ritorno al futuro"
+      ],
+      "movie_choices_nl": [
+        "Walking on Sunshine",
+        "Rapunzel",
+        "Back to the Future"
       ]
     },
     {
@@ -2711,6 +3731,26 @@
         "Friends",
         "Die Schöne und das Biest",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Friends",
+        "La bella y la bestia",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "Friends",
+        "La Belle et la Bête",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Friends",
+        "La bella e la bestia",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Friends",
+        "Belle en het Beest",
+        "Rapunzel"
       ]
     },
     {
@@ -2756,6 +3796,26 @@
         "Girls Just Want to Have Fun",
         "Der König der Löwen",
         "Die Tribute von Panem – Mockingjay"
+      ],
+      "movie_choices_es": [
+        "Girls Just Want to Have Fun",
+        "El rey león",
+        "Los juegos del hambre: Sinsajo"
+      ],
+      "movie_choices_fr": [
+        "Girls Just Want to Have Fun",
+        "Le Roi lion",
+        "Hunger Games : La Révolte"
+      ],
+      "movie_choices_it": [
+        "Girls Just Want to Have Fun",
+        "Il re leone",
+        "Hunger Games - Il canto della rivolta"
+      ],
+      "movie_choices_nl": [
+        "Girls Just Want to Have Fun",
+        "De Leeuwenkoning",
+        "The Hunger Games: Mockingjay"
       ]
     },
     {
@@ -2800,6 +3860,26 @@
       "movie_choices_de": [
         "Mamma Mia! Here We Go Again",
         "Zurück in die Zukunft",
+        "Spider-Man 2"
+      ],
+      "movie_choices_es": [
+        "Mamma Mia! Una y otra vez",
+        "Regreso al futuro",
+        "Spider-Man 2"
+      ],
+      "movie_choices_fr": [
+        "Mamma Mia! Here We Go Again",
+        "Retour vers le futur",
+        "Spider-Man 2"
+      ],
+      "movie_choices_it": [
+        "Mamma Mia! Here We Go Again",
+        "Ritorno al futuro",
+        "Spider-Man 2"
+      ],
+      "movie_choices_nl": [
+        "Mamma Mia! Here We Go Again",
+        "Back to the Future",
         "Spider-Man 2"
       ]
     },
@@ -2886,6 +3966,26 @@
         "Annie",
         "Full House",
         "Arielle, die Meerjungfrau"
+      ],
+      "movie_choices_es": [
+        "Annie",
+        "Padres forzosos",
+        "La sirenita"
+      ],
+      "movie_choices_fr": [
+        "Annie",
+        "La Fête à la maison",
+        "La Petite Sirène"
+      ],
+      "movie_choices_it": [
+        "Annie",
+        "Gli amici di papà",
+        "La sirenetta"
+      ],
+      "movie_choices_nl": [
+        "Annie",
+        "Full House",
+        "De kleine zeemeermin"
       ]
     },
     {
@@ -2931,6 +4031,26 @@
         "Annie",
         "Twilight: Biss zum Ende der Nacht",
         "Die Tribute von Panem – Mockingjay"
+      ],
+      "movie_choices_es": [
+        "Annie",
+        "The Twilight Saga: Breaking Dawn",
+        "Los juegos del hambre: Sinsajo"
+      ],
+      "movie_choices_fr": [
+        "Annie",
+        "The Twilight Saga: Breaking Dawn",
+        "Hunger Games : La Révolte"
+      ],
+      "movie_choices_it": [
+        "Annie",
+        "The Twilight Saga: Breaking Dawn",
+        "Hunger Games - Il canto della rivolta"
+      ],
+      "movie_choices_nl": [
+        "Annie",
+        "The Twilight Saga: Breaking Dawn",
+        "The Hunger Games: Mockingjay"
       ]
     },
     {
@@ -2975,6 +4095,26 @@
       "movie_choices_de": [
         "The Greatest Showman",
         "Rapunzel – Neu verföhnt",
+        "Saturday Night Fever"
+      ],
+      "movie_choices_es": [
+        "El gran showman",
+        "Enredados",
+        "Fiebre del sábado noche"
+      ],
+      "movie_choices_fr": [
+        "The Greatest Showman",
+        "Raiponce",
+        "La Fièvre du samedi soir"
+      ],
+      "movie_choices_it": [
+        "The Greatest Showman",
+        "Rapunzel - L'intreccio della torre",
+        "La febbre del sabato sera"
+      ],
+      "movie_choices_nl": [
+        "The Greatest Showman",
+        "Rapunzel",
         "Saturday Night Fever"
       ]
     },
@@ -3061,6 +4201,26 @@
         "The Greatest Showman",
         "Der König der Löwen",
         "Toy Story"
+      ],
+      "movie_choices_es": [
+        "El gran showman",
+        "El rey león",
+        "Toy Story"
+      ],
+      "movie_choices_fr": [
+        "The Greatest Showman",
+        "Le Roi lion",
+        "Toy Story"
+      ],
+      "movie_choices_it": [
+        "The Greatest Showman",
+        "Il re leone",
+        "Toy Story"
+      ],
+      "movie_choices_nl": [
+        "The Greatest Showman",
+        "De Leeuwenkoning",
+        "Toy Story"
       ]
     },
     {
@@ -3106,6 +4266,26 @@
         "The Greatest Showman",
         "Der König der Löwen",
         "Schneewittchen und die sieben Zwerge"
+      ],
+      "movie_choices_es": [
+        "El gran showman",
+        "El rey león",
+        "Blancanieves y los siete enanitos"
+      ],
+      "movie_choices_fr": [
+        "The Greatest Showman",
+        "Le Roi lion",
+        "Blanche-Neige et les Sept Nains"
+      ],
+      "movie_choices_it": [
+        "The Greatest Showman",
+        "Il re leone",
+        "Biancaneve e i sette nani"
+      ],
+      "movie_choices_nl": [
+        "The Greatest Showman",
+        "De Leeuwenkoning",
+        "Sneeuwwitje en de zeven dwergen"
       ]
     },
     {
@@ -3191,6 +4371,26 @@
         "High School Musical",
         "Die Tribute von Panem – The Hunger Games",
         "Die Eiskönigin"
+      ],
+      "movie_choices_es": [
+        "High School Musical",
+        "Los juegos del hambre",
+        "Frozen: El reino del hielo"
+      ],
+      "movie_choices_fr": [
+        "High School Musical",
+        "Hunger Games",
+        "La Reine des neiges"
+      ],
+      "movie_choices_it": [
+        "High School Musical",
+        "The Hunger Games",
+        "Frozen - Il regno di ghiaccio"
+      ],
+      "movie_choices_nl": [
+        "High School Musical",
+        "The Hunger Games",
+        "Frozen"
       ]
     }
   ]
