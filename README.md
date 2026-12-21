@@ -10,13 +10,16 @@ A song starts. Everyone shouts a year at the speakers. Someone is
 gloriously, confidently wrong — and the room lets them know.
 
 Guests join from their phones by scanning a QR code. No app, no accounts.
-Runs on your own Home Assistant.
+Runs on your own Home Assistant. No speaker in Home Assistant? The TV or the
+host's phone can play the music instead.
 
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.1+-41BDF5?style=for-the-badge&logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![Version](https://img.shields.io/github/v/release/mholzi/beatify?style=for-the-badge&color=ff00ff&label=Version)](https://github.com/mholzi/beatify/releases)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 [**Website**](https://beatify-prod.web.app) • [**Get Started**](#setup-in-home-assistant) • [**Supported Speakers**](#supported-speakers) • [**See It In Action**](#the-experience)
+
+[![Open your Home Assistant instance and open the Beatify repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mholzi&repository=beatify&category=integration)
 
 ---
 
