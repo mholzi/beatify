@@ -1413,24 +1413,65 @@ function errorText(data) {
         || utils.t('errors.submissionFailed', 'Submission failed');
 }
 
+// #4008: how long an error stays in the submit button. A longer sentence
+// ("You're not in this game. Scan the QR code to join.") needs more time to
+// read than the old fixed 2 s: ~60 ms per character, 2 s minimum, 8 s cap.
+var SUBMIT_ERROR_MIN_MS = 2000;
+var SUBMIT_ERROR_MAX_MS = 8000;
+var SUBMIT_ERROR_MS_PER_CHAR = 60;
+var submitErrorTimerId = null;
+var submitErrorDismiss = null;
+
+function submitErrorDurationMs(message) {
+    var len = String(message == null ? '' : message).length;
+    return Math.min(SUBMIT_ERROR_MAX_MS, Math.max(SUBMIT_ERROR_MIN_MS, len * SUBMIT_ERROR_MS_PER_CHAR));
+}
+
 /**
  * Show error on submit button
  * @param {string} message - Error message
  */
 export function showSubmitError(message) {
     var submitBtn = document.getElementById('submit-btn');
-    if (submitBtn) {
-        submitBtn.textContent = message;
-        submitBtn.classList.add('is-error');
-        setTimeout(function() {
-            // #2553: restoring the year-mode label in Title & Artist mode left
-            // the button reading "Submit Guess" where it should read the
-            // mode's own label.
-            submitBtn.textContent = titleArtistMode
-                ? utils.t(titleArtistRaceMode ? 'titleArtist.raceGuess' : 'titleArtist.submitGuess')
-                : utils.t('game.submitGuess');
-            submitBtn.classList.remove('is-error');
-        }, 2000);
+    if (!submitBtn) return;
+
+    // A second error replaces the first one's pending restore.
+    if (submitErrorDismiss) submitErrorDismiss(false);
+
+    submitBtn.textContent = message;
+    submitBtn.classList.add('is-error');
+
+    function restore() {
+        // The ack or a new round may have taken the button over meanwhile.
+        if (!submitBtn.classList.contains('is-error')) return;
+        // #2553: restoring the year-mode label in Title & Artist mode left
+        // the button reading "Submit Guess" where it should read the
+        // mode's own label.
+        submitBtn.textContent = titleArtistMode
+            ? utils.t(titleArtistRaceMode ? 'titleArtist.raceGuess' : 'titleArtist.submitGuess')
+            : utils.t('game.submitGuess');
+        submitBtn.classList.remove('is-error');
+    }
+
+    function dismiss(doRestore) {
+        clearTimeout(submitErrorTimerId);
+        submitErrorTimerId = null;
+        submitErrorDismiss = null;
+        if (document.removeEventListener) {
+            document.removeEventListener('pointerdown', onUserAction, true);
+            document.removeEventListener('keydown', onUserAction, true);
+        }
+        if (doRestore) restore();
+    }
+
+    // The next user action at the latest ends the message.
+    function onUserAction() { dismiss(true); }
+
+    submitErrorDismiss = dismiss;
+    submitErrorTimerId = setTimeout(function () { dismiss(true); }, submitErrorDurationMs(message));
+    if (document.addEventListener) {
+        document.addEventListener('pointerdown', onUserAction, true);
+        document.addEventListener('keydown', onUserAction, true);
     }
 }
 
