@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.4-rc6] - 2026-12-21
+
+Sixth candidate for 5.1.4, with one fix on top of rc5.
+
+### Fixed
+- **Admin page** (#3990): the Amazon Music icon is drawn in full again. Its outline had invalid path data, so the browser cut it off.
+
 ## [5.1.4-rc5] - 2026-12-20
 
 Fifth candidate for 5.1.4, with one fix on top of rc4.
