@@ -16,7 +16,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "acorn": "^8.19.2",
     "esbuild": "0.28.2",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "globals": "^17.15.0",
     "stylelint": "^17.16.0",
     "stylelint-declaration-strict-value": "^1.13.0",
