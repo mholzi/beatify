@@ -3380,6 +3380,10 @@ body.theme-dark .admin-controls {
     transition: all 0.2s ease;
 }
 
+.dashboard-link.hidden {
+    display: none;
+}
+
 .dashboard-link:hover {
     background: rgba(0, 245, 255, 0.2);
 }

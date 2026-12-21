@@ -449,6 +449,10 @@ export function updateAdminControls(players) {
     var currentPlayer = players.find(function(p) { return p.name === state.playerName; });
     var playerIsAdmin = currentPlayer?.is_admin === true;
 
+    // #4007: "Cast to TV" opens the TV view; only the host has a use for it.
+    var dashboardLink = document.getElementById('player-dashboard-url');
+    if (dashboardLink) dashboardLink.classList.toggle('hidden', !playerIsAdmin);
+
     if (playerIsAdmin) {
         adminControls.classList.remove('hidden');
         if (lobbyStatus) lobbyStatus.classList.add('hidden');
