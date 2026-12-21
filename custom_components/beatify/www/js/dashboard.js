@@ -2342,6 +2342,8 @@
 
         // Render fun fact (Story 16.4)
         renderFunFact(song);
+        // #4003: the cover hint the phone shows above the fun fact (#2588).
+        renderCoverHint(song);
 
         // #2502: in year mode the lower band becomes the guess axis and the
         // top-three strip goes. Title & Artist mode and a voided round keep the
@@ -2980,6 +2982,26 @@
         textEl.textContent = funFact;
         container.classList.remove('hidden');
         debug('[Dashboard] Fun fact shown:', funFact);
+    }
+
+    /**
+     * #4003: the phone's cover hint (#2588) on the TV, from the same field and
+     * the same sentence. The server sends `cover_original_year` only when a
+     * cover's fun fact names a different year than the answer, so the room is
+     * told which version is asked for before it reads the contradiction.
+     * @param {Object} song - REVEAL song with optional cover_original_year
+     */
+    function renderCoverHint(song) {
+        var hint = document.getElementById('dashboard-cover-hint');
+        if (!hint) return;
+        var year = song && song.cover_original_year;
+        if (year) {
+            hint.textContent = utils.t('reveal.coverHint', { year: year });
+            hint.classList.remove('hidden');
+        } else {
+            hint.textContent = '';
+            hint.classList.add('hidden');
+        }
     }
 
     /**
@@ -3660,7 +3682,11 @@
         var home = document.querySelector(axisMode
             ? '#dashboard-reveal .reveal-song-info'
             : '#dashboard-reveal .reveal-results');
-        if (home && fact.parentNode !== home) home.appendChild(fact);
+        if (!home || fact.parentNode === home) return;
+        // #4003: the cover hint travels with the fact and stays in front of it.
+        var hint = document.getElementById('dashboard-cover-hint');
+        if (hint) home.appendChild(hint);
+        home.appendChild(fact);
     }
 
     /**

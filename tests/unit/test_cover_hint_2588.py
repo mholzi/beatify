@@ -19,6 +19,12 @@ from __future__ import annotations
 import datetime
 
 from custom_components.beatify.game.serializers import GameStateSerializer as S
+from custom_components.beatify.game.state import GamePhase
+from custom_components.beatify.server.serializers import (
+    build_state_message,
+    redact_state_for_player,
+)
+from tests.conftest import make_game_state, make_songs
 
 
 def _song(**kw):
@@ -75,3 +81,45 @@ class TestCoverOriginalYear:
 
     def test_a_missing_year_field_yields_nothing(self):
         assert S._cover_original_year(_song(year=None)) is None
+
+
+# ---------------------------------------------------------------------------
+# #4003: the field must reach the screens that render it
+# ---------------------------------------------------------------------------
+
+
+def _game(phase):
+    gs = make_game_state()
+    gs.create_game(
+        playlists=["test.json"],
+        songs=make_songs(3),
+        media_player="media_player.test",
+        base_url="http://localhost:8123",
+    )
+    gs.current_song = dict(_song(album_art="/art.png"))
+    gs.phase = phase
+    return gs
+
+
+class TestRevealPayload4003:
+    """The phone (player-reveal.js) and the TV (dashboard.js) both read
+    ``song.cover_original_year`` from the REVEAL frame. #2598 only put it into
+    the PLAYING frame's ``admin_song``, so the hint never showed anywhere."""
+
+    def test_reveal_song_carries_the_original_year_for_every_recipient(self):
+        gs = _game(GamePhase.REVEAL)
+        admin = build_state_message(gs)
+        player = redact_state_for_player(admin)
+        assert admin["song"]["cover_original_year"] == 1972
+        assert player["song"]["cover_original_year"] == 1972
+
+    def test_reveal_song_carries_none_for_an_original(self):
+        gs = _game(GamePhase.REVEAL)
+        gs.current_song = dict(_song(alt_artists=[]))
+        assert build_state_message(gs)["song"]["cover_original_year"] is None
+
+    def test_playing_frame_does_not_carry_it(self):
+        gs = _game(GamePhase.PLAYING)
+        message = build_state_message(gs)
+        assert "cover_original_year" not in message.get("song", {})
+        assert "cover_original_year" not in message.get("admin_song", {})

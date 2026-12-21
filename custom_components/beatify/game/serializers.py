@@ -377,9 +377,6 @@ class GameStateSerializer:
                 "fun_fact_fr": gs.current_song.get("fun_fact_fr", ""),
                 "fun_fact_nl": gs.current_song.get("fun_fact_nl", ""),
                 "fun_fact_it": gs.current_song.get("fun_fact_it", ""),
-                "cover_original_year": GameStateSerializer._cover_original_year(
-                    gs.current_song
-                ),
             }
         # Leaderboard (Story 5.5)
         state["leaderboard"] = gs.get_leaderboard()
@@ -470,6 +467,13 @@ class GameStateSerializer:
                 "fun_fact_fr": gs.current_song.get("fun_fact_fr", ""),
                 "fun_fact_nl": gs.current_song.get("fun_fact_nl", ""),
                 "fun_fact_it": gs.current_song.get("fun_fact_it", ""),
+                # #4003: #2598 put this into the PLAYING frame's `admin_song`,
+                # which no screen reads during the reveal, so neither the phone
+                # nor the TV ever showed the hint. It belongs here, next to the
+                # fun fact it explains, for every recipient.
+                "cover_original_year": GameStateSerializer._cover_original_year(
+                    gs.current_song
+                ),
             }
             # #3982: chart position, certification and award count for the
             # reveal. REVEAL only: a chart peak or a "Diamond" is a clue to the
