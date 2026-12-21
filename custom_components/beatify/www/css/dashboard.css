@@ -319,6 +319,36 @@
     text-shadow: var(--glow-primary);
 }
 
+/* #4009: "Last time" — the last party game's winner, under the brief. A quiet
+   line: no animation, smaller than the brief, muted running text. Only the
+   gold trophy emoji, the name (white) and the points (cyan, the numbers'
+   colour) stand out. */
+.dashboard-last-game {
+    flex-shrink: 0;
+    margin: var(--space-sm) auto 0;
+    padding: 0 var(--space-xl);
+    max-width: 90vw;
+    font-size: var(--font-size-3xl);
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--color-text-neon-muted);
+}
+
+.dashboard-last-game.hidden {
+    display: none;
+}
+
+.dashboard-last-game .last-game-name {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-white);
+}
+
+.dashboard-last-game .last-game-score {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-accent-secondary);
+}
+
 .dashboard-lobby-content {
     display: grid;
     /* #2959: the QR keeps a bit more than a third, the name wall takes the

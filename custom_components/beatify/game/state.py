@@ -430,6 +430,10 @@ class GameState(
 
         # Stats service reference (Story 14.4)
         self._stats_service: StatsService | None = None
+        # #4009: who won the last party game — the TV lobby's "Last time" line.
+        # Set by the HTTP/WS layer when a lobby opens (create, rematch); only
+        # the LOBBY payload carries it. See services/game_history.py.
+        self.last_game: dict[str, Any] | None = None
 
         # Issue #351: Power-up system (steals, bets, streak tracking)
         self._powerup_manager = PowerUpManager()

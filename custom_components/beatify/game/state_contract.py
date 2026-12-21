@@ -71,6 +71,7 @@ if TYPE_CHECKING:
         _party_lights: PartyLightsProtocol | None
         _tts_service: TtsProtocol | None
         _stats_service: StatsService | None
+        last_game: dict[str, Any] | None
         highlights_tracker: HighlightsTracker
         _default_config: GameStateConfig
 

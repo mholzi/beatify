@@ -244,6 +244,13 @@ class GameStateSerializer:
         # Phase-specific data
         if gs.phase == GamePhase.LOBBY:
             state["join_url"] = gs.join_url
+            # #4009: the TV's "Last time" line. Only the last party game's
+            # display data, never the history: the TV has no login and the
+            # guests' phones receive this payload too. Absent when there is
+            # nothing to say (no party game yet, older than 30 days).
+            last_game = getattr(gs, "last_game", None)
+            if last_game:
+                state["last_game"] = last_game
 
         elif gs.phase == GamePhase.PLAYING:
             GameStateSerializer._add_playing_state(gs, state)

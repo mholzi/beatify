@@ -1002,7 +1002,9 @@
     "betting": "Paris",
     "chart": "Graphique",
     "none": "Aucun",
-    "pagination": "Page {current} sur {total}"
+    "pagination": "Page {current} sur {total}",
+    "lastGames": "Dernières parties",
+    "lastGamesEmpty": "Aucune partie terminée pour l’instant"
   },
   "dashboard": {
     "nowPlaying": "Lecture en cours",
@@ -1041,7 +1043,9 @@
       "title": "La musique passe par cet écran",
       "button": "Activer le son",
       "hint": "Confirme une fois avec la télécommande"
-    }
+    },
+    "lastGameWon": "La dernière fois : {name} a gagné avec {score} points",
+    "lastGameTied": "La dernière fois : {names} à égalité avec {score} points"
   },
   "launcher": {
     "title": "Beatify",

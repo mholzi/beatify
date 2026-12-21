@@ -116,6 +116,26 @@
             </div>
         </section>
 
+        <!-- #4009: the last ten finished games — date, playlist, players,
+             winner and score. Read from /beatify/api/stats with the host's HA
+             login (ha-auth.js), so the section stays hidden until that answers;
+             a visitor without the login sees the page as before. Always the
+             newest ten, whatever period is selected above. -->
+        <section class="section-collapsible hidden" id="history-section" aria-labelledby="history-heading">
+            <button type="button" class="section-header-collapsible" id="history-heading" aria-expanded="true" aria-controls="history-content">
+                <span class="section-icon" aria-hidden="true">🏆</span>
+                <span data-i18n="analyticsDashboard.lastGames">Last games</span>
+                <span class="section-summary" id="history-summary">0</span>
+                <span class="section-toggle" aria-hidden="true">▼</span>
+            </button>
+            <div class="section-content" id="history-content">
+                <ol class="history-list" id="history-list"></ol>
+                <div class="empty-state hidden" id="history-empty">
+                    <span data-i18n="analyticsDashboard.lastGamesEmpty">No finished games yet</span>
+                </div>
+            </div>
+        </section>
+
         <!-- Achievements Section - Combined Streaks & Betting (Story 19.11, 19.12) -->
         <section class="section-collapsible collapsed" id="achievements-section" aria-labelledby="achievements-heading">
             <button type="button" class="section-header-collapsible" aria-expanded="false" aria-controls="achievements-content">
@@ -296,6 +316,9 @@
 
     <!-- Translation Script -->
     <script src="/beatify/static/js/i18n.js?v={{ASSET_VER}}"></script>
+    <!-- #4009: the "Last games" list reads the admin-only stats endpoint with
+         the host's HA token, the same helper the admin page uses. -->
+    <script src="/beatify/static/js/ha-auth.js?v={{ASSET_VER}}"></script>
     <script src="/beatify/static/js/analytics.min.js?v={{ASSET_VER}}"></script>
 </body>
 </html>

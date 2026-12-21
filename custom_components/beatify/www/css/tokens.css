@@ -35,6 +35,8 @@
     --color-warning-dark: #d97706;
     --color-warning-light: #fef3c7;
     --color-warning-alt: #ff6600;
+    /* DESIGN.md: gold is the winner's colour and nobody else's (#4009). */
+    --color-winner-gold: #fbbf24;
     --color-error: #ef4444;
     --color-error-dark: #dc2626;
     --color-error-light: #fee2e2;

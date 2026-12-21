@@ -1002,7 +1002,9 @@
     "betting": "Apuestas",
     "chart": "Gráfico",
     "none": "Ninguno",
-    "pagination": "Página {current} de {total}"
+    "pagination": "Página {current} de {total}",
+    "lastGames": "Últimas partidas",
+    "lastGamesEmpty": "Aún no hay partidas terminadas"
   },
   "dashboard": {
     "nowPlaying": "Sonando ahora",
@@ -1041,7 +1043,9 @@
       "title": "La música suena en esta pantalla",
       "button": "Activar sonido",
       "hint": "Confírmalo una vez con el mando"
-    }
+    },
+    "lastGameWon": "La última vez: ganó {name} con {score} puntos",
+    "lastGameTied": "La última vez: {names} empataron con {score} puntos"
   },
   "launcher": {
     "title": "Beatify",

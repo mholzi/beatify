@@ -135,7 +135,9 @@ const CROSSINGS = [
     'admin.html  BeatifyAuth: ha-auth.js -> admin.min.js, playlist-generator.min.js',
     'admin.html  BeatifyI18n: i18n.js -> admin.min.js, ha-auth.js, playlist-generator.min.js',
     'admin.html  BeatifyUtils: utils.js -> admin.min.js, playlist-requests.min.js',
-    'analytics.html  BeatifyI18n: i18n.js -> analytics.min.js',
+    // #4009: analytics.html loads ha-auth.js for the admin-only "Last games".
+    'analytics.html  BeatifyAuth: ha-auth.js -> analytics.min.js',
+    'analytics.html  BeatifyI18n: i18n.js -> analytics.min.js, ha-auth.js',
     'dashboard.html  BeatifyUtils: utils.js -> dashboard.min.js',
     'player.html  BeatifyAuth: ha-auth.js -> player.bundle.min.js',
     'player.html  BeatifyI18n: i18n.min.js -> ha-auth.js, player.bundle.min.js',
