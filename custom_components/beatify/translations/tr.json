@@ -1,0 +1,97 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "Beatify kurulumu",
+                "description": "Beatify, medya oynatıcılarınız üzerinden müzik çalan bir Home Assistant parti oyunu entegrasyonudur.\n\n{warning}"
+            }
+        },
+        "error": {
+            "unknown": "Bilinmeyen bir hata oluştu."
+        },
+        "abort": {
+            "already_configured": "Beatify zaten yapılandırılmış."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "title": "Beatify seçenekleri",
+                "description": "Gelişmiş kimlik doğrulama ayarları. Gerçekten ihtiyacınız olduğundan emin değilseniz varsayılan değerlerde bırakın.",
+                "data": {
+                    "allow_non_admin_host": "Yönetici olmayan Home Assistant kullanıcılarının oyun başlatmasına izin ver",
+                    "enable_companion_auth_bypass": "HA Android Companion kimlik doğrulama atlamasını etkinleştir"
+                },
+                "data_description": {
+                    "allow_non_admin_host": "Varsayılan olarak KAPALI: Yalnızca Home Assistant yöneticileri oyun başlatabilir ve sunucu kontrollerini (hoparlörler, ışıklar, çalma listeleri) kullanabilir. Evinizde yönetici olmayan bir Home Assistant hesabından oyun yöneten biri varsa bunu açın. Anında geçerli olur.",
+                    "enable_companion_auth_bypass": "Varsayılan olarak KAPALI. Açık olduğunda, yerel ağınızdaki HA Android Companion uygulamasından gelen istekler oturum açmadan oyun yöneticisi olarak kabul edilir. Bu ayar kimlik doğrulamayı zayıflatır ve Companion uygulaması gerçekten kimlik doğrulayamıyorsa açılmalıdır. Beatify'a Home Assistant Cloud (Nabu Casa) veya herhangi bir ters vekil sunucu (nginx, Traefik, Caddy, …) üzerinden erişilebiliyorsa ETKİNLEŞTİRMEYİN: ters vekil arkasında bu atlama güvenli değildir. Beatify, yönlendirme başlığı taşıyan veya yapılandırılmış güvenilir bir vekilden gelen istekleri reddeder; ancak kendini gizleyen bir vekil, internetten gelen bir ziyaretçinin kimlik bilgisi olmadan oyun yönetmesine yine de olanak tanıyabilir."
+                }
+            }
+        }
+    },
+    "services": {
+        "pause_game": {
+            "name": "Oyunu duraklat",
+            "description": "Çalışan Beatify oyununu duraklatır ve nedeni TV ile tüm telefonlarda gösterir. Yönetici zaten duraklatmışken çağrılırsa duyuruyu günceller.",
+            "fields": {
+                "reason": {
+                    "name": "Neden",
+                    "description": "Duraklatma ekranında odadakilerin göreceği metin. Yalın \"Duraklatıldı\" için boş bırakın."
+                }
+            }
+        },
+        "resume_game": {
+            "name": "Oyunu sürdür",
+            "description": "Duraklatılmış bir Beatify oyununu kaldığı yerden devam ettirir."
+        },
+        "next_round": {
+            "name": "Sonraki tur",
+            "description": "Oynanan turu sonlandırır (sonuç ekranı) veya sonuç ekranından sonraki turu başlatır. Son turun sonuç ekranında oyunu bitirir."
+        },
+        "end_game": {
+            "name": "Oyunu bitir",
+            "description": "Çalışan Beatify oyununu sonlandırır ve podyumu gösterir."
+        }
+    },
+    "selector": {
+        "pause_reason": {
+            "options": {
+                "food": "Yemek geldi",
+                "door": "Kapıda biri var",
+                "away": "Birazdan dönüyorum"
+            }
+        }
+    },
+    "exceptions": {
+        "no_active_game": {
+            "message": "Çalışan bir Beatify oyunu yok."
+        },
+        "unknown_pause_reason": {
+            "message": "Bilinmeyen duraklatma nedeni. food, door veya away kullanın."
+        },
+        "pause_not_host": {
+            "message": "Oyun Beatify tarafından kendiliğinden duraklatıldı (örneğin bir hoparlör hatası nedeniyle). Önce bu sorunu giderip ardından devam ettirin."
+        },
+        "no_round_to_pause": {
+            "message": "Şu anda duraklatılacak bir tur yok."
+        },
+        "pause_failed": {
+            "message": "Oyun duraklatılamadı."
+        },
+        "not_paused": {
+            "message": "Oyun duraklatılmış durumda değil."
+        },
+        "resume_failed": {
+            "message": "Oyun devam ettirilemedi."
+        },
+        "cannot_advance": {
+            "message": "Oyun şu anda sonraki tura geçemiyor."
+        },
+        "cannot_end_now": {
+            "message": "Oyun şu anda sonlandırılamıyor."
+        },
+        "action_refused": {
+            "message": "Beatify işlemi reddetti: {message}"
+        }
+    }
+}
