@@ -1,6 +1,6 @@
 {
   "name": "Disney Classics",
-  "version": "1.13",
+  "version": "1.14",
   "tags": [
     "disney",
     "movies",
@@ -68,8 +68,8 @@
         "Rapunzel – Neu verföhnt"
       ],
       "movie_choices_es": [
-        "Moana",
-        "Frozen",
+        "Vaiana",
+        "Frozen: El reino del hielo",
         "Enredados"
       ],
       "movie_choices_fr": [
@@ -136,7 +136,7 @@
         "Encanto"
       ],
       "movie_choices_es": [
-        "Moana",
+        "Vaiana",
         "Enredados",
         "Encanto"
       ],
@@ -205,9 +205,9 @@
         "Bärenbrüder"
       ],
       "movie_choices_es": [
-        "Moana",
+        "Vaiana",
         "Pocahontas",
-        "Brother Bear"
+        "Hermano oso"
       ],
       "movie_choices_fr": [
         "Vaiana : La Légende du bout du monde",
@@ -273,9 +273,9 @@
         "Bärenbrüder"
       ],
       "movie_choices_es": [
-        "Moana",
+        "Vaiana",
         "Pocahontas",
-        "Brother Bear"
+        "Hermano oso"
       ],
       "movie_choices_fr": [
         "Vaiana : La Légende du bout du monde",
@@ -357,7 +357,7 @@
         "Tarzan"
       ],
       "movie_choices_nl": [
-        "The Lion King",
+        "De Leeuwenkoning",
         "Jungle Boek",
         "Tarzan"
       ],
@@ -458,7 +458,7 @@
         "Aladdin"
       ],
       "movie_choices_nl": [
-        "The Lion King",
+        "De Leeuwenkoning",
         "Belle en het Beest",
         "Aladdin"
       ],
@@ -541,7 +541,7 @@
         "Tarzan"
       ],
       "movie_choices_nl": [
-        "The Lion King",
+        "De Leeuwenkoning",
         "Jungle Boek",
         "Tarzan"
       ],
@@ -610,7 +610,7 @@
         "Il gobbo di Notre Dame"
       ],
       "movie_choices_nl": [
-        "The Lion King",
+        "De Leeuwenkoning",
         "Aladdin",
         "De Klokkenluider van de Notre Dame"
       ],
@@ -777,7 +777,7 @@
       ],
       "movie_choices_es": [
         "Mulan",
-        "Hercules: The Thracian Wars",
+        "Hércules",
         "El jorobado de Notre Dame"
       ],
       "movie_choices_fr": [
@@ -787,7 +787,7 @@
       ],
       "movie_choices_it": [
         "Mulan",
-        "Hercules - Il guerriero",
+        "Hercules",
         "Il gobbo di Notre Dame"
       ],
       "movie_choices_nl": [
@@ -938,7 +938,7 @@
       ],
       "movie_choices_es": [
         "La sirenita",
-        "Moana",
+        "Vaiana",
         "Buscando a Nemo"
       ],
       "movie_choices_fr": [
@@ -1006,7 +1006,7 @@
       ],
       "movie_choices_es": [
         "La sirenita",
-        "Moana",
+        "Vaiana",
         "Enredados"
       ],
       "movie_choices_fr": [
@@ -1155,8 +1155,8 @@
       ],
       "movie_choices_es": [
         "La sirenita",
-        "The Princess and the Frog",
-        "Hercules: The Thracian Wars"
+        "Tiana y el sapo",
+        "Hércules"
       ],
       "movie_choices_fr": [
         "La Petite Sirène",
@@ -1166,7 +1166,7 @@
       "movie_choices_it": [
         "La sirenetta",
         "La principessa e il ranocchio",
-        "Hercules - Il guerriero"
+        "Hercules"
       ],
       "movie_choices_nl": [
         "De kleine zeemeermin",
@@ -1257,7 +1257,7 @@
         "Rapunzel – Neu verföhnt"
       ],
       "movie_choices_es": [
-        "Frozen",
+        "Frozen: El reino del hielo",
         "Frozen II",
         "Enredados"
       ],
@@ -1273,7 +1273,7 @@
       ],
       "movie_choices_nl": [
         "Frozen",
-        "Frozen 2",
+        "Frozen II",
         "Rapunzel"
       ],
       "uri_tidal": "tidal://track/36771690",
@@ -1325,9 +1325,9 @@
         "Vaiana"
       ],
       "movie_choices_es": [
-        "Frozen",
+        "Frozen: El reino del hielo",
         "Enredados",
-        "Moana"
+        "Vaiana"
       ],
       "movie_choices_fr": [
         "La Reine des neiges",
@@ -1393,7 +1393,7 @@
         "Arielle, die Meerjungfrau"
       ],
       "movie_choices_es": [
-        "Frozen",
+        "Frozen: El reino del hielo",
         "Enredados",
         "La sirenita"
       ],
@@ -1460,9 +1460,9 @@
         "Vaiana"
       ],
       "movie_choices_es": [
-        "Frozen",
+        "Frozen: El reino del hielo",
         "Enredados",
-        "Moana"
+        "Vaiana"
       ],
       "movie_choices_fr": [
         "La Reine des neiges",
@@ -1527,9 +1527,9 @@
         "Bärenbrüder"
       ],
       "movie_choices_es": [
-        "Frozen",
+        "Frozen: El reino del hielo",
         "Enredados",
-        "Brother Bear"
+        "Hermano oso"
       ],
       "movie_choices_fr": [
         "La Reine des neiges",
@@ -1594,9 +1594,9 @@
         "Der Schneemann"
       ],
       "movie_choices_es": [
-        "Frozen",
+        "Frozen: El reino del hielo",
         "Frozen II",
-        "The Snowman"
+        "El muñeco de nieve"
       ],
       "movie_choices_fr": [
         "La Reine des neiges",
@@ -1610,7 +1610,7 @@
       ],
       "movie_choices_nl": [
         "Frozen",
-        "Frozen 2",
+        "Frozen II",
         "The Snowman"
       ],
       "uri_tidal": "tidal://track/36771692",
@@ -1713,7 +1713,7 @@
       ],
       "movie_choices_nl": [
         "Aladdin",
-        "The Lion King",
+        "De Leeuwenkoning",
         "Belle en het Beest"
       ],
       "uri_tidal": "tidal://track/34186806",
@@ -1765,7 +1765,7 @@
       ],
       "movie_choices_es": [
         "Aladdín",
-        "Hercules: The Thracian Wars",
+        "Hércules",
         "Enredados"
       ],
       "movie_choices_fr": [
@@ -1775,7 +1775,7 @@
       ],
       "movie_choices_it": [
         "Aladdin",
-        "Hercules - Il guerriero",
+        "Hercules",
         "Rapunzel - L'intreccio della torre"
       ],
       "movie_choices_nl": [
@@ -1948,7 +1948,7 @@
       ],
       "movie_choices_nl": [
         "Pocahontas",
-        "The Lion King",
+        "De Leeuwenkoning",
         "Mulan"
       ],
       "uri_tidal": "tidal://track/47940926",
@@ -2000,8 +2000,8 @@
       ],
       "movie_choices_es": [
         "Pocahontas",
-        "Moana",
-        "Brother Bear"
+        "Vaiana",
+        "Hermano oso"
       ],
       "movie_choices_fr": [
         "Pocahontas : Une légende indienne",
@@ -2135,7 +2135,7 @@
         "Arielle, die Meerjungfrau"
       ],
       "movie_choices_es": [
-        "Hercules: The Thracian Wars",
+        "Hércules",
         "Aladdín",
         "La sirenita"
       ],
@@ -2145,7 +2145,7 @@
         "La Petite Sirène"
       ],
       "movie_choices_it": [
-        "Hercules - Il guerriero",
+        "Hercules",
         "Aladdin",
         "La sirenetta"
       ],
@@ -2204,7 +2204,7 @@
         "Aladdin"
       ],
       "movie_choices_es": [
-        "Hercules: The Thracian Wars",
+        "Hércules",
         "El rey león",
         "Aladdín"
       ],
@@ -2214,13 +2214,13 @@
         "Aladdin"
       ],
       "movie_choices_it": [
-        "Hercules - Il guerriero",
+        "Hercules",
         "Il re leone",
         "Aladdin"
       ],
       "movie_choices_nl": [
         "Hercules",
-        "The Lion King",
+        "De Leeuwenkoning",
         "Aladdin"
       ],
       "uri_tidal": "tidal://track/92315573",
@@ -2306,7 +2306,7 @@
       "movie_choices_es": [
         "Tarzán",
         "El rey león",
-        "Brother Bear"
+        "Hermano oso"
       ],
       "movie_choices_fr": [
         "Tarzan",
@@ -2320,7 +2320,7 @@
       ],
       "movie_choices_nl": [
         "Tarzan",
-        "The Lion King",
+        "De Leeuwenkoning",
         "Brother Bear"
       ],
       "uri_tidal": "tidal://track/95839099",
@@ -2372,7 +2372,7 @@
       "movie_choices_es": [
         "Tarzán",
         "El libro de la selva",
-        "Brother Bear"
+        "Hermano oso"
       ],
       "movie_choices_fr": [
         "Tarzan",
@@ -2690,7 +2690,7 @@
       ],
       "movie_choices_es": [
         "La bella y la bestia",
-        "Hercules: The Thracian Wars",
+        "Hércules",
         "La sirenita"
       ],
       "movie_choices_fr": [
@@ -2700,7 +2700,7 @@
       ],
       "movie_choices_it": [
         "La bella e la bestia",
-        "Hercules - Il guerriero",
+        "Hercules",
         "La sirenetta"
       ],
       "movie_choices_nl": [
@@ -2772,12 +2772,12 @@
       "movie_choices_es": [
         "La bella y la bestia (acción real)",
         "La bella y la bestia",
-        "Cinderella"
+        "La Cenicienta"
       ],
       "movie_choices_fr": [
         "La Belle et la Bête (prises de vues réelles)",
         "La Belle et la Bête",
-        "Cinderella"
+        "Cendrillon"
       ],
       "movie_choices_it": [
         "La bella e la bestia (live action)",
@@ -2787,7 +2787,7 @@
       "movie_choices_nl": [
         "Belle en het Beest (live action)",
         "Belle en het Beest",
-        "Cinderella"
+        "Assepoester"
       ],
       "uri_tidal": "tidal://track/79143414",
       "uri_deezer": "deezer://track/144130196",
@@ -2837,8 +2837,8 @@
       ],
       "movie_choices_es": [
         "Enredados",
-        "Frozen",
-        "Moana"
+        "Frozen: El reino del hielo",
+        "Vaiana"
       ],
       "movie_choices_fr": [
         "Raiponce",
@@ -2923,8 +2923,8 @@
       ],
       "movie_choices_es": [
         "Enredados",
-        "Frozen",
-        "The Princess and the Frog"
+        "Frozen: El reino del hielo",
+        "Tiana y el sapo"
       ],
       "movie_choices_fr": [
         "Raiponce",
@@ -2992,7 +2992,7 @@
       ],
       "movie_choices_es": [
         "Enredados",
-        "Frozen",
+        "Frozen: El reino del hielo",
         "Brave"
       ],
       "movie_choices_fr": [
@@ -3058,7 +3058,7 @@
       ],
       "movie_choices_es": [
         "Enredados",
-        "Snow White and the Seven Dwarfs",
+        "Blancanieves y los siete enanitos",
         "La sirenita"
       ],
       "movie_choices_fr": [
@@ -3136,8 +3136,8 @@
         "Rapunzel – Neu verföhnt"
       ],
       "movie_choices_es": [
-        "The Princess and the Frog",
-        "Moana",
+        "Tiana y el sapo",
+        "Vaiana",
         "Enredados"
       ],
       "movie_choices_fr": [
@@ -3203,8 +3203,8 @@
         "Der König der Löwen"
       ],
       "movie_choices_es": [
-        "The Princess and the Frog",
-        "Hercules: The Thracian Wars",
+        "Tiana y el sapo",
+        "Hércules",
         "El rey león"
       ],
       "movie_choices_fr": [
@@ -3214,13 +3214,13 @@
       ],
       "movie_choices_it": [
         "La principessa e il ranocchio",
-        "Hercules - Il guerriero",
+        "Hercules",
         "Il re leone"
       ],
       "movie_choices_nl": [
         "De prinses en de kikker",
         "Hercules",
-        "The Lion King"
+        "De Leeuwenkoning"
       ],
       "uri_tidal": "tidal://track/92671071",
       "uri_deezer": "deezer://track/534375692",
@@ -3284,9 +3284,9 @@
         "Die Eiskönigin"
       ],
       "movie_choices_es": [
-        "Enchanted",
+        "Encantada",
         "Enredados",
-        "Frozen"
+        "Frozen: El reino del hielo"
       ],
       "movie_choices_fr": [
         "Il était une fois",
@@ -3352,8 +3352,8 @@
       ],
       "movie_choices_es": [
         "Lilo & Stitch",
-        "Moana",
-        "The Princess and the Frog"
+        "Vaiana",
+        "Tiana y el sapo"
       ],
       "movie_choices_fr": [
         "Lilo et Stitch",
@@ -3442,7 +3442,7 @@
       ],
       "movie_choices_it": [
         "Toy Story 2 - Woody e Buzz alla riscossa",
-        "Toy Story - Il mondo dei giocattoli",
+        "Toy Story",
         "Alla ricerca di Nemo"
       ],
       "movie_choices_nl": [
@@ -3512,7 +3512,7 @@
         "Findet Nemo"
       ],
       "movie_choices_es": [
-        "Monsters, Inc.",
+        "Monstruos, S.A.",
         "Toy Story",
         "Buscando a Nemo"
       ],
@@ -3523,7 +3523,7 @@
       ],
       "movie_choices_it": [
         "Monsters & Co.",
-        "Toy Story - Il mondo dei giocattoli",
+        "Toy Story",
         "Alla ricerca di Nemo"
       ],
       "movie_choices_nl": [
@@ -3600,9 +3600,9 @@
         "Die Eiskönigin"
       ],
       "movie_choices_es": [
-        "Zootopia",
-        "Moana",
-        "Frozen"
+        "Zootrópolis",
+        "Vaiana",
+        "Frozen: El reino del hielo"
       ],
       "movie_choices_fr": [
         "Zootopie",
@@ -3689,7 +3689,7 @@
       ],
       "movie_choices_es": [
         "Frozen II",
-        "Frozen",
+        "Frozen: El reino del hielo",
         "Brave"
       ],
       "movie_choices_fr": [
@@ -3703,7 +3703,7 @@
         "Ribelle - The Brave"
       ],
       "movie_choices_nl": [
-        "Frozen 2",
+        "Frozen II",
         "Frozen",
         "Brave"
       ],
@@ -3756,8 +3756,8 @@
       ],
       "movie_choices_es": [
         "Frozen II",
-        "Frozen",
-        "Moana"
+        "Frozen: El reino del hielo",
+        "Vaiana"
       ],
       "movie_choices_fr": [
         "La Reine des neiges 2",
@@ -3770,7 +3770,7 @@
         "Oceania"
       ],
       "movie_choices_nl": [
-        "Frozen 2",
+        "Frozen II",
         "Frozen",
         "Vaiana"
       ],
@@ -3837,7 +3837,7 @@
         "Ribelle - The Brave"
       ],
       "movie_choices_nl": [
-        "Frozen 2",
+        "Frozen II",
         "Rapunzel",
         "Brave"
       ],
@@ -3923,7 +3923,7 @@
       "movie_choices_es": [
         "Encanto",
         "Coco",
-        "Moana"
+        "Vaiana"
       ],
       "movie_choices_fr": [
         "Encanto : La Fantastique Famille Madrigal",
@@ -4009,8 +4009,8 @@
       ],
       "movie_choices_es": [
         "Encanto",
-        "Moana",
-        "Frozen"
+        "Vaiana",
+        "Frozen: El reino del hielo"
       ],
       "movie_choices_fr": [
         "Encanto : La Fantastique Famille Madrigal",
@@ -4090,7 +4090,7 @@
       "movie_choices_es": [
         "Encanto",
         "Coco",
-        "The Book of Life"
+        "El libro de la vida"
       ],
       "movie_choices_fr": [
         "Encanto : La Fantastique Famille Madrigal",
@@ -4164,8 +4164,8 @@
       ],
       "movie_choices_es": [
         "Encanto",
-        "Moana",
-        "Frozen"
+        "Vaiana",
+        "Frozen: El reino del hielo"
       ],
       "movie_choices_fr": [
         "Encanto : La Fantastique Famille Madrigal",
@@ -4234,17 +4234,17 @@
       "movie_choices_es": [
         "Anastasia",
         "La bella y la bestia",
-        "The Nutcracker"
+        "El cascanueces"
       ],
       "movie_choices_fr": [
         "Anastasia",
         "La Belle et la Bête",
-        "The Nutcracker"
+        "Casse-Noisette"
       ],
       "movie_choices_it": [
         "Anastasia",
         "La bella e la bestia",
-        "The Nutcracker"
+        "Lo schiaccianoci"
       ],
       "movie_choices_nl": [
         "Anastasia",
@@ -4387,7 +4387,7 @@
       "movie_choices_es": [
         "El planeta del tesoro",
         "Atlantis: El imperio perdido",
-        "Brother Bear"
+        "Hermano oso"
       ],
       "movie_choices_fr": [
         "La Planète au trésor : Un nouvel univers",
@@ -4541,13 +4541,13 @@
       ],
       "movie_choices_es": [
         "Pinocho",
-        "Snow White and the Seven Dwarfs",
-        "Cinderella"
+        "Blancanieves y los siete enanitos",
+        "La Cenicienta"
       ],
       "movie_choices_fr": [
         "Pinocchio",
         "Blanche-Neige et les Sept Nains",
-        "Cinderella"
+        "Cendrillon"
       ],
       "movie_choices_it": [
         "Pinocchio",
@@ -4557,7 +4557,7 @@
       "movie_choices_nl": [
         "Pinokkio",
         "Sneeuwwitje en de zeven dwergen",
-        "Cinderella"
+        "Assepoester"
       ],
       "uri_tidal": "tidal://track/37081267",
       "uri_deezer": "deezer://track/3145964",
@@ -4622,7 +4622,7 @@
       ],
       "movie_choices_es": [
         "Mary Poppins",
-        "Bedknobs and Broomsticks",
+        "La bruja novata",
         "Chitty Chitty Bang Bang"
       ],
       "movie_choices_fr": [
@@ -4689,13 +4689,13 @@
       ],
       "movie_choices_es": [
         "Mary Poppins",
-        "Bedknobs and Broomsticks",
-        "Cinderella"
+        "La bruja novata",
+        "La Cenicienta"
       ],
       "movie_choices_fr": [
         "Mary Poppins",
         "L'Apprentie Sorcière",
-        "Cinderella"
+        "Cendrillon"
       ],
       "movie_choices_it": [
         "Mary Poppins",
@@ -4705,7 +4705,7 @@
       "movie_choices_nl": [
         "Mary Poppins",
         "Heksen & Bezemstelen",
-        "Cinderella"
+        "Assepoester"
       ],
       "uri_tidal": "tidal://track/34186718",
       "uri_deezer": "deezer://track/677778572",
@@ -4775,7 +4775,7 @@
       ],
       "movie_choices_es": [
         "Mary Poppins",
-        "Bedknobs and Broomsticks",
+        "La bruja novata",
         "Chitty Chitty Bang Bang"
       ],
       "movie_choices_fr": [
@@ -4910,14 +4910,14 @@
         "Cinderella"
       ],
       "movie_choices_es": [
-        "Snow White and the Seven Dwarfs",
+        "Blancanieves y los siete enanitos",
         "Pinocho",
-        "Cinderella"
+        "La Cenicienta"
       ],
       "movie_choices_fr": [
         "Blanche-Neige et les Sept Nains",
         "Pinocchio",
-        "Cinderella"
+        "Cendrillon"
       ],
       "movie_choices_it": [
         "Biancaneve e i sette nani",
@@ -4927,7 +4927,7 @@
       "movie_choices_nl": [
         "Sneeuwwitje en de zeven dwergen",
         "Pinokkio",
-        "Cinderella"
+        "Assepoester"
       ],
       "uri_tidal": "tidal://track/91948711",
       "uri_deezer": "deezer://track/3203549",
@@ -5156,7 +5156,7 @@
         "Der König der Löwen"
       ],
       "movie_choices_es": [
-        "Brother Bear",
+        "Hermano oso",
         "Tarzán",
         "El rey león"
       ],
@@ -5173,7 +5173,7 @@
       "movie_choices_nl": [
         "Brother Bear",
         "Tarzan",
-        "The Lion King"
+        "De Leeuwenkoning"
       ],
       "uri_tidal": "tidal://track/37080358",
       "uri_deezer": "deezer://track/3191609",

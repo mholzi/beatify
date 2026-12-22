@@ -1,6 +1,6 @@
 {
   "name": "Disney Hits Deutschland",
-  "version": "0.15",
+  "version": "0.16",
   "tags": [
     "disney",
     "movies",
@@ -2061,7 +2061,7 @@
         "Camp Rock"
       ],
       "movie_choices_es": [
-        "Descendants",
+        "Descendientes",
         "High School Musical",
         "Camp Rock"
       ],

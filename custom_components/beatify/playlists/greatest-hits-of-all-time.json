@@ -1,6 +1,6 @@
 {
   "name": "Greatest Hits of All Time",
-  "version": "2.32",
+  "version": "2.33",
   "tags": [
     "classics",
     "top-hits",
@@ -10263,11 +10263,11 @@
       "movie_choices_es": [
         "Yellow Submarine",
         "¡Help!",
-        "A Hard Day's Night"
+        "¡Qué noche la de aquel día!"
       ],
       "movie_choices_fr": [
         "Yellow Submarine",
-        "Help!",
+        "Au secours !",
         "Quatre garçons dans le vent"
       ],
       "movie_choices_it": [
@@ -11378,18 +11378,18 @@
       ],
       "movie_choices_es": [
         "Gremlins",
-        "Back to the Future",
-        "Ghostbusters"
+        "Regreso al futuro",
+        "Los cazafantasmas"
       ],
       "movie_choices_fr": [
         "Gremlins",
         "Retour vers le futur",
-        "Ghostbusters"
+        "SOS Fantômes"
       ],
       "movie_choices_it": [
         "Gremlins",
         "Ritorno al futuro",
-        "Ghostbusters"
+        "Ghostbusters - Acchiappafantasmi"
       ],
       "movie_choices_nl": [
         "Gremlins",
@@ -12876,18 +12876,18 @@
         "Der Zauberer von Oz"
       ],
       "movie_choices_es": [
-        "A Star Is Born",
+        "Ha nacido una estrella",
         "Grease",
         "El mago de Oz"
       ],
       "movie_choices_fr": [
-        "A Star Is Born",
+        "Une étoile est née",
         "Grease",
         "Le Magicien d'Oz"
       ],
       "movie_choices_it": [
-        "A Star Is Born",
-        "Grease",
+        "È nata una stella",
+        "Grease (Brillantina)",
         "Il mago di Oz"
       ],
       "movie_choices_nl": [
@@ -14104,7 +14104,7 @@
         "Titanic"
       ],
       "movie_choices_es": [
-        "The Notebook",
+        "El diario de Noa",
         "Pearl Harbor",
         "Titanic"
       ],
@@ -14116,7 +14116,7 @@
       "movie_choices_it": [
         "Le pagine della nostra vita",
         "Pearl Harbor",
-        "Titanic (film 1997)"
+        "Titanic"
       ],
       "movie_choices_nl": [
         "The Notebook",
