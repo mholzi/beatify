@@ -154,3 +154,5 @@ class GameOutputFactories:
     media_player: MediaPlayerFactory | None = None
     party_lights: PartyLightsFactory | None = None
     tts: TtsFactory | None = None
+    # #4047: drops the post-game watches earlier games left on the speaker.
+    cancel_post_game_watches: Callable[[], None] | None = None

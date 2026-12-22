@@ -261,6 +261,8 @@ class GameSetupMixin(GameStateBase):
         # provider until HA itself restarts. rematch_game() intentionally preserves
         # these values, so this reset stays scoped to create_game.
         self._media_player_service = None
+        # #4047: the previous game's post-game watch must not stop our songs.
+        self._cancel_post_game_watches()
         # #2143: a NEW game starts owing nothing. Promises to speakers of a
         # previous game are dropped here on purpose — carrying them across
         # would restore a stale volume/track at the end of an unrelated game.
@@ -405,6 +407,12 @@ class GameSetupMixin(GameStateBase):
             "phase": self.phase.value,
             "song_count": len(songs),
         }
+
+    def _cancel_post_game_watches(self) -> None:
+        """Drop the late-start watches of earlier games (#4047)."""
+        cancel = self._service_factories.cancel_post_game_watches
+        if cancel is not None:
+            cancel()
 
     def _reset_game_internals(self) -> None:
         """Reset internal game state (Issue #108, #464).
@@ -657,6 +665,7 @@ class GameSetupMixin(GameStateBase):
                 )
 
         self.cancel_timer()
+        self._cancel_post_game_watches()  # #4047
 
         # Preserve game settings that the admin configured (Issue #591).
         # #2635: read back by field name from GameOptions instead of a

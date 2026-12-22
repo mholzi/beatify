@@ -5,6 +5,7 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 ## [Unreleased]
 
 ### Fixed
+- **Post-game watch** (#4047): starting a new game or a rematch now ends the previous game's late-start watch, so it can no longer stop a song in the next game.
 - **German fun facts** (#4037): umlauts and ß are back in about 800 fun facts that were written in plain ASCII.
 
 ## [5.1.4-rc9] - 2026-12-22
