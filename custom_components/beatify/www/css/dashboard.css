@@ -2979,7 +2979,9 @@ body.theme-dark .end-stage-layout .podium-place.podium-1 .podium-name {
 .end-stage-layout .superlative-card {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "emoji title value" "emoji player value";
+    /* #4032: the title spans the value column. Sharing its row with the value
+       left too little width and cut "ENDSPURT-KÖNIG" off. */
+    grid-template-areas: "emoji title title" "emoji player value";
     column-gap: 14px; align-items: center;
     padding: 12px 20px; border-radius: 18px;
     background: rgba(255, 255, 255, 0.05);
@@ -2999,7 +3001,8 @@ body.theme-dark .end-stage-layout .podium-place.podium-1 .podium-name {
     font-family: var(--font-display, 'Outfit'), sans-serif; font-weight: 800;
     font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: #8a8a9c;
     text-align: left; margin: 0;
-    min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    /* #4032: wraps to a second line rather than losing letters. */
+    min-width: 0; white-space: normal; overflow-wrap: anywhere;
 }
 .end-stage-layout .superlative-player {
     grid-area: player; align-self: start; font-size: 30px; font-weight: 700; color: #fff; line-height: 1.15;
