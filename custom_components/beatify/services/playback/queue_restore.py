@@ -189,21 +189,14 @@ class MaQueueRestorer:
                 # used to run before the first pause — about two seconds of the
                 # pre-game track at the restored volume. Pause at once; the
                 # guarded pause at the end still holds the silence (#2605).
-                await self._hass.services.async_call(
-                    "media_player",
-                    "media_pause",
-                    {"entity_id": entity_id},
-                    blocking=False,
-                )
+                await self._call_player("media_pause", {"entity_id": entity_id})
             if started and queue.get("elapsed_time", 0) >= 1:
-                await self._hass.services.async_call(
-                    "media_player",
+                await self._call_player(
                     "media_seek",
                     {
                         "entity_id": entity_id,
                         "seek_position": queue["elapsed_time"],
                     },
-                    blocking=False,
                 )
             if queue.get("shuffle") is not None:
                 await self._hass.services.async_call(
@@ -226,10 +219,10 @@ class MaQueueRestorer:
             # the speaker read `playing` afterwards three times in a row — the
             # host's old queue playing on over the podium, at party volume.
             #
-            # Every call above is deliberately `blocking=False` (MA hangs on
-            # `blocking=True` for `play_media`, see `play_song`). Submission
-            # order is therefore NOT execution order: the `media_seek` can land
-            # after the pause and start Sonos playing again. Rather than guess
+            # `play_media` is deliberately `blocking=False` (MA hangs on
+            # `blocking=True` for it, see `play_song`), and a returned command
+            # is not a settled speaker: the load or the `media_seek` can still
+            # start Sonos playing again after the pause. Rather than guess
             # which call did it, `_pause_and_confirm` holds the silence instead
             # of measuring it once.
             paused = await self.pause_and_confirm(entity_id, started=started)
@@ -262,10 +255,29 @@ class MaQueueRestorer:
             return "quiet after the late-start watch, not a confirmed pause (#2691)"
         return "paused"
 
+    async def _call_player(self, service: str, data: dict[str, Any]) -> None:
+        """Send a best-effort ``media_player`` command (#4030).
+
+        Blocking on purpose: with ``blocking=False`` a refusal from Music
+        Assistant ("command to the player failed", "queue is empty") never
+        reaches the caller and Home Assistant logs it as an ERROR with a
+        traceback. Bounded, so a hanging player cannot stall the teardown.
+        ``play_media`` stays non-blocking, MA hangs on it.
+        """
+        try:
+            async with asyncio.timeout(MA_PAUSE_CONFIRM_WAIT):
+                await self._hass.services.async_call(
+                    "media_player", service, data, blocking=True
+                )
+        except (HomeAssistantError, ServiceNotFound, TimeoutError) as err:
+            _LOGGER.debug(
+                "Queue restore on %s: %s failed: %s", data["entity_id"], service, err
+            )
+
     async def pause_and_confirm(self, entity_id: str, *, started: bool = True) -> bool:
         """Pause, read it back — and then keep looking (#2605).
 
-        A `media_pause` with ``blocking=False`` is a request, not a fact. That
+        A `media_pause` that returned is a request, not a fact. That
         was the finding of #2605, and #2606 answered it by reading the state
         back. On the real installation that still did not hold: the pause
         landed, was confirmed, and from second five the speaker was playing
@@ -311,12 +323,7 @@ class MaQueueRestorer:
         # window of waiting.
         seen_playing = started
         for versuch in range(1, MA_PAUSE_MAX_ATTEMPTS + 1):
-            await self._hass.services.async_call(
-                "media_player",
-                "media_pause",
-                {"entity_id": entity_id},
-                blocking=False,
-            )
+            await self._call_player("media_pause", {"entity_id": entity_id})
             if not await self._wait_until_quiet(entity_id, deadline):
                 # `_wait_until_quiet` only gives up on a reading that is still
                 # active, so this branch is always a genuinely playing speaker.
