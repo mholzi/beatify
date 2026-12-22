@@ -1615,6 +1615,84 @@ window.BeatifyUtils = (function() {
     }
 
     // ==========================================================================
+    // Song facts (#3982, #4001): chart, certification, awards
+    // ==========================================================================
+
+    // The server sends a small language-neutral object in `song.facts` (REVEAL
+    // only): { chart: {pos, countries}, cert: {level, count, country}, awards }.
+    // The words come from i18n. Everything is validated here too, because a
+    // malformed frame must not break the reveal; what cannot be read is left
+    // out. #4001: shared by the phone (player-reveal.js) and the TV
+    // (dashboard.js), so both say the same thing with the same words.
+    var FACT_CERT_KEYS = {
+        diamond: 'reveal.certDiamond',
+        multiplatinum: 'reveal.certMultiPlatinum',
+        platinum: 'reveal.certPlatinum',
+        gold: 'reveal.certGold',
+        silver: 'reveal.certSilver'
+    };
+    var FACT_CERT_FALLBACK = {
+        diamond: 'Diamond', multiplatinum: 'Multi-Platinum',
+        platinum: 'Platinum', gold: 'Gold', silver: 'Silver'
+    };
+
+    /**
+     * Build the fact pills (best chart position, best certification, awards).
+     * @param {*} facts - song.facts from the server, anything else is ignored
+     * @param {Function} [translate] - defaults to `t`; tests pass their own
+     * @returns {string[]} HTML of zero to three `.song-fact` pills
+     */
+    function buildFactPills(facts, translate) {
+        var tr = translate || t;
+        var pills = [];
+        if (!facts || typeof facts !== 'object') return pills;
+
+        // #3386: `t` hands the key back when it does not know it (and some
+        // test doubles ignore the fallback argument); the key never shows.
+        function tOr(key, fallback) {
+            var v = tr(key, fallback);
+            return (typeof v === 'string' && v && v !== key) ? v : fallback;
+        }
+        function isInt(value, min) {
+            return typeof value === 'number' && isFinite(value) && Math.floor(value) === value && value >= min;
+        }
+        // Country codes are shown as written ("DE", "UK"); "US" reads "USA".
+        function country(code) {
+            if (code === 'ESC') return tOr('reveal.chartEurovision', 'Eurovision');
+            if (typeof code !== 'string' || !/^[A-Z]{2}$/.test(code)) return '';
+            return code === 'US' ? 'USA' : code;
+        }
+        function pill(strong, rest) {
+            return '<span class="song-fact"><b>' + escapeHtml(strong) + '</b>' +
+                (rest ? ' ' + escapeHtml(rest) : '') + '</span>';
+        }
+
+        var chart = facts.chart;
+        if (chart && typeof chart === 'object' && isInt(chart.pos, 1)) {
+            var countries = Array.isArray(chart.countries)
+                ? chart.countries.filter(function(c) { return typeof c === 'string' && c; })
+                : [];
+            var where = '';
+            if (countries.length === 1) where = country(countries[0]);
+            else if (countries.length > 1) where = tr('reveal.factChartCountries', { count: countries.length });
+            pills.push(pill(tr('reveal.factChartPos', { pos: chart.pos }), where));
+        }
+
+        var cert = facts.cert;
+        if (cert && typeof cert === 'object' && Object.prototype.hasOwnProperty.call(FACT_CERT_KEYS, cert.level)) {
+            var level = tOr(FACT_CERT_KEYS[cert.level], FACT_CERT_FALLBACK[cert.level]);
+            if (isInt(cert.count, 2)) level = cert.count + '\u00d7 ' + level;
+            pills.push(pill(level, country(cert.country)));
+        }
+
+        if (isInt(facts.awards, 1)) {
+            var noun = tr(facts.awards === 1 ? 'reveal.factAwardOne' : 'reveal.factAwardMany');
+            pills.push(pill(String(facts.awards), noun));
+        }
+        return pills;
+    }
+
+    // ==========================================================================
     // Reveal auto-advance deadline (#3904)
     // ==========================================================================
 
@@ -1701,6 +1779,9 @@ window.BeatifyUtils = (function() {
 
         // End-screen awards (#3158)
         awardValueText: awardValueText,
+
+        // Reveal fact pills, phone and TV (#3982, #4001)
+        buildFactPills: buildFactPills,
 
         // Title & Artist helpers
         taVerdictLabel: taVerdictLabel,
