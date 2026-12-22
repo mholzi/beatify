@@ -547,13 +547,21 @@ class MusicAssistantStrategy(PlaybackStrategy):
         live = dict(self._guard.live_starts())
         if not live:
             return False
-        self._guard.disarm_endgame()
         entities = self._speaker_group()
         for entity_id in entities:
             await self._cancel_pending_start(entity_id)
 
         self._guard.arm_endgame(live, entities)
         return True
+
+    def _watch_start_after_game(self, uri: str, song_key: str) -> None:
+        """The game ended while this start was still in flight (#4033).
+
+        ``silence_late_starts`` ran before anyone knew about it, so the request
+        was on no list and could land on a finished game unnoticed.
+        """
+        self._guard.on_abandoned(uri, song_key)
+        self._guard.arm_endgame(dict(self._guard.live_starts()), self._speaker_group())
 
     async def _stop_entity(self, entity_id: str) -> None:
         """Best-effort media_stop for one speaker (#3628)."""
@@ -932,6 +940,14 @@ class MusicAssistantStrategy(PlaybackStrategy):
                     uri,
                 )
             success = await self.try_play(uri, expected_title, expected_artist)
+            if (
+                self._guard.game_over
+                and self.last_failure_reason != "provider_unavailable"
+            ):
+                # #4033: no next candidate either, that would start music
+                # into a finished game and drop the post-game watch.
+                self._watch_start_after_game(uri, song_key)
+                return success
             if success:
                 # #1381: only learn a candidate's URI field as the new preferred
                 # one when an EXPECTED-TITLE substring match (Path 1) confirmed
@@ -991,12 +1007,19 @@ class MusicAssistantStrategy(PlaybackStrategy):
                 expected_artist,
                 expected_title,
             )
-            if await self.try_play(
+            success = await self.try_play(
                 expected_title,
                 expected_title,
                 expected_artist,
                 artist_filter=expected_artist,
+            )
+            if (
+                self._guard.game_over
+                and self.last_failure_reason != "provider_unavailable"
             ):
+                self._watch_start_after_game(expected_title, song_key)
+                return success
+            if success:
                 # A name search can land on a remix, a live take or a karaoke
                 # version of the right song. `try_play` will happily accept
                 # those (its title gate is a prefix/token check by design), so
