@@ -10,8 +10,10 @@ import { describe, it, expect } from 'vitest';
 import { readSource, declaration, evaluate, locale } from './helpers/js-source.js';
 
 const SRC = readSource('player-reveal.js');
-const UTILS_SRC = readSource('player-utils.js');
+// #4001: the pill builder moved to utils.js, shared by the phone and the TV.
+const SHARED_SRC = readSource('utils.js');
 const LABEL = 'player-reveal.js';
+const SHARED = 'utils.js';
 const LANGS = ['de', 'en', 'es', 'fr', 'it', 'nl'];
 
 function flat(obj, prefix = '') {
@@ -37,36 +39,29 @@ function pills(lang, facts) {
         },
     };
     const snippets = [
-        declaration(UTILS_SRC, 'escapeHtml', 'player-utils.js'),
-        declaration(SRC, '_tOr', LABEL),
-        declaration(SRC, 'FACT_CERT_KEYS', LABEL),
-        declaration(SRC, 'FACT_CERT_FALLBACK', LABEL),
-        declaration(SRC, '_factInt', LABEL),
-        declaration(SRC, '_factCountry', LABEL),
-        declaration(SRC, '_factPill', LABEL),
-        declaration(SRC, 'buildFactPills', LABEL),
+        declaration(SHARED_SRC, 'escapeHtml', SHARED),
+        declaration(SHARED_SRC, 'FACT_CERT_KEYS', SHARED),
+        declaration(SHARED_SRC, 'FACT_CERT_FALLBACK', SHARED),
+        declaration(SHARED_SRC, 'buildFactPills', SHARED),
     ];
-    return evaluate(snippets, 'buildFactPills(facts)', { utils, facts });
+    return evaluate(snippets, 'buildFactPills(facts)', { t: utils.t, facts });
 }
 
 /** Render into a stub #song-facts element, like renderSongFacts does. */
 function renderInto(facts) {
     const el = { innerHTML: 'stale' };
-    const snippets = [
-        declaration(UTILS_SRC, 'escapeHtml', 'player-utils.js'),
-        declaration(SRC, '_tOr', LABEL),
-        declaration(SRC, 'FACT_CERT_KEYS', LABEL),
-        declaration(SRC, 'FACT_CERT_FALLBACK', LABEL),
-        declaration(SRC, '_factInt', LABEL),
-        declaration(SRC, '_factCountry', LABEL),
-        declaration(SRC, '_factPill', LABEL),
-        declaration(SRC, 'buildFactPills', LABEL),
-        declaration(SRC, 'renderSongFacts', LABEL),
+    const shared = [
+        declaration(SHARED_SRC, 'escapeHtml', SHARED),
+        declaration(SHARED_SRC, 'FACT_CERT_KEYS', SHARED),
+        declaration(SHARED_SRC, 'FACT_CERT_FALLBACK', SHARED),
+        declaration(SHARED_SRC, 'buildFactPills', SHARED),
     ];
     const dict = flat(locale('de'));
-    const utils = { t: (key, p) => (key in dict ? dict[key] : key) };
+    const t = (key, p) => (key in dict ? dict[key] : key);
+    const buildFactPills = evaluate(shared, 'buildFactPills', { t });
+    const utils = { t, buildFactPills };
     const document = { getElementById: (id) => (id === 'song-facts' ? el : null) };
-    evaluate(snippets, 'renderSongFacts({ facts: facts })', { utils, document, facts });
+    evaluate([declaration(SRC, 'renderSongFacts', LABEL)], 'renderSongFacts({ facts: facts })', { utils, document, facts });
     return el.innerHTML;
 }
 

@@ -3777,6 +3777,52 @@ body.join-corner-open #dashboard-reveal {
     -webkit-line-clamp: 1;
 }
 
+/* #4001 (design variant A): the phone's fact pills (#3982) under the artist.
+   Glass surface, hairline, white figure, the rest muted: no accent colour, so
+   the year in the band stays the one loud number. Gold is the winner's colour
+   (DESIGN.md), so a Gold certification is not tinted. Order 2 with the artist,
+   after it in the DOM. */
+#dashboard-reveal .reveal-song-facts {
+    order: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+#dashboard-reveal .reveal-song-facts.hidden,
+#dashboard-reveal .reveal-song-facts:empty { display: none; }
+#dashboard-reveal .reveal-song-facts .song-fact {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 6px 16px;
+    border-radius: var(--radius-full);
+    background: var(--color-dark-surface);
+    border: 1px solid var(--color-border-neon);
+    font-size: 22px;
+    line-height: 1.25;
+    color: var(--color-text-neon-muted);
+}
+#dashboard-reveal .reveal-song-facts .song-fact b {
+    font-weight: 700;
+    color: var(--color-text-white);
+}
+/* The draft's space rule: with pills in the 350 px song card, the fun fact
+   gives way first and keeps one line; the pills stay whole. */
+#dashboard-reveal.reveal-axis-mode.reveal-has-song-facts .reveal-song-info .dashboard-fun-fact .fun-fact-text {
+    -webkit-line-clamp: 1;
+}
+
+/* #4001 + #4003 together: pills, cover hint and fact under a two-line title do
+   not fit 350 px even with a one-line fact. Only then the title keeps one line. */
+#dashboard-reveal.reveal-axis-mode.reveal-has-song-facts.reveal-has-cover-hint .reveal-broadcast .reveal-title {
+    -webkit-line-clamp: 1;
+}
+#dashboard-reveal.reveal-axis-mode.reveal-has-song-facts.reveal-has-cover-hint .reveal-song-info :is(.reveal-song-facts, .dashboard-cover-hint, .dashboard-fun-fact) {
+    margin-top: 8px;
+}
+
 /* Standings: plain 34 px rows instead of the tall cards, 24 px type. */
 #dashboard-reveal.reveal-axis-mode .reveal-standings-card { padding: 18px 26px; }
 #dashboard-reveal.reveal-axis-mode .reveal-standings-card .leaderboard-title { margin: 0 0 6px; }

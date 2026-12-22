@@ -2340,6 +2340,9 @@
         // never the thing being voted on.
         renderDashboardMovieChallenge(data.movie_challenge);
 
+        // #4001: chart position, certification and awards, as on the phone.
+        renderRevealSongFacts(song);
+
         // Render fun fact (Story 16.4)
         renderFunFact(song);
         // #4003: the cover hint the phone shows above the fun fact (#2588).
@@ -2998,6 +3001,27 @@
     }
 
     /**
+     * #4001 (design variant A): up to three fact pills under the artist, built
+     * by the same `buildFactPills` as the phone (#3982), so the room and the
+     * phone say the same thing in the same words. `song.facts` is REVEAL-only
+     * and already reaches the TV; no facts, no row.
+     * @param {Object} song - REVEAL song with optional `facts`
+     */
+    function renderRevealSongFacts(song) {
+        var row = document.getElementById('reveal-song-facts');
+        if (!row) return;
+        var pills = typeof utils.buildFactPills === 'function'
+            ? utils.buildFactPills(song && song.facts)
+            : [];
+        row.innerHTML = pills.join('');
+        row.classList.toggle('hidden', pills.length === 0);
+        // The 350 px song card has no room for a two-line title, the pills and
+        // a two-line fun fact. The draft's space rule: the fact gives way first.
+        var root = document.getElementById('dashboard-reveal');
+        if (root) root.classList.toggle('reveal-has-song-facts', pills.length > 0);
+    }
+
+    /**
      * Render fun fact below year in reveal view (Story 16.4, 16.3)
      * @param {Object} song - Song data with optional fun_fact
      */
@@ -3047,6 +3071,9 @@
             hint.textContent = '';
             hint.classList.add('hidden');
         }
+        // With the fact pills as well, the song card needs its title on one line.
+        var root = document.getElementById('dashboard-reveal');
+        if (root) root.classList.toggle('reveal-has-cover-hint', !!year);
     }
 
     /**

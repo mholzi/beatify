@@ -1404,71 +1404,8 @@ function renderSongDifficulty(difficulty) {
 // Song facts (#3982): chart, certification, awards
 // ============================================
 
-// The server sends a small language-neutral object in `song.facts` (REVEAL
-// only): { chart: {pos, countries}, cert: {level, count, country}, awards }.
-// The words come from i18n. Everything is validated here too, because a
-// malformed frame must not break the reveal; what cannot be read is left out.
-var FACT_CERT_KEYS = {
-    diamond: 'reveal.certDiamond',
-    multiplatinum: 'reveal.certMultiPlatinum',
-    platinum: 'reveal.certPlatinum',
-    gold: 'reveal.certGold',
-    silver: 'reveal.certSilver'
-};
-var FACT_CERT_FALLBACK = {
-    diamond: 'Diamond', multiplatinum: 'Multi-Platinum',
-    platinum: 'Platinum', gold: 'Gold', silver: 'Silver'
-};
-
-function _factInt(value, min) {
-    return typeof value === 'number' && isFinite(value) && Math.floor(value) === value && value >= min;
-}
-
-/** Country codes are shown as written ("DE", "UK"); "US" reads "USA". */
-function _factCountry(code) {
-    if (code === 'ESC') return _tOr('reveal.chartEurovision', 'Eurovision');
-    if (typeof code !== 'string' || !/^[A-Z]{2}$/.test(code)) return '';
-    return code === 'US' ? 'USA' : code;
-}
-
-function _factPill(strong, rest) {
-    return '<span class="song-fact"><b>' + escapeHtml(strong) + '</b>' +
-        (rest ? ' ' + escapeHtml(rest) : '') + '</span>';
-}
-
-/**
- * Build the pill list (best chart position, best certification, awards).
- * @param {*} facts - song.facts from the server, anything else is ignored
- * @returns {string[]} HTML of zero to three pills
- */
-function buildFactPills(facts) {
-    var pills = [];
-    if (!facts || typeof facts !== 'object') return pills;
-
-    var chart = facts.chart;
-    if (chart && typeof chart === 'object' && _factInt(chart.pos, 1)) {
-        var countries = Array.isArray(chart.countries)
-            ? chart.countries.filter(function(c) { return typeof c === 'string' && c; })
-            : [];
-        var where = '';
-        if (countries.length === 1) where = _factCountry(countries[0]);
-        else if (countries.length > 1) where = utils.t('reveal.factChartCountries', { count: countries.length });
-        pills.push(_factPill(utils.t('reveal.factChartPos', { pos: chart.pos }), where));
-    }
-
-    var cert = facts.cert;
-    if (cert && typeof cert === 'object' && Object.prototype.hasOwnProperty.call(FACT_CERT_KEYS, cert.level)) {
-        var level = _tOr(FACT_CERT_KEYS[cert.level], FACT_CERT_FALLBACK[cert.level]);
-        if (_factInt(cert.count, 2)) level = cert.count + '\u00d7 ' + level;
-        pills.push(_factPill(level, _factCountry(cert.country)));
-    }
-
-    if (_factInt(facts.awards, 1)) {
-        var noun = utils.t(facts.awards === 1 ? 'reveal.factAwardOne' : 'reveal.factAwardMany');
-        pills.push(_factPill(String(facts.awards), noun));
-    }
-    return pills;
-}
+// The pills are built in utils.js (`buildFactPills`), shared with the TV
+// since #4001 so the room and the phone use the same words.
 
 /**
  * Render the fact pills above the fun fact; an empty row leaves no gap.
@@ -1477,7 +1414,9 @@ function buildFactPills(facts) {
 function renderSongFacts(song) {
     var container = document.getElementById('song-facts');
     if (!container) return;
-    var pills = buildFactPills(song && song.facts);
+    var pills = typeof utils.buildFactPills === 'function'
+        ? utils.buildFactPills(song && song.facts)
+        : [];
     container.innerHTML = pills.length ? pills.join('') : '';
 }
 
