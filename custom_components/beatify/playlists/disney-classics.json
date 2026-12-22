@@ -1,6 +1,6 @@
 {
   "name": "Disney Classics",
-  "version": "1.13",
+  "version": "1.14",
   "tags": [
     "disney",
     "movies",
@@ -67,6 +67,26 @@
         "Die Eiskönigin",
         "Rapunzel – Neu verföhnt"
       ],
+      "movie_choices_es": [
+        "Vaiana",
+        "Frozen: El reino del hielo",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "Vaiana : La Légende du bout du monde",
+        "La Reine des neiges",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Oceania",
+        "Frozen - Il regno di ghiaccio",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Vaiana",
+        "Frozen",
+        "Rapunzel"
+      ],
       "uri_tidal": "tidal://track/67177683",
       "uri_deezer": "deezer://track/136349848",
       "isrc": "USWD11677855",
@@ -113,6 +133,26 @@
       "movie_choices_de": [
         "Vaiana",
         "Rapunzel – Neu verföhnt",
+        "Encanto"
+      ],
+      "movie_choices_es": [
+        "Vaiana",
+        "Enredados",
+        "Encanto"
+      ],
+      "movie_choices_fr": [
+        "Vaiana : La Légende du bout du monde",
+        "Raiponce",
+        "Encanto : La Fantastique Famille Madrigal"
+      ],
+      "movie_choices_it": [
+        "Oceania",
+        "Rapunzel - L'intreccio della torre",
+        "Encanto"
+      ],
+      "movie_choices_nl": [
+        "Vaiana",
+        "Rapunzel",
         "Encanto"
       ],
       "uri_tidal": "tidal://track/67177686",
@@ -164,6 +204,26 @@
         "Pocahontas",
         "Bärenbrüder"
       ],
+      "movie_choices_es": [
+        "Vaiana",
+        "Pocahontas",
+        "Hermano oso"
+      ],
+      "movie_choices_fr": [
+        "Vaiana : La Légende du bout du monde",
+        "Pocahontas : Une légende indienne",
+        "Frère des ours"
+      ],
+      "movie_choices_it": [
+        "Oceania",
+        "Pocahontas",
+        "Koda, fratello orso"
+      ],
+      "movie_choices_nl": [
+        "Vaiana",
+        "Pocahontas",
+        "Brother Bear"
+      ],
       "uri_tidal": "tidal://track/67177682",
       "uri_deezer": "deezer://track/136349846",
       "isrc": "DEUM72311526",
@@ -212,6 +272,26 @@
         "Pocahontas",
         "Bärenbrüder"
       ],
+      "movie_choices_es": [
+        "Vaiana",
+        "Pocahontas",
+        "Hermano oso"
+      ],
+      "movie_choices_fr": [
+        "Vaiana : La Légende du bout du monde",
+        "Pocahontas : Une légende indienne",
+        "Frère des ours"
+      ],
+      "movie_choices_it": [
+        "Oceania",
+        "Pocahontas",
+        "Koda, fratello orso"
+      ],
+      "movie_choices_nl": [
+        "Vaiana",
+        "Pocahontas",
+        "Brother Bear"
+      ],
       "uri_tidal": "tidal://track/401365775",
       "uri_deezer": "deezer://track/136349850",
       "isrc": "USWD11677859",
@@ -259,6 +339,26 @@
       "movie_choices_de": [
         "Der König der Löwen",
         "Das Dschungelbuch",
+        "Tarzan"
+      ],
+      "movie_choices_es": [
+        "El rey león",
+        "El libro de la selva",
+        "Tarzán"
+      ],
+      "movie_choices_fr": [
+        "Le Roi lion",
+        "Le Livre de la jungle",
+        "Tarzan"
+      ],
+      "movie_choices_it": [
+        "Il re leone",
+        "Il libro della giungla",
+        "Tarzan"
+      ],
+      "movie_choices_nl": [
+        "De Leeuwenkoning",
+        "Jungle Boek",
         "Tarzan"
       ],
       "uri_tidal": "tidal://track/112868755",
@@ -342,6 +442,26 @@
         "Die Schöne und das Biest",
         "Aladdin"
       ],
+      "movie_choices_es": [
+        "El rey león",
+        "La bella y la bestia",
+        "Aladdín"
+      ],
+      "movie_choices_fr": [
+        "Le Roi lion",
+        "La Belle et la Bête",
+        "Aladdin"
+      ],
+      "movie_choices_it": [
+        "Il re leone",
+        "La bella e la bestia",
+        "Aladdin"
+      ],
+      "movie_choices_nl": [
+        "De Leeuwenkoning",
+        "Belle en het Beest",
+        "Aladdin"
+      ],
       "uri_tidal": "tidal://track/34186764",
       "uri_deezer": "deezer://track/3117869",
       "isrc": "USWD10220758",
@@ -405,6 +525,26 @@
         "Das Dschungelbuch",
         "Tarzan"
       ],
+      "movie_choices_es": [
+        "El rey león",
+        "El libro de la selva",
+        "Tarzán"
+      ],
+      "movie_choices_fr": [
+        "Le Roi lion",
+        "Le Livre de la jungle",
+        "Tarzan"
+      ],
+      "movie_choices_it": [
+        "Il re leone",
+        "Il libro della giungla",
+        "Tarzan"
+      ],
+      "movie_choices_nl": [
+        "De Leeuwenkoning",
+        "Jungle Boek",
+        "Tarzan"
+      ],
       "uri_tidal": "tidal://track/112868760",
       "uri_deezer": "deezer://track/10067014",
       "isrc": "USA371170545",
@@ -453,6 +593,26 @@
         "Der König der Löwen",
         "Aladdin",
         "Der Glöckner von Notre Dame"
+      ],
+      "movie_choices_es": [
+        "El rey león",
+        "Aladdín",
+        "El jorobado de Notre Dame"
+      ],
+      "movie_choices_fr": [
+        "Le Roi lion",
+        "Aladdin",
+        "Le Bossu de Notre-Dame"
+      ],
+      "movie_choices_it": [
+        "Il re leone",
+        "Aladdin",
+        "Il gobbo di Notre Dame"
+      ],
+      "movie_choices_nl": [
+        "De Leeuwenkoning",
+        "Aladdin",
+        "De Klokkenluider van de Notre Dame"
       ],
       "uri_tidal": "tidal://track/112868757",
       "uri_deezer": "deezer://track/2145306847",
@@ -546,6 +706,26 @@
         "Pocahontas",
         "Arielle, die Meerjungfrau"
       ],
+      "movie_choices_es": [
+        "Mulan",
+        "Pocahontas",
+        "La sirenita"
+      ],
+      "movie_choices_fr": [
+        "Mulan",
+        "Pocahontas : Une légende indienne",
+        "La Petite Sirène"
+      ],
+      "movie_choices_it": [
+        "Mulan",
+        "Pocahontas",
+        "La sirenetta"
+      ],
+      "movie_choices_nl": [
+        "Mulan",
+        "Pocahontas",
+        "De kleine zeemeermin"
+      ],
       "uri_tidal": "tidal://track/37080674",
       "uri_deezer": "deezer://track/1377537502",
       "isrc": "USWD10110091",
@@ -595,6 +775,26 @@
         "Hercules",
         "Der Glöckner von Notre Dame"
       ],
+      "movie_choices_es": [
+        "Mulan",
+        "Hércules",
+        "El jorobado de Notre Dame"
+      ],
+      "movie_choices_fr": [
+        "Mulan",
+        "Hercule",
+        "Le Bossu de Notre-Dame"
+      ],
+      "movie_choices_it": [
+        "Mulan",
+        "Hercules",
+        "Il gobbo di Notre Dame"
+      ],
+      "movie_choices_nl": [
+        "Mulan",
+        "Hercules",
+        "De Klokkenluider van de Notre Dame"
+      ],
       "uri_tidal": "tidal://track/47940553",
       "uri_deezer": "deezer://track/3262889141",
       "isrc": "USWD10423390",
@@ -642,6 +842,26 @@
         "Mulan",
         "Pocahontas",
         "Arielle, die Meerjungfrau"
+      ],
+      "movie_choices_es": [
+        "Mulan",
+        "Pocahontas",
+        "La sirenita"
+      ],
+      "movie_choices_fr": [
+        "Mulan",
+        "Pocahontas : Une légende indienne",
+        "La Petite Sirène"
+      ],
+      "movie_choices_it": [
+        "Mulan",
+        "Pocahontas",
+        "La sirenetta"
+      ],
+      "movie_choices_nl": [
+        "Mulan",
+        "Pocahontas",
+        "De kleine zeemeermin"
       ],
       "uri_tidal": "tidal://track/47940550",
       "uri_deezer": "deezer://track/1377537492",
@@ -716,6 +936,26 @@
         "Vaiana",
         "Findet Nemo"
       ],
+      "movie_choices_es": [
+        "La sirenita",
+        "Vaiana",
+        "Buscando a Nemo"
+      ],
+      "movie_choices_fr": [
+        "La Petite Sirène",
+        "Vaiana : La Légende du bout du monde",
+        "Le Monde de Nemo"
+      ],
+      "movie_choices_it": [
+        "La sirenetta",
+        "Oceania",
+        "Alla ricerca di Nemo"
+      ],
+      "movie_choices_nl": [
+        "De kleine zeemeermin",
+        "Vaiana",
+        "Finding Nemo"
+      ],
       "uri_tidal": "tidal://track/185430265",
       "uri_deezer": "deezer://track/145187392",
       "isrc": "USWD10220463",
@@ -763,6 +1003,26 @@
         "Arielle, die Meerjungfrau",
         "Vaiana",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "La sirenita",
+        "Vaiana",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "La Petite Sirène",
+        "Vaiana : La Légende du bout du monde",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "La sirenetta",
+        "Oceania",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "De kleine zeemeermin",
+        "Vaiana",
+        "Rapunzel"
       ],
       "uri_tidal": "tidal://track/47941603",
       "uri_deezer": "deezer://track/145187390",
@@ -825,6 +1085,26 @@
         "Die Schöne und das Biest",
         "Rapunzel – Neu verföhnt"
       ],
+      "movie_choices_es": [
+        "La sirenita",
+        "La bella y la bestia",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "La Petite Sirène",
+        "La Belle et la Bête",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "La sirenetta",
+        "La bella e la bestia",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "De kleine zeemeermin",
+        "Belle en het Beest",
+        "Rapunzel"
+      ],
       "uri_tidal": "tidal://track/47941608",
       "uri_deezer": "deezer://track/145187400",
       "isrc": "USWD10110093",
@@ -871,6 +1151,26 @@
       "movie_choices_de": [
         "Arielle, die Meerjungfrau",
         "Küss den Frosch",
+        "Hercules"
+      ],
+      "movie_choices_es": [
+        "La sirenita",
+        "Tiana y el sapo",
+        "Hércules"
+      ],
+      "movie_choices_fr": [
+        "La Petite Sirène",
+        "La Princesse et la Grenouille",
+        "Hercule"
+      ],
+      "movie_choices_it": [
+        "La sirenetta",
+        "La principessa e il ranocchio",
+        "Hercules"
+      ],
+      "movie_choices_nl": [
+        "De kleine zeemeermin",
+        "De prinses en de kikker",
         "Hercules"
       ],
       "uri_tidal": "tidal://track/47941606",
@@ -956,6 +1256,26 @@
         "Die Eiskönigin 2",
         "Rapunzel – Neu verföhnt"
       ],
+      "movie_choices_es": [
+        "Frozen: El reino del hielo",
+        "Frozen II",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges",
+        "La Reine des neiges 2",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Frozen - Il regno di ghiaccio",
+        "Frozen II - Il segreto di Arendelle",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Frozen",
+        "Frozen II",
+        "Rapunzel"
+      ],
       "uri_tidal": "tidal://track/36771690",
       "uri_deezer": "deezer://track/72371930",
       "isrc": "USWD11366376",
@@ -1002,6 +1322,26 @@
       "movie_choices_de": [
         "Die Eiskönigin",
         "Rapunzel – Neu verföhnt",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Frozen: El reino del hielo",
+        "Enredados",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges",
+        "Raiponce",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Frozen - Il regno di ghiaccio",
+        "Rapunzel - L'intreccio della torre",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Frozen",
+        "Rapunzel",
         "Vaiana"
       ],
       "uri_tidal": "tidal://track/36771687",
@@ -1052,6 +1392,26 @@
         "Rapunzel – Neu verföhnt",
         "Arielle, die Meerjungfrau"
       ],
+      "movie_choices_es": [
+        "Frozen: El reino del hielo",
+        "Enredados",
+        "La sirenita"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges",
+        "Raiponce",
+        "La Petite Sirène"
+      ],
+      "movie_choices_it": [
+        "Frozen - Il regno di ghiaccio",
+        "Rapunzel - L'intreccio della torre",
+        "La sirenetta"
+      ],
+      "movie_choices_nl": [
+        "Frozen",
+        "Rapunzel",
+        "De kleine zeemeermin"
+      ],
       "uri_tidal": "tidal://track/36771689",
       "uri_deezer": "deezer://track/72371928",
       "isrc": "USWD11366375",
@@ -1097,6 +1457,26 @@
       "movie_choices_de": [
         "Die Eiskönigin",
         "Rapunzel – Neu verföhnt",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Frozen: El reino del hielo",
+        "Enredados",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges",
+        "Raiponce",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Frozen - Il regno di ghiaccio",
+        "Rapunzel - L'intreccio della torre",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Frozen",
+        "Rapunzel",
         "Vaiana"
       ],
       "uri_tidal": "tidal://track/36771688",
@@ -1146,6 +1526,26 @@
         "Rapunzel – Neu verföhnt",
         "Bärenbrüder"
       ],
+      "movie_choices_es": [
+        "Frozen: El reino del hielo",
+        "Enredados",
+        "Hermano oso"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges",
+        "Raiponce",
+        "Frère des ours"
+      ],
+      "movie_choices_it": [
+        "Frozen - Il regno di ghiaccio",
+        "Rapunzel - L'intreccio della torre",
+        "Koda, fratello orso"
+      ],
+      "movie_choices_nl": [
+        "Frozen",
+        "Rapunzel",
+        "Brother Bear"
+      ],
       "uri_tidal": "tidal://track/36771694",
       "uri_deezer": "deezer://track/72371941",
       "isrc": "USWD11366380",
@@ -1192,6 +1592,26 @@
         "Die Eiskönigin",
         "Die Eiskönigin 2",
         "Der Schneemann"
+      ],
+      "movie_choices_es": [
+        "Frozen: El reino del hielo",
+        "Frozen II",
+        "El muñeco de nieve"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges",
+        "La Reine des neiges 2",
+        "Le Bonhomme de neige"
+      ],
+      "movie_choices_it": [
+        "Frozen - Il regno di ghiaccio",
+        "Frozen II - Il segreto di Arendelle",
+        "Il pupazzo di neve"
+      ],
+      "movie_choices_nl": [
+        "Frozen",
+        "Frozen II",
+        "The Snowman"
       ],
       "uri_tidal": "tidal://track/36771692",
       "uri_deezer": "deezer://track/72371935",
@@ -1276,6 +1696,26 @@
         "Der König der Löwen",
         "Die Schöne und das Biest"
       ],
+      "movie_choices_es": [
+        "Aladdín",
+        "El rey león",
+        "La bella y la bestia"
+      ],
+      "movie_choices_fr": [
+        "Aladdin",
+        "Le Roi lion",
+        "La Belle et la Bête"
+      ],
+      "movie_choices_it": [
+        "Aladdin",
+        "Il re leone",
+        "La bella e la bestia"
+      ],
+      "movie_choices_nl": [
+        "Aladdin",
+        "De Leeuwenkoning",
+        "Belle en het Beest"
+      ],
       "uri_tidal": "tidal://track/34186806",
       "uri_deezer": "deezer://track/7703143",
       "isrc": "USWD10423000",
@@ -1323,6 +1763,26 @@
         "Hercules",
         "Rapunzel – Neu verföhnt"
       ],
+      "movie_choices_es": [
+        "Aladdín",
+        "Hércules",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "Aladdin",
+        "Hercule",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Aladdin",
+        "Hercules",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Aladdin",
+        "Hercules",
+        "Rapunzel"
+      ],
       "uri_tidal": "tidal://track/34186800",
       "uri_deezer": "deezer://track/120917654",
       "isrc": "USWD10423200",
@@ -1368,6 +1828,26 @@
       "movie_choices_de": [
         "Aladdin",
         "Der Prinz von Ägypten",
+        "Sinbad"
+      ],
+      "movie_choices_es": [
+        "Aladdín",
+        "El príncipe de Egipto",
+        "Sinbad"
+      ],
+      "movie_choices_fr": [
+        "Aladdin",
+        "Le Prince d'Égypte",
+        "Sinbad"
+      ],
+      "movie_choices_it": [
+        "Aladdin",
+        "Il principe d'Egitto",
+        "Sinbad"
+      ],
+      "movie_choices_nl": [
+        "Aladdin",
+        "De Prins van Egypte",
         "Sinbad"
       ],
       "uri_tidal": "tidal://track/37080956",
@@ -1451,6 +1931,26 @@
         "Der König der Löwen",
         "Mulan"
       ],
+      "movie_choices_es": [
+        "Pocahontas",
+        "El rey león",
+        "Mulan"
+      ],
+      "movie_choices_fr": [
+        "Pocahontas : Une légende indienne",
+        "Le Roi lion",
+        "Mulan"
+      ],
+      "movie_choices_it": [
+        "Pocahontas",
+        "Il re leone",
+        "Mulan"
+      ],
+      "movie_choices_nl": [
+        "Pocahontas",
+        "De Leeuwenkoning",
+        "Mulan"
+      ],
       "uri_tidal": "tidal://track/47940926",
       "uri_deezer": "deezer://track/3118641",
       "isrc": "USWD10423005",
@@ -1497,6 +1997,26 @@
         "Pocahontas",
         "Vaiana",
         "Bärenbrüder"
+      ],
+      "movie_choices_es": [
+        "Pocahontas",
+        "Vaiana",
+        "Hermano oso"
+      ],
+      "movie_choices_fr": [
+        "Pocahontas : Une légende indienne",
+        "Vaiana : La Légende du bout du monde",
+        "Frère des ours"
+      ],
+      "movie_choices_it": [
+        "Pocahontas",
+        "Oceania",
+        "Koda, fratello orso"
+      ],
+      "movie_choices_nl": [
+        "Pocahontas",
+        "Vaiana",
+        "Brother Bear"
       ],
       "uri_tidal": "tidal://track/47940921",
       "uri_deezer": "deezer://track/122832110",
@@ -1614,6 +2134,26 @@
         "Aladdin",
         "Arielle, die Meerjungfrau"
       ],
+      "movie_choices_es": [
+        "Hércules",
+        "Aladdín",
+        "La sirenita"
+      ],
+      "movie_choices_fr": [
+        "Hercule",
+        "Aladdin",
+        "La Petite Sirène"
+      ],
+      "movie_choices_it": [
+        "Hercules",
+        "Aladdin",
+        "La sirenetta"
+      ],
+      "movie_choices_nl": [
+        "Hercules",
+        "Aladdin",
+        "De kleine zeemeermin"
+      ],
       "uri_tidal": "tidal://track/92315574",
       "uri_deezer": "deezer://track/957383232",
       "isrc": "JPE562011237",
@@ -1661,6 +2201,26 @@
       "movie_choices_de": [
         "Hercules",
         "Der König der Löwen",
+        "Aladdin"
+      ],
+      "movie_choices_es": [
+        "Hércules",
+        "El rey león",
+        "Aladdín"
+      ],
+      "movie_choices_fr": [
+        "Hercule",
+        "Le Roi lion",
+        "Aladdin"
+      ],
+      "movie_choices_it": [
+        "Hercules",
+        "Il re leone",
+        "Aladdin"
+      ],
+      "movie_choices_nl": [
+        "Hercules",
+        "De Leeuwenkoning",
         "Aladdin"
       ],
       "uri_tidal": "tidal://track/92315573",
@@ -1743,6 +2303,26 @@
         "Der König der Löwen",
         "Bärenbrüder"
       ],
+      "movie_choices_es": [
+        "Tarzán",
+        "El rey león",
+        "Hermano oso"
+      ],
+      "movie_choices_fr": [
+        "Tarzan",
+        "Le Roi lion",
+        "Frère des ours"
+      ],
+      "movie_choices_it": [
+        "Tarzan",
+        "Il re leone",
+        "Koda, fratello orso"
+      ],
+      "movie_choices_nl": [
+        "Tarzan",
+        "De Leeuwenkoning",
+        "Brother Bear"
+      ],
       "uri_tidal": "tidal://track/95839099",
       "uri_deezer": "deezer://track/561875132",
       "isrc": "USWD10110146",
@@ -1788,6 +2368,26 @@
         "Tarzan",
         "Das Dschungelbuch",
         "Bärenbrüder"
+      ],
+      "movie_choices_es": [
+        "Tarzán",
+        "El libro de la selva",
+        "Hermano oso"
+      ],
+      "movie_choices_fr": [
+        "Tarzan",
+        "Le Livre de la jungle",
+        "Frère des ours"
+      ],
+      "movie_choices_it": [
+        "Tarzan",
+        "Il libro della giungla",
+        "Koda, fratello orso"
+      ],
+      "movie_choices_nl": [
+        "Tarzan",
+        "Jungle Boek",
+        "Brother Bear"
       ],
       "uri_tidal": "tidal://track/95839096",
       "uri_deezer": "deezer://track/561875072",
@@ -1871,6 +2471,26 @@
         "Arielle, die Meerjungfrau",
         "Aladdin"
       ],
+      "movie_choices_es": [
+        "La bella y la bestia",
+        "La sirenita",
+        "Aladdín"
+      ],
+      "movie_choices_fr": [
+        "La Belle et la Bête",
+        "La Petite Sirène",
+        "Aladdin"
+      ],
+      "movie_choices_it": [
+        "La bella e la bestia",
+        "La sirenetta",
+        "Aladdin"
+      ],
+      "movie_choices_nl": [
+        "Belle en het Beest",
+        "De kleine zeemeermin",
+        "Aladdin"
+      ],
       "uri_tidal": "tidal://track/71411186",
       "uri_deezer": "deezer://track/144130222",
       "isrc": "QZHN72636555",
@@ -1932,6 +2552,26 @@
         "Aristocats",
         "Ratatouille"
       ],
+      "movie_choices_es": [
+        "La bella y la bestia",
+        "Los Aristogatos",
+        "Ratatouille"
+      ],
+      "movie_choices_fr": [
+        "La Belle et la Bête",
+        "Les Aristochats",
+        "Ratatouille"
+      ],
+      "movie_choices_it": [
+        "La bella e la bestia",
+        "Gli Aristogatti",
+        "Ratatouille"
+      ],
+      "movie_choices_nl": [
+        "Belle en het Beest",
+        "De Aristokatten",
+        "Ratatouille"
+      ],
       "uri_tidal": "tidal://track/34187027",
       "uri_deezer": "deezer://track/2250629177",
       "isrc": "AUMEV2344379",
@@ -1977,6 +2617,26 @@
       "movie_choices_de": [
         "Die Schöne und das Biest",
         "Arielle, die Meerjungfrau",
+        "Aladdin"
+      ],
+      "movie_choices_es": [
+        "La bella y la bestia",
+        "La sirenita",
+        "Aladdín"
+      ],
+      "movie_choices_fr": [
+        "La Belle et la Bête",
+        "La Petite Sirène",
+        "Aladdin"
+      ],
+      "movie_choices_it": [
+        "La bella e la bestia",
+        "La sirenetta",
+        "Aladdin"
+      ],
+      "movie_choices_nl": [
+        "Belle en het Beest",
+        "De kleine zeemeermin",
         "Aladdin"
       ],
       "uri_tidal": "tidal://track/71411192",
@@ -2027,6 +2687,26 @@
         "Die Schöne und das Biest",
         "Hercules",
         "Arielle, die Meerjungfrau"
+      ],
+      "movie_choices_es": [
+        "La bella y la bestia",
+        "Hércules",
+        "La sirenita"
+      ],
+      "movie_choices_fr": [
+        "La Belle et la Bête",
+        "Hercule",
+        "La Petite Sirène"
+      ],
+      "movie_choices_it": [
+        "La bella e la bestia",
+        "Hercules",
+        "La sirenetta"
+      ],
+      "movie_choices_nl": [
+        "Belle en het Beest",
+        "Hercules",
+        "De kleine zeemeermin"
       ],
       "uri_tidal": "tidal://track/71411195",
       "uri_deezer": "deezer://track/2381495915",
@@ -2089,6 +2769,26 @@
         "Die Schöne und das Biest",
         "Cinderella"
       ],
+      "movie_choices_es": [
+        "La bella y la bestia (acción real)",
+        "La bella y la bestia",
+        "La Cenicienta"
+      ],
+      "movie_choices_fr": [
+        "La Belle et la Bête (prises de vues réelles)",
+        "La Belle et la Bête",
+        "Cendrillon"
+      ],
+      "movie_choices_it": [
+        "La bella e la bestia (live action)",
+        "La bella e la bestia",
+        "Cenerentola"
+      ],
+      "movie_choices_nl": [
+        "Belle en het Beest (live action)",
+        "Belle en het Beest",
+        "Assepoester"
+      ],
       "uri_tidal": "tidal://track/79143414",
       "uri_deezer": "deezer://track/144130196",
       "isrc": "USWD11778936",
@@ -2133,6 +2833,26 @@
       "movie_choices_de": [
         "Rapunzel – Neu verföhnt",
         "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Enredados",
+        "Frozen: El reino del hielo",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Raiponce",
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Rapunzel - L'intreccio della torre",
+        "Frozen - Il regno di ghiaccio",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Rapunzel",
+        "Frozen",
         "Vaiana"
       ],
       "uri_tidal": "tidal://track/34916434",
@@ -2201,6 +2921,26 @@
         "Die Eiskönigin",
         "Küss den Frosch"
       ],
+      "movie_choices_es": [
+        "Enredados",
+        "Frozen: El reino del hielo",
+        "Tiana y el sapo"
+      ],
+      "movie_choices_fr": [
+        "Raiponce",
+        "La Reine des neiges",
+        "La Princesse et la Grenouille"
+      ],
+      "movie_choices_it": [
+        "Rapunzel - L'intreccio della torre",
+        "Frozen - Il regno di ghiaccio",
+        "La principessa e il ranocchio"
+      ],
+      "movie_choices_nl": [
+        "Rapunzel",
+        "Frozen",
+        "De prinses en de kikker"
+      ],
       "uri_tidal": "tidal://track/34916440",
       "uri_deezer": "deezer://track/7599985",
       "isrc": "USWD11054842",
@@ -2250,6 +2990,26 @@
         "Die Eiskönigin",
         "Merida – Legende der Highlands"
       ],
+      "movie_choices_es": [
+        "Enredados",
+        "Frozen: El reino del hielo",
+        "Brave"
+      ],
+      "movie_choices_fr": [
+        "Raiponce",
+        "La Reine des neiges",
+        "Rebelle"
+      ],
+      "movie_choices_it": [
+        "Rapunzel - L'intreccio della torre",
+        "Frozen - Il regno di ghiaccio",
+        "Ribelle - The Brave"
+      ],
+      "movie_choices_nl": [
+        "Rapunzel",
+        "Frozen",
+        "Brave"
+      ],
       "uri_tidal": "tidal://track/34916438",
       "uri_deezer": "deezer://track/7599983",
       "isrc": "USWD11054841",
@@ -2295,6 +3055,26 @@
         "Rapunzel – Neu verföhnt",
         "Schneewittchen und die sieben Zwerge",
         "Arielle, die Meerjungfrau"
+      ],
+      "movie_choices_es": [
+        "Enredados",
+        "Blancanieves y los siete enanitos",
+        "La sirenita"
+      ],
+      "movie_choices_fr": [
+        "Raiponce",
+        "Blanche-Neige et les Sept Nains",
+        "La Petite Sirène"
+      ],
+      "movie_choices_it": [
+        "Rapunzel - L'intreccio della torre",
+        "Biancaneve e i sette nani",
+        "La sirenetta"
+      ],
+      "movie_choices_nl": [
+        "Rapunzel",
+        "Sneeuwwitje en de zeven dwergen",
+        "De kleine zeemeermin"
       ],
       "uri_tidal": "tidal://track/34916436",
       "uri_deezer": "deezer://track/7599981",
@@ -2355,6 +3135,26 @@
         "Vaiana",
         "Rapunzel – Neu verföhnt"
       ],
+      "movie_choices_es": [
+        "Tiana y el sapo",
+        "Vaiana",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "La Princesse et la Grenouille",
+        "Vaiana : La Légende du bout du monde",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "La principessa e il ranocchio",
+        "Oceania",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "De prinses en de kikker",
+        "Vaiana",
+        "Rapunzel"
+      ],
       "uri_tidal": "tidal://track/92671064",
       "uri_deezer": "deezer://track/534375642",
       "isrc": "USWD10936987",
@@ -2401,6 +3201,26 @@
         "Küss den Frosch",
         "Hercules",
         "Der König der Löwen"
+      ],
+      "movie_choices_es": [
+        "Tiana y el sapo",
+        "Hércules",
+        "El rey león"
+      ],
+      "movie_choices_fr": [
+        "La Princesse et la Grenouille",
+        "Hercule",
+        "Le Roi lion"
+      ],
+      "movie_choices_it": [
+        "La principessa e il ranocchio",
+        "Hercules",
+        "Il re leone"
+      ],
+      "movie_choices_nl": [
+        "De prinses en de kikker",
+        "Hercules",
+        "De Leeuwenkoning"
       ],
       "uri_tidal": "tidal://track/92671071",
       "uri_deezer": "deezer://track/534375692",
@@ -2463,6 +3283,26 @@
         "Rapunzel – Neu verföhnt",
         "Die Eiskönigin"
       ],
+      "movie_choices_es": [
+        "Encantada",
+        "Enredados",
+        "Frozen: El reino del hielo"
+      ],
+      "movie_choices_fr": [
+        "Il était une fois",
+        "Raiponce",
+        "La Reine des neiges"
+      ],
+      "movie_choices_it": [
+        "Come d'incanto",
+        "Rapunzel - L'intreccio della torre",
+        "Frozen - Il regno di ghiaccio"
+      ],
+      "movie_choices_nl": [
+        "Enchanted",
+        "Rapunzel",
+        "Frozen"
+      ],
       "uri_tidal": "tidal://track/34186931",
       "uri_deezer": "deezer://track/5323413",
       "isrc": "USWD12098246",
@@ -2509,6 +3349,26 @@
         "Lilo & Stitch",
         "Vaiana",
         "Küss den Frosch"
+      ],
+      "movie_choices_es": [
+        "Lilo & Stitch",
+        "Vaiana",
+        "Tiana y el sapo"
+      ],
+      "movie_choices_fr": [
+        "Lilo et Stitch",
+        "Vaiana : La Légende du bout du monde",
+        "La Princesse et la Grenouille"
+      ],
+      "movie_choices_it": [
+        "Lilo & Stitch",
+        "Oceania",
+        "La principessa e il ranocchio"
+      ],
+      "movie_choices_nl": [
+        "Lilo & Stitch",
+        "Vaiana",
+        "De prinses en de kikker"
       ],
       "uri_tidal": "tidal://track/436301867",
       "uri_deezer": "deezer://track/3369469621",
@@ -2570,6 +3430,26 @@
         "Toy Story",
         "Findet Nemo"
       ],
+      "movie_choices_es": [
+        "Toy Story 2",
+        "Toy Story",
+        "Buscando a Nemo"
+      ],
+      "movie_choices_fr": [
+        "Toy Story 2",
+        "Toy Story",
+        "Le Monde de Nemo"
+      ],
+      "movie_choices_it": [
+        "Toy Story 2 - Woody e Buzz alla riscossa",
+        "Toy Story",
+        "Alla ricerca di Nemo"
+      ],
+      "movie_choices_nl": [
+        "Toy Story 2",
+        "Toy Story",
+        "Finding Nemo"
+      ],
       "uri_tidal": "tidal://track/34187017",
       "uri_deezer": "deezer://track/13674187",
       "isrc": "USWD10110114",
@@ -2630,6 +3510,26 @@
         "Die Monster AG",
         "Toy Story",
         "Findet Nemo"
+      ],
+      "movie_choices_es": [
+        "Monstruos, S.A.",
+        "Toy Story",
+        "Buscando a Nemo"
+      ],
+      "movie_choices_fr": [
+        "Monstres et Cie",
+        "Toy Story",
+        "Le Monde de Nemo"
+      ],
+      "movie_choices_it": [
+        "Monsters & Co.",
+        "Toy Story",
+        "Alla ricerca di Nemo"
+      ],
+      "movie_choices_nl": [
+        "Monsters en co.",
+        "Toy Story",
+        "Finding Nemo"
       ],
       "uri_tidal": "tidal://track/62978890",
       "uri_deezer": "deezer://track/5323380",
@@ -2699,6 +3599,26 @@
         "Vaiana",
         "Die Eiskönigin"
       ],
+      "movie_choices_es": [
+        "Zootrópolis",
+        "Vaiana",
+        "Frozen: El reino del hielo"
+      ],
+      "movie_choices_fr": [
+        "Zootopie",
+        "Vaiana : La Légende du bout du monde",
+        "La Reine des neiges"
+      ],
+      "movie_choices_it": [
+        "Zootropolis",
+        "Oceania",
+        "Frozen - Il regno di ghiaccio"
+      ],
+      "movie_choices_nl": [
+        "Zootropolis",
+        "Vaiana",
+        "Frozen"
+      ],
       "uri_tidal": "tidal://track/56867123",
       "uri_deezer": "deezer://track/586860862",
       "isrc": "USWD11575402",
@@ -2767,6 +3687,26 @@
         "Die Eiskönigin",
         "Merida – Legende der Highlands"
       ],
+      "movie_choices_es": [
+        "Frozen II",
+        "Frozen: El reino del hielo",
+        "Brave"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges 2",
+        "La Reine des neiges",
+        "Rebelle"
+      ],
+      "movie_choices_it": [
+        "Frozen II - Il segreto di Arendelle",
+        "Frozen - Il regno di ghiaccio",
+        "Ribelle - The Brave"
+      ],
+      "movie_choices_nl": [
+        "Frozen II",
+        "Frozen",
+        "Brave"
+      ],
       "uri_tidal": "tidal://track/122385140",
       "uri_deezer": "deezer://track/803932592",
       "isrc": "USWD11994667",
@@ -2812,6 +3752,26 @@
       "movie_choices_de": [
         "Die Eiskönigin 2",
         "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Frozen II",
+        "Frozen: El reino del hielo",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges 2",
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Frozen II - Il segreto di Arendelle",
+        "Frozen - Il regno di ghiaccio",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Frozen II",
+        "Frozen",
         "Vaiana"
       ],
       "uri_tidal": "tidal://track/122388108",
@@ -2860,6 +3820,26 @@
         "Die Eiskönigin 2",
         "Rapunzel – Neu verföhnt",
         "Merida – Legende der Highlands"
+      ],
+      "movie_choices_es": [
+        "Frozen II",
+        "Enredados",
+        "Brave"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges 2",
+        "Raiponce",
+        "Rebelle"
+      ],
+      "movie_choices_it": [
+        "Frozen II - Il segreto di Arendelle",
+        "Rapunzel - L'intreccio della torre",
+        "Ribelle - The Brave"
+      ],
+      "movie_choices_nl": [
+        "Frozen II",
+        "Rapunzel",
+        "Brave"
       ],
       "uri_tidal": "tidal://track/122388107",
       "uri_deezer": "deezer://track/803932622",
@@ -2940,6 +3920,26 @@
         "Coco",
         "Vaiana"
       ],
+      "movie_choices_es": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Encanto : La Fantastique Famille Madrigal",
+        "Coco",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Encanto",
+        "Coco",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
       "uri_tidal": "tidal://track/204864352",
       "uri_deezer": "deezer://track/1550821762",
       "isrc": "USWD12112915",
@@ -3007,6 +4007,26 @@
         "Vaiana",
         "Die Eiskönigin"
       ],
+      "movie_choices_es": [
+        "Encanto",
+        "Vaiana",
+        "Frozen: El reino del hielo"
+      ],
+      "movie_choices_fr": [
+        "Encanto : La Fantastique Famille Madrigal",
+        "Vaiana : La Légende du bout du monde",
+        "La Reine des neiges"
+      ],
+      "movie_choices_it": [
+        "Encanto",
+        "Oceania",
+        "Frozen - Il regno di ghiaccio"
+      ],
+      "movie_choices_nl": [
+        "Encanto",
+        "Vaiana",
+        "Frozen"
+      ],
       "uri_tidal": "tidal://track/204864351",
       "uri_deezer": "deezer://track/1550821752",
       "isrc": "USWD12112914",
@@ -3067,6 +4087,26 @@
         "Coco",
         "Manolo und das Buch des Lebens"
       ],
+      "movie_choices_es": [
+        "Encanto",
+        "Coco",
+        "El libro de la vida"
+      ],
+      "movie_choices_fr": [
+        "Encanto : La Fantastique Famille Madrigal",
+        "Coco",
+        "La Légende de Manolo"
+      ],
+      "movie_choices_it": [
+        "Encanto",
+        "Coco",
+        "Il libro della vita"
+      ],
+      "movie_choices_nl": [
+        "Encanto",
+        "Coco",
+        "The Book of Life"
+      ],
       "uri_tidal": "tidal://track/204864354",
       "uri_deezer": "deezer://track/1550811312",
       "isrc": "USWD12112917",
@@ -3122,6 +4162,26 @@
         "Vaiana",
         "Die Eiskönigin"
       ],
+      "movie_choices_es": [
+        "Encanto",
+        "Vaiana",
+        "Frozen: El reino del hielo"
+      ],
+      "movie_choices_fr": [
+        "Encanto : La Fantastique Famille Madrigal",
+        "Vaiana : La Légende du bout du monde",
+        "La Reine des neiges"
+      ],
+      "movie_choices_it": [
+        "Encanto",
+        "Oceania",
+        "Frozen - Il regno di ghiaccio"
+      ],
+      "movie_choices_nl": [
+        "Encanto",
+        "Vaiana",
+        "Frozen"
+      ],
       "uri_tidal": "tidal://track/204864353",
       "uri_deezer": "deezer://track/1550821772",
       "isrc": "USWD12112916",
@@ -3170,6 +4230,26 @@
         "Anastasia",
         "Die Schöne und das Biest",
         "Der Nussknacker"
+      ],
+      "movie_choices_es": [
+        "Anastasia",
+        "La bella y la bestia",
+        "El cascanueces"
+      ],
+      "movie_choices_fr": [
+        "Anastasia",
+        "La Belle et la Bête",
+        "Casse-Noisette"
+      ],
+      "movie_choices_it": [
+        "Anastasia",
+        "La bella e la bestia",
+        "Lo schiaccianoci"
+      ],
+      "movie_choices_nl": [
+        "Anastasia",
+        "Belle en het Beest",
+        "The Nutcracker"
       ],
       "uri_tidal": "tidal://track/270808626",
       "uri_deezer": "deezer://track/2104086157",
@@ -3232,6 +4312,26 @@
         "Der Prinz von Ägypten",
         "Mulan"
       ],
+      "movie_choices_es": [
+        "Anastasia",
+        "El príncipe de Egipto",
+        "Mulan"
+      ],
+      "movie_choices_fr": [
+        "Anastasia",
+        "Le Prince d'Égypte",
+        "Mulan"
+      ],
+      "movie_choices_it": [
+        "Anastasia",
+        "Il principe d'Egitto",
+        "Mulan"
+      ],
+      "movie_choices_nl": [
+        "Anastasia",
+        "De Prins van Egypte",
+        "Mulan"
+      ],
       "uri_tidal": "tidal://track/270808630",
       "uri_deezer": "deezer://track/2104086197",
       "isrc": "QMQYB1709711",
@@ -3284,6 +4384,26 @@
         "Atlantis – Das Geheimnis der verlorenen Stadt",
         "Bärenbrüder"
       ],
+      "movie_choices_es": [
+        "El planeta del tesoro",
+        "Atlantis: El imperio perdido",
+        "Hermano oso"
+      ],
+      "movie_choices_fr": [
+        "La Planète au trésor : Un nouvel univers",
+        "Atlantide, l'empire perdu",
+        "Frère des ours"
+      ],
+      "movie_choices_it": [
+        "Il pianeta del tesoro",
+        "Atlantis - L'impero perduto",
+        "Koda, fratello orso"
+      ],
+      "movie_choices_nl": [
+        "Piratenplaneet",
+        "Atlantis: De verzonken stad",
+        "Brother Bear"
+      ],
       "uri_tidal": "tidal://track/36735626",
       "uri_deezer": "deezer://track/1762551507",
       "isrc": "USWD10220511",
@@ -3330,6 +4450,26 @@
       "movie_choices_de": [
         "Das Dschungelbuch",
         "Aristocats",
+        "Robin Hood"
+      ],
+      "movie_choices_es": [
+        "El libro de la selva",
+        "Los Aristogatos",
+        "Robin Hood"
+      ],
+      "movie_choices_fr": [
+        "Le Livre de la jungle",
+        "Les Aristochats",
+        "Robin des Bois"
+      ],
+      "movie_choices_it": [
+        "Il libro della giungla",
+        "Gli Aristogatti",
+        "Robin Hood"
+      ],
+      "movie_choices_nl": [
+        "Jungle Boek",
+        "De Aristokatten",
         "Robin Hood"
       ],
       "uri_tidal": "tidal://track/59075006",
@@ -3399,6 +4539,26 @@
         "Schneewittchen und die sieben Zwerge",
         "Cinderella"
       ],
+      "movie_choices_es": [
+        "Pinocho",
+        "Blancanieves y los siete enanitos",
+        "La Cenicienta"
+      ],
+      "movie_choices_fr": [
+        "Pinocchio",
+        "Blanche-Neige et les Sept Nains",
+        "Cendrillon"
+      ],
+      "movie_choices_it": [
+        "Pinocchio",
+        "Biancaneve e i sette nani",
+        "Cenerentola"
+      ],
+      "movie_choices_nl": [
+        "Pinokkio",
+        "Sneeuwwitje en de zeven dwergen",
+        "Assepoester"
+      ],
       "uri_tidal": "tidal://track/37081267",
       "uri_deezer": "deezer://track/3145964",
       "isrc": "USWD10220003",
@@ -3460,6 +4620,26 @@
         "Die tollkühne Hexe in ihrem fliegenden Bett",
         "Chitty Chitty Bang Bang"
       ],
+      "movie_choices_es": [
+        "Mary Poppins",
+        "La bruja novata",
+        "Chitty Chitty Bang Bang"
+      ],
+      "movie_choices_fr": [
+        "Mary Poppins",
+        "L'Apprentie Sorcière",
+        "Chitty Chitty Bang Bang"
+      ],
+      "movie_choices_it": [
+        "Mary Poppins",
+        "Pomi d'ottone e manici di scopa",
+        "Citty Citty Bang Bang"
+      ],
+      "movie_choices_nl": [
+        "Mary Poppins",
+        "Heksen & Bezemstelen",
+        "Chitty Chitty Bang Bang"
+      ],
       "uri_tidal": "tidal://track/34186721",
       "uri_deezer": "deezer://track/3118718",
       "isrc": "USWD10320942",
@@ -3506,6 +4686,26 @@
         "Mary Poppins",
         "Die tollkühne Hexe in ihrem fliegenden Bett",
         "Cinderella"
+      ],
+      "movie_choices_es": [
+        "Mary Poppins",
+        "La bruja novata",
+        "La Cenicienta"
+      ],
+      "movie_choices_fr": [
+        "Mary Poppins",
+        "L'Apprentie Sorcière",
+        "Cendrillon"
+      ],
+      "movie_choices_it": [
+        "Mary Poppins",
+        "Pomi d'ottone e manici di scopa",
+        "Cenerentola"
+      ],
+      "movie_choices_nl": [
+        "Mary Poppins",
+        "Heksen & Bezemstelen",
+        "Assepoester"
       ],
       "uri_tidal": "tidal://track/34186718",
       "uri_deezer": "deezer://track/677778572",
@@ -3573,6 +4773,26 @@
         "Die tollkühne Hexe in ihrem fliegenden Bett",
         "Chitty Chitty Bang Bang"
       ],
+      "movie_choices_es": [
+        "Mary Poppins",
+        "La bruja novata",
+        "Chitty Chitty Bang Bang"
+      ],
+      "movie_choices_fr": [
+        "Mary Poppins",
+        "L'Apprentie Sorcière",
+        "Chitty Chitty Bang Bang"
+      ],
+      "movie_choices_it": [
+        "Mary Poppins",
+        "Pomi d'ottone e manici di scopa",
+        "Citty Citty Bang Bang"
+      ],
+      "movie_choices_nl": [
+        "Mary Poppins",
+        "Heksen & Bezemstelen",
+        "Chitty Chitty Bang Bang"
+      ],
       "uri_tidal": "tidal://track/34186727",
       "uri_deezer": "deezer://track/462639092",
       "isrc": "FR10S1851773",
@@ -3622,6 +4842,26 @@
         "Pocahontas",
         "Die Schöne und das Biest"
       ],
+      "movie_choices_es": [
+        "El jorobado de Notre Dame",
+        "Pocahontas",
+        "La bella y la bestia"
+      ],
+      "movie_choices_fr": [
+        "Le Bossu de Notre-Dame",
+        "Pocahontas : Une légende indienne",
+        "La Belle et la Bête"
+      ],
+      "movie_choices_it": [
+        "Il gobbo di Notre Dame",
+        "Pocahontas",
+        "La bella e la bestia"
+      ],
+      "movie_choices_nl": [
+        "De Klokkenluider van de Notre Dame",
+        "Pocahontas",
+        "Belle en het Beest"
+      ],
       "uri_tidal": "tidal://track/47941008",
       "uri_deezer": "deezer://track/3867512211",
       "isrc": "GX8KD2412728",
@@ -3668,6 +4908,26 @@
         "Schneewittchen und die sieben Zwerge",
         "Pinocchio",
         "Cinderella"
+      ],
+      "movie_choices_es": [
+        "Blancanieves y los siete enanitos",
+        "Pinocho",
+        "La Cenicienta"
+      ],
+      "movie_choices_fr": [
+        "Blanche-Neige et les Sept Nains",
+        "Pinocchio",
+        "Cendrillon"
+      ],
+      "movie_choices_it": [
+        "Biancaneve e i sette nani",
+        "Pinocchio",
+        "Cenerentola"
+      ],
+      "movie_choices_nl": [
+        "Sneeuwwitje en de zeven dwergen",
+        "Pinokkio",
+        "Assepoester"
       ],
       "uri_tidal": "tidal://track/91948711",
       "uri_deezer": "deezer://track/3203549",
@@ -3717,6 +4977,26 @@
         "Aristocats",
         "Susi und Strolch"
       ],
+      "movie_choices_es": [
+        "101 dálmatas",
+        "Los Aristogatos",
+        "La dama y el vagabundo"
+      ],
+      "movie_choices_fr": [
+        "Les 101 Dalmatiens",
+        "Les Aristochats",
+        "La Belle et le Clochard"
+      ],
+      "movie_choices_it": [
+        "La carica dei cento e uno",
+        "Gli Aristogatti",
+        "Lilli e il vagabondo"
+      ],
+      "movie_choices_nl": [
+        "101 Dalmatiërs",
+        "De Aristokatten",
+        "Lady en de Vagebond"
+      ],
       "uri_tidal": "tidal://track/37081149",
       "uri_deezer": "deezer://track/119928454",
       "isrc": "USWD10220295",
@@ -3764,6 +5044,26 @@
         "Aristocats",
         "Das Dschungelbuch",
         "101 Dalmatiner"
+      ],
+      "movie_choices_es": [
+        "Los Aristogatos",
+        "El libro de la selva",
+        "101 dálmatas"
+      ],
+      "movie_choices_fr": [
+        "Les Aristochats",
+        "Le Livre de la jungle",
+        "Les 101 Dalmatiens"
+      ],
+      "movie_choices_it": [
+        "Gli Aristogatti",
+        "Il libro della giungla",
+        "La carica dei cento e uno"
+      ],
+      "movie_choices_nl": [
+        "De Aristokatten",
+        "Jungle Boek",
+        "101 Dalmatiërs"
       ],
       "uri_tidal": "tidal://track/2502280",
       "uri_deezer": "deezer://track/134519754",
@@ -3854,6 +5154,26 @@
         "Bärenbrüder",
         "Tarzan",
         "Der König der Löwen"
+      ],
+      "movie_choices_es": [
+        "Hermano oso",
+        "Tarzán",
+        "El rey león"
+      ],
+      "movie_choices_fr": [
+        "Frère des ours",
+        "Tarzan",
+        "Le Roi lion"
+      ],
+      "movie_choices_it": [
+        "Koda, fratello orso",
+        "Tarzan",
+        "Il re leone"
+      ],
+      "movie_choices_nl": [
+        "Brother Bear",
+        "Tarzan",
+        "De Leeuwenkoning"
       ],
       "uri_tidal": "tidal://track/37080358",
       "uri_deezer": "deezer://track/3191609",

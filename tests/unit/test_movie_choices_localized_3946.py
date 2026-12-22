@@ -133,3 +133,25 @@ async def test_game_state_hands_its_language_to_the_round_challenges() -> None:
             assert gs.movie_challenge.correct_movie == expected
         finally:
             gs._round_manager.cancel_timer()  # noqa: SLF001
+
+
+def test_every_listed_language_has_data_for_every_german_movie_entry() -> None:
+    """Every language in MOVIE_CHOICES_LANGUAGES covers every entry with German data (#4005)."""
+    from custom_components.beatify.game.challenges import MOVIE_CHOICES_LANGUAGES
+
+    checked = 0
+    for path in PLAYLISTS.rglob("*.json"):
+        for song in json.loads(path.read_text(encoding="utf-8")).get("songs", []):
+            if "movie_choices_de" not in song:
+                continue
+            checked += 1
+            for lang in MOVIE_CHOICES_LANGUAGES:
+                loc = song.get(f"movie_choices_{lang}")
+                assert isinstance(loc, list), (path.name, song["title"], lang)
+                assert len(loc) == len(song["movie_choices"]), (
+                    path.name,
+                    song["title"],
+                    lang,
+                )
+                assert song["movie"] in song["movie_choices"]
+    assert checked > 0

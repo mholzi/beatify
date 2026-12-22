@@ -1,6 +1,6 @@
 {
   "name": "Disney Hits Deutschland",
-  "version": "0.15",
+  "version": "0.16",
   "tags": [
     "disney",
     "movies",
@@ -2057,6 +2057,26 @@
       ],
       "movie_choices_de": [
         "Descendants – Die Nachkommen",
+        "High School Musical",
+        "Camp Rock"
+      ],
+      "movie_choices_es": [
+        "Descendientes",
+        "High School Musical",
+        "Camp Rock"
+      ],
+      "movie_choices_fr": [
+        "Descendants",
+        "High School Musical : Premiers pas sur scène",
+        "Camp Rock"
+      ],
+      "movie_choices_it": [
+        "Descendants",
+        "High School Musical",
+        "Camp Rock"
+      ],
+      "movie_choices_nl": [
+        "Descendants",
         "High School Musical",
         "Camp Rock"
       ]

@@ -1,7 +1,7 @@
 {
   "name": "James Bond Theme Songs 🎬",
   "description": "Every shaken-not-stirred title song, from the 1962 James Bond Theme and Shirley Bassey's Goldfinger to Adele's Skyfall and Billie Eilish, with a film quiz for each track. Years follow the film releases. Requested in #3149, extended with @estarren's list from #3449.",
-  "version": "0.5",
+  "version": "0.6",
   "tags": [
     "james-bond",
     "007",
@@ -54,6 +54,26 @@
         "Spectre",
         "Stirb an einem anderen Tag",
         "Der Morgen stirbt nie"
+      ],
+      "movie_choices_es": [
+        "Spectre",
+        "Muere otro día",
+        "El mañana nunca muere"
+      ],
+      "movie_choices_fr": [
+        "007 Spectre",
+        "Meurs un autre jour",
+        "Demain ne meurt jamais"
+      ],
+      "movie_choices_it": [
+        "Spectre",
+        "La morte può attendere",
+        "Il domani non muore mai"
+      ],
+      "movie_choices_nl": [
+        "Spectre",
+        "Die Another Day",
+        "Tomorrow Never Dies"
       ]
     },
     {
@@ -91,6 +111,26 @@
       "movie_choices_de": [
         "Keine Zeit zu sterben",
         "Die Welt ist nicht genug",
+        "Skyfall"
+      ],
+      "movie_choices_es": [
+        "Sin tiempo para morir",
+        "El mundo nunca es suficiente",
+        "Skyfall"
+      ],
+      "movie_choices_fr": [
+        "Mourir peut attendre",
+        "Le monde ne suffit pas",
+        "Skyfall"
+      ],
+      "movie_choices_it": [
+        "No Time to Die",
+        "Il mondo non basta",
+        "Skyfall"
+      ],
+      "movie_choices_nl": [
+        "No Time to Die",
+        "The World Is Not Enough",
         "Skyfall"
       ]
     },
@@ -130,6 +170,26 @@
         "Der Spion, der mich liebte",
         "Der Mann mit dem goldenen Colt",
         "Leben und sterben lassen"
+      ],
+      "movie_choices_es": [
+        "La espía que me amó",
+        "El hombre de la pistola de oro",
+        "Vive y deja morir"
+      ],
+      "movie_choices_fr": [
+        "L'Espion qui m'aimait",
+        "L'Homme au pistolet d'or",
+        "Vivre et laisser mourir"
+      ],
+      "movie_choices_it": [
+        "La spia che mi amava",
+        "Agente 007 - L'uomo dalla pistola d'oro",
+        "Agente 007 - Vivi e lascia morire"
+      ],
+      "movie_choices_nl": [
+        "The Spy Who Loved Me",
+        "The Man with the Golden Gun",
+        "Live and Let Die"
       ]
     },
     {
@@ -168,6 +228,26 @@
         "Skyfall",
         "Casino Royale",
         "Keine Zeit zu sterben"
+      ],
+      "movie_choices_es": [
+        "Skyfall",
+        "Casino Royale",
+        "Sin tiempo para morir"
+      ],
+      "movie_choices_fr": [
+        "Skyfall",
+        "Casino Royale",
+        "Mourir peut attendre"
+      ],
+      "movie_choices_it": [
+        "Skyfall",
+        "James Bond 007 - Casino Royale",
+        "No Time to Die"
+      ],
+      "movie_choices_nl": [
+        "Skyfall",
+        "Casino Royale",
+        "No Time to Die"
       ]
     },
     {
@@ -206,6 +286,26 @@
         "Moonraker",
         "Im Angesicht des Todes",
         "Der Morgen stirbt nie"
+      ],
+      "movie_choices_es": [
+        "Moonraker",
+        "Panorama para matar",
+        "El mañana nunca muere"
+      ],
+      "movie_choices_fr": [
+        "Moonraker",
+        "Dangereusement vôtre",
+        "Demain ne meurt jamais"
+      ],
+      "movie_choices_it": [
+        "Moonraker - Operazione spazio",
+        "007 - Bersaglio mobile",
+        "Il domani non muore mai"
+      ],
+      "movie_choices_nl": [
+        "Moonraker",
+        "A View to a Kill",
+        "Tomorrow Never Dies"
       ]
     },
     {
@@ -243,6 +343,26 @@
       "movie_choices_de": [
         "Keine Zeit zu sterben",
         "Der Morgen stirbt nie",
+        "Quantum of Solace"
+      ],
+      "movie_choices_es": [
+        "Sin tiempo para morir",
+        "El mañana nunca muere",
+        "Quantum of Solace"
+      ],
+      "movie_choices_fr": [
+        "Mourir peut attendre",
+        "Demain ne meurt jamais",
+        "Quantum of Solace"
+      ],
+      "movie_choices_it": [
+        "No Time to Die",
+        "Il domani non muore mai",
+        "Quantum of Solace"
+      ],
+      "movie_choices_nl": [
+        "No Time to Die",
+        "Tomorrow Never Dies",
         "Quantum of Solace"
       ]
     },
@@ -282,6 +402,26 @@
         "Spectre",
         "Der Morgen stirbt nie",
         "Stirb an einem anderen Tag"
+      ],
+      "movie_choices_es": [
+        "Spectre",
+        "El mañana nunca muere",
+        "Muere otro día"
+      ],
+      "movie_choices_fr": [
+        "007 Spectre",
+        "Demain ne meurt jamais",
+        "Meurs un autre jour"
+      ],
+      "movie_choices_it": [
+        "Spectre",
+        "Il domani non muore mai",
+        "La morte può attendere"
+      ],
+      "movie_choices_nl": [
+        "Spectre",
+        "Tomorrow Never Dies",
+        "Die Another Day"
       ]
     },
     {
@@ -320,6 +460,26 @@
         "Man lebt nur zweimal",
         "Feuerball",
         "James Bond 007 jagt Dr. No"
+      ],
+      "movie_choices_es": [
+        "Sólo se vive dos veces",
+        "Operación Trueno",
+        "Agente 007 contra el Dr. No"
+      ],
+      "movie_choices_fr": [
+        "On ne vit que deux fois",
+        "Opération Tonnerre",
+        "James Bond 007 contre Dr No"
+      ],
+      "movie_choices_it": [
+        "Agente 007 - Si vive solo due volte",
+        "Agente 007 - Thunderball (Operazione tuono)",
+        "Agente 007 - Licenza di uccidere"
+      ],
+      "movie_choices_nl": [
+        "You Only Live Twice",
+        "Thunderball",
+        "Dr. No"
       ]
     },
     {
@@ -357,6 +517,26 @@
       "movie_choices_de": [
         "Liebesgrüße aus Moskau",
         "Man lebt nur zweimal",
+        "Goldfinger"
+      ],
+      "movie_choices_es": [
+        "Desde Rusia con amor",
+        "Sólo se vive dos veces",
+        "Goldfinger"
+      ],
+      "movie_choices_fr": [
+        "Bons baisers de Russie",
+        "On ne vit que deux fois",
+        "Goldfinger"
+      ],
+      "movie_choices_it": [
+        "A 007, dalla Russia con amore",
+        "Agente 007 - Si vive solo due volte",
+        "Agente 007 - Missione Goldfinger"
+      ],
+      "movie_choices_nl": [
+        "From Russia with Love",
+        "You Only Live Twice",
         "Goldfinger"
       ]
     },
@@ -396,6 +576,26 @@
         "Octopussy",
         "Moonraker",
         "Der Spion, der mich liebte"
+      ],
+      "movie_choices_es": [
+        "Octopussy",
+        "Moonraker",
+        "La espía que me amó"
+      ],
+      "movie_choices_fr": [
+        "Octopussy",
+        "Moonraker",
+        "L'Espion qui m'aimait"
+      ],
+      "movie_choices_it": [
+        "Octopussy - Operazione piovra",
+        "Moonraker - Operazione spazio",
+        "La spia che mi amava"
+      ],
+      "movie_choices_nl": [
+        "Octopussy",
+        "Moonraker",
+        "The Spy Who Loved Me"
       ]
     },
     {
@@ -434,6 +634,26 @@
         "Leben und sterben lassen",
         "James Bond 007 – Im Geheimdienst Ihrer Majestät",
         "Liebesgrüße aus Moskau"
+      ],
+      "movie_choices_es": [
+        "Vive y deja morir",
+        "007: Al servicio secreto de su majestad",
+        "Desde Rusia con amor"
+      ],
+      "movie_choices_fr": [
+        "Vivre et laisser mourir",
+        "Au service secret de Sa Majesté",
+        "Bons baisers de Russie"
+      ],
+      "movie_choices_it": [
+        "Agente 007 - Vivi e lascia morire",
+        "Agente 007 - Al servizio segreto di Sua Maestà",
+        "A 007, dalla Russia con amore"
+      ],
+      "movie_choices_nl": [
+        "Live and Let Die",
+        "On Her Majesty's Secret Service",
+        "From Russia with Love"
       ]
     },
     {
@@ -472,6 +692,26 @@
         "Feuerball",
         "James Bond 007 – Im Geheimdienst Ihrer Majestät",
         "Diamantenfieber"
+      ],
+      "movie_choices_es": [
+        "Operación Trueno",
+        "007: Al servicio secreto de su majestad",
+        "Diamantes para la eternidad"
+      ],
+      "movie_choices_fr": [
+        "Opération Tonnerre",
+        "Au service secret de Sa Majesté",
+        "Les diamants sont éternels"
+      ],
+      "movie_choices_it": [
+        "Agente 007 - Thunderball (Operazione tuono)",
+        "Agente 007 - Al servizio segreto di Sua Maestà",
+        "Agente 007 - Una cascata di diamanti"
+      ],
+      "movie_choices_nl": [
+        "Thunderball",
+        "On Her Majesty's Secret Service",
+        "Diamonds Are Forever"
       ]
     },
     {
@@ -510,6 +750,26 @@
         "Diamantenfieber",
         "Man lebt nur zweimal",
         "James Bond 007 – Im Geheimdienst Ihrer Majestät"
+      ],
+      "movie_choices_es": [
+        "Diamantes para la eternidad",
+        "Sólo se vive dos veces",
+        "007: Al servicio secreto de su majestad"
+      ],
+      "movie_choices_fr": [
+        "Les diamants sont éternels",
+        "On ne vit que deux fois",
+        "Au service secret de Sa Majesté"
+      ],
+      "movie_choices_it": [
+        "Agente 007 - Una cascata di diamanti",
+        "Agente 007 - Si vive solo due volte",
+        "Agente 007 - Al servizio segreto di Sua Maestà"
+      ],
+      "movie_choices_nl": [
+        "Diamonds Are Forever",
+        "You Only Live Twice",
+        "On Her Majesty's Secret Service"
       ]
     },
     {
@@ -548,6 +808,26 @@
         "Casino Royale",
         "Feuerball",
         "Sag niemals nie"
+      ],
+      "movie_choices_es": [
+        "Casino Royale",
+        "Operación Trueno",
+        "Nunca digas nunca jamás"
+      ],
+      "movie_choices_fr": [
+        "Casino Royale",
+        "Opération Tonnerre",
+        "Jamais plus jamais"
+      ],
+      "movie_choices_it": [
+        "James Bond 007 - Casino Royale",
+        "Agente 007 - Thunderball (Operazione tuono)",
+        "Mai dire mai"
+      ],
+      "movie_choices_nl": [
+        "Casino Royale",
+        "Thunderball",
+        "Never Say Never Again"
       ]
     },
     {
@@ -586,6 +866,26 @@
         "Der Mann mit dem goldenen Colt",
         "James Bond 007 – Im Geheimdienst Ihrer Majestät",
         "Liebesgrüße aus Moskau"
+      ],
+      "movie_choices_es": [
+        "El hombre de la pistola de oro",
+        "007: Al servicio secreto de su majestad",
+        "Desde Rusia con amor"
+      ],
+      "movie_choices_fr": [
+        "L'Homme au pistolet d'or",
+        "Au service secret de Sa Majesté",
+        "Bons baisers de Russie"
+      ],
+      "movie_choices_it": [
+        "Agente 007 - L'uomo dalla pistola d'oro",
+        "Agente 007 - Al servizio segreto di Sua Maestà",
+        "A 007, dalla Russia con amore"
+      ],
+      "movie_choices_nl": [
+        "The Man with the Golden Gun",
+        "On Her Majesty's Secret Service",
+        "From Russia with Love"
       ]
     },
     {
@@ -624,6 +924,26 @@
         "Diamantenfieber",
         "Der Spion, der mich liebte",
         "Man lebt nur zweimal"
+      ],
+      "movie_choices_es": [
+        "Diamantes para la eternidad",
+        "La espía que me amó",
+        "Sólo se vive dos veces"
+      ],
+      "movie_choices_fr": [
+        "Les diamants sont éternels",
+        "L'Espion qui m'aimait",
+        "On ne vit que deux fois"
+      ],
+      "movie_choices_it": [
+        "Agente 007 - Una cascata di diamanti",
+        "La spia che mi amava",
+        "Agente 007 - Si vive solo due volte"
+      ],
+      "movie_choices_nl": [
+        "Diamonds Are Forever",
+        "The Spy Who Loved Me",
+        "You Only Live Twice"
       ]
     },
     {
@@ -662,6 +982,26 @@
         "Der Mann mit dem goldenen Colt",
         "James Bond 007 – Im Geheimdienst Ihrer Majestät",
         "Man lebt nur zweimal"
+      ],
+      "movie_choices_es": [
+        "El hombre de la pistola de oro",
+        "007: Al servicio secreto de su majestad",
+        "Sólo se vive dos veces"
+      ],
+      "movie_choices_fr": [
+        "L'Homme au pistolet d'or",
+        "Au service secret de Sa Majesté",
+        "On ne vit que deux fois"
+      ],
+      "movie_choices_it": [
+        "Agente 007 - L'uomo dalla pistola d'oro",
+        "Agente 007 - Al servizio segreto di Sua Maestà",
+        "Agente 007 - Si vive solo due volte"
+      ],
+      "movie_choices_nl": [
+        "The Man with the Golden Gun",
+        "On Her Majesty's Secret Service",
+        "You Only Live Twice"
       ]
     },
     {
@@ -699,6 +1039,26 @@
       "movie_choices_de": [
         "Leben und sterben lassen",
         "In tödlicher Mission",
+        "Moonraker"
+      ],
+      "movie_choices_es": [
+        "Vive y deja morir",
+        "Sólo para sus ojos",
+        "Moonraker"
+      ],
+      "movie_choices_fr": [
+        "Vivre et laisser mourir",
+        "Rien que pour vos yeux",
+        "Moonraker"
+      ],
+      "movie_choices_it": [
+        "Agente 007 - Vivi e lascia morire",
+        "Solo per i tuoi occhi",
+        "Moonraker - Operazione spazio"
+      ],
+      "movie_choices_nl": [
+        "Live and Let Die",
+        "For Your Eyes Only",
         "Moonraker"
       ]
     },
@@ -738,6 +1098,26 @@
         "Octopussy",
         "Lizenz zum Töten",
         "Der Spion, der mich liebte"
+      ],
+      "movie_choices_es": [
+        "Octopussy",
+        "Licencia para matar",
+        "La espía que me amó"
+      ],
+      "movie_choices_fr": [
+        "Octopussy",
+        "Permis de tuer",
+        "L'Espion qui m'aimait"
+      ],
+      "movie_choices_it": [
+        "Octopussy - Operazione piovra",
+        "007 - Vendetta privata",
+        "La spia che mi amava"
+      ],
+      "movie_choices_nl": [
+        "Octopussy",
+        "Licence to Kill",
+        "The Spy Who Loved Me"
       ]
     },
     {
@@ -775,6 +1155,26 @@
       "movie_choices_de": [
         "Moonraker",
         "Sag niemals nie",
+        "GoldenEye"
+      ],
+      "movie_choices_es": [
+        "Moonraker",
+        "Nunca digas nunca jamás",
+        "GoldenEye"
+      ],
+      "movie_choices_fr": [
+        "Moonraker",
+        "Jamais plus jamais",
+        "GoldenEye"
+      ],
+      "movie_choices_it": [
+        "Moonraker - Operazione spazio",
+        "Mai dire mai",
+        "GoldenEye"
+      ],
+      "movie_choices_nl": [
+        "Moonraker",
+        "Never Say Never Again",
         "GoldenEye"
       ]
     },
@@ -814,6 +1214,26 @@
         "Im Angesicht des Todes",
         "Der Hauch des Todes",
         "Octopussy"
+      ],
+      "movie_choices_es": [
+        "Panorama para matar",
+        "Alta tensión",
+        "Octopussy"
+      ],
+      "movie_choices_fr": [
+        "Dangereusement vôtre",
+        "Tuer n'est pas jouer",
+        "Octopussy"
+      ],
+      "movie_choices_it": [
+        "007 - Bersaglio mobile",
+        "007 - Zona pericolo",
+        "Octopussy - Operazione piovra"
+      ],
+      "movie_choices_nl": [
+        "A View to a Kill",
+        "The Living Daylights",
+        "Octopussy"
       ]
     },
     {
@@ -852,6 +1272,26 @@
         "GoldenEye",
         "Die Welt ist nicht genug",
         "Lizenz zum Töten"
+      ],
+      "movie_choices_es": [
+        "GoldenEye",
+        "El mundo nunca es suficiente",
+        "Licencia para matar"
+      ],
+      "movie_choices_fr": [
+        "GoldenEye",
+        "Le monde ne suffit pas",
+        "Permis de tuer"
+      ],
+      "movie_choices_it": [
+        "GoldenEye",
+        "Il mondo non basta",
+        "007 - Vendetta privata"
+      ],
+      "movie_choices_nl": [
+        "GoldenEye",
+        "The World Is Not Enough",
+        "Licence to Kill"
       ]
     },
     {
@@ -890,6 +1330,26 @@
         "Lizenz zum Töten",
         "Casino Royale",
         "Der Morgen stirbt nie"
+      ],
+      "movie_choices_es": [
+        "Licencia para matar",
+        "Casino Royale",
+        "El mañana nunca muere"
+      ],
+      "movie_choices_fr": [
+        "Permis de tuer",
+        "Casino Royale",
+        "Demain ne meurt jamais"
+      ],
+      "movie_choices_it": [
+        "007 - Vendetta privata",
+        "James Bond 007 - Casino Royale",
+        "Il domani non muore mai"
+      ],
+      "movie_choices_nl": [
+        "Licence to Kill",
+        "Casino Royale",
+        "Tomorrow Never Dies"
       ]
     },
     {
@@ -928,6 +1388,26 @@
         "Die Welt ist nicht genug",
         "Der Morgen stirbt nie",
         "Skyfall"
+      ],
+      "movie_choices_es": [
+        "El mundo nunca es suficiente",
+        "El mañana nunca muere",
+        "Skyfall"
+      ],
+      "movie_choices_fr": [
+        "Le monde ne suffit pas",
+        "Demain ne meurt jamais",
+        "Skyfall"
+      ],
+      "movie_choices_it": [
+        "Il mondo non basta",
+        "Il domani non muore mai",
+        "Skyfall"
+      ],
+      "movie_choices_nl": [
+        "The World Is Not Enough",
+        "Tomorrow Never Dies",
+        "Skyfall"
       ]
     },
     {
@@ -965,6 +1445,26 @@
         "Diamantenfieber",
         "Liebesgrüße aus Moskau",
         "Man lebt nur zweimal"
+      ],
+      "movie_choices_es": [
+        "Diamantes para la eternidad",
+        "Desde Rusia con amor",
+        "Sólo se vive dos veces"
+      ],
+      "movie_choices_fr": [
+        "Les diamants sont éternels",
+        "Bons baisers de Russie",
+        "On ne vit que deux fois"
+      ],
+      "movie_choices_it": [
+        "Agente 007 - Una cascata di diamanti",
+        "A 007, dalla Russia con amore",
+        "Agente 007 - Si vive solo due volte"
+      ],
+      "movie_choices_nl": [
+        "Diamonds Are Forever",
+        "From Russia with Love",
+        "You Only Live Twice"
       ]
     },
     {
@@ -1002,6 +1502,26 @@
         "Diamantenfieber",
         "Goldfinger",
         "James Bond 007 – Im Geheimdienst Ihrer Majestät"
+      ],
+      "movie_choices_es": [
+        "Diamantes para la eternidad",
+        "Goldfinger",
+        "007: Al servicio secreto de su majestad"
+      ],
+      "movie_choices_fr": [
+        "Les diamants sont éternels",
+        "Goldfinger",
+        "Au service secret de Sa Majesté"
+      ],
+      "movie_choices_it": [
+        "Agente 007 - Una cascata di diamanti",
+        "Agente 007 - Missione Goldfinger",
+        "Agente 007 - Al servizio segreto di Sua Maestà"
+      ],
+      "movie_choices_nl": [
+        "Diamonds Are Forever",
+        "Goldfinger",
+        "On Her Majesty's Secret Service"
       ]
     },
     {
@@ -1038,6 +1558,26 @@
         "Der Mann mit dem goldenen Colt",
         "Man lebt nur zweimal",
         "Liebesgrüße aus Moskau"
+      ],
+      "movie_choices_es": [
+        "El hombre de la pistola de oro",
+        "Sólo se vive dos veces",
+        "Desde Rusia con amor"
+      ],
+      "movie_choices_fr": [
+        "L'Homme au pistolet d'or",
+        "On ne vit que deux fois",
+        "Bons baisers de Russie"
+      ],
+      "movie_choices_it": [
+        "Agente 007 - L'uomo dalla pistola d'oro",
+        "Agente 007 - Si vive solo due volte",
+        "A 007, dalla Russia con amore"
+      ],
+      "movie_choices_nl": [
+        "The Man with the Golden Gun",
+        "You Only Live Twice",
+        "From Russia with Love"
       ],
       "uri_youtube_music": "https://music.youtube.com/watch?v=dNKnlP7urDU"
     },
@@ -1076,6 +1616,26 @@
         "Feuerball",
         "James Bond 007 – Im Geheimdienst Ihrer Majestät",
         "Diamantenfieber"
+      ],
+      "movie_choices_es": [
+        "Operación Trueno",
+        "007: Al servicio secreto de su majestad",
+        "Diamantes para la eternidad"
+      ],
+      "movie_choices_fr": [
+        "Opération Tonnerre",
+        "Au service secret de Sa Majesté",
+        "Les diamants sont éternels"
+      ],
+      "movie_choices_it": [
+        "Agente 007 - Thunderball (Operazione tuono)",
+        "Agente 007 - Al servizio segreto di Sua Maestà",
+        "Agente 007 - Una cascata di diamanti"
+      ],
+      "movie_choices_nl": [
+        "Thunderball",
+        "On Her Majesty's Secret Service",
+        "Diamonds Are Forever"
       ]
     },
     {
@@ -1113,6 +1673,26 @@
         "In tödlicher Mission",
         "Octopussy",
         "Leben und sterben lassen"
+      ],
+      "movie_choices_es": [
+        "Sólo para sus ojos",
+        "Octopussy",
+        "Vive y deja morir"
+      ],
+      "movie_choices_fr": [
+        "Rien que pour vos yeux",
+        "Octopussy",
+        "Vivre et laisser mourir"
+      ],
+      "movie_choices_it": [
+        "Solo per i tuoi occhi",
+        "Octopussy - Operazione piovra",
+        "Agente 007 - Vivi e lascia morire"
+      ],
+      "movie_choices_nl": [
+        "For Your Eyes Only",
+        "Octopussy",
+        "Live and Let Die"
       ]
     },
     {
@@ -1150,6 +1730,26 @@
         "Sag niemals nie",
         "Lizenz zum Töten",
         "Der Hauch des Todes"
+      ],
+      "movie_choices_es": [
+        "Nunca digas nunca jamás",
+        "Licencia para matar",
+        "Alta tensión"
+      ],
+      "movie_choices_fr": [
+        "Jamais plus jamais",
+        "Permis de tuer",
+        "Tuer n'est pas jouer"
+      ],
+      "movie_choices_it": [
+        "Mai dire mai",
+        "007 - Vendetta privata",
+        "007 - Zona pericolo"
+      ],
+      "movie_choices_nl": [
+        "Never Say Never Again",
+        "Licence to Kill",
+        "The Living Daylights"
       ]
     },
     {
@@ -1184,6 +1784,26 @@
       ],
       "movie_choices_de": [
         "Keine Zeit zu sterben",
+        "Casino Royale",
+        "Spectre"
+      ],
+      "movie_choices_es": [
+        "Sin tiempo para morir",
+        "Casino Royale",
+        "Spectre"
+      ],
+      "movie_choices_fr": [
+        "Mourir peut attendre",
+        "Casino Royale",
+        "007 Spectre"
+      ],
+      "movie_choices_it": [
+        "No Time to Die",
+        "James Bond 007 - Casino Royale",
+        "Spectre"
+      ],
+      "movie_choices_nl": [
+        "No Time to Die",
         "Casino Royale",
         "Spectre"
       ],
@@ -1224,6 +1844,26 @@
         "Keine Zeit zu sterben",
         "Die Welt ist nicht genug",
         "Stirb an einem anderen Tag"
+      ],
+      "movie_choices_es": [
+        "Sin tiempo para morir",
+        "El mundo nunca es suficiente",
+        "Muere otro día"
+      ],
+      "movie_choices_fr": [
+        "Mourir peut attendre",
+        "Le monde ne suffit pas",
+        "Meurs un autre jour"
+      ],
+      "movie_choices_it": [
+        "No Time to Die",
+        "Il mondo non basta",
+        "La morte può attendere"
+      ],
+      "movie_choices_nl": [
+        "No Time to Die",
+        "The World Is Not Enough",
+        "Die Another Day"
       ]
     }
   ],
