@@ -3720,21 +3720,52 @@ body.join-corner-open #dashboard-reveal {
    1080 p band.
    ========================================================================== */
 #dashboard-reveal.reveal-axis-mode .reveal-broadcast .reveal-stage {
+    /* #4031: 350 px is the floor, not the height. A card with the chips, pills,
+       cover hint and fun fact grows, and the band below gives the room; the
+       axis sizes its dot rows from what is left (#2833). */
     flex: 0 0 auto;
-    height: 350px;
+    min-height: 350px;
     grid-template-columns: 1120fr 696fr;
-    grid-template-rows: minmax(0, 1fr);
+    grid-template-rows: auto;
     grid-template-areas: "now standings";
 }
 #dashboard-reveal.reveal-axis-mode .reveal-results { display: none; }
 
 /* Now-revealing card: larger cover, the title may take two lines. */
-#dashboard-reveal.reveal-axis-mode .reveal-nowcard { min-height: 0; overflow: hidden; }
+#dashboard-reveal.reveal-axis-mode .reveal-nowcard { min-height: 0; overflow: hidden; padding-block: 16px; }
 #dashboard-reveal.reveal-axis-mode .reveal-broadcast .dashboard-album-container--reveal {
     width: 240px;
     height: 240px;
 }
-#dashboard-reveal.reveal-axis-mode .reveal-broadcast .reveal-song-info { max-width: none; }
+/* #4031: a wrapping row, so the short lines (difficulty, chips, fact pills)
+   share one instead of each taking a full row. Title, artist, hint and fact
+   keep a row of their own. */
+#dashboard-reveal.reveal-axis-mode .reveal-broadcast .reveal-song-info {
+    max-width: none;
+    flex: 1 1 auto;
+    flex-flow: row wrap;
+    align-content: center;
+    align-items: center;
+    gap: 4px 12px;
+}
+#dashboard-reveal.reveal-axis-mode .reveal-song-info > :is(.reveal-nowkicker, .reveal-title, .reveal-artist, .dashboard-cover-hint, .dashboard-fun-fact) {
+    flex: 0 0 100%;
+    min-width: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+/* Under the artist (order 2, after it in the DOM). With the default order 0
+   they sat between the kicker and the title. */
+#dashboard-reveal.reveal-axis-mode .reveal-song-info > :is(.song-difficulty, .reveal-artist-challenge, .reveal-song-facts) {
+    order: 2;
+    max-width: 100%;
+    margin: 0;
+}
+/* Tighter lines: every pixel the card grows is taken from the dot rows. */
+#dashboard-reveal.reveal-axis-mode .reveal-broadcast .reveal-artist { line-height: 1.2; }
+#dashboard-reveal.reveal-axis-mode .reveal-song-info > .reveal-artist-challenge { padding-block: 4px; }
+/* The standings stretch to the song card's height and never set it. */
+#dashboard-reveal.reveal-axis-mode .reveal-standings-card { contain: size; }
 #dashboard-reveal.reveal-axis-mode .reveal-broadcast .reveal-title {
     font-size: 54px;
     white-space: normal;
@@ -3815,15 +3846,6 @@ body.join-corner-open #dashboard-reveal {
    gives way first and keeps one line; the pills stay whole. */
 #dashboard-reveal.reveal-axis-mode.reveal-has-song-facts .reveal-song-info .dashboard-fun-fact .fun-fact-text {
     -webkit-line-clamp: 1;
-}
-
-/* #4001 + #4003 together: pills, cover hint and fact under a two-line title do
-   not fit 350 px even with a one-line fact. Only then the title keeps one line. */
-#dashboard-reveal.reveal-axis-mode.reveal-has-song-facts.reveal-has-cover-hint .reveal-broadcast .reveal-title {
-    -webkit-line-clamp: 1;
-}
-#dashboard-reveal.reveal-axis-mode.reveal-has-song-facts.reveal-has-cover-hint .reveal-song-info :is(.reveal-song-facts, .dashboard-cover-hint, .dashboard-fun-fact) {
-    margin-top: 8px;
 }
 
 /* Standings: plain 34 px rows instead of the tall cards, 24 px type. */

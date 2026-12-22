@@ -2394,6 +2394,10 @@
         // Render motivational message (Story 14.4)
         renderMotivationalMessage(data.idle_halt ? null : data.game_performance);
 
+        // Render song difficulty rating (Story 15.1). Before the axis: the row
+        // counts towards the song card's height (#4031).
+        renderSongDifficulty(data.song_difficulty);
+
         // #2502 / #2833: the axis sizes its rows from the band's height, so it
         // is drawn after every banner that can push the band down. Still before
         // the staging below, which picks up its dots as beat two.
@@ -2418,9 +2422,6 @@
                 playRowTravel(document.getElementById('reveal-leaderboard'), data.leaderboard || [], _boardBefore, rowsAt);
             }
         }
-
-        // Render song difficulty rating (Story 15.1)
-        renderSongDifficulty(data.song_difficulty);
 
         // Story 14.5 (AC1, AC2, AC7): Trigger celebration confetti on dashboard
         // M1 fix: Prioritize record over exact to avoid duplicate confetti
@@ -3071,9 +3072,6 @@
             hint.textContent = '';
             hint.classList.add('hidden');
         }
-        // With the fact pills as well, the song card needs its title on one line.
-        var root = document.getElementById('dashboard-reveal');
-        if (root) root.classList.toggle('reveal-has-cover-hint', !!year);
     }
 
     /**
