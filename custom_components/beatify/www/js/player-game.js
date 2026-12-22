@@ -1307,10 +1307,10 @@ export function handleSubmitGuess() {
                 btn.disabled = false;
                 btn.classList.remove('is-loading');
             }
-            showSubmitError(utils.t('errors.connectionLost'));
+            showSubmitError(utils.t('errors.connectionLost'), true);
         }, SUBMIT_ACK_TIMEOUT_MS);
     } else {
-        showSubmitError(utils.t('errors.connectionLost'));
+        showSubmitError(utils.t('errors.connectionLost'), true);
         submitBtn.disabled = false;
         submitBtn.classList.remove('is-loading');
     }
@@ -1346,6 +1346,8 @@ export function handleSubmitAck() {
     // Submit button stays visible but becomes "Waiting for others" with a pulse dot.
     if (submitBtn) {
         submitBtn.disabled = true;
+        // #4028: a late ack takes the button over from a standing error.
+        submitBtn.classList.remove('is-error');
         submitBtn.classList.add('submit-arc--waiting');
         submitBtn.innerHTML = '<span>' + escapeHtml(utils.t('game.waitingForOthers') || 'Waiting for others') + '</span>'
             + '<span class="waiting-dot" aria-hidden="true"></span>';
@@ -1419,6 +1421,8 @@ function errorText(data) {
 var SUBMIT_ERROR_MIN_MS = 2000;
 var SUBMIT_ERROR_MAX_MS = 8000;
 var SUBMIT_ERROR_MS_PER_CHAR = 60;
+// #4028: a message that tells the player what to do ("Reload the page.") is
+// not timed at all - it stays until their next action.
 var submitErrorTimerId = null;
 var submitErrorDismiss = null;
 
@@ -1430,8 +1434,9 @@ function submitErrorDurationMs(message) {
 /**
  * Show error on submit button
  * @param {string} message - Error message
+ * @param {boolean} [untilAction] - keep it until the next user action (#4028)
  */
-export function showSubmitError(message) {
+export function showSubmitError(message, untilAction) {
     var submitBtn = document.getElementById('submit-btn');
     if (!submitBtn) return;
 
@@ -1468,7 +1473,9 @@ export function showSubmitError(message) {
     function onUserAction() { dismiss(true); }
 
     submitErrorDismiss = dismiss;
-    submitErrorTimerId = setTimeout(function () { dismiss(true); }, submitErrorDurationMs(message));
+    if (!untilAction) {
+        submitErrorTimerId = setTimeout(function () { dismiss(true); }, submitErrorDurationMs(message));
+    }
     if (document.addEventListener) {
         document.addEventListener('pointerdown', onUserAction, true);
         document.addEventListener('keydown', onUserAction, true);
@@ -1734,7 +1741,7 @@ export function handleTitleArtistSubmit() {
             else if (!artistInput.disabled) artistInput.focus();
         }
     } else {
-        showSubmitError(utils.t('errors.connectionLost'));
+        showSubmitError(utils.t('errors.connectionLost'), true);
         submitBtn.disabled = false;
         submitBtn.classList.remove('is-loading');
     }
