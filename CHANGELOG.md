@@ -4,8 +4,26 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.4-rc8] - 2026-12-22
+
+Eighth candidate for 5.1.4: richer TV reveals, film titles in five languages and steadier rounds.
+
+### Added
+- **TV reveal pills** (#4001): chart position, certification and awards of a song are shown on the TV.
+- **Movie quiz in Spanish, French, Italian and Dutch** (#4005): games in these languages show local film titles where they differ.
+
 ### Fixed
+- **Abandoned song starts** (#4033): a start that lands after the game ended is stopped.
+- **Round number** (#4027): it stays put while a song is replaced.
+- **Admin reload** (#4036): the setup wizard no longer opens over a running game.
+- **Queue restore** (#4030): a refused pause or seek at the end of a game is handled.
 - **TV lobby after a game without points** (#4034): no "Last time" line instead of a tie on 0 points.
+- **Connection-lost error** (#4028): the message stays until the next action.
+- **Cover hint** (#4026): shown only for songs that are really covers.
+- **Cast to TV button** (#4035): stray colon removed.
+
+### Internal
+- CI requires a playlist version bump when playlist data changes (#4029).
 
 ## [5.1.4-rc7] - 2026-12-22
 
