@@ -15,6 +15,8 @@ from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 
+import pytest
+
 from custom_components.beatify.const import DOMAIN
 from custom_components.beatify.game.serializers import GameStateSerializer
 from custom_components.beatify.game.state import GamePhase
@@ -104,6 +106,11 @@ class TestPickLastGame:
 
     def test_no_winner_says_nothing(self):
         assert pick_last_game([_game(winner="Unknown")], NAMES, now=NOW) is None
+
+    @pytest.mark.parametrize("winner", ["Mia, Tom", "Lisa"])
+    def test_a_game_without_points_says_nothing(self, winner):
+        history = [_game(winner=winner, winner_score=0), _game(days_ago=5)]
+        assert pick_last_game(history, NAMES, now=NOW) is None
 
     def test_library_game_has_no_playlist_part(self):
         last = pick_last_game([_game(playlist="unknown")], NAMES, now=NOW)

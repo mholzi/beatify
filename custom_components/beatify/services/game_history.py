@@ -115,8 +115,9 @@ def pick_last_game(
     """The TV lobby line's data, from a newest-first history, or None.
 
     Skips solo games; returns None when the newest party game is older than
-    ``LAST_GAME_MAX_AGE_DAYS`` or has no winner. The returned dict is the whole
-    payload: winners, score, playlist display name (or None) and the ISO date.
+    ``LAST_GAME_MAX_AGE_DAYS``, has no winner or nobody scored (#4034). The
+    returned dict
+    is the whole payload: winners, score, playlist display name (or None) and the ISO date.
     """
     now = now or datetime.now(timezone.utc)
     for game in history:
@@ -129,9 +130,12 @@ def pick_last_game(
         if not winners:
             return None
         score = game.get("winner_score")
+        # Nobody scored: there is no result to announce, not a "tie on 0".
+        if not isinstance(score, int) or score <= 0:
+            return None
         return {
             "winners": winners,
-            "score": score if isinstance(score, int) else 0,
+            "score": score,
             "playlist": playlist_display_name(game.get("playlist"), names_by_stem),
             "date": played.isoformat(),
         }
