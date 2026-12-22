@@ -517,11 +517,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     // its own state, so it kept coming back on every later load. One extra
     // fetch of an endpoint the wizard hits anyway is a cheap price for the
     // decision being made on the real state.
+    let seedActiveGame = null;  // #4036
     try {
         const seedResp = await BeatifyAuth.fetch('/beatify/api/status');
         if (seedResp.ok) {
             const seedStatus = await seedResp.json();
             adminState.setupComplete = seedStatus.setup_complete === true;
+            seedActiveGame = seedStatus.active_game;
             reconcileSavedSetup(seedStatus.saved_setup, globalThis.localStorage);
         }
     } catch (e) {
@@ -532,7 +534,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // First-run wizard — initializes after i18n is ready (DESIGN.md ## Patterns)
     if (window.BeatifyWizard && typeof window.BeatifyWizard.init === 'function') {
-        try { await window.BeatifyWizard.init(); } catch (e) { console.warn('[Beatify] wizard init failed:', e); }
+        try { await window.BeatifyWizard.init({ activeGame: seedActiveGame }); } catch (e) { console.warn('[Beatify] wizard init failed:', e); }
     }
 
     // Expose loadStatus so wizard.js can ask admin to refresh after completion
