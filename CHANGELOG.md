@@ -4,6 +4,9 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+### Fixed
+- **TV lobby after a game without points** (#4034): no "Last time" line instead of a tie on 0 points.
+
 ## [5.1.4-rc7] - 2026-12-22
 
 Seventh candidate for 5.1.4: the TV remembers past games and tells more on the reveal.
