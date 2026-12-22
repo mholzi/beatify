@@ -163,6 +163,7 @@ class LateStartGuard:
         self._endgame_unsub: Callable[[], None] | None = None
         self._endgame_timer: asyncio.TimerHandle | None = None
         self.endgame_stops = 0
+        self._endgame_live: dict[str, tuple[float, str]] = {}
 
     # -- introspection ------------------------------------------------------
 
@@ -257,15 +258,27 @@ class LateStartGuard:
         for uri, (_, key) in self.live_starts().items():
             if key == self.current_song_key:
                 continue
-            if any(token in content_id for token in uri_match_tokens(uri)):
-                return uri
-            if played_key is not None and (
-                played_key == key or self._same_song(title, artist, key)
-            ):
+            if self._is_start(content_id, title, artist, played_key, uri, key):
                 return uri
             if title_only and title_only == key.partition("|")[2]:
                 return uri
         return None
+
+    def _is_start(
+        self,
+        content_id: str,
+        title: str,
+        artist: str,
+        played_key: str | None,
+        uri: str,
+        key: str,
+    ) -> bool:
+        """The speaker shows the request ``uri`` / ``key``: by id or by song."""
+        if any(token in content_id for token in uri_match_tokens(uri)):
+            return True
+        return played_key is not None and (
+            played_key == key or self._same_song(title, artist, key)
+        )
 
     def _same_song(self, title: str, artist: str, key: str) -> bool:
         """#3814: ``title`` / ``artist`` is the song stored in ``key``, edition aside."""
@@ -480,6 +493,7 @@ class LateStartGuard:
         if self._endgame_timer is not None:
             self._endgame_timer.cancel()
             self._endgame_timer = None
+        self._endgame_live = {}
 
     def arm_endgame(
         self, live: dict[str, tuple[float, str]], entities: list[str]
@@ -487,8 +501,13 @@ class LateStartGuard:
         """Keep a watch on ``entities`` that stops any abandoned song (#3628).
 
         ``live`` is the snapshot of abandoned starts taken when the game ended.
-        The watch runs for the rest of MA_STALE_START_WINDOW.
+        The watch runs for the rest of MA_STALE_START_WINDOW. Arming again
+        while it runs (#4033: a start given up after the game ended) keeps the
+        songs it already watches for.
         """
+        live = {**self._endgame_live, **live}
+        self.disarm_endgame()
+        self._endgame_live = live
         self.endgame_stops = 0
 
         @callback
@@ -499,18 +518,33 @@ class LateStartGuard:
             if self.endgame_stops >= MA_ENDGAME_MAX_STOPS:
                 return
             content_id = new_state.attributes.get("media_content_id") or ""
-            played_key = self.song_key(
-                {
-                    "title": new_state.attributes.get("media_title") or "",
-                    "artist": new_state.attributes.get("media_artist") or "",
-                }
+            title = new_state.attributes.get("media_title") or ""
+            artist = new_state.attributes.get("media_artist") or ""
+            # #4033: same matching as during the game. Music Assistant reports
+            # "Title (Remastered 2007)" or a library:// alias for the song, and
+            # an exact comparison let it play on without a word. Not
+            # stale_start_in: the last song started is no exception here.
+            played_key = (
+                self.song_key({"title": title, "artist": artist})
+                if title and artist
+                else None
             )
-            for uri, (_, key) in live.items():
-                if any(t in content_id for t in uri_match_tokens(uri)) or (
-                    played_key != "|" and played_key == key
-                ):
-                    break
-            else:
+            library_title = (
+                self._normalize(title).strip()
+                if title and not artist and is_library_uri(content_id)
+                else None
+            )
+            if not any(
+                self._is_start(content_id, title, artist, played_key, uri, key)
+                or (library_title and library_title == key.partition("|")[2])
+                for uri, (_, key) in live.items()
+            ):
+                _LOGGER.debug(
+                    "MA: post-game watch leaves %r (%r - %r) alone (#4033)",
+                    content_id,
+                    artist,
+                    title,
+                )
                 return
             self.endgame_stops += 1
             entity_id = ev.data.get("entity_id") or self._hooks.entity_id()
