@@ -118,6 +118,17 @@ export function shouldTrigger(localStorage) {
 }
 
 /**
+ * A party is under way: a game past the lobby and not yet over, or a lobby
+ * that guests have already joined. The auto-opening wizard must not cover it
+ * (#4036). The empty lobby the home view creates on its own does not count.
+ */
+export function isPartyUnderWay(activeGame) {
+    if (!activeGame || !activeGame.phase || activeGame.phase === 'END') return false;
+    if (activeGame.phase !== 'LOBBY') return true;
+    return Array.isArray(activeGame.players) && activeGame.players.length > 0;
+}
+
+/**
  * "Finish setup" pill is visible when the user dismissed the wizard AND
  * required steps (inferred from localStorage) are still incomplete.
  */
@@ -3238,7 +3249,7 @@ async function _advance() {
     _showFrame(currentStep + 1);
 }
 
-export async function init() {
+export async function init(options) {
     if (!_backGuard && typeof window !== 'undefined' && window.history
         && typeof window.addEventListener === 'function') {
         _backGuard = createWizardBackGuard({
@@ -3275,7 +3286,8 @@ export async function init() {
     });
 
     const ls = typeof window !== 'undefined' ? window.localStorage : null;
-    if (shouldTrigger(ls)) {
+    // #4036: the saved step stays, so a later load without a party resumes it.
+    if (shouldTrigger(ls) && !isPartyUnderWay(options && options.activeGame)) {
         show();
     } else {
         _updatePill();
