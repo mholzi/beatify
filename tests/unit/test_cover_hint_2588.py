@@ -5,18 +5,12 @@ answer, with the report button beside it. That is how #2587 came about: "Randy
 Newman wrote the song in 1972" sat next to the correct answer 1986, and a
 player reported an error that was none.
 
-Design variant D of four: show the hint **only on a real contradiction**, not
-on all 740 cover entries, and name the number it is about.
-
-Measured across all 66 playlists: 1110 of 8403 entries name a differing year in
-their fun fact, but only 740 carry `alt_artists`. The cover condition is what
-separates a hint from noise — Jamala's "1944" is about a deportation, not a
-release.
+Design variant D of four: show the hint **only on a real contradiction** and name
+the number it is about. #4026: the evidence is the wording of the fun fact, not
+``alt_artists``.
 """
 
 from __future__ import annotations
-
-import datetime
 
 from custom_components.beatify.game.serializers import GameStateSerializer as S
 from custom_components.beatify.game.state import GamePhase
@@ -43,19 +37,44 @@ class TestCoverOriginalYear:
     def test_the_real_case_from_2587(self):
         assert S._cover_original_year(_song()) == 1972
 
-    def test_no_hint_without_alt_artists(self):
-        """A year in an original's fun fact is usually a historical reference,
-        not a contradiction — Jamala's '1944' is about a deportation."""
-        jamala = {
-            "title": "1944",
-            "artist": "Jamala",
-            "year": 2016,
-            "fun_fact": "The song is about the 1944 deportation of the Crimean Tatars.",
-        }
-        assert S._cover_original_year(jamala) is None
+    def test_alt_artists_alone_is_no_cover_marker(self):
+        """#4026: they are the wrong answers of the Artist Challenge."""
+        fire = _song(
+            title="We Didn't Start the Fire",
+            artist="Billy Joel",
+            year=1989,
+            fun_fact=(
+                "The song lists 118 historical events and figures from 1949-1989."
+            ),
+        )
+        assert S._cover_original_year(fire) is None
+
+    def test_a_later_year_is_never_the_original(self):
+        """#4026: Blinding Lights said "2021 was the original" for 2019."""
+        s = _song(year=2019, fun_fact="Billboard's 2021 cover of the year list.")
+        assert S._cover_original_year(s) is None
+
+    def test_a_cover_needs_no_alt_artists(self):
+        s = _song(alt_artists=[], fun_fact="A cover of The Troggs' 1967 hit.")
+        assert S._cover_original_year(s) == 1967
+
+    def test_a_rerelease_is_not_a_cover(self):
+        s = _song(fun_fact="Originally released in 1983, it charted again later.")
+        assert S._cover_original_year(s) is None
+
+    def test_cue_and_year_must_share_a_sentence(self):
+        s = _song(fun_fact="It is a cover of an old song. Cocker toured in 1972.")
+        assert S._cover_original_year(s) is None
+
+    def test_a_year_in_the_title_is_ignored(self):
+        s = _song(
+            title="1969 Revisited",
+            fun_fact="A cover of the B-side 1969 Revisited.",
+        )
+        assert S._cover_original_year(s) is None
 
     def test_no_hint_when_the_fun_fact_agrees(self):
-        s = _song(fun_fact="Cocker recorded it in 1986 for the film.")
+        s = _song(fun_fact="A cover of a song, recorded in 1986 for the film.")
         assert S._cover_original_year(s) is None
 
     def test_no_hint_without_a_fun_fact(self):
@@ -65,19 +84,12 @@ class TestCoverOriginalYear:
         """The server does not know which language the player reads, and a
         translation can carry the number where the original paraphrases it."""
         s = _song(fun_fact="Newman's version came first.")
-        s["fun_fact_de"] = "Randy Newman nahm den Song 1972 auf."
+        s["fun_fact_de"] = "Ursprünglich von Randy Newman, 1972 aufgenommen."
         assert S._cover_original_year(s) == 1972
 
-    def test_the_earliest_differing_year_wins(self):
-        """A cover is younger than its original, so the smaller number is the
-        one that creates the contradiction."""
-        s = _song(fun_fact="Written 1972, re-recorded 1980, covered again 1991.")
-        assert S._cover_original_year(s) == 1972
-
-    def test_a_year_in_the_future_is_ignored(self):
-        heute = datetime.date.today().year
-        s = _song(fun_fact=f"A remaster is planned for {heute + 3}.")
-        assert S._cover_original_year(s) is None
+    def test_the_earliest_matching_year_wins(self):
+        s = _song(fun_fact="A cover of the 1972 song, itself a remake of a 1961 one.")
+        assert S._cover_original_year(s) == 1961
 
     def test_a_missing_year_field_yields_nothing(self):
         assert S._cover_original_year(_song(year=None)) is None
@@ -115,7 +127,7 @@ class TestRevealPayload4003:
 
     def test_reveal_song_carries_none_for_an_original(self):
         gs = _game(GamePhase.REVEAL)
-        gs.current_song = dict(_song(alt_artists=[]))
+        gs.current_song = dict(_song(fun_fact="Recorded for the film."))
         assert build_state_message(gs)["song"]["cover_original_year"] is None
 
     def test_playing_frame_does_not_carry_it(self):

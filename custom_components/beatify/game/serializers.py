@@ -11,7 +11,6 @@ GameState.get_state() becomes a thin wrapper calling
 from __future__ import annotations
 
 import contextlib
-import datetime
 import logging
 import re
 import time
@@ -89,53 +88,70 @@ class GameStateSerializer:
 
     # #2588: Jahreszahlen im Fun Fact, die der Antwort widersprechen.
     _JAHR = re.compile(r"\b(19[3-9]\d|20[0-2]\d)\b")
+    # #4026: a sentence has to *say* that an earlier version exists. "Originally
+    # released in 1990" is deliberately absent: a re-release is not a cover.
+    _COVER_CUE = re.compile(
+        r"""
+          (?<!the\s)(?<!album\s)\bcover\s+(?:version\s+)?of\b
+        | \boriginally\s+(?:(?:written\s+and\s+)?
+              (?:recorded|performed|released|sung|written)\s+)?(?:in\s+\d{4}\s+)?by\b
+        | \boriginally\s+an?\b[^.;]*?\bhit\s+(?:by|for)\b
+        | \boriginally\s+an?\b[^.;]*?\bhit\s+from\b
+        | \bhad\s+the\s+original\b
+        | \b\d{4}\s+original\b
+        | \boriginal\s+(?:by|from)\b
+        | \bfirst\s+recorded\s+(?:by|it\b)
+        | \bwrote\s+and\s+(?:first\s+)?recorded\b
+        | \bremake\s+of\b
+        | \bursprünglich\s+von\b
+        | \bcover(?:version)?\s+(?:von|des|der)\b
+        """,
+        re.IGNORECASE | re.VERBOSE,
+    )
+    _SENTENCE_END = re.compile(r"(?<=[.!?;])\s+")
 
     @staticmethod
     def _cover_original_year(song: dict[str, Any]) -> int | None:
-        """Das Jahr, das der Fun Fact nennt und das nicht die Antwort ist.
+        """The year of the original, if the fun fact says there was one.
 
-        Gibt ``None`` zurueck, wenn der Eintrag kein Cover ist oder kein
-        abweichendes Jahr im Text steht — dann braucht es keinen Hinweis.
+        Returns ``None`` unless a sentence of a fun fact both uses cover wording
+        (``_COVER_CUE``) and names a year **before** the answer year.
 
-        **Nur fuer Cover** (``alt_artists`` gesetzt): eine Jahreszahl im Fun Fact
-        eines Originals ist meist ein historischer Bezug und kein Widerspruch —
-        Jamalas „1944" handelt von einer Deportation. Ueber alle 66 Playlists
-        gemessen nennen 1110 von 8403 Eintraegen eine abweichende Jahreszahl,
-        aber nur 740 tragen ``alt_artists``; die Cover-Bedingung ist der
-        Unterschied zwischen einem Hinweis und einem Rauschen.
+        #4026: ``alt_artists`` is no cover marker. It holds the wrong answers of
+        the Artist Challenge and is set on originals too, so it turned every
+        other year in a fun fact into a "Cover" claim. The playlists have no
+        explicit cover field; the wording is the only evidence. A missing hint
+        costs less than a false one.
 
-        Durchsucht **alle** Sprachfassungen: welche der Spieler liest, weiss der
-        Server nicht, und eine Uebersetzung kann die Zahl tragen, wo das Original
-        sie umschreibt.
-
-        Von mehreren abweichenden Jahren gewinnt das **frueheste** — ein Cover
-        ist juenger als sein Original, also ist die kleinere Zahl die, die den
-        Widerspruch erzeugt.
+        All language versions are searched, because the server does not know
+        which one the player reads (cues: English and German). Of several
+        matching years the earliest wins.
         """
-        if not song.get("alt_artists"):
-            return None
         jahr = song.get("year")
         if not isinstance(jahr, int):
             return None
-        text = " ".join(
-            str(song.get(k) or "")
-            for k in (
-                "fun_fact",
-                "fun_fact_de",
-                "fun_fact_es",
-                "fun_fact_fr",
-                "fun_fact_nl",
-                "fun_fact_it",
-            )
-        )
-        if not text.strip():
-            return None
-        heute = datetime.date.today().year
-        gefunden = {
-            int(m)
-            for m in GameStateSerializer._JAHR.findall(text)
-            if int(m) != jahr and int(m) <= heute
-        }
+        title = str(song.get("title") or "")
+        gefunden: set[int] = set()
+        for key in (
+            "fun_fact",
+            "fun_fact_de",
+            "fun_fact_es",
+            "fun_fact_fr",
+            "fun_fact_nl",
+            "fun_fact_it",
+        ):
+            text = str(song.get(key) or "")
+            # A year inside the title ("2000 Miles") is not a release year.
+            if title:
+                text = text.replace(title, "")
+            for sentence in GameStateSerializer._SENTENCE_END.split(text):
+                if not GameStateSerializer._COVER_CUE.search(sentence):
+                    continue
+                gefunden.update(
+                    int(m)
+                    for m in GameStateSerializer._JAHR.findall(sentence)
+                    if int(m) < jahr
+                )
         return min(gefunden) if gefunden else None
 
     @staticmethod
