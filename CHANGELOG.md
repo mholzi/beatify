@@ -4,6 +4,10 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.4-rc10] - 2026-12-22
+
+Tenth candidate for 5.1.4, with one fix on top of rc9.
+
 ### Fixed
 - **Post-game watch** (#4047): starting a new game or a rematch now ends the previous game's late-start watch, so it can no longer stop a song in the next game.
 
