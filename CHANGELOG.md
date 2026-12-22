@@ -4,6 +4,23 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.4-rc7] - 2026-12-22
+
+Seventh candidate for 5.1.4: the TV remembers past games and tells more on the reveal.
+
+### Added
+- **Last winner and game history** (#4009): the TV lobby shows who won last time, and the last games are listed with their winners.
+- **Cover hint on the TV** (#4003): when a song is a cover, the TV reveal names the year of the original above the fun fact, as the phone already did.
+- **Sabotage refill on the TV** (#4002): the reveal header shows when sabotage charges are refilled.
+- **Italian fun facts** (#4006): every song now has an Italian fun fact.
+
+### Fixed
+- **Guest lobby** (#4007): only the host sees Cast to TV, and the invite hint matches the QR code.
+- **Submit errors** (#4008): error messages stay readable long enough, scaled to their length.
+- **Licence notices** (#4004): the MIT/ISC copyright notices in the bundled QR code and confetti libraries are kept.
+- **Eurovision Winners**: three broken song links fixed.
+- **Playlist updates** (#4024): 27 playlists that changed since 5.1.3 now carry a higher version, so existing installations receive the new fun facts and film titles.
+
 ## [5.1.4-rc6] - 2026-12-21
 
 Sixth candidate for 5.1.4, with one fix on top of rc5.
