@@ -7,6 +7,15 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 ### Fixed
 - **German fun facts** (#4037): umlauts and ß are back in about 800 fun facts that were written in plain ASCII.
 
+## [5.1.4-rc9] - 2026-12-22
+
+Ninth candidate for 5.1.4: German fun facts get their umlauts back, and the TV shows titles in full.
+
+### Fixed
+- **German fun facts** (#4037): umlauts and ß are back in about 800 fun facts that were written in plain ASCII.
+- **TV reveal song card** (#4031): the card no longer clips its content.
+- **TV end screen** (#4032): award titles are no longer truncated.
+
 ## [5.1.4-rc8] - 2026-12-22
 
 Eighth candidate for 5.1.4: richer TV reveals, film titles in five languages and steadier rounds.
