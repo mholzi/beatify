@@ -1820,6 +1820,28 @@
     box-shadow: 0 0 14px rgba(255, 159, 67, 0.20);
 }
 .chip-countdown.hidden { display: none; }
+
+/* #4002: the right end of the reveal strip: the sabotage-refill pill before
+   the countdown, wrapping under it where the cell is too narrow. With nothing
+   visible inside, the cell goes away, so a notice that used to take this
+   column when the countdown is off still does. */
+.chip-strip-end {
+    justify-self: end;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+}
+.chip-strip-end:not(:has(> :not(.hidden))) { display: none; }
+
+/* #4002 (design variant B): the S5-C pill in its own pink, the colour of the
+   sabotage button on the phone; the count in white, lighter than the label. */
+.sd-final-banner--sabotage .sd-final-banner-sub {
+    color: var(--color-text-white);
+    font-weight: 700;
+}
+.sd-final-banner--sabotage .sd-final-banner-sub:empty { display: none; }
 .chip-countdown-ring {
     position: relative;
     width: 48px;

@@ -472,6 +472,10 @@ class GameState(
         # Transient — recomputed by _maybe_grant_comeback_tokens() at the end
         # of every round, and empty in all but the halfway one.
         self.comeback_granted_this_round: list[str] = []
+        # #4002: names handed a fresh sabotage token in the round that just
+        # ended (#3881, every 7th song). Same lifecycle as the comeback list:
+        # recomputed at the end of every round, empty in all but refill rounds.
+        self.sabotage_refilled_this_round: list[str] = []
 
         # Issue #1727: Difficulty-aware bet scaling — the won-bet payout scales
         # with difficulty (easy 2x / normal 3x / hard 5x) instead of a flat 3x,

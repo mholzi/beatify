@@ -490,6 +490,13 @@ class GameStateSerializer:
         # halftime moment from lingering over round 6.
         if gs.comeback_granted_this_round:
             state["comeback_granted_this_round"] = list(gs.comeback_granted_this_round)
+        # #4002: who was handed a fresh sabotage token this round (#3881, every
+        # 7th song). REVEAL only and only in the reveal it happened in, for the
+        # TV's header pill; same reasoning as the comeback field above.
+        if gs.sabotage_refilled_this_round:
+            state["sabotage_refilled_this_round"] = list(
+                gs.sabotage_refilled_this_round
+            )
         # Issue #827: Sudden Death — names eliminated *this* round drive the
         # TV "OUT" takeover + the admin elimination highlight card.
         if gs.sudden_death_mode:

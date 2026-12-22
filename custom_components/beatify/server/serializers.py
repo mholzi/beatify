@@ -186,6 +186,9 @@ _PLAYER_VISIBLE_REVEAL = frozenset(
         # point is that the room hears a reason instead of watching a steal
         # appear out of nowhere.
         "comeback_granted_this_round",
+        # #4002: who got a fresh sabotage token this round. Public like the
+        # comeback names: each phone already shows its own 💣 coming back.
+        "sabotage_refilled_this_round",
         "round_analytics",
         "game_performance",
         "song_difficulty",

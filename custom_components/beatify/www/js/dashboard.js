@@ -2381,6 +2381,9 @@
         // has not moved, and it looks like the game ate everyone's guess.
         renderRoundVoidedBanner(data);
 
+        // #4002: a new sabotage token every 7 songs (#3881), told to the room.
+        renderSabotageRefillBanner(data);
+
         // #2719 / #2722: keep the finale explained while the scores are read.
         renderFinaleDoubleBanner(data, 'dashboard-finale-banner-reveal');
         renderFinalePlayoffBanner(data, 'dashboard-playoff-banner-reveal');
@@ -2857,6 +2860,48 @@
         } else {
             banner.classList.add('hidden');
         }
+    }
+
+    /**
+     * #4002 (design variant B): "💣 Sabotage refill · N players" in the reveal
+     * header of a refill round (#3881, every 7th song). The phones show their
+     * own 💣 coming back; the TV says it happened and to how many, for the
+     * whole reveal, without covering the answer. The server names the players
+     * in `sabotage_refilled_this_round` only in the reveal of that round, so a
+     * reload shows the same picture. When every player still in play got one,
+     * the pill says "for everyone" instead of a count.
+     * It coexists with the halftime takeover (#2721) when both fall on round 7.
+     * @param {Object} data - REVEAL state
+     */
+    function renderSabotageRefillBanner(data) {
+        var banner = document.getElementById('dashboard-sabotage-refill');
+        if (!banner) return;
+        var label = document.getElementById('dashboard-sabotage-refill-label');
+        var count = document.getElementById('dashboard-sabotage-refill-count');
+        var names = (data && Array.isArray(data.sabotage_refilled_this_round))
+            ? data.sabotage_refilled_this_round.filter(function(n) { return typeof n === 'string' && n; })
+            : [];
+        if (!names.length) {
+            banner.classList.add('hidden');
+            if (label) label.textContent = '';
+            if (count) count.textContent = '';
+            return;
+        }
+        var inPlay = ((data && data.players) || []).filter(function(p) {
+            return p && !p.eliminated && !p.playoff_spectator && !p.sat_out_by_host;
+        });
+        var everyone = inPlay.length > 1 && names.length >= inPlay.length;
+        if (label) {
+            label.textContent = everyone
+                ? utils.t('dashboard.sabotageRefillAll', 'Sabotage refill for everyone')
+                : utils.t('dashboard.sabotageRefill', 'Sabotage refill');
+        }
+        if (count) {
+            count.textContent = everyone ? '' : '· ' + (names.length === 1
+                ? utils.t('dashboard.sabotageRefillPlayersOne', '1 player')
+                : utils.t('dashboard.sabotageRefillPlayers', { count: names.length }));
+        }
+        banner.classList.remove('hidden');
     }
 
     /**
