@@ -5448,8 +5448,26 @@ body.theme-dark .movie-reveal-section {
     justify-content: center;
     margin-top: var(--space-sm);
     opacity: 0;
-    animation: fadeIn 0.5s ease-out forwards;
+    animation: songDifficultyFadeIn 0.5s ease-out forwards;
     animation-delay: 0.3s;
+}
+
+/* #4050: the rule used an undefined `fadeIn`, so the row never left opacity 0 */
+@keyframes songDifficultyFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .song-difficulty {
+        animation: none;
+        opacity: 1;
+    }
 }
 
 .difficulty-stars {
