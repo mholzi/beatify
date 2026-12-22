@@ -46,6 +46,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the version check needs the merge base
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -57,3 +59,10 @@ jobs:
 
       - name: Validate playlist files against schema
         run: python scripts/validate_playlists.py
+
+      # Installed copies only update when `version` increases (#4024).
+      - name: Require a version bump for changed playlists
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python scripts/check_playlist_versions.py "origin/$BASE_REF"
