@@ -77,6 +77,11 @@ class RoundManagerDelegationMixin(GameStateBase):
         self._round_manager.round = value
 
     @property
+    def visible_round(self) -> int:
+        """Round number shown on screens — delegated to RoundManager (#4027)."""
+        return self._round_manager.visible_round
+
+    @property
     def total_rounds(self) -> int:
         """Total rounds — delegated to RoundManager."""
         return self._round_manager.total_rounds

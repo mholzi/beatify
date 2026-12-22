@@ -300,7 +300,8 @@ class GameStateSerializer:
     def _add_playing_state(gs: GameState, state: dict[str, Any]) -> None:
         """Populate PLAYING-phase fields."""
         state["join_url"] = gs.join_url
-        state["round"] = gs.round
+        # #4027: not ``gs.round``, which drops by one while a song is replaced.
+        state["round"] = gs.visible_round
         # #2586: set for the one round after the host changed timer/difficulty,
         # so nobody wonders why the clock looks different. None otherwise.
         state["round_settings_notice"] = gs.round_settings_notice

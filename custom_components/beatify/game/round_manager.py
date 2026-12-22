@@ -72,6 +72,9 @@ class RoundManager:
         self._now = time_fn
 
         # Round tracking
+        # #4027: True between the rollback of a round whose song is being
+        # replaced and the commit of the replacement.
+        self.replacement_pending = False
         self.round: int = 0
         self.total_rounds: int = 0
         self.deadline: int | None = None
@@ -149,6 +152,15 @@ class RoundManager:
     def round_duration(self, value: float) -> None:
         self._round_duration = value
 
+    @property
+    def visible_round(self) -> int:
+        """Round number the screens show (#4027).
+
+        Differs from ``round`` only while a rolled-back round waits for its
+        replacement song; the phase stays PLAYING and state is still broadcast.
+        """
+        return self.round + 1 if self.replacement_pending else self.round
+
     # ------------------------------------------------------------------
     # Reset
     # ------------------------------------------------------------------
@@ -161,6 +173,7 @@ class RoundManager:
         self._cancel_metadata_task()
 
         self.round = 0
+        self.replacement_pending = False  # #4027
         self.total_rounds = 0
         self.deadline = None
         self.current_song = None
@@ -546,6 +559,7 @@ class RoundManager:
         the round timer only starts counting when music actually plays.
         """
         self.round += 1
+        self.replacement_pending = False
         self.current_song = dict(song)
         self.song_stopped = False
         # #3152: a new round starts with its song audible.
@@ -705,6 +719,9 @@ class RoundManager:
         """
         self.cancel_timer()
         self._cancel_intro_timer()
+        # #4027: screens keep the number while the next song loads.
+        if self.round > 0:
+            self.replacement_pending = True
         self.round = max(0, self.round - 1)
         self.is_intro_round = False
         self._intro_splash_pending = False
