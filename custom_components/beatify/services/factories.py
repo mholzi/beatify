@@ -25,6 +25,7 @@ from .browser_player import BrowserPlayerService, BrowserTtsService, is_browser_
 from .lights import PartyLightsService
 from .media_player import MediaPlayerService, resolve_entity_platform
 from .playback import BrowserClientRegistry
+from .playback.late_start_guard import LateStartGuard
 from .tts import TTSService
 
 if TYPE_CHECKING:
@@ -114,4 +115,5 @@ def ha_service_factories(
         media_player=_media_player,
         party_lights=_party_lights,
         tts=_tts,
+        cancel_post_game_watches=LateStartGuard.cancel_previous_game_watches,
     )
