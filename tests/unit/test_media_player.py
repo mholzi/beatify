@@ -16,6 +16,7 @@ from custom_components.beatify.services.media_player import (
     async_get_native_twin_remap,
     proxy_album_art,
 )
+from custom_components.beatify.services.speaker_shortlist import apply_shortlist
 from custom_components.beatify.services.playback import (
     uri_match_tokens,
 )
@@ -2558,8 +2559,8 @@ class TestNativeTwinFiltering:
     """async_get_media_players hides native-platform twins of MA speakers (#1627)."""
 
     @pytest.mark.asyncio
-    async def test_native_sonos_twin_of_ma_player_is_hidden(self):
-        """Same unique_id on sonos + music_assistant → only the MA twin shows."""
+    async def test_native_twin_of_ma_player_is_hidden(self):
+        """Same unique_id on alexa_media + music_assistant → only the MA twin shows."""
         entries = [
             _make_registry_entry(
                 "media_player.esszimmer",
@@ -2568,7 +2569,7 @@ class TestNativeTwinFiltering:
             ),
             _make_registry_entry(
                 "media_player.unnamed_room",
-                "sonos",
+                "alexa_media",
                 "RINCON_C43875ED053801400",
             ),
         ]
@@ -2642,7 +2643,7 @@ class TestNativeTwinRemap:
 
     @pytest.mark.asyncio
     async def test_twin_pair_maps_native_to_ma(self):
-        """A sonos + music_assistant pair sharing a unique_id → native→MA entry."""
+        """An alexa_media + music_assistant pair sharing a unique_id → native→MA entry."""
         entries = [
             _make_registry_entry(
                 "media_player.esszimmer",
@@ -2651,7 +2652,7 @@ class TestNativeTwinRemap:
             ),
             _make_registry_entry(
                 "media_player.unnamed_room",
-                "sonos",
+                "alexa_media",
                 "RINCON_C43875ED053801400",
             ),
         ]
@@ -2730,7 +2731,7 @@ class TestSingleWalkEquivalence:
             ),
             _make_registry_entry(
                 "media_player.unnamed_room",
-                "sonos",
+                "alexa_media",
                 "RINCON_C43875ED053801400",
             ),
             _make_registry_entry(
@@ -2756,6 +2757,46 @@ class TestSingleWalkEquivalence:
         assert remap_combined == {"media_player.unnamed_room": "media_player.esszimmer"}
         ids = {p["entity_id"] for p in players_combined}
         assert ids == {"media_player.esszimmer", "media_player.kitchen_sonos"}
+
+
+class TestNativeSonosTwin:
+    """A native sonos twin of an MA player stays selectable (#4060)."""
+
+    @pytest.mark.asyncio
+    async def test_sonos_twin_is_listed_folded_and_not_remapped(self):
+        entries = [
+            _make_registry_entry("media_player.sonos_ma", "music_assistant", "R_1"),
+            _make_registry_entry("media_player.sonos_native", "sonos", "R_1"),
+            _make_registry_entry("media_player.cast_ma", "music_assistant", "C_1"),
+            _make_registry_entry("media_player.cast_native", "cast", "C_1"),
+            _make_registry_entry("media_player.echo_ma", "music_assistant", "A_1"),
+            _make_registry_entry("media_player.echo_native", "alexa_media", "A_1"),
+        ]
+        hass, registry = _make_discovery_hass(entries)
+
+        with patch(
+            "homeassistant.helpers.entity_registry.async_get",
+            return_value=registry,
+        ):
+            players, remap = await async_get_media_players_with_remap(hass)
+
+        dup = {p["entity_id"]: p["duplicate_of"] for p in players}
+        assert dup == {
+            "media_player.sonos_ma": None,
+            "media_player.sonos_native": "media_player.sonos_ma",
+            "media_player.cast_ma": None,
+            "media_player.echo_ma": None,
+        }
+        assert remap == {
+            "media_player.cast_native": "media_player.cast_ma",
+            "media_player.echo_native": "media_player.echo_ma",
+        }
+        short = {
+            p["entity_id"]: p["shortlisted"]
+            for p in apply_shortlist(players, dup, None)
+        }
+        assert short["media_player.sonos_native"] is False
+        assert short["media_player.sonos_ma"] is True
 
 
 class TestRateLimitTolerance:

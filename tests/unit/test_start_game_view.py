@@ -197,7 +197,9 @@ class TestNativeTwinRemapAtStart:
             _twin_registry_entry(
                 "media_player.esszimmer", "music_assistant", "RINCON_X"
             ),
-            _twin_registry_entry("media_player.unnamed_room", "sonos", "RINCON_X"),
+            _twin_registry_entry(
+                "media_player.unnamed_room", "alexa_media", "RINCON_X"
+            ),
         ]
         game_state, hass, body, registry = _twin_start_game_env(
             "media_player.unnamed_room", entries, tmp_path
@@ -224,6 +226,39 @@ class TestNativeTwinRemapAtStart:
         # The stale native twin was healed to the MA twin before create_game.
         assert game_state.media_player == "media_player.esszimmer"
         assert game_state.platform == "music_assistant"
+
+    async def test_native_sonos_twin_is_not_remapped(self, tmp_path):
+        """#4060: a deliberately chosen native sonos speaker stays chosen."""
+        entries = [
+            _twin_registry_entry(
+                "media_player.esszimmer", "music_assistant", "RINCON_X"
+            ),
+            _twin_registry_entry("media_player.unnamed_room", "sonos", "RINCON_X"),
+        ]
+        game_state, hass, body, registry = _twin_start_game_env(
+            "media_player.unnamed_room", entries, tmp_path
+        )
+
+        with (
+            patch(
+                "custom_components.beatify.server.game_views.is_authorized_http",
+                new=MagicMock(return_value=True),
+            ),
+            patch(
+                "custom_components.beatify.server.game_views.er.async_get",
+                return_value=registry,
+            ),
+            patch(
+                "homeassistant.helpers.entity_registry.async_get",
+                return_value=registry,
+            ),
+        ):
+            view = StartGameView(hass)
+            resp = await view.post(make_start_game_request(hass, body))
+
+        assert resp.status == 200
+        assert game_state.media_player == "media_player.unnamed_room"
+        assert game_state.platform == "sonos"
 
     async def test_normal_id_untouched(self, tmp_path):
         entries = [

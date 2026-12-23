@@ -4,14 +4,15 @@ A Home Assistant with Music Assistant usually shows the same physical speaker
 two or three times: once from Music Assistant and once more from each native
 integration that found it (Sonos, Cast, ...). #1627 already drops a native twin
 that shares its ``unique_id`` with the Music Assistant player, but most
-integrations use their own ids, so the duplicates stayed in the list.
+integrations use their own ids, so the duplicates stayed in the list. Native
+Sonos twins are kept since #4060 and count as duplicates here.
 
 This module is pure (no Home Assistant import) so the rules are unit-tested on
 plain dicts:
 
 * :func:`find_duplicates` marks a non-Music-Assistant player as a duplicate of
   a Music Assistant player for the same physical speaker. The signal is the
-  device registry (both entities on the same device, which happens when Music
+  same ``unique_id``, the device registry (both entities on the same device, which happens when Music
   Assistant shares the speaker's MAC with the native integration) or the same
   area plus the same name once integration words are removed. Anything weaker
   is not a duplicate: when in doubt both stay on the list.
@@ -101,6 +102,9 @@ def _same_speaker(
 ) -> bool:
     n_meta = meta.get(native["entity_id"], {})
     m_meta = meta.get(ma["entity_id"], {})
+    n_unique = _str_or_none(n_meta.get("unique_id"))
+    if n_unique and n_unique == _str_or_none(m_meta.get("unique_id")):
+        return True
     n_device = _str_or_none(n_meta.get("device_id"))
     if n_device and n_device == _str_or_none(m_meta.get("device_id")):
         return True
@@ -163,8 +167,9 @@ def find_duplicates(
     """Map each duplicate speaker's entity_id to the Music Assistant player
     for the same physical speaker.
 
-    ``meta`` holds ``{"device_id": ..., "area_id": ...}`` per entity_id, the
-    area already resolved from the device when the entity has none.
+    ``meta`` holds ``{"device_id": ..., "area_id": ..., "unique_id": ...}`` per
+    entity_id, the area already resolved from the device when the entity has
+    none.
 
     Conservative on purpose:
 

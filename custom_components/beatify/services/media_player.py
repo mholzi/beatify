@@ -28,6 +28,7 @@ from custom_components.beatify.const import BROWSER_TARGET_ROLES
 from custom_components.beatify.game.playlist import get_playback_uri
 from custom_components.beatify.providers import (
     PLATFORM_BROWSER,
+    PLATFORM_SONOS,
     normalise_platform,
     platform_provider_flags,
     supports_keys,
@@ -1180,6 +1181,12 @@ class MediaPlayerService:
             return False, msg
 
 
+#: Native platforms that play provider URIs themselves, so their entity stays
+#: selectable next to its Music Assistant twin (#4060). Sonos resolves
+#: ``spotify:track:…`` through the Spotify account linked in the Sonos app.
+_NATIVE_PLAYBACK_PLATFORMS = frozenset({PLATFORM_SONOS})
+
+
 def _collect_ma_twin_maps(
     ent_reg: Any,
 ) -> tuple[dict[str, str], dict[str, str]]:
@@ -1194,7 +1201,8 @@ def _collect_ma_twin_maps(
       to hide native twins from the picker, #1627/#1628).
     - ``native_twin_remap``: ``{native_entity_id: ma_entity_id}`` for every
       native-platform media_player that shares a unique_id with an MA twin
-      (#1627 follow-up — heals stale saved selections).
+      (#1627 follow-up — heals stale saved selections). Platforms in
+      ``_NATIVE_PLAYBACK_PLATFORMS`` are left out (#4060).
 
     A native entity can appear before its MA twin in the registry, so natives
     are collected in the same pass and resolved against the completed MA map
@@ -1207,7 +1215,7 @@ def _collect_ma_twin_maps(
             continue
         if entry.platform == "music_assistant":
             ma_by_unique_id[entry.unique_id] = entry.entity_id
-        else:
+        elif entry.platform not in _NATIVE_PLAYBACK_PLATFORMS:
             native_media_players.append((entry.entity_id, entry.unique_id))
 
     native_twin_remap = {
@@ -1322,8 +1330,11 @@ def _build_media_player_list(
         # twin is dropped even when its own platform (sonos) is supported —
         # picking it would route provider URIs to a player that can't resolve
         # them (UPnP Error 800). The MA twin (same unique_id) is kept.
+        # #4060: not for platforms that play those URIs themselves; their twin
+        # is only folded away as a duplicate (``find_duplicates`` below).
         if (
             platform != "music_assistant"
+            and platform not in _NATIVE_PLAYBACK_PLATFORMS
             and entity_entry is not None
             and entity_entry.unique_id in ma_by_unique_id
         ):
@@ -1394,7 +1405,7 @@ def _device_registry(hass: HomeAssistant) -> Any:
 
 
 def _speaker_meta(entity_entry: Any, dev_reg: Any) -> dict[str, str | None]:
-    """Device id and area of one speaker entity (#3537).
+    """Device id, area and unique_id of one speaker entity (#3537).
 
     The entity's own area wins; otherwise the area of its device, which is
     where HA keeps it for most speakers. Non-string values (a registry stub)
@@ -1405,7 +1416,7 @@ def _speaker_meta(entity_entry: Any, dev_reg: Any) -> dict[str, str | None]:
         return value if isinstance(value, str) and value else None
 
     if entity_entry is None:
-        return {"device_id": None, "area_id": None}
+        return {"device_id": None, "area_id": None, "unique_id": None}
     device_id = _s(getattr(entity_entry, "device_id", None))
     area_id = _s(getattr(entity_entry, "area_id", None))
     if area_id is None and device_id and dev_reg is not None:
@@ -1414,7 +1425,8 @@ def _speaker_meta(entity_entry: Any, dev_reg: Any) -> dict[str, str | None]:
         except Exception:  # noqa: BLE001 - treat as unknown
             device = None
         area_id = _s(getattr(device, "area_id", None)) if device else None
-    return {"device_id": device_id, "area_id": area_id}
+    unique_id = _s(getattr(entity_entry, "unique_id", None))
+    return {"device_id": device_id, "area_id": area_id, "unique_id": unique_id}
 
 
 async def async_get_media_players(hass: HomeAssistant) -> list[dict[str, Any]]:
@@ -1437,7 +1449,7 @@ async def async_get_media_players(hass: HomeAssistant) -> list[dict[str, Any]]:
     # Get entity registry to check which platform created each entity
     ent_reg = er.async_get(hass)
 
-    # #1627: A speaker exposed through Music Assistant appears in the registry
+    # #1627 (native sonos excepted since #4060): a speaker exposed through Music Assistant appears in the registry
     # twice with the SAME unique_id — once on its native platform (e.g. sonos)
     # and once on music_assistant. Both are the same physical speaker, but only
     # the MA twin can stream Beatify's provider URIs (spotify:track:… etc.); the
@@ -1471,6 +1483,7 @@ async def async_get_media_players_with_remap(
 async def async_get_native_twin_remap(hass: HomeAssistant) -> dict[str, str]:
     """Map each native-platform media_player entity_id to the Music Assistant
     entity_id for the same physical speaker (same unique_id). #1627 follow-up.
+    Native ``sonos`` entities are not in the map (#4060).
 
     #1628 made :func:`async_get_media_players` *hide* the native-platform twin
     of a Music Assistant speaker from the picker (a native ``sonos`` entity and

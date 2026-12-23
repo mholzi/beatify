@@ -6,6 +6,7 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ### Fixed
 - **Abandoned song on a paused game** (#4058): when the game pauses because a song would not start, a late-arriving abandoned song is now stopped.
+- **Native Sonos next to Music Assistant** (#4060): a Sonos speaker that is also in Music Assistant can be chosen natively again. It is folded under "Show more speakers" as a duplicate and no longer switched to the Music Assistant player at game start (thanks **@Scribblerman** for the analysis and diff).
 
 ## [5.1.4-rc11] - 2026-12-23
 

@@ -85,7 +85,7 @@ def _clean_scan_cache():
 # skip reasons the scan logs.
 UNSUPPORTED = _entry("media_player.tv_cast", "cast", "cast-1")
 MA_TWIN = _entry("media_player.kuche_2", "music_assistant", "RINCON_1")
-NATIVE_TWIN = _entry("media_player.kuche", "sonos", "RINCON_1")
+NATIVE_TWIN = _entry("media_player.kuche", "alexa_media", "RINCON_1")
 
 
 class TestCompatScanLogsOncePerEntity:
