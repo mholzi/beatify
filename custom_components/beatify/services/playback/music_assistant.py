@@ -529,7 +529,10 @@ class MusicAssistantStrategy(PlaybackStrategy):
         return list(dict.fromkeys(entities))
 
     async def silence_late_starts(self) -> bool:
-        """End of game: stop requests Music Assistant may still deliver (#3628).
+        """End of game or error pause: stop requests MA may still deliver (#3628).
+
+        #4058: a game paused on ``media_player_error`` is as silent as an ended
+        one, so it arms the same watch until the resume.
 
         Beatify gave up on some starts during the game (#3101/#3278/#3418), but
         a throttled Music Assistant finishes them 30-60 s later — after the
@@ -553,6 +556,10 @@ class MusicAssistantStrategy(PlaybackStrategy):
 
         self._guard.arm_endgame(live, entities)
         return True
+
+    def end_late_start_watch(self) -> None:
+        """The game resumed: the next start owns the speaker again (#4058)."""
+        self._guard.disarm_endgame()
 
     def _watch_start_after_game(self, uri: str, song_key: str) -> None:
         """The game ended while this start was still in flight (#4033).

@@ -4,6 +4,9 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+### Fixed
+- **Abandoned song on a paused game** (#4058): when the game pauses because a song would not start, a late-arriving abandoned song is now stopped.
+
 ## [5.1.4-rc11] - 2026-12-23
 
 Eleventh candidate for 5.1.4: the song difficulty row is visible again, and the setup speaks Turkish.

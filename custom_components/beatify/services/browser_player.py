@@ -223,6 +223,12 @@ class BrowserPlayerService:
         """A browser has no abandoned Music Assistant starts to silence (#3638)."""
         return False
 
+    async def silence_late_starts(self) -> bool:
+        return False
+
+    def end_late_start_watch(self) -> None:
+        """Nothing to drop: a browser arms no late-start watch (#4058)."""
+
     def snapshot_saved_states(self) -> dict[str, dict[str, Any]]:
         return {}
 

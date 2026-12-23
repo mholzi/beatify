@@ -454,6 +454,24 @@ class MediaPlayerService:
         self._strategy.forget_pending_starts()
         return armed
 
+    async def silence_late_starts(self) -> bool:
+        """#4058: paused on a playback failure: keep abandoned starts silent.
+
+        Unlike :meth:`silence_after_game` the guard stays in charge, because the
+        game goes on after the resume.
+
+        Returns:
+            True when a late-start watch was armed.
+        """
+        if self._strategy is None:
+            return False
+        return await self._strategy.silence_late_starts()
+
+    def end_late_start_watch(self) -> None:
+        """#4058: the game resumed: drop the late-start silence watch."""
+        if self._strategy is not None:
+            self._strategy.end_late_start_watch()
+
     async def restore_queue(self) -> bool:
         """Hand the speaker back what it was playing before the game (#2143).
 

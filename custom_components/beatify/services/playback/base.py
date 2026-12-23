@@ -134,6 +134,9 @@ class PlaybackStrategy(ABC):
         """
         return False
 
+    def end_late_start_watch(self) -> None:
+        """The game resumed: drop the watch of :meth:`silence_late_starts` (#4058)."""
+
     def forget_pending_starts(self) -> None:
         """The game is over: stop watching for abandoned starts (#3278).
 
