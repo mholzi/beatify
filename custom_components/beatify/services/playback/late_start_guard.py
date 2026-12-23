@@ -5,7 +5,8 @@ Music Assistant can finish a play request long after Beatify gave up on it
 the speaker mid-round, or after the game has ended. ``LateStartGuard`` owns
 everything that deals with that: the map of abandoned starts, the watcher on a
 confirmed start (#3278), the check while the next start is still pending
-(#3673) and the post-game silence watch (#3628).
+(#3673) and the silence watch after a game (#3628) or during an error pause
+(#4058).
 
 It was extracted from ``MusicAssistantStrategy`` where it lived as ~15 loose
 flags. The phase the guard is in is now an explicit :class:`GuardState`, and
@@ -571,7 +572,7 @@ class LateStartGuard:
             self.endgame_stops += 1
             entity_id = ev.data.get("entity_id") or self._hooks.entity_id()
             _LOGGER.warning(
-                "MA: an abandoned start landed on %s after the game ended "
+                "MA: an abandoned start landed on %s while no game was playing "
                 "(now %r) — stopping it so the room stays silent. (#3628)",
                 entity_id,
                 content_id,

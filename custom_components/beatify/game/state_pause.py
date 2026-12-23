@@ -171,6 +171,17 @@ class PauseResumeMixin(GameStateBase):
             if self._media_player_service and not self._paused_clock_unstarted:
                 await self._media_player_service.stop()
 
+        # #4058: the pause after abandoned starts. Music Assistant may still
+        # deliver one of them seconds later, and no other watcher is armed.
+        if reason == "media_player_error" and self._media_player_service:
+            service = self._media_player_service
+            try:
+                await service.silence_late_starts()
+                if self.phase != GamePhase.PAUSED:  # resumed during the await
+                    service.end_late_start_watch()
+            except Exception as err:  # noqa: BLE001 — must never break the pause
+                _LOGGER.warning("Late-start watch on pause failed: %s (#4058)", err)
+
         _LOGGER.info("Game paused: %s", reason)
 
         return True
@@ -192,6 +203,10 @@ class PauseResumeMixin(GameStateBase):
             return False
 
         previous = self._previous_phase
+
+        # #4058: the game is running again, drop the silence watch of the pause.
+        if self._media_player_service:
+            self._media_player_service.end_late_start_watch()
 
         # #2883: consume the round-clock snapshot on every resume path.
         remaining_snapshot = self._paused_round_remaining_ms
