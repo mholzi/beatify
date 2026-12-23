@@ -4,6 +4,16 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.4-rc11] - 2026-12-23
+
+Eleventh candidate for 5.1.4: the song difficulty row is visible again, and the setup speaks Turkish.
+
+### Added
+- **Turkish setup** (#4000): the Home Assistant setup and options screens are translated into Turkish (thanks **@aktastarik**).
+
+### Fixed
+- **Song difficulty row** (#4050): the row on the reveal and the TV dashboard fades in again instead of staying invisible.
+
 ## [5.1.4-rc10] - 2026-12-22
 
 Tenth candidate for 5.1.4, with one fix on top of rc9.
