@@ -4,9 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.4-rc12] - 2026-12-24
+
+Twelfth candidate for 5.1.4: native Sonos speakers are selectable again next to Music Assistant, and a song that never starts no longer plays on while the game is paused.
+
 ### Fixed
-- **Abandoned song on a paused game** (#4058): when the game pauses because a song would not start, a late-arriving abandoned song is now stopped.
-- **Native Sonos next to Music Assistant** (#4060): a Sonos speaker that is also in Music Assistant can be chosen natively again. It is folded under "Show more speakers" as a duplicate and no longer switched to the Music Assistant player at game start (thanks **@Scribblerman** for the analysis and diff).
+- **Native Sonos next to Music Assistant** (#4060): a Sonos speaker that is also in Music Assistant stays selectable as a native Sonos player, folded into the short list (thanks **@Scribblerman**).
+- **Paused on a speaker error** (#4058): when the game pauses because the speaker reports a playback error, a start that was already given up is silenced instead of playing on.
 
 ## [5.1.4-rc11] - 2026-12-23
 
