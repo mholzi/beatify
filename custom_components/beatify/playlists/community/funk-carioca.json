@@ -1,6 +1,6 @@
 {
   "name": "🌪️ Funk Carioca",
-  "version": "0.12",
+  "version": "0.13",
   "tags": [
     "2000s",
     "funk",
@@ -352,7 +352,7 @@
       "fun_fact_fr": "En 2010, Furacão 2000 avait sorti plus de 200 albums et compilations, devenant l'un des labels de musique les plus prolifiques de l'histoire brésilienne et un pilier de l'identité culturelle de Rio.",
       "fun_fact_nl": "In 2010 had Furacão 2000 meer dan 200 albums en compilaties uitgebracht, waarmee het een van de meest productieve muziekstudio's in de Braziliaanse geschiedenis is en een hoeksteen van de culturele identiteit van Rio.",
       "fun_fact_it": "Nel 2010 Furacão 2000 aveva pubblicato oltre 200 album e compilation, diventando una delle etichette musicali più prolifiche della storia del Brasile e un pilastro dell'identità culturale di Rio.",
-      "isrc": "BRFUP1000005",
+      "isrc": "BRFUP1100346",
       "uri_apple_music": "applemusic://track/1563311072",
       "uri_apple_music_by_region": {
         "us": "applemusic://track/1563311072",
@@ -363,7 +363,7 @@
         "nl": "applemusic://track/1563311072",
         "it": "applemusic://track/1563311072"
       },
-      "uri_deezer": "deezer://track/1896721437",
+      "uri_deezer": "deezer://track/1341704262",
       "uri_tidal": "tidal://track/180381581",
       "uri_youtube_music": "https://music.youtube.com/watch?v=1IauTSswbQE"
     },
@@ -539,7 +539,7 @@
         "it": "applemusic://track/1732418729"
       },
       "uri_deezer": "deezer://track/2674498862",
-      "uri_tidal": "tidal://track/3454380",
+      "uri_tidal": "tidal://track/346874564",
       "uri_youtube_music": "https://music.youtube.com/watch?v=7pD8k2zaLqk"
     },
     {
@@ -600,13 +600,13 @@
       "isrc": "BRVCB0600029",
       "uri_apple_music": null,
       "uri_apple_music_by_region": {
-        "us": "applemusic://track/1563311068",
-        "de": "applemusic://track/1563311068",
-        "gb": "applemusic://track/1563311068",
-        "fr": "applemusic://track/1563311068",
-        "es": "applemusic://track/1563311068",
-        "nl": "applemusic://track/1563311068",
-        "it": "applemusic://track/1563311068"
+        "us": null,
+        "de": null,
+        "gb": null,
+        "fr": null,
+        "es": null,
+        "nl": null,
+        "it": null
       },
       "uri_deezer": "deezer://track/1341216712",
       "uri_tidal": "tidal://track/180320024",
