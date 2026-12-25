@@ -406,6 +406,9 @@ class MusicAssistantStrategy(PlaybackStrategy):
         # #1936: True until the first playback attempt of this game has been
         # made. Drives the longer cold-start budget in try_play.
         self._first_play_pending: bool = True
+        # #4083: True once Music Assistant demonstrably drove this speaker in
+        # this game, so a later queue-less state is a takeover, not #1863.
+        self._owned_speaker: bool = False
         # #1363: set when Beatify itself issues a same-song media_stop after a
         # stale-title detect. The stop forces the speaker to 'idle'; if the
         # NEXT cascade candidate also fails to resolve, the idle-failure branch
@@ -453,6 +456,7 @@ class MusicAssistantStrategy(PlaybackStrategy):
         """Game over or speaker retired: watch nothing any more (#3278, #3638)."""
         self._cancel_playing_check()
         self._guard.on_game_over()
+        self._owned_speaker = False
 
     # -- #3849: a start that is accepted but never sounds --------------------
 
@@ -971,6 +975,7 @@ class MusicAssistantStrategy(PlaybackStrategy):
                     _LOGGER.debug("MA preferred URI field now: %s (#768)", field)
                     self._ma_preferred_uri_field = field
                 self.last_failure_reason = None
+                self._owned_speaker = True
                 self._arm_stale_guard(uri, song_key)
                 self._watch_playing(expected_title)
                 return True
@@ -1046,6 +1051,7 @@ class MusicAssistantStrategy(PlaybackStrategy):
                     self.last_failure_reason = "wrong_track"
                     return False
                 self.last_failure_reason = None
+                self._owned_speaker = True
                 self._arm_stale_guard(expected_title, song_key)
                 self._watch_playing(expected_title)
                 return True
@@ -1817,7 +1823,30 @@ class MusicAssistantStrategy(PlaybackStrategy):
         # the key is missing, and we keep the old tolerance rather than turning
         # every slow buffer on that version into a failure.
         attrs_after = current_state.attributes if current_state else {}
-        if "active_queue" in attrs_after and not attrs_after.get("active_queue"):
+        if attrs_after.get("active_queue"):
+            self._owned_speaker = True
+        elif "active_queue" in attrs_after:
+            # #4083: MA did own this speaker earlier in the game, and it is now
+            # playing something else without a queue: another app or source
+            # took it over. Same classification as #1863, only the log differs.
+            if (
+                self._owned_speaker
+                and speaker_state == "playing"
+                and expected_title
+                and title_after
+                and not _titles_plausibly_match(expected_title, title_after)
+            ):
+                _LOGGER.warning(
+                    "Another app or source started playing on %s during the "
+                    "round start (now playing %r, wanted %s); Beatify will try "
+                    "to take the speaker back with its next play request. "
+                    "(#4083)",
+                    self._entity_id,
+                    title_after,
+                    uri,
+                )
+                self.last_failure_reason = "error"
+                return False
             _LOGGER.error(
                 "MA playback failed after %.1fs for %s — the player reports no "
                 "active Music Assistant queue (state: %s, title %r → %r). MA "

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -527,6 +528,69 @@ class TestMANonBlockingPlayback:
 
         assert result is False
         assert svc.last_failure_reason == "error"
+
+    @pytest.mark.parametrize("owned_earlier", [True, False])
+    @pytest.mark.asyncio
+    async def test_ma_queue_less_foreign_title_log(self, owned_earlier, caplog):
+        """#4083: a takeover mid-game is not "MA never took ownership".
+
+        With a successful start earlier in the game, a queue-less speaker that
+        plays a foreign title is a WARNING naming the takeover. Without one,
+        the #1863 ERROR stays. The classification is "error" either way.
+        """
+        hass = MagicMock()
+        hass.services.async_call = AsyncMock()
+
+        def queued(title, queue):
+            state = _make_state("playing", media_title=title)
+            state.attributes["active_queue"] = queue
+            return state
+
+        current = queued("Old Song", "RINCON_TEST")
+        hass.states.get = MagicMock(side_effect=lambda *_: current)
+        svc = MediaPlayerService(hass, "media_player.test", platform="music_assistant")
+
+        with (
+            patch(
+                "custom_components.beatify.services.media_player.asyncio.sleep",
+                new_callable=AsyncMock,
+            ),
+            patch(
+                "custom_components.beatify.services.playback.music_assistant.MA_PLAYBACK_TIMEOUT",
+                0.05,
+            ),
+        ):
+            if owned_earlier:
+
+                async def start(*_args, **_kwargs):
+                    nonlocal current
+                    current = queued("First Song", "RINCON_TEST")
+
+                hass.services.async_call = AsyncMock(side_effect=start)
+                assert await svc.play_song(_make_song(title="First Song")) is True
+
+            async def take_over(*_args, **_kwargs):
+                nonlocal current
+                current = queued("Let It Snow", None)
+
+            current = queued("Old Song", None)
+            hass.services.async_call = AsyncMock(side_effect=take_over)
+            caplog.clear()
+            result = await svc.play_song(_make_song(title="New Song"))
+
+        assert result is False
+        assert svc.last_failure_reason == "error"
+        records = [r for r in caplog.records if r.levelno >= logging.WARNING]
+        takeover = [r for r in records if "Another app or source" in r.getMessage()]
+        never_owned = [r for r in records if "never took ownership" in r.getMessage()]
+        if owned_earlier:
+            assert [r.levelno for r in takeover] == [logging.WARNING]
+            assert "media_player.test" in takeover[0].getMessage()
+            assert "Let It Snow" in takeover[0].getMessage()
+            assert not never_owned
+        else:
+            assert [r.levelno for r in never_owned] == [logging.ERROR]
+            assert not takeover
 
     @pytest.mark.asyncio
     async def test_ma_slow_buffer_tolerance_survives_a_populated_queue(self):
