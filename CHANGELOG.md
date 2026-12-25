@@ -4,6 +4,18 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.4] - 2026-12-25
+
+Fewer moments where someone waits without knowing why.
+
+### 📺 The TV keeps up
+
+Song facts, chart positions, awards and cover hints now show on the TV in the game's language, decimals included, and the end screen says what comes next.
+
+### 🤝 No one stuck
+
+A phone dropping off Wi-Fi no longer freezes the host, and a host's phone dropping out no longer pauses the lobby for everyone else. Big parties over Nabu Casa no longer stall at the door. Sonos speakers set up in Music Assistant work as native players again (thanks **@Scribblerman**), and the setup now speaks Turkish (thanks **@aktastarik**).
+
 ## [5.1.4-rc13] - 2026-12-25
 
 Thirteenth candidate for 5.1.4: the fixes from the rc12 live test, so nobody is left waiting when the host drops out, and result lines read right in every language.

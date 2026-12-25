@@ -902,6 +902,10 @@ The neon dark theme is built-in and looks stunning. Custom theming is on the roa
 
 ## What's New
 
+### v5.1.4 — Nobody Left Hanging 🤝
+- **The TV keeps up**: song facts, chart positions, awards and cover hints show on the TV in the game's language, decimals included, and the end screen says what comes next (#4001, #4003, #3982, #3948, #3949, #3950, #4068)
+- **No one stuck**: a phone dropping off Wi-Fi no longer freezes the host, a host's phone dropping out no longer pauses the lobby, big parties over Nabu Casa get in, Sonos speakers in Music Assistant work as native players again, and the setup speaks Turkish (#3938, #4067, #3940, #4060, #4000)
+
 ### v5.1.3 — Fewer Taps, No Dead Ends 👆
 - **Less on the screen**: the round view on the phone drops the ±5 buttons and the mid-round leaderboard, and the host page has one pink Start button with everything else in a ⋯ menu (#3799, #3800)
 - **Everyone stays in the game**: "Join again" leads into the open game, podium guests follow the host into the next one, removed guests are told so, tied winners share the top step, stealing works in Title & Artist, and hosts can hand out a fresh sabotage every 7 songs (#3794, #3903, #3795, #3888, #3889, #3882, #3883)
