@@ -932,6 +932,10 @@ class BeatifyWebSocketHandler:
         if not game_state:
             return
 
+        from custom_components.beatify.game.state import (  # noqa: PLC0415
+            GamePhase,
+        )
+
         # Find player by WebSocket (#1664 PR-2: players keyed by player_id now,
         # so resolve via the WS lookup and read the display name off the object)
         player = game_state.get_player_by_ws(ws)
@@ -985,6 +989,12 @@ class BeatifyWebSocketHandler:
                 # resolve by stable player_id, not by display name)
                 admin = game_state.get_player_by_session_id(player.player_id)
                 if admin is not None and not admin.connected:
+                    # #4067: nothing runs in the lobby that a pause would
+                    # protect, and the admin page cannot leave a pause taken
+                    # there. Checked after the grace period, so a game started
+                    # in the meantime is still paused.
+                    if game_state.phase == GamePhase.LOBBY:
+                        return
                     # pause_game() is async and handles media stop internally
                     if await game_state.pause_game(ADMIN_DISCONNECT_PAUSE_REASON):
                         await self.broadcast_state()
