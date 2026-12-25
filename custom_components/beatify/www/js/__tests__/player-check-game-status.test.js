@@ -70,7 +70,7 @@ vi.mock('../player-lobby.js', () => mockNamespace(
 vi.mock('../player-game.js', () => mockNamespace(
     ['startCountdown', 'stopCountdown', 'updateGameView', 'handleMetadataUpdate',
      'updateLeaderboard', 'setupLeaderboardToggle', 'resetLeaderboardSummary',
-     'initYearSelector', 'handleSubmitAck', 'handleSubmitError', 'resetSubmissionState', 'cancelPendingPowerup',
+     'initYearSelector', 'handleSubmitAck', 'handleSubmitError', 'resetSubmissionState', 'softenConnectionLostError', 'clearConnectionLostError', 'cancelPendingPowerup',
      'handleArtistGuessAck', 'handleMovieGuessAck', 'handleTitleArtistGuessAck',
      'handleStealAck', 'handleStealTargets', 'showAdminControlBar', 'hideAdminControlBar',
      'showReactionBar', 'hideReactionBar', 'setupReactionBar', 'showFloatingReaction',

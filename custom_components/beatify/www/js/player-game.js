@@ -1423,6 +1423,8 @@ var SUBMIT_ERROR_MAX_MS = 8000;
 var SUBMIT_ERROR_MS_PER_CHAR = 60;
 // #4028: a message that tells the player what to do ("Reload the page.") is
 // not timed at all - it stays until their next action.
+// #4071: or until the socket is back. Only connection-lost errors are sticky.
+var submitErrorSticky = false;
 var submitErrorTimerId = null;
 var submitErrorDismiss = null;
 
@@ -1443,6 +1445,10 @@ export function showSubmitError(message, untilAction) {
     // A second error replaces the first one's pending restore.
     if (submitErrorDismiss) submitErrorDismiss(false);
 
+    submitErrorSticky = !!untilAction;
+    // #4071: no "reload the page" while the phone is still retrying by itself.
+    if (untilAction && state.isReconnecting) message = utils.t('errors.CONNECTION_LOST');
+
     submitBtn.textContent = message;
     submitBtn.classList.add('is-error');
 
@@ -1462,6 +1468,7 @@ export function showSubmitError(message, untilAction) {
         clearTimeout(submitErrorTimerId);
         submitErrorTimerId = null;
         submitErrorDismiss = null;
+        submitErrorSticky = false;
         if (document.removeEventListener) {
             document.removeEventListener('pointerdown', onUserAction, true);
             document.removeEventListener('keydown', onUserAction, true);
@@ -1480,6 +1487,18 @@ export function showSubmitError(message, untilAction) {
         document.addEventListener('pointerdown', onUserAction, true);
         document.addEventListener('keydown', onUserAction, true);
     }
+}
+
+/** #4071: auto-reconnect started after the "reload" text was already up. */
+export function softenConnectionLostError() {
+    var submitBtn = document.getElementById('submit-btn');
+    if (!submitErrorSticky || !submitBtn || !submitBtn.classList.contains('is-error')) return;
+    submitBtn.textContent = utils.t('errors.CONNECTION_LOST');
+}
+
+/** #4071: the socket is back, so the normal submit label returns. */
+export function clearConnectionLostError() {
+    if (submitErrorSticky && submitErrorDismiss) submitErrorDismiss(true);
 }
 
 /**
