@@ -1395,7 +1395,7 @@ function renderSongDifficulty(difficulty) {
         '<div class="difficulty-stars difficulty-' + difficulty.stars + '">' + stars + '</div>' +
         '<span class="difficulty-label">' + utils.t('difficulty.' + difficulty.label) + '</span>' +
         '<span class="difficulty-sep" aria-hidden="true"> &middot; </span>' +
-        '<span class="difficulty-accuracy">' + difficulty.accuracy + '% ' + utils.t('difficulty.accuracy') + '</span>';
+        '<span class="difficulty-accuracy">' + utils.formatNumber(difficulty.accuracy) + '% ' + utils.t('difficulty.accuracy') + '</span>';
 
     el.classList.remove('hidden');
 }
@@ -2155,7 +2155,7 @@ function renderPointsBreakdown() {
         rows.push({
             emoji: '⚡',
             label: (utils.t('reveal.breakdown.speedBonus') || 'Speed bonus') +
-                   ' (' + speedMultiplier.toFixed(2) + '×)',
+                   ' (' + utils.formatNumber(speedMultiplier, 2, 2) + '×)',
             value: '+' + speedAddon,
             kind: 'positive'
         });
@@ -2258,9 +2258,10 @@ export function renderRoundStatsSheet() {
             stars += '<span class="' + (i < difficulty.stars ? 'star-filled' : 'star-empty') + '">★</span>';
         }
         var lbl = utils.t('difficulty.' + difficulty.label) || difficulty.label || '';
-        var pct = difficulty.accuracy != null
-            ? (utils.t('reveal.stats.onlyPercent', { percent: difficulty.accuracy })
-                || 'Only ' + difficulty.accuracy + '% of all players guess it right.')
+        var accuracy = difficulty.accuracy != null ? utils.formatNumber(difficulty.accuracy) : null;
+        var pct = accuracy != null
+            ? (utils.t('reveal.stats.onlyPercent', { percent: accuracy })
+                || 'Only ' + accuracy + '% of all players guess it right.')
             : '';
         parts.push(
             '<div class="difficulty-visual">' +

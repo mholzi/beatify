@@ -3254,7 +3254,7 @@
         if (!key) return message.message || '';
         // Every template that interpolates states the direction in words, so
         // the number itself is always unsigned.
-        var diff = Math.abs(typeof difference === 'number' ? difference : 0).toFixed(1);
+        var diff = utils.formatNumber(Math.abs(typeof difference === 'number' ? difference : 0));
         var translated = utils.t(key, { diff: diff });
         if (!translated || translated === key) return message.message || '';
         return translated;
@@ -3318,7 +3318,7 @@
             '<div class="difficulty-stars difficulty-' + difficulty.stars + '">' + stars + '</div>' +
             '<span class="difficulty-label">' + utils.t('difficulty.' + difficulty.label) + '</span>' +
             '<span class="difficulty-sep" aria-hidden="true"> &middot; </span>' +
-            '<span class="difficulty-accuracy">' + difficulty.accuracy + '% ' + utils.t('difficulty.accuracy') + '</span>';
+            '<span class="difficulty-accuracy">' + utils.formatNumber(difficulty.accuracy) + '% ' + utils.t('difficulty.accuracy') + '</span>';
 
         el.classList.remove('hidden');
     }
@@ -4331,7 +4331,9 @@
         var html = '';
         highlights.forEach(function(h, index) {
             var accent = accents[h.type] || '#ff2d6a';
-            var text = utils.t('highlights.' + h.description, h.description_params || {}) || '';
+            var params = Object.assign({}, h.description_params);
+            if (params.time !== undefined) params.time = utils.formatNumber(params.time);
+            var text = utils.t('highlights.' + h.description, params) || '';
             var roundBadge = h.round
                 ? '<div class="hcard-round">' + (utils.t('game.roundLabel') || 'Round') + ' ' + h.round + '</div>'
                 : '';
@@ -4371,7 +4373,7 @@
         var icon, text;
         var cssClass = 'stats-comparison';
 
-        var avg = performance.current_avg.toFixed(1);
+        var avg = utils.formatNumber(performance.current_avg);
 
         if (performance.is_first_game) {
             icon = '🌟';
@@ -4381,7 +4383,7 @@
             icon = '🏆';
             text = utils.t('stats.newRecordEnd', {
                 avg: avg,
-                prev: performance.all_time_avg.toFixed(1)
+                prev: utils.formatNumber(performance.all_time_avg)
             });
             cssClass += ' stats-comparison--record';
         } else if (performance.is_above_average) {
@@ -4389,15 +4391,15 @@
             icon = '📈';
             text = utils.t('stats.aboveAverageEnd', {
                 avg: avg,
-                diff: performance.difference.toFixed(1)
+                diff: utils.formatNumber(performance.difference)
             });
             cssClass += ' stats-comparison--above';
         } else {
-            // difference is <= 0 here, so toFixed already carries the minus.
+            // difference is <= 0 here, so the number already carries the minus.
             icon = '📊';
             text = utils.t('stats.belowAverageEnd', {
                 avg: avg,
-                diff: performance.difference.toFixed(1)
+                diff: utils.formatNumber(performance.difference)
             });
             cssClass += ' stats-comparison--below';
         }

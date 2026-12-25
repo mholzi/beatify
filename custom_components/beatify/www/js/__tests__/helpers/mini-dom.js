@@ -84,7 +84,7 @@ export function doc(elements = {}, { createElement } = {}) {
  * `{placeholder}` interpolation `BeatifyI18n.t` performs — so a test that reads
  * German out of the DOM is reading the shipped German, not a fixture.
  */
-export function translator(dict, { escapeHtml = (s) => String(s) } = {}) {
+export function translator(dict, { escapeHtml = (s) => String(s), lang = 'en' } = {}) {
     function lookup(key) {
         return String(key)
             .split('.')
@@ -96,6 +96,13 @@ export function translator(dict, { escapeHtml = (s) => String(s) } = {}) {
         competitionRanks: evaluate(
             [declaration(readSource('utils.js'), 'competitionRanks')],
             'competitionRanks'
+        ),
+        // #4068: the real number formatter; BeatifyI18n is absent here, so it
+        // answers in `lang`.
+        formatNumber: evaluate(
+            [declaration(readSource('utils.js'), 'formatNumber')],
+            'formatNumber',
+            { BeatifyI18n: { getLanguage: () => lang } }
         ),
         t(key, params) {
             const value = lookup(key);

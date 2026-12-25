@@ -505,7 +505,8 @@ function renderHighlights(highlights) {
         if (h.description_params) {
             safeParams = {};
             Object.keys(h.description_params).forEach(function(key) {
-                safeParams[key] = escapeHtml(h.description_params[key]);
+                var raw = h.description_params[key];
+                safeParams[key] = escapeHtml(key === 'time' ? utils.formatNumber(raw) : raw);
             });
         }
         var text = utils.t('highlights.' + h.description, safeParams) || h.description;
