@@ -32,6 +32,7 @@ import {
     resetLeaderboardSummary,
     initYearSelector, handleSubmitAck, handleSubmitError,
     resetSubmissionState, cancelPendingPowerup,
+    softenConnectionLostError, clearConnectionLostError,
     handleArtistGuessAck, handleMovieGuessAck, handleTitleArtistGuessAck,
     handleTitleArtistRaceGuessAck,
     handleStealAck, handleStealTargets,
@@ -266,6 +267,7 @@ function makeSocketCloseHandler(scheduleReconnect) {
             if (state.motionGate) state.motionGate.reset();
             showReconnectingOverlay();
             updateReconnectStatus(attempt);
+            softenConnectionLostError();  // #4071
             debug('WebSocket closed. Reconnecting in ' + delay + 'ms... (attempt ' + attempt + ')');
         },
         onGiveUp: function() {
@@ -843,6 +845,7 @@ function connectWithSession() {
         state.isReconnecting = false;
         hideReconnectingOverlay();
         hideConnectionIndicator();
+        clearConnectionLostError();  // #4071
         startHeartbeat();
 
         state.ws.send(JSON.stringify({
@@ -926,6 +929,7 @@ function connectWebSocket(name) {
         state.isReconnecting = false;
         hideReconnectingOverlay();
         hideConnectionIndicator();
+        clearConnectionLostError();  // #4071
         startHeartbeat();
 
         var joinMsg = { type: 'join', name: name };
