@@ -63,7 +63,7 @@ class PlayerSession:
     # Movie quiz bonus tracking (Issue #28)
     movie_bonus: int = 0
     has_movie_guess: bool = False
-    movie_bonus_total: int = 0  # Cumulative across rounds for superlative
+    movie_correct_count: int = 0  # Films guessed right, for superlative (#4070)
 
     # Intro mode bonus tracking (Issue #23)
     intro_bonus: int = 0  # Per-round intro speed bonus
@@ -413,8 +413,8 @@ class PlayerSession:
         self.joined_round = None
         self.joined_in_reveal = False
 
-        # Reset movie bonus cumulative tracking (Issue #28)
-        self.movie_bonus_total = 0
+        # Reset movie quiz cumulative tracking (Issue #28)
+        self.movie_correct_count = 0
 
         # Also reset round-level state
         self.reset_round()

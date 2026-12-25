@@ -452,10 +452,11 @@ def _score_movie_challenge(
         player.movie_bonus = 0
         return 0
     player.movie_bonus = movie_challenge.get_player_bonus(player.name)
-    if player.movie_bonus > 0:
-        player.movie_bonus_total += player.movie_bonus
-        if add_to_score:
-            player.score += player.movie_bonus
+    # #4070: Film Buff counts films guessed right, not bonus points.
+    if movie_challenge.has_correct_guess(player.name):
+        player.movie_correct_count += 1
+    if player.movie_bonus > 0 and add_to_score:
+        player.score += player.movie_bonus
     return player.movie_bonus
 
 
@@ -716,9 +717,9 @@ def _superlative_close_calls(players: list[PlayerSession]) -> dict[str, Any] | N
 
 def _superlative_film_buff(players: list[PlayerSession]) -> dict[str, Any] | None:
     candidates = [
-        (p, p.movie_bonus_total)
+        (p, p.movie_correct_count)
         for p in players
-        if p.movie_bonus_total >= MIN_MOVIE_WINS_FOR_AWARD
+        if p.movie_correct_count >= MIN_MOVIE_WINS_FOR_AWARD
     ]
     if not candidates:
         return None
@@ -1137,7 +1138,7 @@ class ScoringService:
                 # #1376: the movie quiz is an independent guess that stacks on
                 # top of the year/title-artist score. A player who skipped the
                 # title/artist guess but answered the movie quiz correctly must
-                # still earn its points and the movie_bonus_total increment
+                # still earn its points and the Film Buff increment
                 # (Film Buff superlative) — mirroring the year-mode missed
                 # branch below. Previously this was hard-zeroed, silently
                 # dropping the earned bonus.
