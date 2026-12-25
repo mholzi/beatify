@@ -240,7 +240,7 @@ export function renderMovieReveal(movieChallenge, currentPlayerName) {
                 } else {
                     entry.classList.add('is-other');
                 }
-                entry.textContent = winner.name + ' — +' + winner.bonus + ' (' + winner.time + 's)';
+                entry.textContent = winner.name + ' — +' + winner.bonus + ' (' + utils.formatNumber(winner.time, 2) + 's)';
                 winnersEl.appendChild(entry);
             });
         } else {
