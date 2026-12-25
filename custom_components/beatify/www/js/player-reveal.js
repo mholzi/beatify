@@ -2324,7 +2324,7 @@ export function renderRoundStatsSheet() {
             cards.push(
                 '<div class="stats-card">' +
                     '<div class="lbl">' + escapeHtml(utils.t('reveal.stats.fastest') || 'Fastest') + '</div>' +
-                    '<div class="val">' + analytics.speed_champion.time + 's</div>' +
+                    '<div class="val">' + utils.formatNumber(analytics.speed_champion.time, 2) + 's</div>' +
                     '<div class="sub">' + escapeHtml((analytics.speed_champion.names || []).join(', ')) + '</div>' +
                 '</div>'
             );
