@@ -720,13 +720,16 @@ class _FakeTitleArtistManager:
 
 
 class _FakeMovieChallenge:
-    """Minimal stand-in exposing the get_player_bonus surface."""
+    """Minimal stand-in exposing the surface the scorer uses."""
 
     def __init__(self, bonus_by_player):
         self._bonus = bonus_by_player
 
     def get_player_bonus(self, player_name):
         return self._bonus.get(player_name, 0)
+
+    def has_correct_guess(self, player_name):
+        return player_name in self._bonus
 
 
 def _score_title_artist(player, manager, movie_challenge=None):
@@ -831,7 +834,7 @@ class TestTitleArtistScoring:
         p.submitted = False
         _score_title_artist(p, mgr, movie_challenge=None)
         assert p.movie_bonus == 0
-        assert p.movie_bonus_total == 0
+        assert p.movie_correct_count == 0
         assert p.score == 0
 
     def test_not_submitted_preserves_earned_movie_bonus(self):
@@ -846,7 +849,7 @@ class TestTitleArtistScoring:
         assert p.missed_round is True
         assert p.movie_bonus == 30  # earned bonus surfaced
         assert p.score == 30  # and added to the score
-        assert p.movie_bonus_total == 30  # Film Buff superlative credited
+        assert p.movie_correct_count == 1  # Film Buff superlative credited
 
     def test_not_submitted_no_movie_win_keeps_score_zero(self):
         # A skipped TA guess with a movie challenge present but no win for this
@@ -857,7 +860,7 @@ class TestTitleArtistScoring:
         p.submitted = False
         _score_title_artist(p, mgr, movie_challenge=movie)
         assert p.movie_bonus == 0
-        assert p.movie_bonus_total == 0
+        assert p.movie_correct_count == 0
         assert p.score == 0
 
 

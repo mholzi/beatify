@@ -153,6 +153,10 @@ class MovieChallenge:
             return CHALLENGE_BONUS_POINTS
         return 0
 
+    def has_correct_guess(self, player_name: str) -> bool:
+        """Whether the player named the film, fastest or not (#4070)."""
+        return any(g["name"] == player_name for g in self.correct_guesses)
+
 
 @dataclass
 class TitleArtistChallenge:
