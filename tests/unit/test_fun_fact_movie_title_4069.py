@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -60,3 +61,19 @@ def test_running_text_english_and_unlocalized_songs_stay_as_written() -> None:
     assert fields["fun_fact_de"] == song["fun_fact_de"]
     assert fields["fun_fact_fr"] == song["fun_fact_fr"]
     assert fields["fun_fact_nl"] == ""
+
+
+@pytest.mark.parametrize(
+    ("language", "doubled"), [("fr", r"\bà au\b"), ("it", r"\ba (al|alla)\b")]
+)
+def test_templated_facts_do_not_double_the_preposition(
+    language: str, doubled: str
+) -> None:
+    """#4077: 'associé à au film', 'associata a al film'."""
+    bad = [
+        fact
+        for path in PLAYLISTS.rglob("*.json")
+        for song in json.loads(path.read_text(encoding="utf-8"))["songs"]
+        if re.search(doubled, fact := song.get(f"fun_fact_{language}", ""))
+    ]
+    assert bad == []
