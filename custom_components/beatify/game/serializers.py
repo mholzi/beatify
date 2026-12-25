@@ -16,6 +16,7 @@ import re
 import time
 from typing import TYPE_CHECKING, Any
 
+from .challenges import fun_fact_fields
 from .playlist import get_playback_uri
 from .song_facts import song_facts
 from .scoring import bet_win_multiplier
@@ -388,12 +389,7 @@ class GameStateSerializer:
                 # deliberately strips URIs, and only the host may write to
                 # the pool.
                 "uri_ma_library": gs.current_song.get("uri_ma_library"),
-                "fun_fact": gs.current_song.get("fun_fact", ""),
-                "fun_fact_de": gs.current_song.get("fun_fact_de", ""),
-                "fun_fact_es": gs.current_song.get("fun_fact_es", ""),
-                "fun_fact_fr": gs.current_song.get("fun_fact_fr", ""),
-                "fun_fact_nl": gs.current_song.get("fun_fact_nl", ""),
-                "fun_fact_it": gs.current_song.get("fun_fact_it", ""),
+                **fun_fact_fields(gs.current_song),
             }
         # Leaderboard (Story 5.5)
         state["leaderboard"] = gs.get_leaderboard()
@@ -478,12 +474,7 @@ class GameStateSerializer:
                 "album_art": gs.current_song.get(
                     "album_art", "/beatify/static/img/no-artwork.svg"
                 ),
-                "fun_fact": gs.current_song.get("fun_fact", ""),
-                "fun_fact_de": gs.current_song.get("fun_fact_de", ""),
-                "fun_fact_es": gs.current_song.get("fun_fact_es", ""),
-                "fun_fact_fr": gs.current_song.get("fun_fact_fr", ""),
-                "fun_fact_nl": gs.current_song.get("fun_fact_nl", ""),
-                "fun_fact_it": gs.current_song.get("fun_fact_it", ""),
+                **fun_fact_fields(gs.current_song),
                 # #4003: #2598 put this into the PLAYING frame's `admin_song`,
                 # which no screen reads during the reveal, so neither the phone
                 # nor the TV ever showed the hint. It belongs here, next to the

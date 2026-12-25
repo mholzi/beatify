@@ -268,6 +268,40 @@ def localize_movie(song: dict[str, Any], language: str | None) -> tuple[str, Any
     return localized[stripped.index(movie.strip())].strip(), localized
 
 
+#: The quoted title slot of the templated "linked to the film / series" fun
+#: facts, per language, as ``(opening, closing)`` around the English title.
+_FUN_FACT_TITLE_SLOTS = {
+    "de": (("Film „", "“"), ("Fernsehserie „", "“")),
+    "es": (("la película «", "»"), ("la serie «", "»")),
+    "fr": (("au film « ", " »"), ("à la série « ", " »")),
+    "it": (("al film «", "»"), ("alla serie televisiva «", "»")),
+    "nl": (("de film “", "”"), ("de televisieserie “", "”")),
+}
+
+
+def fun_fact_fields(song: dict[str, Any]) -> dict[str, Any]:
+    """
+    Return ``fun_fact`` and ``fun_fact_<lang>`` as they go to the screens.
+
+    The templated fun facts quote the English film title, while the movie quiz
+    shows the one from ``movie_choices_<lang>`` (#4069). Swap the title in that
+    quoted slot only: running text is left alone, because there the same words
+    are often a song title ("Help!") or a deliberate original title.
+    """
+    fields = {"fun_fact": song.get("fun_fact", "")}
+    movie = song.get("movie")
+    for language, slots in _FUN_FACT_TITLE_SLOTS.items():
+        fact = song.get(f"fun_fact_{language}", "")
+        if isinstance(fact, str) and isinstance(movie, str) and movie:
+            localized = localize_movie(song, language)[0]
+            for opening, closing in slots:
+                fact = fact.replace(
+                    f"{opening}{movie}{closing}", f"{opening}{localized}{closing}"
+                )
+        fields[f"fun_fact_{language}"] = fact
+    return fields
+
+
 def build_movie_options(
     song: dict[str, Any], language: str | None = None
 ) -> list[str] | None:
