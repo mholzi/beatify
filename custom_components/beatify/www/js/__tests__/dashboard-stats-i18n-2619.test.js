@@ -61,7 +61,7 @@ function renderStats(performance, lang) {
     });
     evaluate(decl('renderStatsComparison'), 'renderStatsComparison', {
         document: doc({ 'end-stats-comparison': container }),
-        utils: translator(i18n[lang]),
+        utils: translator(i18n[lang], { lang }),
     })(performance);
     return { icon: icon.textContent, text: text.textContent, css: container.className };
 }
@@ -78,7 +78,7 @@ function renderChip(performance, lang) {
         'renderMotivationalMessage',
         {
             document: doc({ 'reveal-motivational': container }),
-            utils: translator(i18n[lang]),
+            utils: translator(i18n[lang], { lang }),
         },
     )(performance);
     return { icon: icon.textContent, text: text.textContent, css: container.className };
@@ -113,15 +113,15 @@ describe('#2619 end-screen stats line', () => {
     it('speaks German on a German TV', () => {
         // These four failed before the fix: the literals were English whatever
         // the locale said.
-        expect(renderStats(FIRST, 'de').text).toBe('Erstes Spiel erfasst! Durchschnitt: 12.3 Pkt/Runde');
-        expect(renderStats(RECORD, 'de').text).toBe('NEUER REKORD! 12.3 Pkt/Runde (vorher: 10.0)');
-        expect(renderStats(ABOVE, 'de').text).toBe('12.3 Pkt/Runde (+2.3 vs Gesamtdurchschnitt)');
-        expect(renderStats(BELOW, 'de').text).toBe('7.7 Pkt/Runde (-2.3 vs Gesamtdurchschnitt)');
+        expect(renderStats(FIRST, 'de').text).toBe('Erstes Spiel erfasst! Durchschnitt: 12,3 Pkt/Runde');
+        expect(renderStats(RECORD, 'de').text).toBe('NEUER REKORD! 12,3 Pkt/Runde (vorher: 10)');
+        expect(renderStats(ABOVE, 'de').text).toBe('12,3 Pkt/Runde (+2,3 vs Gesamtdurchschnitt)');
+        expect(renderStats(BELOW, 'de').text).toBe('7,7 Pkt/Runde (-2,3 vs Gesamtdurchschnitt)');
     });
 
-    it('leaves the English wording byte-identical to what shipped', () => {
+    it('leaves the English wording identical apart from trailing zeros (#4068)', () => {
         expect(renderStats(FIRST, 'en').text).toBe('First game recorded! Avg: 12.3 pts/round');
-        expect(renderStats(RECORD, 'en').text).toBe('NEW RECORD! 12.3 pts/round (prev: 10.0)');
+        expect(renderStats(RECORD, 'en').text).toBe('NEW RECORD! 12.3 pts/round (prev: 10)');
         expect(renderStats(ABOVE, 'en').text).toBe('12.3 pts/round (+2.3 vs all-time avg)');
         expect(renderStats(BELOW, 'en').text).toBe('7.7 pts/round (-2.3 vs all-time avg)');
     });
@@ -178,11 +178,11 @@ describe('#2619 reveal motivation chip', () => {
         expect(renderChip({ message: SERVER.record, difference: 0 }, 'de').text)
             .toBe('Neuer Rekord! Höchste Punktzahl aller Zeiten!');
         expect(renderChip({ message: SERVER.strong, difference: 7.5 }, 'de').text)
-            .toBe('Ausgezeichnet! 7.5 Pkt über Durchschnitt');
+            .toBe('Ausgezeichnet! 7,5 Pkt über Durchschnitt');
         expect(renderChip({ message: SERVER.above, difference: 2.5 }, 'de').text)
-            .toBe('Starkes Spiel! 2.5 Pkt über Durchschnitt');
+            .toBe('Starkes Spiel! 2,5 Pkt über Durchschnitt');
         expect(renderChip({ message: SERVER.close, difference: -2.5 }, 'de').text)
-            .toBe('Knapp am Durchschnitt! Nur 2.5 Pkt darunter');
+            .toBe('Knapp am Durchschnitt! Nur 2,5 Pkt darunter');
     });
 
     it('keeps the per-type icon and css modifier', () => {

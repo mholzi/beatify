@@ -1597,6 +1597,25 @@ window.BeatifyUtils = (function() {
     };
 
     /**
+     * A number written the way the game language writes it (#4068):
+     * 1.5 reads "1,5" in German. Trailing zeros are dropped unless
+     * `minDigits` asks for them.
+     * @param {number|string} value - a non-number is returned unchanged
+     * @param {number} [maxDigits] - fraction digits at most, default 1
+     * @param {number} [minDigits] - fraction digits at least, default 0
+     * @returns {string}
+     */
+    function formatNumber(value, maxDigits, minDigits) {
+        var n = typeof value === 'string' && value.trim() !== '' ? Number(value) : value;
+        if (typeof n !== 'number' || !isFinite(n)) return String(value);
+        var lang = (typeof BeatifyI18n !== 'undefined' && BeatifyI18n.getLanguage()) || 'en';
+        return new Intl.NumberFormat(lang, {
+            maximumFractionDigits: maxDigits === undefined ? 1 : maxDigits,
+            minimumFractionDigits: minDigits || 0
+        }).format(n);
+    }
+
+    /**
      * The value line of an award card: number plus unit (#3158).
      * @param {{value: number, value_label: string}} award
      * @param {Function} [translate] - defaults to `t`; tests pass their own
@@ -1607,11 +1626,11 @@ window.BeatifyUtils = (function() {
         var value = award.value;
         var unit = AWARD_VALUE_UNITS[award.value_label];
         // An unknown label still shows its number rather than nothing.
-        if (!unit) return String(value);
+        if (!unit) return formatNumber(value);
         var tr = translate || t;
         var key = unit.one && value === 1 ? unit.one : unit.key;
         var sign = unit.plus && value > 0 ? '+' : '';
-        return sign + value + ' ' + (unit.lead ? unit.lead + ' ' : '') + tr(key);
+        return sign + formatNumber(value) + ' ' + (unit.lead ? unit.lead + ' ' : '') + tr(key);
     }
 
     // ==========================================================================
@@ -1779,6 +1798,7 @@ window.BeatifyUtils = (function() {
 
         // End-screen awards (#3158)
         awardValueText: awardValueText,
+        formatNumber: formatNumber,
 
         // Reveal fact pills, phone and TV (#3982, #4001)
         buildFactPills: buildFactPills,
