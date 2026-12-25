@@ -4,6 +4,19 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.4-rc13] - 2026-12-25
+
+Thirteenth candidate for 5.1.4: the fixes from the rc12 live test, so nobody is left waiting when the host drops out, and result lines read right in every language.
+
+### Fixed
+- **Host disconnect in the lobby** (#4067): the lobby no longer pauses when the host's phone drops out; the others can keep joining.
+- **Submit after a reconnect** (#4071): once the phone is back online, the submit button no longer asks for a reload.
+- **Decimals on TV and phone** (#4068): result lines use the decimal separator of the chosen language.
+- **Film fun facts** (#4069): templated fun facts name the film, like the movie pill does.
+- **Film Buff award** (#4070): the award shows the number of films, not bonus points.
+- **French and Italian fun facts** (#4077): a doubled preposition is gone from the movie facts.
+- **Playlist data** (#4065, #4079): three broken links in Funk Carioca fixed, and No Doubt's "Don't Speak" now sits in 1995.
+
 ## [5.1.4-rc12] - 2026-12-24
 
 Twelfth candidate for 5.1.4: native Sonos speakers are selectable again next to Music Assistant, and a song that never starts no longer plays on while the game is paused.
