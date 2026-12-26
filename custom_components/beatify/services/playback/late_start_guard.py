@@ -136,20 +136,22 @@ class LateStartGuard:
     """State machine around abandoned Music Assistant starts."""
 
     # #4047: the post-game watch outlives its game, and the next game builds a
-    # new service with a new guard. Shared across guards so it can reach them.
+    # new service with a new guard. Shared across guards so it can reach them
+    # (#4095: and take over what an earlier one still watches for).
     _endgame_armed: ClassVar[weakref.WeakSet[LateStartGuard]] = weakref.WeakSet()
     _game_generation: ClassVar[int] = 0
 
     @classmethod
     def cancel_previous_game_watches(cls) -> None:
-        """A new game starts: drop every post-game watch of earlier games (#4047).
+        """A new game starts: earlier games' watches are now on notice (#4047).
 
-        Also bars earlier guards from arming one later (a start of the old game
-        that is given up only now).
+        They keep running until the new game requests its first song, which
+        takes their abandoned starts over (#4095): a game that ends without
+        playing anything must not leave an old request unguarded. Also bars
+        earlier guards from arming a watch later (a start of the old game that
+        is given up only now).
         """
         cls._game_generation += 1
-        for guard in list(cls._endgame_armed):
-            guard.disarm_endgame()
 
     def __init__(
         self, hooks: GuardHooks, normalize: Callable[[str], str] | None = None
@@ -182,6 +184,8 @@ class LateStartGuard:
         self._endgame_timer: asyncio.TimerHandle | None = None
         self.endgame_stops = 0
         self._endgame_live: dict[str, tuple[float, str]] = {}
+        self._endgame_entities: list[str] = []
+        self._endgame_generation = 0
         # #4047: the game this guard last started a song for.
         self._generation = LateStartGuard._game_generation
 
@@ -321,9 +325,28 @@ class LateStartGuard:
         """
         self._disarm_watch()
         self.corrections = 0  # #3673: cap is per start
+        self._take_over_earlier_games()
         self.disarm_endgame()
         self._generation = LateStartGuard._game_generation
         self._state = GuardState.STARTING
+
+    def _take_over_earlier_games(self) -> None:
+        """Inherit what earlier games' watches on this speaker wait for (#4095).
+
+        The requested song is left out: it is this game's own music (#4047).
+        The original timestamps stay, so the window is not extended.
+        """
+        entity_id = self._hooks.entity_id()
+        for guard in list(LateStartGuard._endgame_armed):
+            if (
+                guard._endgame_generation == LateStartGuard._game_generation
+                or entity_id not in guard._endgame_entities
+            ):
+                continue
+            for uri, entry in guard._endgame_live.items():
+                if entry[1] != self.current_song_key:
+                    self.abandoned_starts.setdefault(uri, entry)
+            guard.disarm_endgame()
 
     def on_confirmed(self, uri: str, key: str, request: dict[str, Any] | None) -> None:
         """The start was confirmed: watch it for a late takeover (#3278).
@@ -515,6 +538,7 @@ class LateStartGuard:
             self._endgame_timer.cancel()
             self._endgame_timer = None
         self._endgame_live = {}
+        self._endgame_entities = []
 
     def arm_endgame(
         self, live: dict[str, tuple[float, str]], entities: list[str]
@@ -531,6 +555,8 @@ class LateStartGuard:
         live = {**self._endgame_live, **live}
         self.disarm_endgame()
         self._endgame_live = live
+        self._endgame_entities = list(entities)
+        self._endgame_generation = self._generation
         self.endgame_stops = 0
 
         @callback
