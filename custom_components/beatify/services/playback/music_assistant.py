@@ -286,8 +286,12 @@ def _edition_matches(expected_title: str, played_title: str) -> bool:
 
 
 def _normalize_for_match(text: str) -> str:
-    """Lower-case and strip non-alphanumeric to ASCII-ish tokens for matching."""
-    return "".join(c if c.isalnum() else " " for c in text.lower())
+    """Lower-case and strip non-alphanumeric to ASCII-ish tokens for matching.
+
+    #4124: runs of whitespace collapse to one space, so artists joined with
+    ", " (ours) and with "/" (Music Assistant) normalise to the same string.
+    """
+    return " ".join("".join(c if c.isalnum() else " " for c in text.lower()).split())
 
 
 def _title_tokens(text: str) -> set[str]:
