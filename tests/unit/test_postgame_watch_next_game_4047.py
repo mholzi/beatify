@@ -15,7 +15,14 @@ from custom_components.beatify.services.factories import ha_service_factories
 from custom_components.beatify.services.playback import music_assistant as ma
 from tests.conftest import make_songs
 from tests.unit.test_ma_late_start_after_end_4033 import _landing, _stops
-from tests.unit.test_ma_stale_start_3278 import SKIPPED, _Harness, _skip_then_play
+from tests.unit.test_ma_stale_start_3278 import (
+    SKIPPED,
+    _Harness,
+    _reads,
+    _skip_then_play,
+    _song,
+    _state,
+)
 
 
 def _new_game(game_state: GameState) -> None:
@@ -29,7 +36,8 @@ def _new_game(game_state: GameState) -> None:
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("how", ["new_game", "rematch"])
-async def test_next_game_cancels_the_post_game_watch(how):
+@pytest.mark.parametrize("service", ["new_service", "reused_service"])
+async def test_next_game_cancels_the_post_game_watch(how, service):
     game_state = GameState(service_factories=ha_service_factories(MagicMock()))
     _new_game(game_state)
     h = _Harness()
@@ -46,10 +54,19 @@ async def test_next_game_cancels_the_post_game_watch(how):
 
         # The new game draws the abandoned song. Home Assistant only calls a
         # listener that is still subscribed.
+        b = _Harness() if service == "new_service" else h
+        b.hass.states.get = MagicMock(
+            side_effect=_reads(
+                _state("idle", ""),
+                _state("playing", "Bello e impossibile", SKIPPED, "t5"),
+            )
+        )
+        assert await b.strategy.play(_song(SKIPPED, "Bello e impossibile")) is True
         h.hass.services.async_call.reset_mock()
         if not unsub.called:
             watch(_landing("Bello e impossibile", "Someone", SKIPPED))
             await h.run_tasks()
+    assert unsub.called
     assert _stops(h) == []
 
 
