@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import threading
 
 import pytest
 
@@ -230,3 +231,45 @@ class TestRefreshVersusCorrection:
 class TestNoMisleadingClaim:
     def test_refresh_docstring_no_longer_claims_last_write_wins(self):
         assert "last-write-wins" not in (pool_mod.async_refresh_pool.__doc__ or "")
+
+
+class TestCheckpointOffTheLoop:
+    """#4114: merge + finalize of a large pool must not run on the event loop."""
+
+    async def test_merge_and_finalize_run_in_a_worker_under_the_lock(
+        self, hass, monkeypatch
+    ):
+        write_pool(hass, [_cached(0, year=1980)])
+
+        async def threaded(target, *args):
+            return await asyncio.to_thread(target, *args)
+
+        hass.async_add_executor_job = threaded
+        loop_thread = threading.get_ident()
+        seen: list[tuple[bool, bool]] = []
+        lock = pool_mod._pool_lock(hass)
+        finalize = pool_mod.finalize_pool
+
+        def spy(entries, **kwargs):
+            seen.append((threading.get_ident() != loop_thread, lock.locked()))
+            return finalize(entries, **kwargs)
+
+        monkeypatch.setattr(pool_mod, "finalize_pool", spy)
+        new = _cached(1)
+        out = await pool_mod._async_merge_into_pool(
+            hass,
+            {new["uri_ma_library"]: new},
+            add={new["uri_ma_library"]},
+            touched=set(),
+            make_pool=lambda entries, _disk: pool_mod.finalize_pool(
+                entries,
+                built_at=1,
+                config_entry_id=None,
+                library_total=None,
+                target_size=None,
+            ),
+        )
+
+        assert seen == [(True, True)]
+        assert out["_track_count"] == 2
+        assert set(_read(hass)) == {"library://track/0", "library://track/1"}
