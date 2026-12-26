@@ -358,6 +358,34 @@ class TestVoidRoundSerialization:
         assert "admin_round_end_preview" not in redacted
         assert "void_reason" not in redacted
 
+    async def test_the_host_phone_gets_the_preview_without_the_name(self):
+        """#4109: same card as the admin page, but the host is a contestant."""
+        from custom_components.beatify.server.serializers import (
+            redact_state_for_player,
+            state_for_host_player,
+        )
+
+        gs = make_game_state()
+        await _start_game(gs, ["Alice", "Bob", "Carol"], sudden_death=True)
+        await gs.end_round()
+        await gs.start_round()
+        gs.get_player("Alice").submit_guess(1980, 1.0)
+        gs.get_player("Bob").submit_guess(1980, 2.0)
+        message = dict(gs.get_state(), type="state")
+        admin = message["admin_round_end_preview"]
+        assert admin["eliminated"] == "Carol"
+
+        guest = redact_state_for_player(message)
+        host = state_for_host_player(message, guest)
+
+        assert host["admin_round_end_preview"] == {**admin, "eliminated": None}
+        assert host["admin_round_end_preview"]["elimination_possible"] is True
+        assert set(host) - set(guest) == {"admin_round_end_preview"}
+        assert "admin_song" not in host
+        # The admin page still gets the name, and guests still get nothing.
+        assert admin["eliminated"] == "Carol"
+        assert "admin_round_end_preview" not in guest
+
     async def test_a_guest_is_told_the_round_does_not_count(self):
         """They answered and got no points — without this it reads as a bug."""
         from custom_components.beatify.server.serializers import (
