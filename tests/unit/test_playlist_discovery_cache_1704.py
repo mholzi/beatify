@@ -71,15 +71,14 @@ class TestDiscoveryCache:
         with mock.patch.object(
             pl, "validate_playlist", wraps=pl.validate_playlist
         ) as spy:
-            metas1, songs1 = await pl.async_discover_playlists_detailed(hass)
+            metas1 = await pl.async_discover_playlists(hass)
             calls_first = spy.call_count
             assert calls_first == 2  # both playlists parsed + validated
 
             # Nothing changed on disk → cache hit → no re-parse, same objects.
-            metas2, songs2 = await pl.async_discover_playlists_detailed(hass)
+            metas2 = await pl.async_discover_playlists(hass)
             assert spy.call_count == calls_first
             assert metas2 is metas1
-            assert songs2 is songs1
 
     async def test_save_new_playlist_invalidates_cache(self, tmp_path):
         pdir = _catalogue(tmp_path)
@@ -110,7 +109,7 @@ class TestDiscoveryCache:
         pdir = _catalogue(tmp_path)
         hass = _fake_hass(pdir)
 
-        await pl.async_discover_playlists_detailed(hass)
+        await pl.async_discover_playlists(hass)
 
         # Overwrite an existing file with a different song count.
         _write(
@@ -121,28 +120,16 @@ class TestDiscoveryCache:
             [_song("0001"), _song("0002"), _song("0005")],
         )
 
-        metas, songs_by_path = await pl.async_discover_playlists_detailed(hass)
+        metas = await pl.async_discover_playlists(hass)
         edited = next(m for m in metas if m["filename"] == "80s.json")
         assert edited["song_count"] == 3
-
-    async def test_songs_by_path_carries_parsed_songs(self, tmp_path):
-        """The detailed variant returns the parsed songs per path so the mixer
-        reuses the parse instead of re-reading each file (#1704)."""
-        pdir = _catalogue(tmp_path)
-        hass = _fake_hass(pdir)
-
-        metas, songs_by_path = await pl.async_discover_playlists_detailed(hass)
-        for meta in metas:
-            assert meta["path"] in songs_by_path
-            assert len(songs_by_path[meta["path"]]) == meta["song_count"]
 
     async def test_missing_dir_returns_empty_and_caches(self, tmp_path):
         pdir = tmp_path / "beatify" / "playlists"  # not created
         hass = _fake_hass(pdir)
 
-        metas1, songs1 = await pl.async_discover_playlists_detailed(hass)
+        metas1 = await pl.async_discover_playlists(hass)
         assert metas1 == []
-        assert songs1 == {}
         # Second call is a cache hit (empty signature unchanged).
-        metas2, _ = await pl.async_discover_playlists_detailed(hass)
+        metas2 = await pl.async_discover_playlists(hass)
         assert metas2 is metas1

@@ -44,7 +44,8 @@ from custom_components.beatify.game.playlist import (
     TRANSIENT_MIX_PREFIX,
     TRANSIENT_MIX_SUBDIR,
     _max_year,
-    async_discover_playlists_detailed,
+    async_discover_playlists,
+    async_load_playlist_songs,
     get_playlist_directory,
     get_song_uri,
     is_transient_mix,
@@ -82,6 +83,39 @@ MAX_TAGS = 40
 TRANSIENT_MIX_MAX_AGE_S = 3600
 
 
+def _matches_mix(meta: dict[str, Any], selected_tags: set[str]) -> bool:
+    """True if this playlist feeds a mix of ``selected_tags``."""
+    if not meta.get("is_valid"):
+        return False
+    if not (set(meta.get("tags") or []) & selected_tags):
+        return False
+    # Never re-mix a previous transient mix into a new one. Match on the mix/
+    # dir or the __mix__ prefix so EVERY uniquely-named transient file is
+    # excluded, not just the legacy fixed __mix__.json (#1547). Defensive only
+    # since #2639 — discovery no longer returns transient mixes at all.
+    return not is_transient_mix(meta.get("path") or "")
+
+
+async def _async_load_mix_sources(
+    hass: HomeAssistant, playlists_meta: list[dict], selected_tags: set[str]
+) -> dict[str, list[dict[str, Any]]]:
+    """Load the songs of the matching playlists only, keyed by meta path (#4113)."""
+    songs_by_path: dict[str, list[dict[str, Any]]] = {}
+    for meta in playlists_meta:
+        if not _matches_mix(meta, selected_tags):
+            continue
+        path = meta.get("path") or ""
+        try:
+            content = await async_load_playlist_songs(hass, Path(path).resolve())
+        except (OSError, ValueError) as err:
+            # Changed or vanished since discovery: mix from the others.
+            _LOGGER.warning("Mix skipped unreadable playlist %s: %s", path, err)
+            continue
+        if content is not None:
+            songs_by_path[path] = content.songs
+    return songs_by_path
+
+
 def _assemble_mix_songs(
     playlists_meta: list[dict[str, Any]],
     selected_tags: set[str],
@@ -97,9 +131,8 @@ def _assemble_mix_songs(
     provider-resolved URI (``get_song_uri``) — the same key the in-game
     PlaylistManager uses — then shuffled and capped at ``target_count``.
 
-    #1704: the songs come pre-parsed from discovery (``songs_by_path``) rather
-    than being re-read + re-parsed from disk here — discovery already read and
-    parsed every file, so a second per-file pass was pure waste.
+    ``songs_by_path`` holds the already-parsed songs of the matching playlists
+    (``_async_load_mix_sources``); this function does no file I/O.
 
     Returns ``(songs, matched_playlist_count)``.
     """
@@ -107,19 +140,9 @@ def _assemble_mix_songs(
     matched = 0
 
     for meta in playlists_meta:
-        if not meta.get("is_valid"):
+        if not _matches_mix(meta, selected_tags):
             continue
-        tags = set(meta.get("tags") or [])
-        if not (tags & selected_tags):
-            continue
-        # Never re-mix a previous transient mix into a new one. Match on the
-        # mix/ dir or the __mix__ prefix so EVERY uniquely-named transient file
-        # is excluded, not just the legacy fixed __mix__.json (#1547).
-        # Defensive only since #2639 — discovery no longer returns transient
-        # mixes at all, so this can normally never match.
         path = meta.get("path") or ""
-        if is_transient_mix(path):
-            continue
 
         songs = songs_by_path.get(path)
         if not songs:  # pragma: no cover - meta/parse desync edge
@@ -259,10 +282,10 @@ class MixPlaylistView(RateLimitMixin, HomeAssistantView):
         preview = bool(body.get("preview", False))
 
         # --- Discover + assemble ------------------------------------------
-        # #1704: reuse discovery's already-parsed songs (songs_by_path) so the
-        # mixer no longer re-reads + re-parses every tag file a second time.
-        playlists_meta, songs_by_path = await async_discover_playlists_detailed(
-            self.hass
+        # #4113: discovery holds metadata only; load just the matching files.
+        playlists_meta = await async_discover_playlists(self.hass)
+        songs_by_path = await _async_load_mix_sources(
+            self.hass, playlists_meta, selected_tags
         )
         playlist_dir = get_playlist_directory(self.hass)
 

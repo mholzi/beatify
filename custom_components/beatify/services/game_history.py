@@ -145,11 +145,11 @@ def pick_last_game(
 async def async_playlist_names(hass: HomeAssistant) -> dict[str, str]:
     """Map playlist file stems to their display names (memoised discovery)."""
     from custom_components.beatify.game.playlist import (  # noqa: PLC0415
-        async_discover_playlists_detailed,
+        async_discover_playlists,
     )
 
     try:
-        metas, _songs = await async_discover_playlists_detailed(hass)
+        metas = await async_discover_playlists(hass)
     except Exception:  # noqa: BLE001 — a missing name only costs prettiness
         _LOGGER.debug("Playlist discovery failed; using file names", exc_info=True)
         return {}
