@@ -4,6 +4,14 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.5-rc1] - 2026-12-26
+
+First candidate for 5.1.5: two fixes from the 5.1.4 live test.
+
+### Fixed
+- **Times on the phone** (#4082): the movie winner and speed champion times use the decimal separator of the chosen language.
+- **Speaker takeover** (#4083): when another app grabs the speaker at round start, the log names the takeover instead of blaming Music Assistant ownership.
+
 ## [5.1.4] - 2026-12-25
 
 Fewer moments where someone waits without knowing why.
