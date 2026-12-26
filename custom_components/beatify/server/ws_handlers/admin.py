@@ -1045,4 +1045,12 @@ async def admin_kick_player(
             }
         )
         return
+
+    # #4108: the round may have been waiting on this guest alone. Leaving and
+    # losing the connection run the same check.
+    try:
+        await game_state.trigger_early_reveal_if_complete()
+    except Exception:  # noqa: BLE001
+        _LOGGER.warning("Early-reveal check after sitting a guest out failed")
+
     await handler.broadcast_state()
