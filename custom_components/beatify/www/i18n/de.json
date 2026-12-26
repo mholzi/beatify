@@ -287,7 +287,9 @@
       "onlyPercent": "Nur {percent}% aller Spieler raten richtig.",
       "empty": "Noch keine Statistiken.",
       "avgLate": "{n} Jahre zu spät",
+      "avgLateOne": "{n} Jahr zu spät",
       "avgEarly": "{n} Jahre zu früh",
+      "avgEarlyOne": "{n} Jahr zu früh",
       "yearOff": "{n} Jahr daneben",
       "yearsOff": "{n} Jahre daneben"
     },

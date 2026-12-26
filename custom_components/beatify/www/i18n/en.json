@@ -287,7 +287,9 @@
       "onlyPercent": "Only {percent}% of all players guess it right.",
       "empty": "No stats for this round yet.",
       "avgLate": "{n} years late",
+      "avgLateOne": "{n} year late",
       "avgEarly": "{n} years early",
+      "avgEarlyOne": "{n} year early",
       "yearOff": "{n} year off",
       "yearsOff": "{n} years off"
     },

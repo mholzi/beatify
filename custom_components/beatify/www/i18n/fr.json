@@ -287,7 +287,9 @@
       "onlyPercent": "Seulement {percent}% des joueurs trouvent.",
       "empty": "Pas encore de stats.",
       "avgLate": "{n} ans de trop",
+      "avgLateOne": "{n} an de trop",
       "avgEarly": "{n} ans de moins",
+      "avgEarlyOne": "{n} an de moins",
       "yearOff": "{n} an d'écart",
       "yearsOff": "{n} ans d'écart"
     },

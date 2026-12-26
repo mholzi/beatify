@@ -287,7 +287,9 @@
       "onlyPercent": "Solo el {percent}% de los jugadores acierta.",
       "empty": "Aún no hay estadísticas.",
       "avgLate": "{n} años de más",
+      "avgLateOne": "{n} año de más",
       "avgEarly": "{n} años de menos",
+      "avgEarlyOne": "{n} año de menos",
       "yearOff": "{n} año de diferencia",
       "yearsOff": "{n} años de diferencia"
     },

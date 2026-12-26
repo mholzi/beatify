@@ -287,7 +287,9 @@
       "onlyPercent": "Solo il {percent}% dei giocatori la indovina.",
       "empty": "Ancora nessuna statistica per questo turno.",
       "avgLate": "{n} anni in più",
+      "avgLateOne": "{n} anno in più",
       "avgEarly": "{n} anni in meno",
+      "avgEarlyOne": "{n} anno in meno",
       "yearOff": "{n} anno di scarto",
       "yearsOff": "{n} anni di scarto"
     },
