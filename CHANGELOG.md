@@ -10,6 +10,7 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 ### Fixed
 - **Library scans during a game** (#4114): saving scan progress merges the pool in a background thread instead of on the event loop.
 - **Game-over screen** (#4125): runner-up names like "Christopher" no longer break in the middle of the word; the medal sits above the name and longer names get a smaller font.
+- **Movie playlist fun facts** (#4102): the themes from Magnum, P.I., Airwolf, Charlie's Angels and Dallas are now called TV series instead of films, and both Jaws main title tracks score as 1975.
 
 ## [5.1.5-rc3] - 2026-12-26
 
