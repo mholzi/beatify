@@ -58,6 +58,7 @@ from custom_components.beatify.game.config import GameOptions
 from custom_components.beatify.game.playlist import (
     async_load_songs_from_paths,
 )
+from custom_components.beatify.game.serializers import _party_lights_state
 from custom_components.beatify.game.state import GamePhase
 from custom_components.beatify.game.state_setup import NoPlayableSongsError
 from custom_components.beatify.providers import (
@@ -1441,6 +1442,11 @@ class UpdateLobbyView(BeatifyAdminView):
             return _json_error("Invalid JSON", 400, code="INVALID_REQUEST")
 
         updated: list[str] = []
+        # #4110: the admin sends speaker, TTS and party lights with every
+        # settings change, so their names in ``updated`` do not mean that
+        # anything on the screens is different. Of the three a lobby frame
+        # carries only the lights.
+        lights_before = _party_lights_state(game_state)
         # #3223: a rejected speaker no longer ends the request. The admin sends
         # the speaker with every settings change (TTS, party lights, language),
         # so returning here threw those changes away without a word. The
@@ -1630,7 +1636,12 @@ class UpdateLobbyView(BeatifyAdminView):
             with contextlib.suppress(Exception):
                 await async_save_game_output_settings(self.hass, patch)
 
-        if "language" in updated:
+        # #4110: TV and phones show the lobby's settings, so every change to
+        # them is sent right away, not only the language.
+        on_screen = set(updated) - {"media_player", "tts", "party_lights"}
+        if game_state.phase == GamePhase.LOBBY and (
+            on_screen or _party_lights_state(game_state) != lights_before
+        ):
             ws_handler = data.get("ws_handler")
             if ws_handler:
                 await ws_handler.broadcast_state()
