@@ -104,3 +104,29 @@ def test_films_are_not_called_tv_series() -> None:
         if slot in song.get(f"fun_fact{language}", "")
     ]
     assert bad == []
+
+
+def test_tv_themes_are_not_called_films() -> None:
+    """#4102: TV theme entries carried the "film" template."""
+    themes = {
+        "Theme from Magnum, P. I. (feat. Larry Carlton)",
+        "Airwolf: Main Title (Long)",
+        "Charlie's Angels - Theme from the TV Series (Jack Elliot, Allyn Ferguson)",
+        "Dallas - Theme from the TV Series - Season 1",
+    }
+    songs = [
+        song
+        for song in _songs("movies-100-greatest-themes.json")
+        if song["title"] in themes
+    ]
+    assert len(songs) == len(themes)
+    for song in songs:
+        for language, slot in (
+            ("", "TV series “"),
+            ("_de", "Fernsehserie „"),
+            ("_es", "la serie «"),
+            ("_fr", "à la série «"),
+            ("_it", "serie televisiva «"),
+            ("_nl", "televisieserie “"),
+        ):
+            assert slot in song[f"fun_fact{language}"], (song["title"], language)
