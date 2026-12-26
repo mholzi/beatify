@@ -4217,6 +4217,9 @@
             // the first-place treatment (pedestal height, glow, crown), whichever
             // stand they were placed on.
             if (placeEl) placeEl.classList.toggle('podium-place--first', !!player && player.rank === 1);
+            // #4088: the same for second place. A tie for second puts a rank-2
+            // player on stand 3, which must stand as high as stand 2.
+            if (placeEl) placeEl.classList.toggle('podium-place--second', !!player && player.rank === 2);
             // #2835: a co-winner on stand 2 is still first — the stand's label
             // and medal follow the rank of whoever stands on it.
             var lblEl = placeEl && placeEl.querySelector ? placeEl.querySelector('.podium-place-lbl') : null;
