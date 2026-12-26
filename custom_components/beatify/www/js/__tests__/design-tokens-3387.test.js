@@ -31,6 +31,7 @@ const JS_DIR = join(WWW_DIR, 'js');
 const JS_SET = new Set([
     '--row', // dashboard.js / player-reveal.js: row index for staggered motion
     '--len', // dashboard.js: digit count of the reel
+    '--name-len', // player-end.js / admin.js: runner-up name length (#4125)
     '--guess-axis-year', // dashboard.js: position on the guess axis
     '--dotaxis-extra-rows', // player-reveal.js: extra rows of the dot axis
     '--ta-vote-progress', // player-reveal.js: Title & Artist vote bar

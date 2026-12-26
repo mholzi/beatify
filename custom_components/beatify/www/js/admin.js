@@ -3960,7 +3960,11 @@ function showAdminEndView(data) {
             var entry = podium.stands[i - 1];
             var nameEl = document.getElementById('admin-podium-' + i + '-name');
             var scoreEl = document.getElementById('admin-podium-' + i + '-score');
-            if (nameEl) nameEl.textContent = entry ? entry.name : '---';
+            if (nameEl) {
+                nameEl.textContent = entry ? entry.name : '---';
+                // #4125: the runner-up card sizes its font by name length.
+                nameEl.style.setProperty('--name-len', Array.from(nameEl.textContent).length);
+            }
             if (scoreEl) scoreEl.textContent = entry ? entry.score : '0';
 
             // #2534: hide a stand nobody is on. player-end.js and dashboard.js
