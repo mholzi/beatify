@@ -21,9 +21,18 @@ function ruleFor(part) {
 }
 
 describe('#4087: runner-up cards on the phone game-over screen', () => {
-    it('gives the name the full width beside the medal, score below', () => {
-        expect(ruleFor('')).toMatch(/grid-template-columns:\s*auto minmax\(0, 1fr\);/);
-        expect(ruleFor(' .podium-medal')).toMatch(/grid-row:\s*span 2/);
+    it('stacks medal, name and score so the name gets the full card width (#4125)', () => {
+        expect(ruleFor('')).toMatch(/grid-template-columns:\s*minmax\(0, 1fr\);/);
+        expect(ruleFor('')).toMatch(/container-type:\s*inline-size/);
+        expect(ruleFor(' .podium-medal')).not.toMatch(/grid-row/);
+    });
+
+    it('shrinks a longer name before it has to wrap (#4125)', () => {
+        expect(ruleFor(' .podium-name')).toMatch(/font-size:\s*clamp\(.*cqi \/ var\(--name-len/);
+        for (const file of ['../player-end.js', '../admin.js']) {
+            const js = readFileSync(fileURLToPath(new URL(file, import.meta.url)), 'utf8');
+            expect(js).toContain("setProperty('--name-len'");
+        }
     });
 
     it('wraps a long name instead of truncating it', () => {

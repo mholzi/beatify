@@ -305,7 +305,11 @@ export function updateEndView(data) {
         // "Tom &amp; Jerry" in the podium moment, when everyone is looking at
         // their name. The TV was fixed for exactly this in #1402-B8; the phone
         // kept the old line. Assign the raw name directly.
-        if (nameEl) nameEl.textContent = player ? player.name : '---';
+        if (nameEl) {
+            nameEl.textContent = player ? player.name : '---';
+            // #4125: the runner-up card sizes its font by name length.
+            nameEl.style.setProperty('--name-len', Array.from(nameEl.textContent).length);
+        }
         if (scoreEl) scoreEl.textContent = player ? player.score : '0';
     });
 

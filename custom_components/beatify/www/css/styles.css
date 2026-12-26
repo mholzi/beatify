@@ -14384,13 +14384,13 @@ body.theme-dark .podium-place.podium-3 {
     border: 1px solid var(--color-border-neon);
     border-radius: var(--radius-lg);
     display: grid;
-    /* #4087: name and score stack beside the medal. Side by side, the score
-       left the name so little room that "QA-Birk" read "QA-…". */
-    grid-template-columns: auto minmax(0, 1fr);
+    /* #4087, #4125: medal, name and score stack, so the name gets the full card
+       width. A medal column left "Christopher" so little room that it broke. */
+    grid-template-columns: minmax(0, 1fr);
     align-content: center;
-    align-items: center;
-    column-gap: var(--space-sm);
-    text-align: left;
+    row-gap: var(--space-xs);
+    text-align: center;
+    container-type: inline-size; /* for the name's cqi font size */
 }
 
 body.theme-dark .podium-place.podium-2 {
@@ -14405,7 +14405,6 @@ body.theme-dark .podium-place.podium-3 {
 
 body.theme-dark .podium-place.podium-2 .podium-medal,
 body.theme-dark .podium-place.podium-3 .podium-medal {
-    grid-row: span 2;
     font-size: 22px;
     margin: 0;
     line-height: 1;
@@ -14415,7 +14414,10 @@ body.theme-dark .podium-place.podium-2 .podium-name,
 body.theme-dark .podium-place.podium-3 .podium-name {
     font-family: 'Outfit', sans-serif;
     font-weight: 900;
-    font-size: var(--font-size-lg);
+    /* #4125: a longer name gets a smaller font before it has to wrap.
+       --name-len is set where the name is written; 150cqi / length is about
+       the size at which that many Outfit 900 characters fill the card. */
+    font-size: clamp(var(--font-size-sm), calc(150cqi / var(--name-len, 8)), var(--font-size-lg));
     color: var(--color-text-white);
     margin: 0;
     /* #4087: a long name wraps instead of being cut off. white-space has to

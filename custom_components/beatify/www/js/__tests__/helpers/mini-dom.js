@@ -22,7 +22,7 @@ export function el(id, { children = {}, closest = null } = {}) {
         textContent: '',
         innerHTML: '',
         className: '',
-        style: {},
+        style: { setProperty(name, value) { this[name] = String(value); } },
         hidden: false,
         children,
         appended: [],
