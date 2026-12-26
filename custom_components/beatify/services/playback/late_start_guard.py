@@ -158,7 +158,10 @@ class LateStartGuard:
     ) -> None:
         self._hooks = hooks
         self._normalize = normalize or (
-            lambda text: "".join(c if c.isalnum() else " " for c in text.lower())
+            # #4124: collapse whitespace runs, like _normalize_for_match.
+            lambda text: " ".join(
+                "".join(c if c.isalnum() else " " for c in text.lower()).split()
+            )
         )
         self._state = GuardState.IDLE
         # #3278: starts Beatify gave up on that Music Assistant may still
