@@ -4,10 +4,18 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.5-rc4] - 2026-12-26
+
+Fourth candidate for 5.1.5: start a game from Home Assistant, a sturdier admin page and a lighter footprint.
+
 ### Added
 - **Start a game from Home Assistant** (#4111): `beatify.start_game` opens a lobby with the last saved setup, for a dashboard button or an NFC tag.
 
+### Changed
+- **Memory use** (#4113): only playlist metadata stays in memory, songs are loaded when a game needs them.
+
 ### Fixed
+- **Admin page after a Wi-Fi drop** (#4112): a dead connection is now detected and reconnected, so Next, Pause and End keep working.
 - **Library scans during a game** (#4114): saving scan progress merges the pool in a background thread instead of on the event loop.
 - **Game-over screen** (#4125): runner-up names like "Christopher" no longer break in the middle of the word; the medal sits above the name and longer names get a smaller font.
 - **Movie playlist fun facts** (#4102): the themes from Magnum, P.I., Airwolf, Charlie's Angels and Dallas are now called TV series instead of films, and both Jaws main title tracks score as 1975.
