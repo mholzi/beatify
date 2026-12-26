@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.5-rc3] - 2026-12-26
+
+Third candidate for 5.1.5: one fix from the rc2 live test.
+
+### Fixed
+- **Late song starts** (#4124): a song Beatify had already given up on is now recognised when Music Assistant relinks its track id and it has several artists, so it no longer keeps playing over the replacement.
+
 ## [5.1.5-rc2] - 2026-12-26
 
 Second candidate for 5.1.5: a calmer host flow, a lobby that stays current, and fixes to result screens and movie data. Thanks to **@ysfce** for five of these fixes.
