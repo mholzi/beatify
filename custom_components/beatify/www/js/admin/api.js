@@ -152,6 +152,62 @@ let kickPending = null;
 // the catch-all and the button stays on its spinner.
 let rematchPending = false;
 
+// --- heartbeat (#4112) -----------------------------------------------------
+// A half-open socket (Wi-Fi gone without a TCP reset) never fires onclose, so
+// Next, Pause and End went nowhere. Same helper and numbers as phone and TV.
+// Built on first use: BeatifyUtils is a page global, not an import.
+let adminHeartbeat = null;
+
+function getAdminHeartbeat() {
+    if (adminHeartbeat) return adminHeartbeat;
+    var utils = (typeof window !== 'undefined' && window.BeatifyUtils) || {};
+    if (!utils.createSocketHeartbeat) {
+        return { start: function() {}, stop: function() {}, activity: function() {} };
+    }
+    adminHeartbeat = utils.createSocketHeartbeat({
+        isOpen: isAdminWsOpen,
+        sendPing: function() { adminWs.send(JSON.stringify({ type: 'ping' })); },
+        onDead: dropDeadSocket
+    });
+    return adminHeartbeat;
+}
+
+/**
+ * The close of a half-open socket may take minutes to be reported, so cut it
+ * loose and run the loss path right away. Its handlers go first: the late
+ * onclose must not schedule a second reconnect.
+ */
+function dropDeadSocket() {
+    var ws = adminWs;
+    if (!ws) return;
+    console.warn('[Admin WS] No server frame for 40 s — treating the socket as dead');
+    ws.onopen = ws.onmessage = ws.onclose = ws.onerror = null;
+    try { ws.close(); } catch (e) { /* already closed */ }
+    handleSocketLost();
+}
+
+/** The active connection is gone: drop it and schedule the next attempt. */
+function handleSocketLost() {
+    getAdminHeartbeat().stop();
+    deps.debug('[Admin WS] Disconnected');
+    adminWs = null;
+    if (deps.onSocketClosed) deps.onSocketClosed();
+    // Issue #550: Re-enable lobby polling while WS is down so
+    // spectator admin still sees player join/leave updates
+    if (deps.getCurrentView() === 'lobby') {
+        deps.startLobbyPolling();
+    }
+    // Zombie-auth recovery owns the reconnect during refresh — skipping
+    // the backoff path here avoids two parallel WSes racing admin_connect.
+    if (adminWsAuthRecovering) return;
+    // Auto-reconnect with backoff
+    if (adminReconnectAttempts < MAX_ADMIN_RECONNECT && deps.getCurrentGame()) {
+        adminReconnectAttempts++;
+        var delay = reconnectDelay(adminReconnectAttempts);
+        setTimeout(connectAdminWebSocket, delay);
+    }
+}
+
 // --- WS accessors (used by admin.js view code instead of touching adminWs) -
 
 /** Raw socket — for the rare reader that needs the live object. */
@@ -192,6 +248,7 @@ export function sendAdminWs(payload) {
 
 /** Close + clear the admin WS (used when switching back to setup). */
 export function closeAdminWs() {
+    getAdminHeartbeat().stop();
     if (adminWs) {
         adminWs.close();
         adminWs = null;
@@ -273,6 +330,7 @@ export async function connectAdminWebSocket() {
                 ')'
             );
             adminReconnectAttempts = 0;
+            getAdminHeartbeat().start();
             ws.send(JSON.stringify({
                 type: 'admin_connect',
                 ha_token: token
@@ -283,6 +341,7 @@ export async function connectAdminWebSocket() {
             // #1395: drop messages from a stale socket — they belong to a
             // connection we have already replaced and must not drive dispatch.
             if (ws !== adminWs) return;
+            getAdminHeartbeat().activity();
             try {
                 var data = JSON.parse(event.data);
                 handleAdminWsMessage(data);
@@ -319,23 +378,7 @@ export async function connectAdminWebSocket() {
             // points at the healthy replacement — isAdminWsOpen() would then
             // report disconnected and leak the live socket. Bail for orphans.
             if (ws !== adminWs) return;
-            deps.debug('[Admin WS] Disconnected');
-            adminWs = null;
-            if (deps.onSocketClosed) deps.onSocketClosed();
-            // Issue #550: Re-enable lobby polling while WS is down so
-            // spectator admin still sees player join/leave updates
-            if (deps.getCurrentView() === 'lobby') {
-                deps.startLobbyPolling();
-            }
-            // Zombie-auth recovery owns the reconnect during refresh — skipping
-            // the backoff path here avoids two parallel WSes racing admin_connect.
-            if (adminWsAuthRecovering) return;
-            // Auto-reconnect with backoff
-            if (adminReconnectAttempts < MAX_ADMIN_RECONNECT && deps.getCurrentGame()) {
-                adminReconnectAttempts++;
-                var delay = reconnectDelay(adminReconnectAttempts);
-                setTimeout(connectAdminWebSocket, delay);
-            }
+            handleSocketLost();
         };
 
         ws.onerror = function(err) {
@@ -482,6 +525,7 @@ export function handleAdminWsMessage(data) {
                     ' (server message: ' + (data.message || '') + ')'
                 );
                 var deadWs = adminWs;
+                getAdminHeartbeat().stop();
                 adminWs = null;
                 try { deadWs?.close(); } catch (e) { /* ignore */ }
                 BeatifyAuth.handleServerRejection().then(function (token) {

@@ -91,21 +91,20 @@ class TestMixDoesNotInvalidate:
         pdir = _catalogue(tmp_path)
         hass = _fake_hass(pdir)
 
-        metas1, songs1 = await pl.async_discover_playlists_detailed(hass)
+        metas1 = await pl.async_discover_playlists(hass)
 
         with mock.patch.object(
             pl, "validate_playlist", wraps=pl.validate_playlist
         ) as spy:
             # 1. The mixer writes its transient document…
             mix_file = _write_transient_mix(pdir)
-            metas2, songs2 = await pl.async_discover_playlists_detailed(hass)
+            metas2 = await pl.async_discover_playlists(hass)
             assert spy.call_count == 0, "mix write forced a catalogue re-parse"
             assert metas2 is metas1
-            assert songs2 is songs1
 
             # 2. …and the hourly cleanup removes it again.
             mix_file.unlink()
-            metas3, _ = await pl.async_discover_playlists_detailed(hass)
+            metas3 = await pl.async_discover_playlists(hass)
             assert spy.call_count == 0, "mix cleanup forced a catalogue re-parse"
             assert metas3 is metas1
 
@@ -116,10 +115,10 @@ class TestMixDoesNotInvalidate:
         hass = _fake_hass(pdir)
         mix_file = _write_transient_mix(pdir)
 
-        metas, songs_by_path = await pl.async_discover_playlists_detailed(hass)
+        metas = await pl.async_discover_playlists(hass)
 
         assert {m["filename"] for m in metas} == {"80s.json", "90s.json"}
-        assert str(mix_file) not in songs_by_path
+        assert str(mix_file) not in {m["path"] for m in metas}
 
     async def test_end_to_end_mix_post_leaves_cache_intact(self, tmp_path):
         """Same claim, but driving the real ``MixPlaylistView.post``."""
@@ -135,7 +134,7 @@ class TestMixDoesNotInvalidate:
         view = MixPlaylistView(hass)
 
         # Warm the cache the way the lobby poll does.
-        metas1, _ = await pl.async_discover_playlists_detailed(hass)
+        metas1 = await pl.async_discover_playlists(hass)
 
         body = json.dumps(
             {"tags": ["pop"], "target_count": 50, "provider": "spotify"}
@@ -164,7 +163,7 @@ class TestMixDoesNotInvalidate:
         with mock.patch.object(
             pl, "validate_playlist", wraps=pl.validate_playlist
         ) as spy:
-            metas2, _ = await pl.async_discover_playlists_detailed(hass)
+            metas2 = await pl.async_discover_playlists(hass)
         assert spy.call_count == 0
         assert metas2 is metas1
 
@@ -175,7 +174,7 @@ class TestRealChangesStillInvalidate:
     async def test_new_playlist_still_invalidates(self, tmp_path):
         pdir = _catalogue(tmp_path)
         hass = _fake_hass(pdir)
-        await pl.async_discover_playlists_detailed(hass)
+        await pl.async_discover_playlists(hass)
 
         _write(pdir, "user/fresh.json", "Fresh", ["pop"], [_song("0009", 2001)])
 
@@ -188,7 +187,7 @@ class TestRealChangesStillInvalidate:
         pdir = _catalogue(tmp_path)
         hass = _fake_hass(pdir)
         _write_transient_mix(pdir)
-        await pl.async_discover_playlists_detailed(hass)
+        await pl.async_discover_playlists(hass)
 
         _write(pdir, "user/fresh.json", "Fresh", ["pop"], [_song("0009", 2001)])
 
@@ -199,7 +198,7 @@ class TestRealChangesStillInvalidate:
         pdir = _catalogue(tmp_path)
         hass = _fake_hass(pdir)
         _write_transient_mix(pdir)
-        await pl.async_discover_playlists_detailed(hass)
+        await pl.async_discover_playlists(hass)
 
         _write(
             pdir,
@@ -217,7 +216,7 @@ class TestRealChangesStillInvalidate:
         pdir = _catalogue(tmp_path)
         hass = _fake_hass(pdir)
         _write_transient_mix(pdir)
-        await pl.async_discover_playlists_detailed(hass)
+        await pl.async_discover_playlists(hass)
 
         (pdir / "90s.json").unlink()
 

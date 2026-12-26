@@ -629,14 +629,18 @@ async def async_update_pool(
     """Atomic read-modify-write of the pool (#3156).
 
     Under the pool lock: re-read the pool from disk, hand it to ``mutate_fn``
-    and write what that returns. ``mutate_fn`` is synchronous and must not
-    await; returning None means "nothing to write". Every writer (scan
+    and write what that returns. ``mutate_fn`` is synchronous and runs in the
+    executor (#4114), so it must not touch anything that is only safe on the
+    event loop; returning None means "nothing to write". Every writer (scan
     checkpoint, refresh, correction, restore) goes through here, so none of
     them can overwrite a change another one made after it loaded the pool.
     Returns True when a pool was written.
     """
     async with _pool_lock(hass):
-        new_pool = mutate_fn(await async_load_pool(hass))
+        disk = await async_load_pool(hass)
+        # Merging + finalizing a large pool stalls a running game if done on
+        # the loop (#4114). The lock stays held while the worker thread runs.
+        new_pool = await hass.async_add_executor_job(mutate_fn, disk)
         if new_pool is None:
             return False
         await _write_pool(hass, new_pool)
@@ -668,6 +672,10 @@ async def _async_merge_into_pool(
     * everything else on disk is kept exactly as it is.
 
     Host-corrected entries (``corrections.is_locked``) therefore always win.
+
+    The merge and ``make_pool`` run in the executor (#4114). They read ``mine``
+    and finalize_pool writes into its entries, so the caller must not change
+    ``mine``, ``add`` or ``touched`` until this returns.
     """
 
     def _merge(disk: dict[str, Any] | None) -> dict[str, Any]:

@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
 
 from custom_components.beatify.const import DEFAULT_ROUND_DURATION, DOMAIN
+from custom_components.beatify.game.playlist import async_load_playlist_songs
 from custom_components.beatify.game.state import GamePhase, GameState
 from custom_components.beatify.server.views import StartGameView
 
@@ -294,29 +296,33 @@ class TestNativeTwinRemapAtStart:
 
 
 # ---------------------------------------------------------------------------
-# #1766: start-game reuses discovery's already-parsed songs instead of
-# re-reading + re-parsing the playlist files on the event loop.
+# #1766 / #4113: start-game reuses the cached parse of a selected playlist
+# instead of re-reading + re-parsing the file.
 # ---------------------------------------------------------------------------
 
 
 class TestStartGameReusesDiscoveryParse:
-    """StartGameView must serve the parse discovery already did (#1766)."""
+    """StartGameView must serve an already cached parse (#1766, #4113)."""
 
     async def test_cache_hit_skips_executor_read(self, tmp_path):
-        # Discovery walked + parsed the playlist seconds ago (via /api/status)
-        # and cached the songs keyed by the picker's path. Start must reuse that
-        # parse — no second read + json.loads of the whole document on the loop.
+        # The file was parsed moments ago. Start must reuse that parse.
         playlist_dir = tmp_path / "beatify" / "playlists"
         playlist_dir.mkdir(parents=True)
-        selected_key = str(playlist_dir / "test.json")
-        parsed_songs = [
+        playlist_file = playlist_dir / "test.json"
+        document = json.dumps(
             {
-                "year": 1985,
-                "title": "Cached Song",
-                "artist": "Cached Artist",
-                "uri": "spotify:track:0000000000000000000009",
+                "name": "Test",
+                "songs": [
+                    {
+                        "year": 1985,
+                        "title": "Cached Song",
+                        "artist": "Cached Artist",
+                        "uri": "spotify:track:0000000000000000000009",
+                    }
+                ],
             }
-        ]
+        )
+        playlist_file.write_text(document, encoding="utf-8")
 
         game_state = GameState()
         hass = MagicMock()
@@ -325,15 +331,15 @@ class TestStartGameReusesDiscoveryParse:
         media_state.state = "playing"
         hass.states.get.return_value = media_state
         hass.config.path.return_value = str(playlist_dir)
-        # If Start reused the cache, this executor read must NEVER be awaited.
-        hass.async_add_executor_job = AsyncMock(
-            side_effect=AssertionError("executor read must not run on a cache hit")
-        )
+        hass.async_add_executor_job = AsyncMock(side_effect=lambda fn, *a: fn(*a))
+
+        await async_load_playlist_songs(hass, playlist_file.resolve())
+        # Same size and mtime, unparseable content: only a re-read would notice.
+        stat = playlist_file.stat()
+        playlist_file.write_text("x" * len(document), encoding="utf-8")
+        os.utime(playlist_file, ns=(stat.st_atime_ns, stat.st_mtime_ns))
 
         body = {"playlists": ["test.json"], "media_player": "media_player.test"}
-
-        async def _fake_discovery(_hass):
-            return [], {selected_key: parsed_songs}
 
         with (
             patch(
@@ -341,9 +347,8 @@ class TestStartGameReusesDiscoveryParse:
                 new=MagicMock(return_value=True),
             ),
             patch(
-                "custom_components.beatify.game.playlist."
-                "async_discover_playlists_detailed",
-                new=AsyncMock(side_effect=_fake_discovery),
+                "custom_components.beatify.game.playlist.async_discover_playlists",
+                new=AsyncMock(return_value=[]),
             ),
             patch(
                 "custom_components.beatify.server.game_views.er.async_get"
@@ -366,7 +371,7 @@ class TestStartGameReusesDiscoveryParse:
             resp = await view.post(make_start_game_request(hass, body))
 
         assert resp.status == 200
-        hass.async_add_executor_job.assert_not_awaited()
+        assert json.loads(resp.body)["warnings"] == []
 
 
 class TestRoundDurationProvenanceLog:
