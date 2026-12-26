@@ -220,6 +220,8 @@
     "theYearWas": "Het jaar was",
     "idleHaltBanner": "Spel gepauzeerd — niemand speelde deze ronde. Tik op Volgende ronde om door te gaan.",
     "idleHaltBannerGuest": "Spel gepauzeerd — niemand speelde deze ronde. De host start de volgende ronde.",
+    "idleHaltBannerFinal": "Spel gepauzeerd — niemand speelde deze ronde. Tik op Einduitslag om het spel af te ronden.",
+    "idleHaltBannerGuestFinal": "Spel gepauzeerd — niemand speelde deze ronde. De host laat zo de uitslag zien.",
     "funFact": "Leuk weetje",
     "funFactMore": "meer",
     "funFactLess": "minder",

@@ -220,6 +220,8 @@
     "theYearWas": "Das Jahr war",
     "idleHaltBanner": "Spielpause — in dieser Runde hat niemand mitgespielt. Tippe auf Nächste Runde, um weiterzuspielen.",
     "idleHaltBannerGuest": "Spielpause — in dieser Runde hat niemand mitgespielt. Der Gastgeber startet die nächste Runde.",
+    "idleHaltBannerFinal": "Spielpause — in dieser Runde hat niemand mitgespielt. Tippe auf Endergebnis, um das Spiel abzuschließen.",
+    "idleHaltBannerGuestFinal": "Spielpause — in dieser Runde hat niemand mitgespielt. Der Gastgeber zeigt gleich das Ergebnis.",
     "funFact": "Fun Fact",
     "funFactMore": "mehr",
     "funFactLess": "weniger",

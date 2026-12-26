@@ -163,6 +163,16 @@ describe('#2703 the TV explains a stalled round', () => {
         expect(visible('dashboard-idle-halt')).toBe(false);
     });
 
+    it('#4098: announces the results instead of a next round on the final round', async () => {
+        await broadcast({ ...REVEAL, idle_halt: true, last_round: true });
+        expect(byId('dashboard-idle-halt-text').textContent)
+            .toBe(i18n.en.reveal.idleHaltBannerGuestFinal);
+
+        await broadcast({ ...REVEAL, idle_halt: true, last_round: false });
+        expect(byId('dashboard-idle-halt-text').textContent)
+            .toBe(i18n.en.reveal.idleHaltBannerGuest);
+    });
+
     it('shows the audience sentence when the game is idle-halted', async () => {
         await broadcast({ ...REVEAL, idle_halt: true });
         expect(visible('dashboard-idle-halt')).toBe(true);

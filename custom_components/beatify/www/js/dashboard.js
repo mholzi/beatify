@@ -2809,7 +2809,7 @@
      * `data-i18n` attribute stays on the element so a mid-game language switch
      * re-renders it (`initPageTranslations`).
      *
-     * @param {Object} data - REVEAL state data (reads `idle_halt`)
+     * @param {Object} data - REVEAL state data (reads `idle_halt`, `last_round`)
      */
     function renderIdleHaltBanner(data) {
         var banner = document.getElementById('dashboard-idle-halt');
@@ -2819,8 +2819,14 @@
         if (!halted) return;
         var textEl = document.getElementById('dashboard-idle-halt-text');
         if (!textEl) return;
-        var text = utils.t('reveal.idleHaltBannerGuest');
-        if (text && text !== 'reveal.idleHaltBannerGuest') textEl.textContent = text;
+        // #4098: on the final round the host shows the results, there is no
+        // next round to announce.
+        var key = data.last_round
+            ? 'reveal.idleHaltBannerGuestFinal'
+            : 'reveal.idleHaltBannerGuest';
+        textEl.setAttribute('data-i18n', key);
+        var text = utils.t(key);
+        if (text && text !== key) textEl.textContent = text;
     }
 
     /**

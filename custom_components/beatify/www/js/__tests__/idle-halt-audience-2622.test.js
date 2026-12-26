@@ -164,6 +164,41 @@ describe('#2622 idle-halt banner speaks to its reader', () => {
         expect(els['reveal-idle-halt'].classList.contains('hidden')).toBe(true);
     });
 
+    it('#4098: the final round announces results, not a next round', () => {
+        const banner = els['reveal-idle-halt'];
+        const text = els['reveal-idle-halt-text'];
+        for (const [isHost, isFinal, key] of [
+            [false, false, 'idleHaltBannerGuest'],
+            [false, true, 'idleHaltBannerGuestFinal'],
+            [true, false, 'idleHaltBanner'],
+            [true, true, 'idleHaltBannerFinal'],
+        ]) {
+            renderIdleHalt(banner, true, isHost, isFinal);
+            expect(text.textContent).toBe(i18n.en.reveal[key]);
+            expect(text.getAttribute('data-i18n')).toBe(`reveal.${key}`);
+        }
+    });
+
+    it('#4098: updateRevealView passes last_round through', () => {
+        mockState.playerName = 'Bob';
+        updateRevealView({
+            idle_halt: true, last_round: true, song: {},
+            players: [{ name: 'Bob', is_admin: false }],
+        });
+        expect(els['reveal-idle-halt-text'].textContent)
+            .toBe(i18n.en.reveal.idleHaltBannerGuestFinal);
+    });
+
+    it('#4098: the final-round sentences exist in all six locales', () => {
+        for (const l of LOCALES) {
+            const { idleHaltBannerFinal: host, idleHaltBannerGuestFinal: guest } = i18n[l].reveal;
+            expect(host, `${l}: host`).toBeTruthy();
+            expect(host, `${l}: names the button`).toContain(i18n[l].leaderboard.finalResults);
+            expect(guest, `${l}: guest`).toBeTruthy();
+            expect(guest, `${l}: imperative`).not.toContain(TAP_VERB[l]);
+        }
+    });
+
     it('survives a page without the banner', () => {
         expect(() => renderIdleHalt(null, true, false)).not.toThrow();
     });

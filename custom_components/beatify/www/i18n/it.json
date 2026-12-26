@@ -220,6 +220,8 @@
     "theYearWas": "L'anno era",
     "idleHaltBanner": "Partita ferma: nessuno ha giocato questo turno. Tocca Turno successivo per proseguire.",
     "idleHaltBannerGuest": "Partita ferma: nessuno ha giocato questo turno. L'host avvierà il turno successivo.",
+    "idleHaltBannerFinal": "Partita ferma: nessuno ha giocato questo turno. Tocca Risultati finali per concludere.",
+    "idleHaltBannerGuestFinal": "Partita ferma: nessuno ha giocato questo turno. L'host mostrerà i risultati.",
     "funFact": "Curiosità",
     "funFactMore": "altro",
     "funFactLess": "meno",
