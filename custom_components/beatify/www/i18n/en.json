@@ -220,6 +220,8 @@
     "theYearWas": "The year was",
     "idleHaltBanner": "Game idle — no one played this round. Tap Next round to keep going.",
     "idleHaltBannerGuest": "Game idle — no one played this round. The host will start the next round.",
+    "idleHaltBannerFinal": "Game idle — no one played this round. Tap Final Results to finish the game.",
+    "idleHaltBannerGuestFinal": "Game idle — no one played this round. The host will show the results.",
     "funFact": "Fun fact",
     "funFactMore": "more",
     "funFactLess": "less",
@@ -285,7 +287,9 @@
       "onlyPercent": "Only {percent}% of all players guess it right.",
       "empty": "No stats for this round yet.",
       "avgLate": "{n} years late",
+      "avgLateOne": "{n} year late",
       "avgEarly": "{n} years early",
+      "avgEarlyOne": "{n} year early",
       "yearOff": "{n} year off",
       "yearsOff": "{n} years off"
     },

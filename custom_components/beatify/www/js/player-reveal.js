@@ -186,6 +186,9 @@ export function renderCollection(player) {
 export var IDLE_HALT_KEYS = {
     host: 'reveal.idleHaltBanner',
     guest: 'reveal.idleHaltBannerGuest',
+    // #4098: on the final round there is no next round to announce.
+    hostFinal: 'reveal.idleHaltBannerFinal',
+    guestFinal: 'reveal.idleHaltBannerGuestFinal',
 };
 
 /**
@@ -202,8 +205,9 @@ export var IDLE_HALT_KEYS = {
  * @param {HTMLElement|null} banner - #reveal-idle-halt
  * @param {boolean} halted - server's idle_halt flag
  * @param {boolean} isHost - is this phone the host's?
+ * @param {boolean} [isFinal] - server's last_round flag (#4098)
  */
-export function renderIdleHalt(banner, halted, isHost) {
+export function renderIdleHalt(banner, halted, isHost, isFinal) {
     if (!banner) return;
     banner.classList.toggle('hidden', !halted);
     if (!halted) return;
@@ -211,7 +215,9 @@ export function renderIdleHalt(banner, halted, isHost) {
     var textEl = document.getElementById('reveal-idle-halt-text');
     if (!textEl) return;
 
-    var key = isHost ? IDLE_HALT_KEYS.host : IDLE_HALT_KEYS.guest;
+    var key = isHost
+        ? (isFinal ? IDLE_HALT_KEYS.hostFinal : IDLE_HALT_KEYS.host)
+        : (isFinal ? IDLE_HALT_KEYS.guestFinal : IDLE_HALT_KEYS.guest);
     textEl.setAttribute('data-i18n', key);
     var text = typeof utils.t === 'function' ? utils.t(key) : '';
     if (text && text !== key) textEl.textContent = text;
@@ -261,7 +267,7 @@ export function updateRevealView(data) {
     // #1012 follow-up: idle-halt notice — the round ended with zero guesses,
     // playback has stopped, and the game is holding here until "Next round".
     // #2622: the sentence depends on the reader, see renderIdleHalt().
-    renderIdleHalt(document.getElementById('reveal-idle-halt'), !!data.idle_halt, isHost);
+    renderIdleHalt(document.getElementById('reveal-idle-halt'), !!data.idle_halt, isHost, !!data.last_round);
 
     // #2646: the host dropped this round instead of scoring it. Without the
     // banner a player who answered sees a reveal, a year and a score that did
@@ -2285,9 +2291,16 @@ export function renderRoundStatsSheet() {
             if (avgDiff === 0) {
                 avgSub = utils.t('analytics.onTarget') || 'On target';
             } else if (avgDiff != null) {
-                avgSub = avgDiff > 0
-                    ? utils.t('reveal.stats.avgLate', { n: avgDiff })
-                    : utils.t('reveal.stats.avgEarly', { n: -avgDiff });
+                // #4097: n === 1 takes its own key ("1 year early").
+                if (avgDiff > 0) {
+                    avgSub = avgDiff === 1
+                        ? utils.t('reveal.stats.avgLateOne', { n: 1 })
+                        : utils.t('reveal.stats.avgLate', { n: avgDiff });
+                } else {
+                    avgSub = avgDiff === -1
+                        ? utils.t('reveal.stats.avgEarlyOne', { n: 1 })
+                        : utils.t('reveal.stats.avgEarly', { n: -avgDiff });
+                }
             }
             cards.push(
                 '<div class="stats-card">' +

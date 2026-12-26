@@ -77,3 +77,30 @@ def test_templated_facts_do_not_double_the_preposition(
         if re.search(doubled, fact := song.get(f"fun_fact_{language}", ""))
     ]
     assert bad == []
+
+
+def test_films_are_not_called_tv_series() -> None:
+    """#4096: film entries carried the "TV series" template."""
+    films = {
+        "Titanic",
+        "Jaws",
+        "Edward Scissorhands",
+        "The Batman (2022)",
+        "Oppenheimer",
+        "Dirty Dancing",
+    }
+    bad = [
+        (song["title"], language)
+        for song in _songs("movies-100-greatest-themes.json")
+        if song.get("movie") in films
+        for language, slot in (
+            ("", "TV series “"),
+            ("_de", "Fernsehserie „"),
+            ("_es", "la serie «"),
+            ("_fr", "à la série «"),
+            ("_it", "serie televisiva «"),
+            ("_nl", "televisieserie “"),
+        )
+        if slot in song.get(f"fun_fact{language}", "")
+    ]
+    assert bad == []

@@ -220,6 +220,8 @@
     "theYearWas": "Het jaar was",
     "idleHaltBanner": "Spel gepauzeerd — niemand speelde deze ronde. Tik op Volgende ronde om door te gaan.",
     "idleHaltBannerGuest": "Spel gepauzeerd — niemand speelde deze ronde. De host start de volgende ronde.",
+    "idleHaltBannerFinal": "Spel gepauzeerd — niemand speelde deze ronde. Tik op Einduitslag om het spel af te ronden.",
+    "idleHaltBannerGuestFinal": "Spel gepauzeerd — niemand speelde deze ronde. De host laat zo de uitslag zien.",
     "funFact": "Leuk weetje",
     "funFactMore": "meer",
     "funFactLess": "minder",
@@ -285,7 +287,9 @@
       "onlyPercent": "Slechts {percent}% van de spelers raadt het goed.",
       "empty": "Nog geen statistieken.",
       "avgLate": "{n} jaar later",
+      "avgLateOne": "{n} jaar later",
       "avgEarly": "{n} jaar eerder",
+      "avgEarlyOne": "{n} jaar eerder",
       "yearOff": "{n} jaar ernaast",
       "yearsOff": "{n} jaar ernaast"
     },

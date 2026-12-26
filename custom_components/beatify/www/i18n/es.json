@@ -220,6 +220,8 @@
     "theYearWas": "El año era",
     "idleHaltBanner": "Partida en pausa — nadie jugó esta ronda. Toca «Siguiente ronda» para continuar.",
     "idleHaltBannerGuest": "Partida en pausa — nadie jugó esta ronda. El anfitrión iniciará la siguiente ronda.",
+    "idleHaltBannerFinal": "Partida en pausa — nadie jugó esta ronda. Toca «Resultados finales» para terminar.",
+    "idleHaltBannerGuestFinal": "Partida en pausa — nadie jugó esta ronda. El anfitrión mostrará los resultados.",
     "funFact": "Dato curioso",
     "funFactMore": "más",
     "funFactLess": "menos",
@@ -285,7 +287,9 @@
       "onlyPercent": "Solo el {percent}% de los jugadores acierta.",
       "empty": "Aún no hay estadísticas.",
       "avgLate": "{n} años de más",
+      "avgLateOne": "{n} año de más",
       "avgEarly": "{n} años de menos",
+      "avgEarlyOne": "{n} año de menos",
       "yearOff": "{n} año de diferencia",
       "yearsOff": "{n} años de diferencia"
     },

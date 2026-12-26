@@ -3564,7 +3564,18 @@ function showAdminRevealView(data) {
     // #1012 follow-up: idle-halt notice — the round ended with zero guesses,
     // playback has stopped, and the game is holding here until "Next round".
     var idleHalt = document.getElementById('admin-reveal-idle-halt');
-    if (idleHalt) idleHalt.classList.toggle('hidden', !data.idle_halt);
+    if (idleHalt) {
+        idleHalt.classList.toggle('hidden', !data.idle_halt);
+        // #4098: on the final round the button to tap is "Final Results".
+        var idleHaltText = idleHalt.querySelector('[data-i18n]');
+        if (idleHaltText) {
+            var idleHaltKey = data.last_round
+                ? 'reveal.idleHaltBannerFinal'
+                : 'reveal.idleHaltBanner';
+            idleHaltText.setAttribute('data-i18n', idleHaltKey);
+            idleHaltText.textContent = BeatifyI18n.t(idleHaltKey);
+        }
+    }
 
     // #2646: the host dropped this round instead of scoring it.
     renderVoidedBanner(document, 'admin-reveal-voided', data);

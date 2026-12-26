@@ -220,6 +220,8 @@
     "theYearWas": "Das Jahr war",
     "idleHaltBanner": "Spielpause — in dieser Runde hat niemand mitgespielt. Tippe auf Nächste Runde, um weiterzuspielen.",
     "idleHaltBannerGuest": "Spielpause — in dieser Runde hat niemand mitgespielt. Der Gastgeber startet die nächste Runde.",
+    "idleHaltBannerFinal": "Spielpause — in dieser Runde hat niemand mitgespielt. Tippe auf Endergebnis, um das Spiel abzuschließen.",
+    "idleHaltBannerGuestFinal": "Spielpause — in dieser Runde hat niemand mitgespielt. Der Gastgeber zeigt gleich das Ergebnis.",
     "funFact": "Fun Fact",
     "funFactMore": "mehr",
     "funFactLess": "weniger",
@@ -285,7 +287,9 @@
       "onlyPercent": "Nur {percent}% aller Spieler raten richtig.",
       "empty": "Noch keine Statistiken.",
       "avgLate": "{n} Jahre zu spät",
+      "avgLateOne": "{n} Jahr zu spät",
       "avgEarly": "{n} Jahre zu früh",
+      "avgEarlyOne": "{n} Jahr zu früh",
       "yearOff": "{n} Jahr daneben",
       "yearsOff": "{n} Jahre daneben"
     },

@@ -220,6 +220,8 @@
     "theYearWas": "L'année était",
     "idleHaltBanner": "Jeu en pause — personne n'a joué ce tour. Appuie sur « Tour suivant » pour continuer.",
     "idleHaltBannerGuest": "Jeu en pause — personne n'a joué ce tour. L'hôte lancera le tour suivant.",
+    "idleHaltBannerFinal": "Jeu en pause — personne n'a joué ce tour. Appuie sur « Résultats finaux » pour terminer.",
+    "idleHaltBannerGuestFinal": "Jeu en pause — personne n'a joué ce tour. L'hôte affichera les résultats.",
     "funFact": "Le savais-tu",
     "funFactMore": "plus",
     "funFactLess": "moins",
@@ -285,7 +287,9 @@
       "onlyPercent": "Seulement {percent}% des joueurs trouvent.",
       "empty": "Pas encore de stats.",
       "avgLate": "{n} ans de trop",
+      "avgLateOne": "{n} an de trop",
       "avgEarly": "{n} ans de moins",
+      "avgEarlyOne": "{n} an de moins",
       "yearOff": "{n} an d'écart",
       "yearsOff": "{n} ans d'écart"
     },
