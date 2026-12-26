@@ -264,12 +264,17 @@ ADMIN_ONLY_KEYS: frozenset[str] = frozenset(
 #: along. The host's phone is a player socket, so it receives the redacted copy
 #: — never the admin copy, which carries the round's answer. The encore offer
 #: (#2503) is the host's decision, not a secret about the song, so the host's
-#: player socket gets exactly these two keys on top of the redacted copy.
-#: #2586 adds the next-round settings for the same reason: a host decision, no
-#: secret about the song. Guests never get any of them. Must stay a subset of
-#: :data:`ADMIN_ONLY_KEYS`.
+#: player socket gets it on top of the redacted copy. #2586 adds the next-round
+#: settings and #4109 the "End round" numbers for the same reason: a host
+#: decision, no secret about the song. Guests never get any of them. Must stay
+#: a subset of :data:`ADMIN_ONLY_KEYS`.
 HOST_PLAYER_KEYS: frozenset[str] = frozenset(
-    {"encore_available", "encore_rounds", "next_round_settings"}
+    {
+        "admin_round_end_preview",
+        "encore_available",
+        "encore_rounds",
+        "next_round_settings",
+    }
 )
 
 
@@ -283,12 +288,19 @@ def state_for_host_player(
     :data:`HOST_PLAYER_KEYS` ``message`` carries — nothing else from the admin
     copy. When ``message`` carries none of them, ``player_copy`` itself is
     returned so the broadcast path serializes no third variant.
+
+    #4109: this host is also a contestant, so the round-end preview arrives
+    without the name of the player Sudden Death would cut. The card then says
+    that somebody is eliminated, from ``elimination_possible``.
     """
     if not isinstance(message, dict) or not isinstance(player_copy, dict):
         return player_copy
     extra = {key: message[key] for key in HOST_PLAYER_KEYS if key in message}
     if not extra:
         return player_copy
+    preview = extra.get("admin_round_end_preview")
+    if isinstance(preview, dict):
+        extra["admin_round_end_preview"] = {**preview, "eliminated": None}
     return {**player_copy, **extra}
 
 
