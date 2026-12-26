@@ -13,6 +13,9 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from custom_components.beatify.services.playback import late_start_guard as lsg
+from custom_components.beatify.services.playback.music_assistant import (
+    _normalize_for_match,
+)
 from custom_components.beatify.services.playback.late_start_guard import (
     MA_ENDGAME_MAX_STOPS,
     MA_STALE_START_MAX_CORRECTIONS,
@@ -619,3 +622,22 @@ async def test_only_the_abandoned_song_is_matched_across_editions_3814(
     rig.fire(rig.subs[0].cb, "playing", SPOTIFY_RELINKED, title, artist)
     await rig.drain()
     assert rig.calls("correct") == []
+
+
+# -- #4124: Music Assistant joins several artists with "/" --------------------
+
+
+def test_slash_joined_artists_on_a_relinked_id_are_detected_4124(rig):
+    rig.guard._normalize = _normalize_for_match  # what the strategy injects
+    title = "Indiana Jones Theme"
+    stored = "John Williams, Philharmonic Symphony Orchestra, Richard Hayman"
+    rig.abandon(key=rig.guard.song_key({"artist": stored, "title": title}))
+
+    stale = rig.guard.stale_start_in(
+        SPOTIFY_RELINKED,
+        ["q2h9Au8V"],
+        title,
+        "John Williams/Philharmonic Symphony Orchestra/Richard Hayman",
+    )
+
+    assert stale == SKIPPED
