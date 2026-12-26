@@ -1475,6 +1475,8 @@ async def async_load_playlist_songs(
         return None
     sig, content = result
     if content is None:
+        # Unchanged signature: only possible when a cached entry was passed in.
+        assert cached is not None
         return cached["content"]
 
     _drop_cached_songs(store, key)
