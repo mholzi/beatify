@@ -2832,6 +2832,15 @@ body.theme-dark .end-stage-layout .podium-place.podium-1 .podium-name {
     background: linear-gradient(180deg, rgba(255, 211, 77, 0.3), rgba(255, 211, 77, 0.06));
     border-color: rgba(255, 211, 77, 0.5); box-shadow: 0 0 50px rgba(255, 211, 77, 0.2);
 }
+/* #4088: a tie for second is drawn as a tie, too. A rank-2 player on stand 3
+   gets the second-place pedestal (height, label, silver), so both stand level. */
+.end-stage-layout .podium-place.podium-place--second .podium-place-lbl { font-size: calc(3.4 * var(--u)); }
+.end-stage-layout .podium-place.podium-place--second .podium-avatar { box-shadow: 0 0 0 4px rgba(200, 210, 230, 0.22); }
+.end-stage-layout .podium-place.podium-place--second .podium-stand {
+    height: calc(7.5 * var(--u));
+    background: linear-gradient(180deg, rgba(200, 210, 230, 0.18), rgba(200, 210, 230, 0.04));
+    border-color: rgba(200, 210, 230, 0.34);
+}
 /* The crown element exists on every stand; only rank 1 shows it. */
 .end-stage-layout .podium-place:not(.podium-1):not(.podium-place--first) .podium-crown { display: none; }
 .end-stage-layout .end-podium-wrap:has(.end-rest--dense) .podium-place.podium-place--first .podium-stand { height: calc(8 * var(--u)); }
@@ -2910,6 +2919,7 @@ body.theme-dark .end-stage-layout .podium-place.podium-1 .podium-name {
 .end-stage-layout .end-podium-wrap:has(.end-rest--dense) .podium-1 .podium-stand { height: calc(8 * var(--u)); }
 .end-stage-layout .end-podium-wrap:has(.end-rest--dense) .podium-2 .podium-stand { height: calc(5.5 * var(--u)); }
 .end-stage-layout .end-podium-wrap:has(.end-rest--dense) .podium-3 .podium-stand { height: calc(3.8 * var(--u)); }
+.end-stage-layout .end-podium-wrap:has(.end-rest--dense) .podium-place.podium-place--second .podium-stand { height: calc(5.5 * var(--u)); }
 .end-stage-layout .end-rest--dense .end-rest-rank { width: calc(1.6 * var(--u)); height: calc(1.6 * var(--u)); font-size: calc(0.75 * var(--u)); }
 .end-stage-layout .end-rest-rank {
     display: grid; place-items: center; flex: none;
