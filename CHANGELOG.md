@@ -4,6 +4,9 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+### Fixed
+- **Library scans during a game** (#4114): saving scan progress merges the pool in a background thread instead of on the event loop.
+
 ## [5.1.5-rc2] - 2026-12-26
 
 Second candidate for 5.1.5: a calmer host flow, a lobby that stays current, and fixes to result screens and movie data. Thanks to **@ysfce** for five of these fixes.
