@@ -7,6 +7,23 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 ### Added
 - **Start a game from Home Assistant** (#4111): `beatify.start_game` opens a lobby with the last saved setup, for a dashboard button or an NFC tag.
 
+## [5.1.5-rc2] - 2026-12-26
+
+Second candidate for 5.1.5: a calmer host flow, a lobby that stays current, and fixes to result screens and movie data. Thanks to **@ysfce** for five of these fixes.
+
+### Fixed
+- **Streak shield** (#4107): a held shield now absorbs a missed round, not only a wrong answer.
+- **Sitting out the last guest** (#4108): the round ends at once instead of running out the timer.
+- **End round on the host's phone** (#4109): the phone shows what ending the round costs, like the admin page.
+- **Lobby settings** (#4110): TV and phones follow every change to rounds, difficulty, game mode and playlists.
+- **Final round banner** (#4098): when nobody answered, it announces the results instead of a next round.
+- **Game-over screen** (#4087): short runner-up names are no longer cut off.
+- **TV podium** (#4088): players tied for second stand at the same height.
+- **Film Buff award** (#4089): the clapper emoji appears once.
+- **Round statistics** (#4097): a distance of one year reads in the singular.
+- **Abandoned song starts** (#4095): they stay guarded when another game is created.
+- **Movie playlist** (#4096, #4090): fun facts call films films, and the M\*A\*S\*H theme title loses its doubled quotes.
+
 ## [5.1.5-rc1] - 2026-12-26
 
 First candidate for 5.1.5: two fixes from the 5.1.4 live test.
