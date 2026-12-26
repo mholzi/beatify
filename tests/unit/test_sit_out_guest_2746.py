@@ -20,11 +20,13 @@ survives the removal and the phone already holds everything a return needs.
 from __future__ import annotations
 
 from typing import Any
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
 from custom_components.beatify.game.config import GameOptions
 from custom_components.beatify.game.state import GamePhase, GameState
+from custom_components.beatify.server.ws_handlers.admin import admin_kick_player
 
 from tests.conftest import make_game_state
 
@@ -203,3 +205,47 @@ class TestComingBack:
 
         assert game.apply_pending_rejoins() == ["Tom"]
         assert nina.sat_out_by_host is False
+
+
+class TestSittingOutTheLastMissingGuest:
+    """#4108: the round ends when the only guest it waits for is sat out."""
+
+    @staticmethod
+    async def _sit_out_tom(answered: tuple[str, ...]) -> tuple[GameState, list]:
+        state = make_game_state()
+        state.create_game(
+            playlists=["test.json"],
+            songs=_songs(),
+            media_player="media_player.party",
+            base_url="http://localhost:8123",
+            options=GameOptions(),
+        )
+        for name in ("Markus", "Anna", "Tom"):
+            _seat(state, name, ws=_live_ws())
+        state.set_admin("Markus")
+        state._set_phase(GamePhase.PLAYING)
+        state.current_song = _songs(1)[0]
+        for name in answered:
+            state.get_player(name).submit_guess(1980, 1.0)
+
+        phases: list[GamePhase] = []
+        handler = MagicMock()
+        handler.broadcast_state = AsyncMock(
+            side_effect=lambda: phases.append(state.phase)
+        )
+        await admin_kick_player(handler, AsyncMock(), {"player_name": "Tom"}, state)
+        assert state.get_player("Tom").sat_out_by_host is True
+        return state, phases
+
+    async def test_everybody_else_has_answered(self):
+        state, phases = await self._sit_out_tom(("Markus", "Anna"))
+
+        assert state.phase is GamePhase.REVEAL
+        # The room is told after the reveal, not with a stale PLAYING frame.
+        assert phases[-1] is GamePhase.REVEAL
+
+    async def test_somebody_else_is_still_guessing(self):
+        state, phases = await self._sit_out_tom(("Markus",))
+
+        assert state.phase is GamePhase.PLAYING
+        assert phases == [GamePhase.PLAYING]
