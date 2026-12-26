@@ -10,7 +10,7 @@ import random
 import re
 from collections.abc import Callable
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, NamedTuple
 
 from custom_components.beatify.const import (
     DOMAIN,
@@ -1192,8 +1192,16 @@ def count_songs_per_provider(songs: list[dict[str, Any]]) -> dict[str, int]:
     return counts
 
 
-# hass.data[DOMAIN] key holding the memoised discovery result (#1704).
+# hass.data[DOMAIN] key holding the memoised discovery result (#1704). Metadata
+# only (#4113): the songs are loaded per file on demand, see
+# ``async_load_playlist_songs``.
 _DISCOVERY_CACHE_KEY = "_playlist_discovery_cache"
+
+# Parsed songs per playlist file (#4113), filled on demand and dropped after a
+# while — the same trade the library pool makes (``library/pool.py``): a second
+# load during a party is a dict lookup, an idle Raspberry Pi holds nothing.
+_SONG_CACHE_KEY = "_playlist_song_cache"
+_SONG_CACHE_TTL = 900.0  # seconds
 
 # --- Transient smart-mix files (#1538 / #1547, excluded here since #2639) ----
 # The Smart Playlist Mixer writes one throwaway document per game start to
@@ -1245,7 +1253,7 @@ _DiscoverySig = tuple[tuple[str, int, int], ...]
 
 def _discover_playlists_sync(
     playlist_dir: Path, cached_sig: _DiscoverySig | None
-) -> tuple[list[dict], dict[str, list[dict[str, Any]]], _DiscoverySig] | None:
+) -> tuple[list[dict], _DiscoverySig] | None:
     """Walk + read + parse + validate + count every playlist, in ONE executor job.
 
     #1704: previously only the raw file reads ran in the executor while
@@ -1255,16 +1263,16 @@ def _discover_playlists_sync(
 
     Returns ``None`` when ``cached_sig`` matches the current on-disk signature
     (i.e. nothing changed → the caller reuses its cached result). Otherwise
-    returns ``(metas, songs_by_path, signature)`` where ``metas`` is the public
-    discovery payload (unchanged shape) and ``songs_by_path`` maps each playlist
-    path to its parsed song list so callers (the mixer) can reuse the parse
-    instead of re-reading the file.
+    returns ``(metas, signature)`` where ``metas`` is the public discovery
+    payload. The parsed songs are deliberately dropped file by file (#4113):
+    keeping them held the whole catalogue in memory, and held it twice while a
+    changed catalogue was being re-parsed.
     """
     if not playlist_dir.exists():
         empty_sig: _DiscoverySig = ()
         if cached_sig == empty_sig:
             return None
-        return [], {}, empty_sig
+        return [], empty_sig
 
     # Offload blocking glob to executor to avoid scandir in event loop (#516).
     # Transient smart-mix files are skipped here so neither the signature nor
@@ -1287,7 +1295,6 @@ def _discover_playlists_sync(
         return None
 
     playlists: list[dict] = []
-    songs_by_path: dict[str, list[dict[str, Any]]] = {}
     for json_file in json_files:
         try:
             rel = json_file.relative_to(playlist_dir)
@@ -1311,13 +1318,9 @@ def _discover_playlists_sync(
                 )
                 continue
 
-            path_str = str(json_file)
-            # #1704: retain the parsed songs so the mixer reuses this parse
-            # instead of re-reading + re-parsing every tag file a second time.
-            songs_by_path[path_str] = songs
             playlists.append(
                 {
-                    "path": path_str,
+                    "path": str(json_file),
                     "filename": json_file.name,
                     "name": data.get("name", json_file.stem),
                     "source": source,
@@ -1371,20 +1374,18 @@ def _discover_playlists_sync(
             continue
 
     _LOGGER.debug("Found %d playlists", len(playlists))
-    return playlists, songs_by_path, signature
+    return playlists, signature
 
 
-async def async_discover_playlists_detailed(
-    hass: HomeAssistant,
-) -> tuple[list[dict], dict[str, list[dict[str, Any]]]]:
-    """Discover playlists, returning both the metas and the parsed songs per path.
+async def async_discover_playlists(hass: HomeAssistant) -> list[dict]:
+    """Discover all playlist files in the playlist directory (memoised, #1704).
 
-    #1704: memoised. The entire walk/read/parse/validate/count runs in ONE
-    executor job (never on the event loop) and the result is cached in
-    ``hass.data[DOMAIN]`` keyed by an on-disk signature (path set + each file's
-    mtime + size). A cache hit re-uses the parsed result; any save / mix / delete
-    changes the signature and transparently invalidates it — no explicit hook in
-    the write paths, and no staleness.
+    The entire walk/read/parse/validate/count runs in ONE executor job (never on
+    the event loop) and the resulting metadata is cached in ``hass.data[DOMAIN]``
+    keyed by an on-disk signature (path set + each file's mtime + size). A cache
+    hit re-uses the result; any save / mix / delete changes the signature and
+    transparently invalidates it — no explicit hook in the write paths, and no
+    staleness.
     """
     playlist_dir = get_playlist_directory(hass)
     domain_data = hass.data.setdefault(DOMAIN, {})
@@ -1401,22 +1402,89 @@ async def async_discover_playlists_detailed(
     )
 
     if result is None:
-        # Signature unchanged → serve the memoised parse.
-        return cache["metas"], cache["songs_by_path"]
+        # Signature unchanged → serve the memoised metadata.
+        return cache["metas"]
 
-    metas, songs_by_path, signature = result
-    domain_data[_DISCOVERY_CACHE_KEY] = {
-        "sig": signature,
-        "metas": metas,
-        "songs_by_path": songs_by_path,
-    }
-    return metas, songs_by_path
-
-
-async def async_discover_playlists(hass: HomeAssistant) -> list[dict]:
-    """Discover all playlist files in the playlist directory (memoised, #1704)."""
-    metas, _ = await async_discover_playlists_detailed(hass)
+    metas, signature = result
+    domain_data[_DISCOVERY_CACHE_KEY] = {"sig": signature, "metas": metas}
     return metas
+
+
+# (mtime_ns, size) of one playlist file: the key of its cached song list.
+_FileSig = tuple[int, int]
+
+
+class PlaylistSongs(NamedTuple):
+    """The parsed content of one playlist file that a game needs."""
+
+    songs: list[dict[str, Any]]
+    name: Any  # the document's raw "name" value, if any
+
+
+def _read_playlist_songs(
+    path: Path, cached_sig: _FileSig | None
+) -> tuple[_FileSig, PlaylistSongs | None] | None:
+    """Stat and, if changed, read + parse one playlist file (blocking).
+
+    Returns ``None`` when the file does not exist, ``(sig, None)`` when
+    ``cached_sig`` is still current, and ``(sig, content)`` otherwise. Read and
+    parse errors raise ``OSError`` / ``ValueError``.
+    """
+    try:
+        st = path.stat()
+    except FileNotFoundError:
+        return None
+    sig = (st.st_mtime_ns, st.st_size)
+    if sig == cached_sig:
+        return sig, None
+    parsed = json.loads(path.read_text(encoding="utf-8"))
+    return sig, PlaylistSongs(parsed.get("songs", []), parsed.get("name"))
+
+
+def _drop_cached_songs(store: dict[str, Any], key: str) -> None:
+    """Forget one file's cached songs (and cancel its eviction timer)."""
+    cached = store.pop(key, None)
+    if cached is not None:
+        cached["evict"].cancel()
+
+
+async def async_load_playlist_songs(
+    hass: HomeAssistant, path: Path
+) -> PlaylistSongs | None:
+    """Load one playlist file's songs for READ-ONLY use (#4113).
+
+    Cached per file, keyed by mtime and size so any write is picked up by the
+    next load, and evicted ``_SONG_CACHE_TTL`` seconds after it was read.
+    Returns ``None`` when the file does not exist.
+
+    THE RETURNED LIST IS SHARED. Callers must not mutate it or its songs.
+
+    Transient smart-mix files are never cached: each is read by exactly one
+    game start.
+    """
+    store: dict[str, Any] = hass.data.setdefault(DOMAIN, {}).setdefault(
+        _SONG_CACHE_KEY, {}
+    )
+    key = str(path)
+    cached = store.get(key)
+    result = await asyncio.get_running_loop().run_in_executor(
+        None, _read_playlist_songs, path, cached["sig"] if cached else None
+    )
+    if result is None:
+        _drop_cached_songs(store, key)
+        return None
+    sig, content = result
+    if content is None:
+        return cached["content"]
+
+    _drop_cached_songs(store, key)
+    if not is_transient_mix(path):
+        store[key] = {
+            "sig": sig,
+            "content": content,
+            "evict": hass.loop.call_later(_SONG_CACHE_TTL, store.pop, key, None),
+        }
+    return content
 
 
 # Every field a song may carry a playable URI in, as the create-game loader has
@@ -1456,10 +1524,10 @@ async def async_load_songs_from_paths(
     warnings: list[str] = []
     songs: list[dict[str, Any]] = []
 
-    # #1766: discovery already read + parsed every playlist file (memoised and
-    # off-loop). Reuse that parse instead of re-reading each ~600-song document
-    # on the event loop at this latency-sensitive moment.
-    metas, songs_by_path = await async_discover_playlists_detailed(hass)
+    # #4113: only the selected files are loaded, off the event loop, through the
+    # per-file cache. The memoised metadata supplies the display names.
+    metas = await async_discover_playlists(hass)
+    discovered = {str(m.get("path")) for m in metas}
     # #3906: the playlist's own display name travels with its songs, so the
     # share card can say "80s Hits" instead of title-casing the file name.
     names_by_path = {
@@ -1480,23 +1548,18 @@ async def async_load_songs_from_paths(
                 warnings.append(f"Invalid playlist path: {playlist_path}")
                 continue
 
-            playlist_songs = songs_by_path.get(str(full_path))
+            content = await async_load_playlist_songs(hass, full_path.resolve())
+            if content is None:
+                warnings.append(f"Playlist not found: {playlist_path}")
+                continue
+            playlist_songs = content.songs
             display_name = names_by_path.get(str(full_path))
-            if playlist_songs is None:
-                # Cache miss (added since the last discovery walk) — fall back
-                # to the executor read + parse so the loop stays unblocked.
-                resolved = full_path.resolve()
-                if not resolved.exists():
-                    warnings.append(f"Playlist not found: {playlist_path}")
-                    continue
-                file_content = await hass.async_add_executor_job(
-                    _read_playlist_text, resolved
-                )
-                parsed = json.loads(file_content)
-                playlist_songs = parsed.get("songs", [])
-                raw_name = parsed.get("name")
-                if isinstance(raw_name, str) and raw_name.strip():
-                    display_name = raw_name
+            if (
+                str(full_path) not in discovered
+                and isinstance(content.name, str)
+                and content.name.strip()
+            ):
+                display_name = content.name
 
             for song in playlist_songs:
                 has_uri = any(song.get(k) for k in _SONG_URI_FIELDS)
@@ -1515,11 +1578,6 @@ async def async_load_songs_from_paths(
             warnings.append(f"Failed to load {playlist_path}: {err}")
 
     return songs, warnings
-
-
-def _read_playlist_text(path: Path) -> str:
-    """Read a playlist file (blocking; callers hand this to the executor)."""
-    return path.read_text(encoding="utf-8")
 
 
 #: How many named tiles the end screen offers before the "search all" tile

@@ -182,8 +182,8 @@ def _discovery(names: dict[str, str]):
         for k, v in names.items()
     ]
     return patch(
-        "custom_components.beatify.game.playlist.async_discover_playlists_detailed",
-        AsyncMock(return_value=(metas, {})),
+        "custom_components.beatify.game.playlist.async_discover_playlists",
+        AsyncMock(return_value=metas),
     )
 
 
