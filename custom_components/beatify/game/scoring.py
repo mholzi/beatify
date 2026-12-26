@@ -1125,14 +1125,14 @@ class ScoringService:
                 )
                 player.score += player.movie_bonus + player.intro_bonus
             else:
-                player.previous_streak = player.streak
+                # A missed round is a miss like a wrong answer: a held shield
+                # absorbs it (#4107).
+                _apply_streak(player, 0, streak_achievements)
                 player.round_score = 0
                 player.base_score = 0
                 player.speed_multiplier = 1.0
                 player.years_off = None
                 player.missed_round = True
-                player.streak = 0
-                player.streak_bonus = 0
                 player.bet_outcome = None
                 player.artist_bonus = 0
                 # #1376: the movie quiz is an independent guess that stacks on
@@ -1209,14 +1209,13 @@ class ScoringService:
                 player.close_calls += 1
             player.round_scores.append(player.round_score)
         else:
-            player.previous_streak = player.streak
+            # A held shield absorbs a missed round too (#4107).
+            _apply_streak(player, 0, streak_achievements)
             player.round_score = 0
             player.base_score = 0
             player.speed_multiplier = 1.0
             player.years_off = None
             player.missed_round = True
-            player.streak = 0
-            player.streak_bonus = 0
             player.bet_outcome = None
             _score_artist_challenge(player, artist_challenge)
             if player.artist_bonus:

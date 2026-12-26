@@ -9,9 +9,11 @@ useless or permanent.
 
 from __future__ import annotations
 
+import pytest
+
 from custom_components.beatify.const import STREAK_MILESTONES
 from custom_components.beatify.game.player import PlayerSession
-from custom_components.beatify.game.scoring import _apply_streak
+from custom_components.beatify.game.scoring import ScoringService, _apply_streak
 
 
 def _player(**kwargs) -> PlayerSession:
@@ -105,6 +107,46 @@ class TestSpend:
         _wrong(p)
         _correct(p)
         assert p.streak == 4, "the next correct answer continues the run"
+
+
+def _no_answer(p, *, title_artist: bool) -> None:
+    ScoringService.score_player_round(
+        p,
+        correct_year=1990,
+        round_start_time=0.0,
+        round_duration=30.0,
+        difficulty="normal",
+        artist_challenge=None,
+        movie_challenge=None,
+        is_intro_round=False,
+        intro_round_start_time=None,
+        all_players=[p, PlayerSession(name="Bob", ws=None)],
+        streak_achievements={},
+        bet_tracking={},
+        title_artist_manager=object() if title_artist else None,
+    )
+
+
+@pytest.mark.parametrize("title_artist", [False, True], ids=["year", "title-artist"])
+class TestNoAnswer:
+    """A round without an answer is a miss like a wrong one (#4107)."""
+
+    def test_shield_absorbs_a_missed_round(self, title_artist):
+        p = _player(streak=3, streak_shield=True)
+        _no_answer(p, title_artist=title_artist)
+        assert p.missed_round is True
+        assert p.streak == 3
+        assert p.streak_shield is False
+        assert p.streak_shield_used_this_round is True
+        assert p.previous_streak == 0
+        assert (p.streak_bonus, p.round_score, p.score) == (0, 0, 0)
+
+    def test_without_a_shield_a_missed_round_breaks_the_streak(self, title_artist):
+        p = _player(streak=3)
+        _no_answer(p, title_artist=title_artist)
+        assert p.streak == 0
+        assert p.previous_streak == 3
+        assert p.streak_shield_used_this_round is False
 
 
 class TestLifetimes:
