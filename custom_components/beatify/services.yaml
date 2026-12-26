@@ -1,5 +1,6 @@
-# Home Assistant actions for a running game (#3306).
+# Home Assistant actions for a game (#3306, start: #4111).
 # Names, descriptions and the pause-reason labels live in translations/*.json.
+start_game:
 pause_game:
   fields:
     reason:

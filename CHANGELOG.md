@@ -4,6 +4,9 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+### Added
+- **Start a game from Home Assistant** (#4111): `beatify.start_game` opens a lobby with the last saved setup, for a dashboard button or an NFC tag.
+
 ### Fixed
 - **Library scans during a game** (#4114): saving scan progress merges the pool in a background thread instead of on the event loop.
 
