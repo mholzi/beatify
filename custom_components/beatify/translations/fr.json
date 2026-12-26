@@ -30,6 +30,10 @@
         }
     },
     "services": {
+        "start_game": {
+            "name": "Démarrer une partie",
+            "description": "Ouvre un nouveau salon Beatify avec la dernière configuration enregistrée (playlists, enceinte, réglages). Une partie en cours n'est pas touchée."
+        },
         "pause_game": {
             "name": "Mettre la partie en pause",
             "description": "Met en pause la partie Beatify en cours et affiche la raison sur la TV et sur tous les téléphones. Si elle est déjà en pause, seule l’annonce change.",
@@ -89,6 +93,21 @@
         },
         "cannot_end_now": {
             "message": "La partie ne peut pas être terminée pour l’instant."
+        },
+        "game_already_running": {
+            "message": "Une partie Beatify est déjà en cours. Terminez-la d'abord."
+        },
+        "no_saved_setup": {
+            "message": "Aucune configuration Beatify enregistrée. Terminez d'abord la configuration sur la page d'administration Beatify."
+        },
+        "speaker_unavailable": {
+            "message": "L'enceinte enregistrée {speaker} n'est pas disponible."
+        },
+        "not_set_up": {
+            "message": "Beatify n'est pas configuré. Rechargez l'intégration."
+        },
+        "no_url": {
+            "message": "Home Assistant n'a pas d'URL pour le code de connexion. Définissez-en une dans Paramètres, Système, Réseau."
         },
         "action_refused": {
             "message": "Beatify a refusé l’action : {message}"

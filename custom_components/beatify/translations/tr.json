@@ -30,6 +30,10 @@
         }
     },
     "services": {
+        "start_game": {
+            "name": "Oyunu başlat",
+            "description": "Son kaydedilen kurulumla (çalma listeleri, hoparlör, oyun ayarları) yeni bir Beatify lobisi açar. Devam eden bir oyuna dokunulmaz."
+        },
         "pause_game": {
             "name": "Oyunu duraklat",
             "description": "Çalışan Beatify oyununu duraklatır ve nedeni TV ile tüm telefonlarda gösterir. Yönetici zaten duraklatmışken çağrılırsa duyuruyu günceller.",
@@ -89,6 +93,21 @@
         },
         "cannot_end_now": {
             "message": "Oyun şu anda sonlandırılamıyor."
+        },
+        "game_already_running": {
+            "message": "Zaten devam eden bir Beatify oyunu var. Önce onu bitirin."
+        },
+        "no_saved_setup": {
+            "message": "Kaydedilmiş bir Beatify kurulumu yok. Önce Beatify yönetim sayfasında kurulumu tamamlayın."
+        },
+        "speaker_unavailable": {
+            "message": "Kayıtlı hoparlör {speaker} kullanılamıyor."
+        },
+        "not_set_up": {
+            "message": "Beatify kurulu değil. Entegrasyonu yeniden yükleyin."
+        },
+        "no_url": {
+            "message": "Home Assistant'ın katılım kodu için bir URL'si yok. Ayarlar, Sistem, Ağ bölümünden bir URL belirleyin."
         },
         "action_refused": {
             "message": "Beatify işlemi reddetti: {message}"

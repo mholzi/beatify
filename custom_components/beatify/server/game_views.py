@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import contextlib
 import functools
 import json
@@ -86,6 +87,8 @@ from custom_components.beatify.services.media_player import (
 )
 
 if TYPE_CHECKING:
+    from collections.abc import Awaitable, Callable
+
     from homeassistant.core import HomeAssistant
 
 _LOGGER = logging.getLogger(__name__)
@@ -209,7 +212,36 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
         if not self._check_rate_limit(client_ip):
             return _json_error("Too many requests", 429, code="RATE_LIMITED")
 
+        return await self.async_start_game(
+            request.json, functools.partial(self._get_base_url, request)
+        )
+
+    async def async_start_game(
+        self,
+        read_body: Callable[[], Awaitable[dict[str, Any]]],
+        get_base_url: Callable[[], str],
+    ) -> web.Response:
+        """The one start path, for the admin page and ``beatify.start_game``.
+
+        The caller has already authorised the request. ``read_body`` is only
+        awaited once the existing-game guard has passed.
+
+        #4111: one start at a time. The guard runs before several awaits, so a
+        double tap on an NFC tag (or a tap while the admin page is starting)
+        would otherwise pass it twice and replace the first lobby.
+        """
         data = self.hass.data.get(DOMAIN, {})
+        lock = data.setdefault("start_game_lock", asyncio.Lock())
+        async with lock:
+            return await self._async_start_game(data, read_body, get_base_url)
+
+    async def _async_start_game(
+        self,
+        data: dict[str, Any],
+        read_body: Callable[[], Awaitable[dict[str, Any]]],
+        get_base_url: Callable[[], str],
+    ) -> web.Response:
+        """Guard, validate and create the game (under the start lock)."""
         game_state = data.get("game")
 
         # #2675: there is exactly one composition root, and it is
@@ -254,7 +286,7 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
                 )
 
         try:
-            body = await request.json()
+            body = await read_body()
         except (ValueError, UnicodeDecodeError):
             return _json_error("Invalid JSON", 400, code="INVALID_REQUEST")
 
@@ -457,7 +489,7 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
             )
 
         # Get base URL for join URL construction (from request URL)
-        base_url = self._get_base_url(request)
+        base_url = get_base_url()
 
         # Validate platform compatibility (resolves #38, #39)
 
@@ -723,6 +755,17 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
                     tts_pre_round_delay=float(tts_config.get("tts_pre_round_delay", 0)),
                 )
                 await game_state.announce_game_start()
+
+        # #4111: ``beatify.start_game`` re-applies speaker, TTS and lights from
+        # this store. Lobby changes alone left it empty for a host who never
+        # touched those settings while a lobby was open.
+        output = {
+            key: body[key]
+            for key in ("media_player", "tts", "party_lights")
+            if body.get(key) is not None
+        }
+        with contextlib.suppress(Exception):
+            await async_save_game_output_settings(self.hass, output)
 
         # Broadcast to WebSocket clients
         ws_handler = data.get("ws_handler")

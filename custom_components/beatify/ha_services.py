@@ -1,6 +1,10 @@
-"""Home Assistant actions that drive a running game (#3306).
+"""Home Assistant actions that start and drive a game (#3306, #4111).
 
-``beatify.pause_game`` / ``resume_game`` / ``next_round`` / ``end_game``.
+``beatify.start_game`` / ``pause_game`` / ``resume_game`` / ``next_round`` /
+``end_game``.
+
+``start_game`` opens a lobby from the saved setup through
+``StartGameView.async_start_game``, the code behind the admin page's button.
 
 **Same handlers as the host's phone.** Each action calls the admin websocket's
 own sub-handler (``admin_pause_game`` and friends) rather than re-implementing
@@ -31,6 +35,7 @@ administrator. In Home Assistant terms (the same rule as
 
 from __future__ import annotations
 
+import json
 import logging
 from collections.abc import Awaitable, Callable
 from typing import TYPE_CHECKING, Any, cast
@@ -45,13 +50,20 @@ from homeassistant.exceptions import (
 from .const import (
     ATTR_REASON,
     DOMAIN,
+    ERR_GAME_ALREADY_STARTED,
+    ERR_MEDIA_PLAYER_UNAVAILABLE,
     SERVICE_END_GAME,
     SERVICE_NEXT_ROUND,
     SERVICE_PAUSE_GAME,
     SERVICE_PAUSE_REASONS,
     SERVICE_RESUME_GAME,
+    SERVICE_START_GAME,
     SERVICES,
 )
+from .server.game_views import StartGameView
+from .server.saved_start import start_body_from_setup
+from .server.serializers import _is_setup_complete
+from .server.setup_state import async_load_game_output_settings, read_setup
 from .server.ws_handlers.admin import (
     admin_end_game,
     admin_next_round,
@@ -166,8 +178,63 @@ async def _async_run_admin_action(
     )
 
 
+def _start_refusal(response: web.Response, speaker: str) -> ServiceValidationError:
+    """Translate the start view's error response into the action's error."""
+    payload = json.loads(cast("bytes", response.body))
+    code = payload.get("code")
+    message_key = payload.get("message_key")
+    if code in ("GAME_IN_LOBBY", ERR_GAME_ALREADY_STARTED):
+        return _translated("game_already_running")
+    if code == ERR_MEDIA_PLAYER_UNAVAILABLE or message_key == "MEDIA_PLAYER_NOT_FOUND":
+        return _translated("speaker_unavailable", speaker=speaker)
+    if message_key == "NOT_SET_UP":
+        return _translated("not_set_up")
+    return _translated("action_refused", message=str(payload.get("message") or code))
+
+
+def _base_url(hass: HomeAssistant) -> str:
+    """The address for the join QR code; there is no request to take it from."""
+    from homeassistant.helpers.network import NoURLAvailableError, get_url
+
+    try:
+        return get_url(hass)
+    except NoURLAvailableError as err:
+        raise _translated("no_url") from err
+
+
+async def _async_start_game(hass: HomeAssistant, call: ServiceCall) -> None:
+    """Authorize, then open a lobby from the saved setup."""
+    await async_require_admin(hass, call)
+
+    speaker = ""
+
+    async def _saved_body() -> dict[str, Any]:
+        nonlocal speaker
+        setup = await hass.async_add_executor_job(read_setup, hass)
+        if setup is None or not _is_setup_complete(setup):
+            raise _translated("no_saved_setup")
+        speaker = str(setup["last_player"])
+        output = await async_load_game_output_settings(hass)
+        return start_body_from_setup(setup, output)
+
+    response = await StartGameView(hass).async_start_game(
+        _saved_body, lambda: _base_url(hass)
+    )
+    if response.status != 200:
+        raise _start_refusal(response, speaker)
+    _LOGGER.info(
+        "Beatify action %s.%s ran (user=%s)",
+        call.domain,
+        call.service,
+        call.context.user_id or "automation",
+    )
+
+
 def async_register_services(hass: HomeAssistant) -> None:
-    """Register the four game-control actions."""
+    """Register the game actions."""
+
+    async def _start(call: ServiceCall) -> None:
+        await _async_start_game(hass, call)
 
     async def _pause(call: ServiceCall) -> None:
         short = call.data.get(ATTR_REASON)
@@ -188,6 +255,9 @@ def async_register_services(hass: HomeAssistant) -> None:
     async def _end(call: ServiceCall) -> None:
         await _async_run_admin_action(hass, call, admin_end_game, {})
 
+    hass.services.async_register(
+        DOMAIN, SERVICE_START_GAME, _start, schema=EMPTY_SCHEMA
+    )
     hass.services.async_register(
         DOMAIN, SERVICE_PAUSE_GAME, _pause, schema=PAUSE_GAME_SCHEMA
     )

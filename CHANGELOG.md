@@ -4,6 +4,9 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+### Added
+- **Start a game from Home Assistant** (#4111): `beatify.start_game` opens a lobby with the last saved setup, for a dashboard button or an NFC tag.
+
 ## [5.1.5-rc1] - 2026-12-26
 
 First candidate for 5.1.5: two fixes from the 5.1.4 live test.
