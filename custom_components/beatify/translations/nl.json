@@ -30,6 +30,10 @@
     }
   },
   "services": {
+    "start_game": {
+      "name": "Spel starten",
+      "description": "Opent een nieuwe Beatify-lobby met de laatst opgeslagen instellingen (afspeellijsten, speaker, spelinstellingen). Een lopend spel blijft ongemoeid."
+    },
     "pause_game": {
       "name": "Spel pauzeren",
       "description": "Pauzeert het lopende Beatify-spel en toont de reden op de tv en op elke telefoon. Staat het al op pauze, dan verandert alleen de melding.",
@@ -89,6 +93,21 @@
     },
     "cannot_end_now": {
       "message": "Het spel kan nu niet worden beëindigd."
+    },
+    "game_already_running": {
+      "message": "Er loopt al een Beatify-spel. Beëindig dat eerst."
+    },
+    "no_saved_setup": {
+      "message": "Geen opgeslagen Beatify-instellingen. Rond eerst de installatie af op de Beatify-beheerpagina."
+    },
+    "speaker_unavailable": {
+      "message": "De opgeslagen speaker {speaker} is niet beschikbaar."
+    },
+    "not_set_up": {
+      "message": "Beatify is niet ingesteld. Herlaad de integratie."
+    },
+    "no_url": {
+      "message": "Home Assistant heeft geen URL voor de deelnamecode. Stel er een in via Instellingen, Systeem, Netwerk."
     },
     "action_refused": {
       "message": "Beatify heeft de actie geweigerd: {message}"

@@ -230,10 +230,11 @@ After finishing, you land on the **"Ready to host"** screen: big Beatify wordmar
 
 ### Automations: Actions and Events
 
-Beatify adds four actions you can call from automations, scripts or **Developer Tools → Actions**:
+Beatify adds five actions you can call from automations, scripts or **Developer Tools → Actions**:
 
 | Action | What it does |
 |---|---|
+| `beatify.start_game` | Opens a new game lobby with the last saved setup (playlists, speaker, game settings), ready for players to join. Fails if there is no saved setup, the speaker is unavailable, or a game is already running. |
 | `beatify.pause_game` | Pauses the game. Optional `reason`: `food`, `door` or `away`. The reason shows on the TV, every phone and the admin page. Calling it again while paused changes the reason. |
 | `beatify.resume_game` | Resumes a paused game. |
 | `beatify.next_round` | Ends the round that is playing, or starts the next round from the reveal. After the last reveal it ends the game. |
@@ -261,7 +262,7 @@ automation:
         continue_on_error: true
 ```
 
-**Who can call them:** an automation or script that Home Assistant runs on its own can always call these actions. When a person calls one (from Developer Tools, a dashboard button or the API), that person has to be a Home Assistant administrator, the same rule as hosting a game. A non-admin user gets "Unauthorized". If no game is running, or the game is in a phase where the action makes no sense (resuming a game that is not paused, say), the action fails with a short explanation instead of doing anything.
+**Who can call them:** an automation or script that Home Assistant runs on its own can always call these actions. When a person calls one (from Developer Tools, a dashboard button or the API), that person has to be a Home Assistant administrator, the same rule as hosting a game. A non-admin user gets "Unauthorized". If there is no game to control, or the game is in a phase where the action makes no sense (resuming a game that is not paused, say), the action fails with a short explanation instead of doing anything.
 
 ---
 

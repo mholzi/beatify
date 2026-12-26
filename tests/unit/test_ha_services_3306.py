@@ -64,6 +64,9 @@ GUEST_ID = "user-guest"
 
 COMPONENT = Path(__file__).resolve().parents[2] / "custom_components" / "beatify"
 
+#: The actions that need a game; ``start_game`` (#4111) has its own module.
+CONTROL_SERVICES = ("pause_game", "resume_game", "next_round", "end_game")
+
 
 # ---------------------------------------------------------------------------
 # A Home Assistant that records what the integration does with it
@@ -185,11 +188,11 @@ async def _call(hass, service: str, data: dict | None = None, user_id=None):
 # ---------------------------------------------------------------------------
 
 
-async def test_the_four_actions_are_registered_and_removed_again():
+async def test_the_actions_are_registered_and_removed_again():
     hass, *_ = await _setup(start=False)
 
     assert set(hass.services.handlers) == {(DOMAIN, s) for s in SERVICES}
-    assert set(SERVICES) == {"pause_game", "resume_game", "next_round", "end_game"}
+    assert set(SERVICES) == {"start_game", *CONTROL_SERVICES}
 
     async_unregister_services(hass)
     assert hass.services.handlers == {}
@@ -321,7 +324,7 @@ def _exception_keys(lang: str) -> set[str]:
 
 
 class TestRefusals:
-    @pytest.mark.parametrize("service", SERVICES)
+    @pytest.mark.parametrize("service", CONTROL_SERVICES)
     async def test_no_game_running(self, service):
         hass, game_state, _, _ = await _setup(start=False)
         game_state.game_id = None
@@ -389,7 +392,7 @@ class TestRefusals:
         assert err.value.translation_key == "unknown_pause_reason"
         assert game_state.phase == GamePhase.PLAYING
 
-    @pytest.mark.parametrize("lang", ["en", "de", "es", "fr", "it", "nl"])
+    @pytest.mark.parametrize("lang", ["en", "de", "es", "fr", "it", "nl", "tr"])
     def test_every_refusal_key_is_translated(self, lang):
         from custom_components.beatify import ha_services
 
@@ -538,7 +541,7 @@ def test_services_yaml_and_translations_describe_every_action():
     ]
     assert options == list(SERVICE_PAUSE_REASONS)
 
-    for lang in ("en", "de", "es", "fr", "it", "nl"):
+    for lang in ("en", "de", "es", "fr", "it", "nl", "tr"):
         data = json.loads((COMPONENT / "translations" / f"{lang}.json").read_text())
         for service in SERVICES:
             entry = data["services"][service]

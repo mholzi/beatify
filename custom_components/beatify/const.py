@@ -294,15 +294,17 @@ HOST_PAUSE_REASONS: frozenset[str] = frozenset(
 # ---------------------------------------------------------------------------
 # Home Assistant actions and events (#3306)
 # ---------------------------------------------------------------------------
-# Actions (services) let an automation drive a running game: the doorbell rings,
+# Actions (services) let an automation start and drive a game: the doorbell rings,
 # ``beatify.pause_game`` with ``reason: door`` puts the "door" announcement on
 # every screen. They reuse the admin websocket's own handlers, so a game paused
 # from HA looks exactly like a game paused from the host's phone.
+SERVICE_START_GAME = "start_game"  # #4111
 SERVICE_PAUSE_GAME = "pause_game"
 SERVICE_RESUME_GAME = "resume_game"
 SERVICE_NEXT_ROUND = "next_round"
 SERVICE_END_GAME = "end_game"
 SERVICES: tuple[str, ...] = (
+    SERVICE_START_GAME,
     SERVICE_PAUSE_GAME,
     SERVICE_RESUME_GAME,
     SERVICE_NEXT_ROUND,

@@ -30,6 +30,10 @@
         }
     },
     "services": {
+        "start_game": {
+            "name": "Iniciar partida",
+            "description": "Abre una nueva sala de Beatify con la última configuración guardada (listas, altavoz, ajustes de juego). Una partida en curso no se toca."
+        },
         "pause_game": {
             "name": "Pausar partida",
             "description": "Pausa la partida de Beatify en curso y muestra el motivo en la TV y en todos los móviles. Si ya está en pausa, solo cambia el aviso.",
@@ -89,6 +93,21 @@
         },
         "cannot_end_now": {
             "message": "Ahora mismo no se puede terminar la partida."
+        },
+        "game_already_running": {
+            "message": "Ya hay una partida de Beatify en curso. Termínala primero."
+        },
+        "no_saved_setup": {
+            "message": "No hay ninguna configuración de Beatify guardada. Completa primero la configuración en la página de administración de Beatify."
+        },
+        "speaker_unavailable": {
+            "message": "El altavoz guardado {speaker} no está disponible."
+        },
+        "not_set_up": {
+            "message": "Beatify no está configurado. Recarga la integración."
+        },
+        "no_url": {
+            "message": "Home Assistant no tiene una URL para el código de acceso. Define una en Ajustes, Sistema, Red."
         },
         "action_refused": {
             "message": "Beatify ha rechazado la acción: {message}"

@@ -30,6 +30,10 @@
         }
     },
     "services": {
+        "start_game": {
+            "name": "Spiel starten",
+            "description": "Öffnet eine neue Beatify-Lobby mit dem zuletzt gespeicherten Setup (Playlists, Lautsprecher, Spieleinstellungen). Ein laufendes Spiel bleibt unberührt."
+        },
         "pause_game": {
             "name": "Spiel pausieren",
             "description": "Pausiert das laufende Beatify-Spiel und zeigt den Grund auf dem Fernseher und allen Handys. Ist schon pausiert, wird nur die Ansage geändert.",
@@ -89,6 +93,21 @@
         },
         "cannot_end_now": {
             "message": "Das Spiel kann gerade nicht beendet werden."
+        },
+        "game_already_running": {
+            "message": "Es läuft bereits ein Beatify-Spiel. Beende es zuerst."
+        },
+        "no_saved_setup": {
+            "message": "Kein gespeichertes Beatify-Setup. Schließe zuerst die Einrichtung auf der Beatify-Admin-Seite ab."
+        },
+        "speaker_unavailable": {
+            "message": "Der gespeicherte Lautsprecher {speaker} ist nicht verfügbar."
+        },
+        "not_set_up": {
+            "message": "Beatify ist nicht eingerichtet. Lade die Integration neu."
+        },
+        "no_url": {
+            "message": "Home Assistant hat keine URL für den Beitritts-Code. Lege eine unter Einstellungen, System, Netzwerk fest."
         },
         "action_refused": {
             "message": "Beatify hat die Aktion abgelehnt: {message}"

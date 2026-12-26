@@ -30,6 +30,10 @@
         }
     },
     "services": {
+        "start_game": {
+            "name": "Start game",
+            "description": "Opens a new Beatify lobby with the last saved setup (playlists, speaker, game settings). A game that is running is left alone."
+        },
         "pause_game": {
             "name": "Pause game",
             "description": "Pauses the running Beatify game and shows the reason on the TV and every phone. Called while the host already paused, it changes the announcement.",
@@ -89,6 +93,21 @@
         },
         "cannot_end_now": {
             "message": "The game cannot be ended right now."
+        },
+        "game_already_running": {
+            "message": "A Beatify game is already running. End it first."
+        },
+        "no_saved_setup": {
+            "message": "No saved Beatify setup. Finish the setup on the Beatify admin page first."
+        },
+        "speaker_unavailable": {
+            "message": "The saved speaker {speaker} is unavailable."
+        },
+        "not_set_up": {
+            "message": "Beatify is not set up. Reload the integration."
+        },
+        "no_url": {
+            "message": "Home Assistant has no URL for the join code. Set one under Settings, System, Network."
         },
         "action_refused": {
             "message": "Beatify refused the action: {message}"
