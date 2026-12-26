@@ -2291,9 +2291,16 @@ export function renderRoundStatsSheet() {
             if (avgDiff === 0) {
                 avgSub = utils.t('analytics.onTarget') || 'On target';
             } else if (avgDiff != null) {
-                avgSub = avgDiff > 0
-                    ? utils.t('reveal.stats.avgLate', { n: avgDiff })
-                    : utils.t('reveal.stats.avgEarly', { n: -avgDiff });
+                // #4097: n === 1 takes its own key ("1 year early").
+                if (avgDiff > 0) {
+                    avgSub = avgDiff === 1
+                        ? utils.t('reveal.stats.avgLateOne', { n: 1 })
+                        : utils.t('reveal.stats.avgLate', { n: avgDiff });
+                } else {
+                    avgSub = avgDiff === -1
+                        ? utils.t('reveal.stats.avgEarlyOne', { n: 1 })
+                        : utils.t('reveal.stats.avgEarly', { n: -avgDiff });
+                }
             }
             cards.push(
                 '<div class="stats-card">' +
