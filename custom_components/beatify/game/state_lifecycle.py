@@ -929,8 +929,8 @@ class RoundLifecycleMixin(GameStateBase):
                     return False
                 return True
 
-            service = self._media_player_service
-            if service is not None:
+            watch_service = self._media_player_service
+            if watch_service is not None:
                 _LOGGER.info("TTS resume watchdog armed for %s", self.media_player)
                 # Retain the task reference: asyncio's loop keeps only WEAK
                 # refs, so an unreferenced task can be garbage-collected before
@@ -939,7 +939,7 @@ class RoundLifecycleMixin(GameStateBase):
                 if prev is not None and not prev.done():
                     prev.cancel()
                 self._tts_resume_task = _asyncio.create_task(
-                    service.resume_after_announcement(
+                    watch_service.resume_after_announcement(
                         lead_seconds=lead,
                         should_continue=_watchdog_should_continue,
                     )
