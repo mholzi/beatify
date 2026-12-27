@@ -152,6 +152,30 @@ function _endText(key, paramsOrFallback, fallback) {
     return String(s);
 }
 
+/**
+ * #4135: the three stands run out when more players tie for a place than there
+ * are stands left. Everyone else ranked 1-3 gets one more card of the same
+ * kind, so a tie never drops a player (or the phone's owner) from the podium.
+ * @param {Array} rest - ranked players not on one of the three stands
+ */
+function renderTiedPodiumCards(rest) {
+    var podiumEl = document.querySelector('.podium');
+    if (!podiumEl || !podiumEl.insertAdjacentHTML) return;
+    // A repeated END frame redraws the extra cards rather than adding to them.
+    podiumEl.querySelectorAll('.podium-extra').forEach(function(card) { card.remove(); });
+    var html = rest.filter(function(p) { return p.rank <= 3; }).map(function(p) {
+        return '<div class="podium-place podium-3 podium-extra' +
+            (p.rank === 1 ? ' podium-place--first' : '') + '">' +
+            '<div class="podium-medal">' + utils.podiumMedal(p.rank) + '</div>' +
+            '<div class="podium-name" style="--name-len: ' + Array.from(String(p.name)).length + '">' +
+                escapeHtml(p.name) + '</div>' +
+            '<div class="podium-score">' + p.score + '</div>' +
+            '<div class="podium-stand">' + p.rank + '</div>' +
+        '</div>';
+    }).join('');
+    if (html) podiumEl.insertAdjacentHTML('beforeend', html);
+}
+
 /** #3117: the game whose end screen already played its one-time effects. */
 var endEffectsPlayedFor = null;
 
@@ -312,6 +336,8 @@ export function updateEndView(data) {
         }
         if (scoreEl) scoreEl.textContent = player ? player.score : '0';
     });
+
+    renderTiedPodiumCards(podium.rest);
 
     var currentPlayer = leaderboard.find(function(p) { return p.is_current; });
 

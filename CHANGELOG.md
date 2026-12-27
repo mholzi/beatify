@@ -5,6 +5,7 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 ## [Unreleased]
 
 ### Fixed
+- **Tied places on the phone game-over screen** (#4135): when more players share a podium place than there are stands, every one of them now gets a card instead of being left off.
 - **Walking On Sunshine fun fact** (#4134): in 80s Hits it now says the 1985 re-recording is the version played and that the 1983 original was a different recording.
 - **Closing a lobby from Home Assistant** (#4132): `beatify.end_game` now also closes a lobby that has not started, such as one opened by `beatify.start_game`.
 - **Game-over screen** (#4133): a long winner name like "Maximiliane" no longer breaks in the middle of the word; it gets a smaller font, for joint winners too.

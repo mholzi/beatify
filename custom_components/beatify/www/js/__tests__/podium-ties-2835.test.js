@@ -210,7 +210,7 @@ function renderPlayer(leaderboard) {
     });
     elements['final-leaderboard-list'] = el('final-leaderboard-list');
 
-    evaluate(['var endEffectsPlayedFor = null;', declaration(readSource('player-end.js'), 'endGameKey', 'player-end.js'), declaration(readSource('player-end.js'), 'updateEndView', 'player-end.js')], 'updateEndView', {
+    evaluate(['var endEffectsPlayedFor = null;', declaration(readSource('player-end.js'), 'endGameKey', 'player-end.js'), declaration(readSource('player-end.js'), 'renderTiedPodiumCards', 'player-end.js'), declaration(readSource('player-end.js'), 'updateEndView', 'player-end.js')], 'updateEndView', {
         window: { scrollTo: noop },
         document: doc(elements),
         state: { playerName: 'Watching from the sofa' },
