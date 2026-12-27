@@ -14453,6 +14453,17 @@ body.theme-dark .podium-place.podium-2.hidden ~ .podium-place.podium-3:not(.hidd
     grid-area: second;
 }
 
+/* #4135: cards for tied players beyond the three stands (.podium-extra, added
+   by JS) flow into further rows of the two-column grid instead of piling into
+   'third'. A last card alone in its row takes the full width. */
+body.theme-dark .podium-place.podium-3.podium-extra {
+    grid-area: auto;
+}
+
+body.theme-dark .podium-place.podium-extra:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+}
+
 /* #3888: joint winners. A rank-1 player on stand 2 or 3 gets the hero card
    too (JS adds .podium-place--first), so a tie for first reads as a tie, like
    the TV podium (#3862). Two winners sit side by side on the top row; three
