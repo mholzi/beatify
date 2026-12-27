@@ -14333,6 +14333,7 @@ body.theme-dark .podium-place.podium-1 {
     box-shadow: 0 0 40px rgba(255, 45, 106, 0.18);
     text-align: center;
     justify-content: center;
+    container-type: inline-size; /* for the name's cqi font size */
 }
 
 body.theme-dark .podium-place.podium-1 .podium-medal {
@@ -14357,7 +14358,9 @@ body.theme-dark .podium-place.podium-1 .podium-name {
     background-clip: text;
     color: transparent;
     filter: drop-shadow(0 0 24px rgba(255, 45, 106, 0.3));
-    font-size: clamp(40px, 14vw, 64px);
+    /* #4133: like the runner-ups (#4125), a longer winner name gets a smaller
+       font before it has to wrap. */
+    font-size: clamp(var(--font-size-sm), calc(150cqi / var(--name-len, 8)), clamp(40px, 14vw, 64px));
 }
 
 body.theme-dark .podium-place.podium-1 .podium-score {
@@ -14460,6 +14463,12 @@ body.theme-dark .podium:has(> .podium-2.podium-place--first):not(:has(> .podium-
         "third third";
 }
 
+/* #4133: in a tie the stand-1 card takes the same side padding as the other
+   winners, so equally long names get the same font size. */
+body.theme-dark .podium:has(> .podium-place--first:is(.podium-2, .podium-3)) > .podium-place.podium-1 {
+    padding-inline: var(--space-sm);
+}
+
 body.theme-dark .podium-place.podium-place--first.podium-2,
 body.theme-dark .podium-place.podium-place--first.podium-3 {
     display: flex;
@@ -14496,7 +14505,8 @@ body.theme-dark .podium-place.podium-place--first.podium-3 .podium-name {
     background-clip: text;
     color: transparent;
     filter: drop-shadow(0 0 24px rgba(255, 45, 106, 0.3));
-    font-size: clamp(28px, 9vw, 44px);
+    /* #4133: joint winners shrink a long name the same way. */
+    font-size: clamp(var(--font-size-sm), calc(150cqi / var(--name-len, 8)), clamp(28px, 9vw, 44px));
 }
 
 body.theme-dark .podium-place.podium-place--first.podium-2 .podium-score,
