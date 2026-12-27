@@ -587,8 +587,13 @@ class RoundLifecycleMixin(GameStateBase):
                 _LOGGER.warning("Stop for intro splash failed: %s (#3199)", err)
 
         # Play song via media player (skip if deferred for intro splash)
-        if self._media_player_service and not will_defer_for_splash:
-            if not self._media_player_service.is_available():
+        # #4151: the host can switch the speaker during any await below, which
+        # releases the service. Rebuild it after each one.
+        self._ensure_media_player_service()
+        waited = False
+        while self._media_player_service and not will_defer_for_splash:
+            service = self._media_player_service
+            if not service.is_available():
                 self.last_error_kind = ""
                 self.last_error_detail = (
                     f"Media player {self.media_player} is unavailable"
@@ -601,15 +606,15 @@ class RoundLifecycleMixin(GameStateBase):
 
             # Additional responsiveness check for non-MA players
             if self.platform != "music_assistant":
-                (
-                    responsive,
-                    error_detail,
-                ) = await self._media_player_service.verify_responsive()
+                responsive, error_detail = await service.verify_responsive()
                 # #1358: the game may have been torn down / replaced while we
                 # waited on verify_responsive — bail before play_song so we
                 # don't start music on a dead game.
                 if await self._round_start_aborted(start_epoch):
                     return False
+                self._ensure_media_player_service()
+                if self._media_player_service is not service:
+                    continue  # #4151: check the new speaker instead
                 if not responsive:
                     self.last_error_kind = ""
                     self.last_error_detail = error_detail
@@ -628,7 +633,7 @@ class RoundLifecycleMixin(GameStateBase):
             # never stall a round.
             busy = 0.0
             get_busy = getattr(self, "announcement_busy_seconds", None)
-            if callable(get_busy):
+            if not waited and callable(get_busy):
                 with contextlib.suppress(Exception):
                     busy = min(float(get_busy()), 8.0)
             # Start slightly BEFORE the estimate expires: MA needs a moment to
@@ -645,9 +650,13 @@ class RoundLifecycleMixin(GameStateBase):
                     busy,
                 )
                 await asyncio.sleep(busy)
+                waited = True
                 # #3877: the game may have ended during the wait.
                 if await self._round_start_aborted(start_epoch):
                     return False
+                self._ensure_media_player_service()
+                if self._media_player_service is not service:
+                    continue  # #4151: check the new speaker instead
 
             # #3604: from round 2 on, the room waits on the previous REVEAL
             # while the speaker starts the song, and under rate limiting that
@@ -660,12 +669,26 @@ class RoundLifecycleMixin(GameStateBase):
                 slow_start_hint = asyncio.ensure_future(self._hint_slow_song_start())
             try:
                 self._mark_playback_start()
-                success = await self._media_player_service.play_song(song)
+                success = await service.play_song(song)
             finally:
                 if slow_start_hint is not None:
                     slow_start_hint.cancel()
                     with contextlib.suppress(asyncio.CancelledError):
                         await slow_start_hint
+            self._ensure_media_player_service()
+            if self._media_player_service is not service:
+                # #4151: switched while the old speaker was starting the song.
+                # Silence it and start the same song on the new one.
+                if await self._round_start_aborted(start_epoch, stop_playback=True):
+                    return False
+                try:
+                    await service.stop()
+                except Exception as err:  # noqa: BLE001 — must not raise
+                    _LOGGER.warning("Stop after speaker switch failed: %s", err)
+                if await self._round_start_aborted(start_epoch):
+                    return False
+                self._ensure_media_player_service()
+                continue
             if not success:
                 # #3877: play_song just waited out a full MA timeout. If the
                 # game ended meanwhile, do not count the failure, skip, pause
@@ -694,6 +717,7 @@ class RoundLifecycleMixin(GameStateBase):
             # _initialize_round stamps PLAYING onto the torn-down game.
             if await self._round_start_aborted(start_epoch, stop_playback=True):
                 return False
+            break
 
         metadata = self._build_round_metadata(song, resolved_uri, will_defer_for_splash)
         # Issue #1211: when TTS pre-round announcements are active, shift the
@@ -905,8 +929,8 @@ class RoundLifecycleMixin(GameStateBase):
                     return False
                 return True
 
-            service = self._media_player_service
-            if service is not None:
+            watch_service = self._media_player_service
+            if watch_service is not None:
                 _LOGGER.info("TTS resume watchdog armed for %s", self.media_player)
                 # Retain the task reference: asyncio's loop keeps only WEAK
                 # refs, so an unreferenced task can be garbage-collected before
@@ -915,7 +939,7 @@ class RoundLifecycleMixin(GameStateBase):
                 if prev is not None and not prev.done():
                     prev.cancel()
                 self._tts_resume_task = _asyncio.create_task(
-                    service.resume_after_announcement(
+                    watch_service.resume_after_announcement(
                         lead_seconds=lead,
                         should_continue=_watchdog_should_continue,
                     )
