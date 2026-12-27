@@ -14526,6 +14526,48 @@ body.theme-dark .podium-place.podium-place--first.podium-3 .podium-score {
     margin-bottom: 0;
 }
 
+/* #4147: phone end screen only (#end-view), the admin podium keeps its rules.
+   The teal frame belongs to second place, not to stand 2. */
+#end-view .podium-place.podium-place--second {
+    border-color: rgba(0, 245, 255, 0.28);
+    box-shadow: 0 0 18px rgba(0, 245, 255, 0.1);
+}
+
+/* #4147: cards sharing a rank share one name size. A full-width card and a
+   half-width card must not measure the name against their own width, so tied
+   cards size it against the whole podium. */
+#end-view .podium {
+    width: 100%;
+    container-type: inline-size;
+}
+
+#end-view .podium-place.podium-place--tied {
+    min-width: 0;
+    container-type: normal;
+}
+
+#end-view .podium-place.podium-place--tied .podium-name {
+    font-size: clamp(var(--font-size-sm), calc(60cqi / var(--name-len, 8)), var(--font-size-lg));
+}
+
+#end-view .podium-place.podium-place--tied.podium-place--first .podium-name {
+    font-size: clamp(var(--font-size-sm), calc(60cqi / var(--name-len, 8)), clamp(28px, 9vw, 44px));
+}
+
+/* #4148: the leaderboard box ends on a row boundary: up to eight rows show
+   without scrolling, a longer list scrolls row by row. */
+#end-view .final-leaderboard-list {
+    --end-row-height: 2.8125rem;
+    max-height: calc(8 * var(--end-row-height));
+    scroll-snap-type: y mandatory;
+}
+
+#end-view .final-entry {
+    box-sizing: border-box;
+    height: var(--end-row-height);
+    scroll-snap-align: start;
+}
+
 /* "Your Result" card — celebratory pink-leaning treatment, larger rank. */
 body.theme-dark .your-result {
     background: linear-gradient(135deg, rgba(255, 45, 106, 0.10), rgba(0, 245, 255, 0.04));

@@ -157,17 +157,22 @@ function _endText(key, paramsOrFallback, fallback) {
  * are stands left. Everyone else ranked 1-3 gets one more card of the same
  * kind, so a tie never drops a player (or the phone's owner) from the podium.
  * @param {Array} rest - ranked players not on one of the three stands
+ * @param {Object} [ties] - rank -> { count, nameLen } over the whole leaderboard
  */
-function renderTiedPodiumCards(rest) {
+function renderTiedPodiumCards(rest, ties) {
     var podiumEl = document.querySelector('.podium');
     if (!podiumEl || !podiumEl.insertAdjacentHTML) return;
     // A repeated END frame redraws the extra cards rather than adding to them.
     podiumEl.querySelectorAll('.podium-extra').forEach(function(card) { card.remove(); });
     var html = rest.filter(function(p) { return p.rank <= 3; }).map(function(p) {
+        var tie = ties && ties[p.rank];
         return '<div class="podium-place podium-3 podium-extra' +
-            (p.rank === 1 ? ' podium-place--first' : '') + '">' +
+            (p.rank === 1 ? ' podium-place--first' : '') +
+            (p.rank === 2 ? ' podium-place--second' : '') +
+            (tie && tie.count > 1 ? ' podium-place--tied' : '') + '">' +
             '<div class="podium-medal">' + utils.podiumMedal(p.rank) + '</div>' +
-            '<div class="podium-name" style="--name-len: ' + Array.from(String(p.name)).length + '">' +
+            '<div class="podium-name" style="--name-len: ' +
+                (tie ? tie.nameLen : Array.from(String(p.name)).length) + '">' +
                 escapeHtml(p.name) + '</div>' +
             '<div class="podium-score">' + p.score + '</div>' +
             '<div class="podium-stand">' + p.rank + '</div>' +
@@ -310,6 +315,14 @@ export function updateEndView(data) {
     // #2835: filled by position, not by rank value, so a tie for first puts
     // both winners up; label and medal follow the rank of whoever stands there.
     var podium = utils.podiumStands(leaderboard);
+    // #4147: players sharing a rank share one name size, set by the longest
+    // name among them.
+    var ties = {};
+    leaderboard.forEach(function(p) {
+        var tie = ties[p.rank] || (ties[p.rank] = { count: 0, nameLen: 0 });
+        tie.count++;
+        tie.nameLen = Math.max(tie.nameLen, Array.from(String(p.name)).length);
+    });
     [1, 2, 3].forEach(function(place) {
         var player = podium.stands[place - 1];
         var slotEl = document.querySelector('.podium-place.podium-' + place);
@@ -318,6 +331,9 @@ export function updateEndView(data) {
         // every rank-1 player gets the winner hero card, whichever stand they
         // were placed on.
         if (slotEl) slotEl.classList.toggle('podium-place--first', !!player && player.rank === 1);
+        // #4147: the teal frame means second place, whichever card holds it.
+        if (slotEl) slotEl.classList.toggle('podium-place--second', !!player && player.rank === 2);
+        if (slotEl) slotEl.classList.toggle('podium-place--tied', !!player && ties[player.rank].count > 1);
         var standEl = slotEl && slotEl.querySelector ? slotEl.querySelector('.podium-stand') : null;
         if (standEl) standEl.textContent = player ? player.rank : place;
         var medalEl = slotEl && slotEl.querySelector ? slotEl.querySelector('.podium-medal') : null;
@@ -332,12 +348,13 @@ export function updateEndView(data) {
         if (nameEl) {
             nameEl.textContent = player ? player.name : '---';
             // #4125: the runner-up card sizes its font by name length.
-            nameEl.style.setProperty('--name-len', Array.from(nameEl.textContent).length);
+            nameEl.style.setProperty('--name-len',
+                player ? ties[player.rank].nameLen : Array.from(nameEl.textContent).length);
         }
         if (scoreEl) scoreEl.textContent = player ? player.score : '0';
     });
 
-    renderTiedPodiumCards(podium.rest);
+    renderTiedPodiumCards(podium.rest, ties);
 
     var currentPlayer = leaderboard.find(function(p) { return p.is_current; });
 

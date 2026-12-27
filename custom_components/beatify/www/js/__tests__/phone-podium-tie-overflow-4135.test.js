@@ -76,7 +76,7 @@ describe('#4135 — ties larger than the free podium places', () => {
     });
 
     it('is wired into the end view and leaves the named grid areas', () => {
-        expect(readSource('player-end.js')).toContain('renderTiedPodiumCards(podium.rest);');
+        expect(readSource('player-end.js')).toContain('renderTiedPodiumCards(podium.rest, ties);');
         expect(CSS).toMatch(/\.podium-place\.podium-3\.podium-extra \{\s*grid-area: auto;/);
     });
 });

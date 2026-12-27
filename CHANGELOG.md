@@ -4,6 +4,10 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+### Fixed
+- **Tie cards on the phone game-over screen** (#4147): players sharing a place now get one name size, and every second-place card has the teal frame, not only the one on stand 2.
+- **Leaderboard on the phone game-over screen** (#4148): the box now ends on a whole row, shows up to eight players without scrolling and scrolls row by row beyond that.
+
 ## [5.1.5-rc7] - 2026-12-27
 
 Seventh candidate for 5.1.5: a fix from the live test of rc6.
