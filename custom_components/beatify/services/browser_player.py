@@ -138,6 +138,9 @@ class BrowserPlayerService:
     def set_analytics(self, analytics: Any) -> None:
         self._analytics = analytics
 
+    def set_game_first_start(self, first: bool) -> None:
+        self._context.game_first_start = first
+
     def is_available(self) -> bool:
         """Always True: a missing page is reported by :meth:`verify_responsive`.
 

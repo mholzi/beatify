@@ -690,6 +690,17 @@ class MusicAssistantStrategy(PlaybackStrategy):
 
     # -- #2682: telling a throttled start apart from a dead URI --------------
 
+    def _first_start_label(self) -> str:
+        """Name this service's first start for the log (#4146).
+
+        ``_first_play_pending`` belongs to this instance and keeps deciding the
+        budget. A service rebuilt mid-game has a first start of its own, which
+        is not the game's.
+        """
+        if self.context.game_first_start:
+            return "first start of the game"
+        return "first start since Beatify set the speaker up again"
+
     def _note_start_duration(
         self, elapsed: float, uri: str, timeout: float, *, first_play: bool
     ) -> None:
@@ -713,22 +724,24 @@ class MusicAssistantStrategy(PlaybackStrategy):
                 # #3830: far past the ~10s cold-speaker figure, so a cold
                 # speaker does not explain it. Still not stored as evidence.
                 _LOGGER.warning(
-                    "MA playback confirmed after %.1fs for %s — first start of "
-                    "the game, but well past the ~10s a cold speaker needs on "
+                    "MA playback confirmed after %.1fs for %s — %s, "
+                    "but well past the ~10s a cold speaker needs on "
                     "its own (#1936). May be provider rate limiting: check the "
                     "Music Assistant add-on log for 'Rate Limiter'. (#3830)",
                     elapsed,
                     uri,
+                    self._first_start_label(),
                 )
                 return
             _LOGGER.info(
                 "MA playback confirmed after %.1fs for %s — slow, but this is "
-                "the first start of the game and a cold speaker was measured "
+                "the %s and a cold speaker was measured "
                 "at ~10s on its own (#1936). Throttling is not ruled out; "
                 "check the Music Assistant add-on log for 'Rate Limiter' if "
                 "it repeats.",
                 elapsed,
                 uri,
+                self._first_start_label(),
             )
             return
         self._last_slow_start = (asyncio.get_event_loop().time(), elapsed)
@@ -1667,7 +1680,7 @@ class MusicAssistantStrategy(PlaybackStrategy):
                     timeout,
                     uri,
                     speaker_state,
-                    " on the first start of the game" if first_play else "",
+                    f" on the {self._first_start_label()}" if first_play else "",
                 )
             else:
                 _LOGGER.error(

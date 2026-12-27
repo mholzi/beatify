@@ -79,6 +79,10 @@ class PlayerContext:
         # to decide whether a corrected start should keep playing or be
         # silenced again.
         self.audio_wanted: bool = True
+        # #4146: False once the GAME has already tried to start a song. A
+        # service rebuilt mid-game (speaker re-applied by the admin) is new,
+        # the game is not; only the log wording reads this.
+        self.game_first_start: bool = True
 
     async def save_queue(self) -> None:
         """Tell the shell that the host's queue is about to be replaced."""

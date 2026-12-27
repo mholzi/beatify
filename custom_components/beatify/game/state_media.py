@@ -168,6 +168,7 @@ class MediaControlMixin(GameStateBase):
             True if playback started, False otherwise.
         """
         if self._media_player_service:
+            self._mark_playback_start()
             return await self._media_player_service.play_song(song)
         return False
 
