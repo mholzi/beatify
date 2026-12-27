@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.5-rc6] - 2026-12-27
+
+Sixth candidate for 5.1.5: one more fix from the nightly live test of rc4.
+
+### Fixed
+- **Tied places on the phone game-over screen** (#4135): when more players share a podium place than there are stands, every one of them now gets a card instead of being left off.
+
 ## [5.1.5-rc5] - 2026-12-27
 
 Fifth candidate for 5.1.5: fixes from the nightly live test of rc4.
