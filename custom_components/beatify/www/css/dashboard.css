@@ -2894,6 +2894,22 @@ body.theme-dark .end-stage-layout .podium-place.podium-1 .podium-name {
 #dashboard-end .end-stage-layout .podium-place.podium-place--first .podium-name { font-size: calc(3 * var(--u)); color: transparent; }
 #dashboard-end .end-stage-layout .podium-place.podium-place--first .podium-score { font-size: calc(2.2 * var(--u)); }
 #dashboard-end .end-stage-layout .podium-place.podium-place--first .podium-pts { display: inline; }
+/* #4145: joint winners share the row, so a long name no longer fits its column
+   at full size. A tie puts a rank-1 player on stand 2; then every winner name
+   shrinks down to the runner-up size (2u), wraps at spaces and hyphens below
+   that, and a single long word shrinks further instead of breaking. A sole
+   winner keeps the rule above. */
+#dashboard-end .end-stage-layout .dashboard-podium:has(> .podium-2.podium-place--first) > .podium-place--first {
+    container-type: inline-size; /* for the name's cqi font size */
+}
+#dashboard-end .end-stage-layout .dashboard-podium:has(> .podium-2.podium-place--first) > .podium-place--first .podium-name {
+    white-space: normal;
+    font-size: min(
+        calc(3 * var(--u)),
+        calc(145cqi / var(--word-len, 8)),
+        max(calc(2 * var(--u)), calc(145cqi / var(--name-len, 8)))
+    );
+}
 
 /* Places 4+ as chips directly under the podium (#2960). They wrap into a
    second row past ~10 players; the podium above gives way (min-height: 0). */
