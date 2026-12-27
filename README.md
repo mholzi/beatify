@@ -238,7 +238,7 @@ Beatify adds five actions you can call from automations, scripts or **Developer 
 | `beatify.pause_game` | Pauses the game. Optional `reason`: `food`, `door` or `away`. The reason shows on the TV, every phone and the admin page. Calling it again while paused changes the reason. |
 | `beatify.resume_game` | Resumes a paused game. |
 | `beatify.next_round` | Ends the round that is playing, or starts the next round from the reveal. After the last reveal it ends the game. |
-| `beatify.end_game` | Ends the game and shows the podium. |
+| `beatify.end_game` | Ends the game and shows the podium. In the lobby, before the first round, it closes the lobby. |
 
 It also fires two events you can trigger on (watch them in **Developer Tools → Events**):
 

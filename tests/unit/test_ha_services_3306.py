@@ -350,7 +350,6 @@ class TestRefusals:
             ("pause_game", "no_round_to_pause"),
             ("resume_game", "not_paused"),
             ("next_round", "cannot_advance"),
-            ("end_game", "cannot_end_now"),
         ],
     )
     async def test_phase_does_not_allow_it(self, service, key):
@@ -363,6 +362,28 @@ class TestRefusals:
 
         assert err.value.translation_key == key
         assert game_state.phase == GamePhase.LOBBY
+
+    async def test_end_game_closes_a_lobby(self):
+        """#4132: what ``start_game`` opened, ``end_game`` can close again."""
+        hass, game_state, handler, _ = await _setup(start=False)
+        assert game_state.phase == GamePhase.LOBBY
+        handler.broadcast = AsyncMock()
+
+        await _call(hass, "end_game")
+
+        assert game_state.game_id is None
+        handler.broadcast.assert_awaited_once_with({"type": "game_ended"})
+        # No round was played: there is no podium to announce.
+        assert not hass.bus.events
+
+    async def test_a_non_admin_cannot_close_a_lobby(self):
+        hass, game_state, _, _ = await _setup(start=False)
+        game_id = game_state.game_id
+
+        with pytest.raises(Unauthorized):
+            await _call(hass, "end_game", user_id=GUEST_ID)
+
+        assert game_state.game_id == game_id
 
     async def test_resume_while_playing_is_refused(self):
         hass, game_state, _, _ = await _setup()
@@ -519,12 +540,15 @@ class TestGameEndedEvent:
         assert len(_events(hass, EVENT_GAME_ENDED)) == 1
 
     async def test_a_refused_end_does_not_fire(self):
-        hass, _, _, _ = await _setup(start=False)
+        hass, game_state, _, _ = await _setup()
+        await _call(hass, "end_game")
+        assert game_state.phase == GamePhase.END
 
-        with pytest.raises(ServiceValidationError):
+        with pytest.raises(ServiceValidationError) as err:
             await _call(hass, "end_game")
 
-        assert _events(hass, EVENT_GAME_ENDED) == []
+        assert err.value.translation_key == "cannot_end_now"
+        assert len(_events(hass, EVENT_GAME_ENDED)) == 1
 
 
 # ---------------------------------------------------------------------------
