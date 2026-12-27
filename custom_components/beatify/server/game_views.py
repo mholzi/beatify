@@ -1502,33 +1502,40 @@ class UpdateLobbyView(BeatifyAdminView):
                 self.hass, media_player, game_state.provider
             )
         if speaker_err is None and isinstance(media_player, str) and media_player:
+            # #4151: the admin sends the speaker with every settings change, so
+            # an unchanged one keeps its service.
+            switched = (media_player, platform) != (
+                game_state.media_player,
+                game_state.platform,
+            )
             game_state.media_player = media_player
             game_state.platform = platform
-            # The lazily-built MediaPlayerService captures entity/platform at
-            # construction and recycles itself (see create_game's identical
-            # reset + its comment) — without nulling it, playback keeps
-            # routing to the OLD device.
-            #
-            # #2143: released, not nulled. This view permits a switch during
-            # PLAYING and REVEAL, so the outgoing service can already hold the
-            # old speaker's pre-game volume (#1516) and pre-game queue. Nulling
-            # threw both away and left that speaker at party volume with
-            # Beatify's track on it.
-            game_state.release_media_player_service()
-            # Upstream 4.2.0 (#1540) pre-warms the MediaPlayerService during
-            # LOBBY. That task was scheduled at create with the OLD entity; if
-            # it completes AFTER the null above it can reinstate a service
-            # bound to the previous speaker, silently undoing this switch.
-            # Cancel it and re-schedule for the new device using upstream's own
-            # helpers (absent on older bases -> getattr no-ops).
-            cancel_prewarm = getattr(game_state, "_cancel_prewarm", None)
-            if callable(cancel_prewarm):
-                with contextlib.suppress(Exception):
-                    cancel_prewarm()
-            reschedule = getattr(game_state, "schedule_media_player_prewarm", None)
-            if callable(reschedule):
-                with contextlib.suppress(Exception):
-                    reschedule()
+            if switched:
+                # The lazily-built MediaPlayerService captures entity/platform at
+                # construction and recycles itself (see create_game's identical
+                # reset + its comment) — without nulling it, playback keeps
+                # routing to the OLD device.
+                #
+                # #2143: released, not nulled. This view permits a switch during
+                # PLAYING and REVEAL, so the outgoing service can already hold the
+                # old speaker's pre-game volume (#1516) and pre-game queue. Nulling
+                # threw both away and left that speaker at party volume with
+                # Beatify's track on it.
+                game_state.release_media_player_service()
+                # Upstream 4.2.0 (#1540) pre-warms the MediaPlayerService during
+                # LOBBY. That task was scheduled at create with the OLD entity; if
+                # it completes AFTER the null above it can reinstate a service
+                # bound to the previous speaker, silently undoing this switch.
+                # Cancel it and re-schedule for the new device using upstream's own
+                # helpers (absent on older bases -> getattr no-ops).
+                cancel_prewarm = getattr(game_state, "_cancel_prewarm", None)
+                if callable(cancel_prewarm):
+                    with contextlib.suppress(Exception):
+                        cancel_prewarm()
+                reschedule = getattr(game_state, "schedule_media_player_prewarm", None)
+                if callable(reschedule):
+                    with contextlib.suppress(Exception):
+                        reschedule()
             updated.append("media_player")
             _LOGGER.info(
                 "Lobby updated: media_player -> %s (platform %s)",

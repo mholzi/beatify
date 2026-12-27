@@ -6,6 +6,7 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ### Fixed
 - **Slow-start warning in the log** (#4146): a later round no longer reads "first start of the game" after the speaker was set up again mid-game.
+- **Changing a setting while a round starts** (#4151): a speaker switch during the start now plays the song on the new speaker instead of failing the round, and re-sending the same speaker no longer sets it up again.
 
 ## [5.1.5-rc6] - 2026-12-27
 
