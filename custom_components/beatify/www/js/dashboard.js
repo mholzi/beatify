@@ -4201,7 +4201,16 @@
             // #1402-B8: textContent already neutralizes markup, so feeding it
             // escapeHtml() output double-escapes — a name like "A&B" rendered
             // as "A&amp;B" on the podium. Assign the raw name directly.
-            if (nameEl) nameEl.textContent = player ? player.name : '---';
+            if (nameEl) {
+                nameEl.textContent = player ? player.name : '---';
+                // #4145: joint winners size their font by the name length and by
+                // the longest part that cannot wrap (spaces and hyphens can).
+                var lengthOf = function(s) { return Array.from(s).length; };
+                // No lookbehind: older TV browsers cannot parse it.
+                var parts = nameEl.textContent.replace(/-/g, '- ').split(/\s+/);
+                nameEl.style.setProperty('--name-len', lengthOf(nameEl.textContent));
+                nameEl.style.setProperty('--word-len', Math.max.apply(null, parts.map(lengthOf)));
+            }
             if (scoreEl) scoreEl.textContent = player ? player.score : '0';
 
             // #2130 (second round): a two-player game showed a third, empty
