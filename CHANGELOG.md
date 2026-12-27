@@ -4,6 +4,10 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.5-rc5] - 2026-12-27
+
+Fifth candidate for 5.1.5: fixes from the nightly live test of rc4.
+
 ### Fixed
 - **Walking On Sunshine fun fact** (#4134): in 80s Hits it now says the 1985 re-recording is the version played and that the 1983 original was a different recording.
 - **Closing a lobby from Home Assistant** (#4132): `beatify.end_game` now also closes a lobby that has not started, such as one opened by `beatify.start_game`.
