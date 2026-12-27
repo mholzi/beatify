@@ -141,6 +141,10 @@ MA_SLOW_START_SECONDS = 8.0
 # passed and short enough that the room has not sat in silence for the round.
 MA_PLAYING_CHECK_DELAY = 5.0
 
+# #4131: a track that was already loaded counts as restarted when the speaker
+# reports it playing from no further in than this.
+MA_RESTART_MAX_POSITION = 5.0
+
 # #3830: a first start longer than this is too slow to blame on a cold speaker
 # (measured ~10s in #1936) and is logged at WARNING pointing at rate limiting.
 MA_COLD_SPEAKER_MAX_SECONDS = 15.0
@@ -359,6 +363,31 @@ def _content_id_advanced(
     if content_id == content_id_before:
         return False
     return any(token in content_id for token in match_tokens)
+
+
+def _loaded_track_restarted(
+    state_before: Any, state: Any, match_tokens: list[str]
+) -> bool:
+    """True when the REQUESTED track was already loaded and started over (#4131).
+
+    Neither title nor content id can change then. The proof is the restart: the
+    speaker was not playing (idle, paused) or has jumped back, and now reports
+    the track near 0:00. A track that simply keeps playing (#2333) does neither.
+    """
+    if state_before is None:
+        return False
+    content_id = state.attributes.get("media_content_id") or ""
+    if content_id != (state_before.attributes.get("media_content_id") or ""):
+        return False
+    if not any(token in content_id for token in match_tokens):
+        return False
+    position = state.attributes.get("media_position")
+    if not isinstance(position, (int, float)) or position > MA_RESTART_MAX_POSITION:
+        return False
+    if state_before.state != "playing":
+        return True
+    position_before = state_before.attributes.get("media_position")
+    return isinstance(position_before, (int, float)) and position < position_before
 
 
 # Candidate URI fields on a song, by user-selected provider (#805).
@@ -1441,8 +1470,12 @@ class MusicAssistantStrategy(PlaybackStrategy):
                 # track. The #2333 failure stays rejected — there MA never
                 # switched, so the content id never changes either.
                 content_id = state.attributes.get("media_content_id") or ""
-                track_changed = title_changed or _content_id_advanced(
-                    content_id, content_id_before, match_tokens
+                # #4131: the requested track may already have been loaded, in
+                # which case only its restart shows that it started.
+                track_changed = (
+                    title_changed
+                    or _content_id_advanced(content_id, content_id_before, match_tokens)
+                    or _loaded_track_restarted(state_before, state, match_tokens)
                 )
 
                 # Path 1: exact-ish title match (substring) — strongest signal,
