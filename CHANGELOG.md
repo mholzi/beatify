@@ -4,6 +4,10 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.5-rc7] - 2026-12-27
+
+Seventh candidate for 5.1.5: a fix from the live test of rc6.
+
 ### Fixed
 - **Slow-start warning in the log** (#4146): a later round no longer reads "first start of the game" after the speaker was set up again mid-game.
 
