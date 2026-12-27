@@ -659,6 +659,7 @@ class RoundLifecycleMixin(GameStateBase):
             if self.phase == GamePhase.REVEAL:
                 slow_start_hint = asyncio.ensure_future(self._hint_slow_song_start())
             try:
+                self._mark_playback_start()
                 success = await self._media_player_service.play_song(song)
             finally:
                 if slow_start_hint is not None:
@@ -1122,6 +1123,18 @@ class RoundLifecycleMixin(GameStateBase):
             self.total_rounds,
         )
         return released
+
+    def _mark_playback_start(self) -> None:
+        """Pass on whether this is the game's first start, and record it (#4146).
+
+        Kept on the game because the service is rebuilt whenever the speaker is
+        re-applied, including while round 1 is still starting.
+        """
+        if self._media_player_service:
+            self._media_player_service.set_game_first_start(
+                not self._playback_start_attempted
+            )
+            self._playback_start_attempted = True
 
     def _ensure_media_player_service(self) -> None:
         """Create the media-player service lazily on first round.

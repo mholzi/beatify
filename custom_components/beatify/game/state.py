@@ -404,6 +404,8 @@ class GameState(
         # switch throws away. `release_media_player_service` fills it,
         # `_ensure_media_player_service` hands it to the replacement.
         self._pending_speaker_states: dict[str, dict[str, Any]] = {}
+        # #4146: True once this game has asked a speaker to start a song.
+        self._playback_start_attempted: bool = False
 
         # Callback for round end (Story 4.5)
         self._on_round_end: Callable[[], Awaitable[None]] | None = None

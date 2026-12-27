@@ -518,6 +518,10 @@ class MediaPlayerService:
         """
         self._analytics = analytics
 
+    def set_game_first_start(self, first: bool) -> None:
+        """Tell the strategy whether the next start is the game's first (#4146)."""
+        self._context.game_first_start = first
+
     def _record_error(self, error_type: str, message: str) -> None:
         """
         Record error event to analytics (Story 19.1 AC: #2).

@@ -268,6 +268,7 @@ class GameSetupMixin(GameStateBase):
         # would restore a stale volume/track at the end of an unrelated game.
         # (rematch_game does NOT come through here and keeps its promises.)
         self._pending_speaker_states = {}
+        self._playback_start_attempted = False  # #4146
         # Same recycling mechanism as the media service above, same fix.
         # configure_tts / configure_party_lights are only called when a config
         # is supplied, so with TTS or lights DISABLED nothing cleared the
@@ -747,6 +748,7 @@ class GameSetupMixin(GameStateBase):
         self.rematched_from_game_id = self.game_id
         self.game_id = secrets.token_urlsafe(8)
         self.reported_songs = set()  # #2688: a rematch is a new game
+        self._playback_start_attempted = False  # #4146
         self.admin_token = secrets.token_urlsafe(16)  # Issue #386
 
         # Regenerate join_url with new game_id
