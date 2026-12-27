@@ -4,7 +4,12 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.5-rc8] - 2026-12-27
+
+Eighth candidate for 5.1.5: three fixes from the live test of rc6.
+
 ### Fixed
+- **Joint winners on the TV** (#4145): long names on the end podium are no longer cut to "Bartholom…"; they get a smaller font and wrap only at spaces or hyphens.
 - **Tie cards on the phone game-over screen** (#4147): players sharing a place now get one name size, and every second-place card has the teal frame, not only the one on stand 2.
 - **Leaderboard on the phone game-over screen** (#4148): the box now ends on a whole row, shows up to eight players without scrolling and scrolls row by row beyond that.
 
