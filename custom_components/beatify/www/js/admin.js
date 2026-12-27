@@ -3946,6 +3946,30 @@ function _updateRevealAdvanceCountdown(data) {
 
 // ---- END phase view ----
 
+/**
+ * #4144: the host's copy of the phone's extra podium cards (#4135). Everyone
+ * ranked 1-3 who is not on one of the three stands gets one more card of the
+ * same kind, so the host and the phones agree on who is on the podium.
+ * @param {Array} rest - ranked players not on one of the three stands
+ */
+function renderAdminTiedPodiumCards(rest) {
+    var podiumEl = document.getElementById('admin-podium');
+    if (!podiumEl) return;
+    // A repeated END frame redraws the extra cards rather than adding to them.
+    podiumEl.querySelectorAll('.podium-extra').forEach(function(card) { card.remove(); });
+    var html = rest.filter(function(p) { return p.rank <= 3; }).map(function(p) {
+        return '<div class="podium-place podium-3 podium-extra' +
+            (p.rank === 1 ? ' podium-place--first' : '') + '">' +
+            '<div class="podium-medal">' + utils.podiumMedal(p.rank) + '</div>' +
+            '<div class="podium-name" style="--name-len: ' + Array.from(String(p.name)).length + '">' +
+                escapeHtml(p.name) + '</div>' +
+            '<div class="podium-score">' + p.score + '</div>' +
+            '<div class="podium-stand">' + p.rank + '</div>' +
+        '</div>';
+    }).join('');
+    if (html) podiumEl.insertAdjacentHTML('beforeend', html);
+}
+
 function showAdminEndView(data) {
     var section = document.getElementById('admin-end-section');
     if (!section) return;
@@ -3981,12 +4005,15 @@ function showAdminEndView(data) {
             var placeEl = (nameEl || scoreEl);
             placeEl = placeEl && placeEl.closest ? placeEl.closest('.podium-place') : null;
             if (placeEl) placeEl.classList.toggle('hidden', !entry);
+            // #4144: joint winners get the winner card, as on the phone (#3888).
+            if (placeEl) placeEl.classList.toggle('podium-place--first', !!entry && entry.rank === 1);
             // #2835: label and medal follow the rank of whoever stands there.
             var standEl = placeEl && placeEl.querySelector ? placeEl.querySelector('.podium-stand') : null;
             if (standEl) standEl.textContent = entry ? entry.rank : i;
             var medalEl = placeEl && placeEl.querySelector ? placeEl.querySelector('.podium-medal') : null;
             if (medalEl) medalEl.textContent = utils.podiumMedal(entry ? entry.rank : i);
         }
+        renderAdminTiedPodiumCards(podium.rest);
     }
 
     // Final leaderboard (player-style entries)
