@@ -4,10 +4,6 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
-### Fixed
-
-- **Joint winners on the TV** (#4145): long names on the end podium are no longer cut to "Bartholom…"; they get a smaller font and wrap only at spaces or hyphens.
-
 ## [5.1.5-rc7] - 2026-12-27
 
 Seventh candidate for 5.1.5: a fix from the live test of rc6.
