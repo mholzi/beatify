@@ -5,6 +5,8 @@
 
 ``start_game`` opens a lobby from the saved setup through
 ``StartGameView.async_start_game``, the code behind the admin page's button.
+``end_game`` also closes a lobby that never started (#4132), as the REST
+``end-game`` view does.
 
 **Same handlers as the host's phone.** Each action calls the admin websocket's
 own sub-handler (``admin_pause_game`` and friends) rather than re-implementing
@@ -60,6 +62,7 @@ from .const import (
     SERVICE_START_GAME,
     SERVICES,
 )
+from .game.state import GamePhase
 from .server.game_views import StartGameView
 from .server.saved_start import start_body_from_setup
 from .server.serializers import _is_setup_complete
@@ -178,6 +181,27 @@ async def _async_run_admin_action(
     )
 
 
+async def _end_or_close_lobby(
+    handler: BeatifyWebSocketHandler,
+    ws: web.WebSocketResponse,
+    data: dict,
+    game_state: GameState,
+) -> None:
+    """``end_game``, plus closing a lobby that never started (#4132).
+
+    The admin websocket refuses ``end_game`` in LOBBY, which left a lobby opened
+    by ``start_game`` with no action to close it. No round was played, so there
+    is no podium: tear down and send ``game_ended``, like the REST ``end-game``
+    view does for a lobby.
+    """
+    if game_state.phase != GamePhase.LOBBY:
+        await admin_end_game(handler, ws, data, game_state)
+        return
+    await game_state.end_game(defer_speaker_handback=True)
+    await handler.broadcast({"type": "game_ended"})
+    await handler.cleanup_game_tasks()
+
+
 def _start_refusal(response: web.Response, speaker: str) -> ServiceValidationError:
     """Translate the start view's error response into the action's error."""
     payload = json.loads(cast("bytes", response.body))
@@ -253,7 +277,7 @@ def async_register_services(hass: HomeAssistant) -> None:
         await _async_run_admin_action(hass, call, admin_next_round, {})
 
     async def _end(call: ServiceCall) -> None:
-        await _async_run_admin_action(hass, call, admin_end_game, {})
+        await _async_run_admin_action(hass, call, _end_or_close_lobby, {})
 
     hass.services.async_register(
         DOMAIN, SERVICE_START_GAME, _start, schema=EMPTY_SCHEMA
