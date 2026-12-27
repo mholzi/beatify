@@ -4,6 +4,10 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+### Fixed
+
+- **Tied places on the host's game-over screen** (#4144): the admin podium now shows every player who shares a podium place, like the phone, and joint winners get the winner card.
+
 ## [5.1.5-rc8] - 2026-12-27
 
 Eighth candidate for 5.1.5: three fixes from the live test of rc6.

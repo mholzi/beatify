@@ -178,7 +178,7 @@ function renderAdmin(leaderboard) {
     });
     let rankings = null;
 
-    evaluate(declaration(readSource('admin.js'), 'showAdminEndView', 'admin.js'), 'showAdminEndView', {
+    evaluate([declaration(readSource('admin.js'), 'renderAdminTiedPodiumCards', 'admin.js'), declaration(readSource('admin.js'), 'showAdminEndView', 'admin.js')], 'showAdminEndView', {
         document: doc(elements),
         utils: U,
         adminState: {},
