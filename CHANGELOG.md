@@ -4,6 +4,9 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+### Fixed
+- **Walking On Sunshine fun fact** (#4134): in 80s Hits it now says the 1985 re-recording is the version played and that the 1983 original was a different recording.
+
 ## [5.1.5-rc4] - 2026-12-26
 
 Fourth candidate for 5.1.5: start a game from Home Assistant, a sturdier admin page and a lighter footprint.
