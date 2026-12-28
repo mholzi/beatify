@@ -230,6 +230,38 @@
     // Utility functions from BeatifyUtils
     // waitForI18n, t, getLocalizedSongField, escapeHtml moved to BeatifyUtils
 
+    // Resize only on a new reveal or a width change. Keep the existing
+    // scene zoom, player rankings and animation timing independent.
+    function fitRevealText() {
+        var reveal = document.getElementById('dashboard-reveal');
+        if (!reveal || !reveal.offsetWidth) return;
+        reveal.querySelectorAll('.reveal-title, .reveal-artist, .dashboard-ta-answer').forEach(function (row) {
+            if (!row.offsetWidth) return;
+            var parts = row.classList.contains('dashboard-ta-answer') ? Array.from(row.children) : [row];
+            parts.forEach(function (part) { part.style.fontSize = ''; });
+            var sizes = parts.map(function (part) { return parseFloat(getComputedStyle(part).fontSize); });
+            // The banner wraps its contents. Measuring against its own height
+            // would repeatedly shrink even a short answer after each update.
+            var budget = row.classList.contains('dashboard-ta-answer')
+                ? Math.max(64, window.innerHeight * 0.16)
+                : (row.classList.contains('reveal-title') ? 110 : 78);
+            for (var step = 1; step <= 12 && (row.scrollHeight > budget ||
+                row.scrollWidth > row.clientWidth + 1); step++) {
+                parts.forEach(function (part, i) {
+                    part.style.fontSize = Math.max(16, sizes[i] * (1 - step * 0.06)) + 'px';
+                });
+            }
+        });
+    }
+
+    if (typeof ResizeObserver !== 'undefined' && revealView) {
+        new ResizeObserver(fitRevealText).observe(revealView);
+        var textObserver = new MutationObserver(fitRevealText);
+        revealView.querySelectorAll('.reveal-title, .reveal-artist, .dashboard-ta-answer').forEach(function (row) {
+            textObserver.observe(row, {childList: true, subtree: true, characterData: true});
+        });
+    }
+
     /**
      * Show a specific view and hide all others
      * @param {string} viewId - ID of view to show
