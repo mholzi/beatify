@@ -121,6 +121,8 @@ class RoundManager:
         self.intro_stopped: bool = False
         self._intro_round_start_time: float | None = None
         self._intro_splash_pending: bool = False
+        # #4192: True while the replacement for a failed intro song is loading.
+        self.replacement_loading: bool = False
         # Same idea as the intro splash, for TTS: while round-start
         # announcements are still playing the stamped deadline is only a
         # placeholder — the song is not audible yet, so the round has not
@@ -174,6 +176,7 @@ class RoundManager:
 
         self.round = 0
         self.replacement_pending = False  # #4027
+        self.replacement_loading = False  # #4192
         self.total_rounds = 0
         self.deadline = None
         self.current_song = None
@@ -710,6 +713,14 @@ class RoundManager:
 
         _LOGGER.info("Intro splash confirmed, round timer started")
         return True
+
+    def song_never_started(self) -> bool:
+        """Whether the running round's song has not been heard yet (#4192)."""
+        return (
+            self._intro_splash_pending
+            or self._intro_playback_pending
+            or self.replacement_pending
+        )
 
     def abort_intro_round(self) -> None:
         """Roll back a round whose deferred intro song never started (#3286).
