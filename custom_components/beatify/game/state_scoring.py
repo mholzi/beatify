@@ -261,14 +261,13 @@ class RoundScoringMixin(GameStateBase):
                 try:
                     # Build player results list for song difficulty calculation
                     player_results = [
-                        {
-                            "submitted": p.submitted,
-                            "years_off": p.years_off if p.years_off is not None else 0,
-                        }
+                        {"submitted": p.submitted, "years_off": p.years_off}
                         for p in self.players.values()
-                        # #3028: a ghost's years_off is None, not 0 — it must
-                        # not count as an exact answer for the song's difficulty.
-                        if not p.out_of_play
+                        # #3028 / #4193: only a scored year guess feeds these
+                        # stats. years_off is None for title & artist rounds,
+                        # ghosts and non-guessers; it must never read as an
+                        # exact hit.
+                        if not p.out_of_play and p.years_off is not None
                     ]
                     # Story 19.7: Pass song metadata and playlist info
                     song_metadata = {
