@@ -39,21 +39,6 @@
 (function () {
   'use strict';
 
-  // Gated debug logging (#1280). Self-contained to keep this module
-  // dependency-free (it loads before BeatifyUtils). Off by default; opt in
-  // via localStorage 'beatify_debug'='1' or URL ?debug=1 — same flag as
-  // BeatifyUtils.debug.
-  function debug() {
-    try {
-      var params = new URLSearchParams(window.location.search);
-      var qp = params.get('debug') || params.get('BeatifyDebug');
-      var on = qp !== null
-        ? (qp !== '0' && qp.toLowerCase() !== 'false')
-        : (window.localStorage.getItem('beatify_debug') === '1');
-      if (on) console.log.apply(console, arguments);
-    } catch (e) { /* ignore */ }
-  }
-
   // In-memory access-token session (#1369). The HA access token is held
   // ONLY here — never in document.cookie — so an XSS cannot read it. Shape:
   // {access_token: string, expires_at: number} where expires_at is an
@@ -267,22 +252,27 @@
     return true;
   }
 
-  // -- HA frontend token for the Companion iframe (#3275) -------------------
-  //
-  // On Android Companion the launcher navigates the sidebar iframe itself to
-  // /beatify/admin, so the admin page runs same-origin inside the HA frontend
-  // that the Companion app has already authenticated (via its external auth).
-  // The parent window exposes that session as `window.hassConnection`
-  // (a promise of {auth, conn}). Reading the user's real access token from
-  // there gives the admin page a proper Bearer token without any OAuth
-  // redirect and without the server-side UA+LAN bypass — which is opt-in and
-  // off by default (#1357), and refused behind proxies / HA Cloud (#3202).
-  // Before this, bypass mode sent no token at all, so every host action
-  // returned 401 unless the bypass option was enabled.
-  //
-  // Cross-origin parents throw on property access and resolve null, as does a
-  // top-level page with no parent; callers then keep the tokenless bypass
-  // behaviour, so nothing changes for setups where this path is unavailable.
+  // The embedded admin uses the same-origin HA frontend session for both
+  // HTTP and the game socket. Android's optional LAN fallback stays separate.
+  var embeddedAdmin = false;
+  var panelStartup = null;
+
+  function isAdminPanel() {
+    return !!(_haFrontendAuth() ||
+      (window.parent && window.parent !== window &&
+       /Home ?Assistant|HACompanion/i.test(navigator.userAgent || '')));
+  }
+
+  // A deferred module can request data before DOMContentLoaded. Share the
+  // same sign-in as admin.js so no early request tries the browser cookie.
+  function startPanelSession() {
+    if (panelStartup) return panelStartup;
+    embeddedAdmin = true;
+    panelStartup = Promise.resolve()
+      .then(function () { return getHaFrontendToken(false); })
+      .finally(function () { panelStartup = null; });
+    return panelStartup;
+  }
   var HA_FRONTEND_TOKEN_TIMEOUT_MS = 5000;
   // Set once hassConnection failed to answer in time, so a parent that never
   // settles costs one timeout per page load, not one per request.
@@ -292,6 +282,11 @@
     try {
       var p = window.parent;
       if (!p || p === window) return null;
+      // Prefer the live session after a Companion reconnect. The original
+      // bootstrap promise may be absent or point at an older connection.
+      var root = p.document && p.document.querySelector('home-assistant');
+      var hass = root && root.hass;
+      if (hass && hass.auth) return Promise.resolve(hass);
       var hc = p.hassConnection; // SecurityError when cross-origin
       if (!hc || typeof hc.then !== 'function') return null;
       return hc;
@@ -314,10 +309,11 @@
       .then(function (conn) {
         var auth = conn && conn.auth;
         if (!auth) return null;
-        var needsRefresh = force || auth.expired;
+        var needsRefresh = force || auth.expired ||
+          !(auth.accessToken || (auth.data && auth.data.access_token));
         var ready =
           needsRefresh && typeof auth.refreshAccessToken === 'function'
-            ? Promise.resolve(auth.refreshAccessToken(true))
+            ? Promise.resolve(auth.refreshAccessToken(!!force))
             : Promise.resolve();
         return ready.then(function () {
           var data = auth.data || {};
@@ -349,7 +345,6 @@
   var _authCbQueue = []; // FIFO of {resolve, reject, timeoutId}
   var _authCbInstalled = false;
   var _authMessageId = 0;
-  var _bridgePathLogged = false;
 
   function _installAuthCallback() {
     if (_authCbInstalled) return;
@@ -411,17 +406,6 @@
     entry.reject(err);
   }
 
-  function _logBridgePathOnce(path) {
-    if (_bridgePathLogged) return;
-    _bridgePathLogged = true;
-    try {
-      debug(
-        '[BeatifyAuth] Companion bridge: ' + path +
-        ' (ua: ' + ((navigator && navigator.userAgent) || 'unknown') + ')'
-      );
-    } catch (e) { /* ignore */ }
-  }
-
   // Try modern externalAppV2 first, fall back to legacy externalApp.
   function getCompanionAuthToken(force) {
     var hasV2 =
@@ -434,7 +418,6 @@
       typeof window.externalApp.getExternalAuth === 'function';
 
     if (hasV2) {
-      _logBridgePathOnce('externalAppV2.postMessage');
       var entry = _enqueueAuthRequest();
       _authMessageId += 1;
       try {
@@ -466,7 +449,6 @@
       });
     }
     if (hasV1) {
-      _logBridgePathOnce('externalApp.getExternalAuth (legacy V1)');
       return _sendViaLegacyGetExternalAuth(force);
     }
     return Promise.reject(
@@ -499,22 +481,6 @@
       typeof payload.expires_in === 'number' && payload.expires_in > 0
         ? payload.expires_in
         : 1800;
-    // rc6 (#1120 diagnostics): log token characteristics on each bridge
-    // response. If `force: true` is honoured by Companion, the prefix
-    // should change between successive calls; if it's the same prefix
-    // every time, force is being silently ignored (H1 confirmed) and
-    // we'll need a Companion-side fix.
-    try {
-      debug(
-        '[BeatifyAuth] Bridge token received (len=' +
-        (payload.access_token ? payload.access_token.length : 0) +
-        ', prefix=' +
-        (payload.access_token
-          ? String(payload.access_token).slice(0, 12)
-          : 'null') +
-        ', expires_in=' + expiresIn + ')'
-      );
-    } catch (e) { /* ignore */ }
     _setSession(payload.access_token, expiresIn);
   }
 
@@ -525,7 +491,7 @@
 
   function refreshAccess() {
     if (refreshInFlight) return refreshInFlight;
-    if (isCompanionBypassMode()) {
+    if (embeddedAdmin || isCompanionBypassMode()) {
       // #3275: no OAuth cookie and no reliable bridge here — ask the
       // surrounding HA frontend for a fresh token instead.
       refreshInFlight = getHaFrontendToken(true).then(function (token) {
@@ -664,16 +630,10 @@
    * triage. Built with textContent rather than innerHTML so a translation can
    * never inject markup.
    */
-  function _renderAuthError() {
-    try {
-      console.error(
-        '[BeatifyAuth] OAuth exchange failed ' +
-          MAX_LOGIN_ATTEMPTS +
-          ' times in a row — stopping the login loop (#1394)'
-      );
-    } catch (e) { /* ignore */ }
+  function _renderAuthError(socketRejected) {
     try {
       if (typeof document === 'undefined' || !document.body) return;
+      if (document.getElementById && document.getElementById('beatify-auth-error')) return;
       var box = document.createElement('div');
       box.id = 'beatify-auth-error';
       box.setAttribute('role', 'alert');
@@ -698,6 +658,13 @@
           'Beatify configuration (internal URL / SSL) and try again.'
       );
 
+      if (embeddedAdmin) {
+        body.textContent = socketRejected
+          ? _t('auth.panelRejected', 'Beatify could not connect the game to your Home Assistant session. Retry or open Beatify in a browser.')
+          : _t('auth.panelMissing', 'Beatify could not read the app session. Reopen Home Assistant or open Beatify in your browser.');
+      }
+
+
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.style.cssText =
@@ -705,6 +672,7 @@
         'color:#fff;font-size:16px;cursor:pointer';
       btn.textContent = _t('auth.errorRetry', 'Try again');
       btn.addEventListener('click', function () {
+        if (embeddedAdmin) return window.location.reload();
         _clearLoginAttempts();
         login();
       });
@@ -712,6 +680,15 @@
       inner.appendChild(heading);
       inner.appendChild(body);
       inner.appendChild(btn);
+      if (embeddedAdmin) {
+        var link = document.createElement('a');
+        link.href = '/beatify/admin';
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.style.cssText = 'display:block;margin-top:18px;color:#90caf9';
+        link.textContent = _t('launcher.openBeatify', 'Open Beatify');
+        inner.appendChild(link);
+      }
       box.appendChild(inner);
       document.body.appendChild(box);
     } catch (e) {
@@ -740,6 +717,10 @@
   }
 
   function login() {
+    if (embeddedAdmin) {
+      _renderAuthError(true);
+      return;
+    }
     // #1393: defensive guard. Every getAccessToken()/ensureAuthenticated()/
     // handleServerRejection() caller now short-circuits in bypass mode before
     // reaching login(), but if any future path calls login() directly while in
@@ -854,8 +835,13 @@
    * is unavailable does it resolve null as described above.
    */
   function getAccessToken() {
+    if (panelStartup) return panelStartup;
+    if (!embeddedAdmin && window.location.pathname === '/beatify/admin' &&
+        !isCompanionBypassMode() && isAdminPanel()) {
+      return startPanelSession();
+    }
     if (accessFresh()) return Promise.resolve(storedAccess());
-    if (isCompanionBypassMode()) {
+    if (embeddedAdmin || isCompanionBypassMode()) {
       // #3275: use the HA frontend's token when Beatify runs inside the
       // Companion iframe; resolves null (tokenless bypass) otherwise.
       return getHaFrontendToken(false);
@@ -888,7 +874,7 @@
    * logged — the missing data point that surfaced the bug.
    */
   function ensureAuthenticated() {
-    if (isCompanionBypassMode()) {
+    if (embeddedAdmin || isCompanionBypassMode()) {
       // Never redirect inside the Companion WebView; null keeps the
       // tokenless bypass path for callers.
       return getAccessToken();
@@ -929,6 +915,10 @@
     _clearSession();
     return refreshAccess().then(function (token) {
       if (token) return token;
+      if (embeddedAdmin) {
+        _renderAuthError();
+        return null;
+      }
       login();
       return new Promise(function () {});
     });
@@ -961,6 +951,10 @@
     }
     return getAccessToken().then(function (token) {
       if (!token) {
+        if (embeddedAdmin) {
+          _renderAuthError();
+          throw new Error('Home Assistant session unavailable');
+        }
         login();
         return new Promise(function () {});
       }
@@ -987,7 +981,7 @@
       return refreshAccess().then(function (fresh) {
         if (!fresh) {
           // Companion bypass mode: no redirect possible, surface the 401.
-          if (isCompanionBypassMode()) return resp;
+          if (embeddedAdmin || isCompanionBypassMode()) return resp;
           login();
           return new Promise(function () {});
         }
@@ -1007,16 +1001,20 @@
   function init(options) {
     options = options || {};
     if (isCompanionBypassMode()) {
-      // No OAuth, no bridge — the server-side companion_auth.py grants
-      // access via UA + RFC1918 detection. Skipping init() avoids the
-      // /auth/authorize redirect that lands Companion users on the
-      // "Invalid redirect URI" error page (#1131).
-      try {
-        console.info(
-          '[BeatifyAuth] Companion bypass mode — server authorizes by UA+local-net'
-        );
-      } catch (e) { /* ignore */ }
       return Promise.resolve(true);
+    }
+    // The Companion app can intercept nested OAuth and reject Beatify's
+    // callback. Use only a same-origin HA parent, never a URL-supplied token.
+    if (options.requireAuth && (embeddedAdmin || isAdminPanel())) {
+      if (embeddedAdmin && accessFresh()) return Promise.resolve(true);
+      return startPanelSession().then(async function (token) {
+        if (token) return true;
+        try {
+          if (window.BeatifyI18n) await window.BeatifyI18n.init();
+        } catch (e) { /* use the English fallback */ }
+        _renderAuthError();
+        return false;
+      });
     }
     _migrateFromLocalStorage();
     var callbackResult = _consumeAuthCallback();

@@ -316,19 +316,6 @@ export async function connectAdminWebSocket() {
             // active one (it was superseded/closed); it must not reset counters
             // or send admin_connect on behalf of the current connection.
             if (ws !== adminWs) return;
-            // rc6 (#1120 diagnostics): log token characteristics so chrome://inspect
-            // captures whether force=true bridge calls actually return different
-            // tokens across recovery cycles. Prefix only — first 12 chars, safe
-            // to share; HA tokens are JWT so prefix is just the header.
-            deps.debug(
-                '[Admin WS] Connected, sending admin_connect (token: len=' +
-                (token ? token.length : 0) +
-                ', prefix=' +
-                (token ? token.slice(0, 12) : 'null') +
-                ', recoveryAttempt=' +
-                adminWsAuthRecoveryAttempts + '/' + MAX_ADMIN_WS_AUTH_RECOVERIES +
-                ')'
-            );
             adminReconnectAttempts = 0;
             getAdminHeartbeat().start();
             ws.send(JSON.stringify({

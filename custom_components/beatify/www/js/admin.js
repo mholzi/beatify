@@ -220,8 +220,8 @@ import {
 // verifying it — the #1263 failure mode. They are ES modules now, so the
 // start-game payload is built from real imports and `npm run build:check`
 // covers their source.
-import { ttsConfig } from './tts-settings.js';
-import { partyLightsConfig, refreshPartyLightsLabels } from './party-lights.js';
+import { initTtsSettings, ttsConfig } from './tts-settings.js';
+import { initPartyLights, partyLightsConfig, refreshPartyLightsLabels } from './party-lights.js';
 
 // #2680: the first-run wizard and the playlist hub it mounts are part of this
 // bundle now. They used to be their own `<script type="module">` tags in
@@ -486,7 +486,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     // #998: the admin console requires a logged-in Home Assistant user.
     // If not authenticated this redirects to HA login and never resolves,
     // so nothing below runs for an unauthenticated visitor.
-    await BeatifyAuth.init({ requireAuth: true });
+    if (!await BeatifyAuth.init({ requireAuth: true })) return;
+
+    // Both settings panels fetch protected data during initialization.
+    initTtsSettings();
+    initPartyLights();
 
     // Initialize i18n based on browser language (Story 12.4)
     // Guard clause: wait for BeatifyI18n in case fallback script is loading

@@ -168,7 +168,7 @@ export function refreshPartyLightsLabels() {
     }
 }
 
-function init() {
+export function initPartyLights() {
     loadState();
 
     // Enable toggle
@@ -321,19 +321,4 @@ export function partyLightsConfig() {
         config.wled_presets = wledPresets;
     }
     return config;
-}
-
-// #2637: as a bundle module this file is now reachable from the DOM-less vitest
-// environment (a test importing game-settings.js pulls it in). Guard the
-// auto-init on `document` so importing the config getter costs nothing outside a
-// browser. In a browser the guard is always true and the timing is what it was:
-// the bundle is a deferred module, so parsing is finished and `init()` runs
-// straight away, exactly where the old classic script's DOMContentLoaded
-// listener would have fired.
-if (typeof document !== 'undefined') {
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
 }
