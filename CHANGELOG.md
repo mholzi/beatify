@@ -5,6 +5,7 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 ## [Unreleased]
 
 - Added 77 tracks to Top 100 Dutch Classics (#4181).
+- New community playlist Italian Hits Through the Decades: 99 Italian songs from the 1960s to the 2020s (#4191).
 
 ## [5.1.5-rc12] - 2026-12-28
 
