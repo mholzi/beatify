@@ -4502,3 +4502,32 @@ body.join-corner-open #dashboard-reveal {
     background: var(--color-warning-alt);
     box-shadow: var(--glow-warning-alt);
 }
+
+/* Preserve Beatify's per-scene zoom while fitting long answers inside the stage. */
+#dashboard-reveal .reveal-broadcast .reveal-song-info { max-width: none; }
+#dashboard-reveal .reveal-broadcast .reveal-title {
+    line-height: 1.16;
+    overflow: visible;
+}
+#dashboard-reveal.reveal-axis-mode .reveal-broadcast .reveal-title {
+    display: block;
+    line-height: 1.16;
+}
+#dashboard-reveal .reveal-broadcast .reveal-title,
+#dashboard-reveal .reveal-broadcast .reveal-artist,
+#dashboard-reveal .reveal-lowerthird .dashboard-ta-answer > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+#dashboard-reveal .reveal-lowerthird .dashboard-ta-answer {
+    gap: var(--space-sm);
+    line-height: 1.2;
+}
+#dashboard-reveal .reveal-lowerthird .dashboard-ta-title {
+    line-height: 1.2;
+    font-size: clamp(24px, 3.75vw, 72px);
+}
+#dashboard-reveal .reveal-lowerthird :is(.dashboard-ta-sep, .dashboard-ta-artist) {
+    font-size: clamp(18px, 2.1vw, 40px);
+}
