@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.5-rc12] - 2026-12-28
+
+Twelfth candidate for 5.1.5: one fix from the live test of rc11, for the round points on the host screen and the TV.
+
+### Fixed
+- **Round points on the host screen and the TV** (#4167): "All Guesses", the host's own result, "Top Guesses" and the guess line on the phone now show the same round total as the phone, streak and other bonuses included, and the two lists rank by that total. The artist badge on the host cards shows only the microphone, since its points are already in the total.
+
 ## [5.1.5-rc11] - 2026-12-28
 
 Eleventh candidate for 5.1.5: four fixes from the live test of rc9, for speaker switches, the reveal and the TV podium.
