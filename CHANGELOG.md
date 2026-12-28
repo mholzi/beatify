@@ -4,10 +4,15 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.5-rc11] - 2026-12-28
+
+Eleventh candidate for 5.1.5: four fixes from the live test of rc9, for speaker switches, the reveal and the TV podium.
+
 ### Fixed
 - **Old speaker playing along after a switch** (#4159): switching the speaker while a round starts now stops the old one at once instead of waiting for it, keeps it silent if the song arrives late, and no longer logs an error when it does not answer.
 - **Warning when players leave** (#4170): a broadcast to a connection that is just closing is now logged at debug level, not as a warning.
 - **Missing cover on the reveal** (#4168): when everyone guesses before the album art arrives, the reveal on TV, host page and phone now switches to the real cover.
+- **Fourth and fifth joint winner on the TV** (#4165): every player sharing first place now gets a winner card with crown, like on the phone and the host screen, instead of a small chip.
 
 ## [5.1.5-rc10] - 2026-12-28
 
