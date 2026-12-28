@@ -8,7 +8,7 @@
  * shipped `renderPointsBreakdown` with the real locale files.
  */
 import { describe, it, expect } from 'vitest';
-import { declaration, evaluate, locale, readSource } from './helpers/js-source.js';
+import { declaration, evaluate, locale, readSource, totalPoints } from './helpers/js-source.js';
 
 const SRC = readSource('player-reveal.js');
 const LANGS = ['en', 'de', 'es', 'fr', 'it', 'nl'];
@@ -45,6 +45,7 @@ function betRow(lang, mult) {
             document: { getElementById: (id) => (id === 'points-breakdown-content' ? content : null) },
             state: { lastRevealContext: { player, betWinMultiplier: mult } },
             utils: {
+                computeTotalPoints: totalPoints(),
                 t: (key, params) => {
                     let s = lookup(dict, key);
                     if (typeof s !== 'string') return '';

@@ -4,7 +4,7 @@
  * the heading when there are none; year mode is unchanged.
  */
 import { describe, it, expect } from 'vitest';
-import { declaration, evaluate, readSource } from './helpers/js-source.js';
+import { declaration, evaluate, readSource, totalPoints } from './helpers/js-source.js';
 import { doc, el } from './helpers/mini-dom.js';
 
 const SRC = readSource('dashboard.js');
@@ -18,6 +18,7 @@ function run(players, taMode) {
     const fn = evaluate([declaration(SRC, 'renderTopGuesses')], 'renderTopGuesses', {
         document: d,
         utils: {
+            computeTotalPoints: totalPoints(),
             escapeHtml: (s) => String(s),
             competitionRanks: evaluate([declaration(readSource('utils.js'), 'competitionRanks')], 'competitionRanks'),
         },

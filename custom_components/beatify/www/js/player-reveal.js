@@ -1247,9 +1247,11 @@ function layoutPlayerDotAxis(allGuesses, correctYear, currentPlayerName) {
  * @param {Array} allGuesses - {name, guess, years_off, round_score}[]
  * @param {number} correctYear - The correct year for the cyan marker
  * @param {string} currentPlayerName - Mark "you" with an extra ring
+ * @param {Array} [players] - broadcast player rows; the score bubbles show
+ *   their round total, bonuses included (#4167)
  * @returns {string} HTML string
  */
-function renderPlayerDotAxis(allGuesses, correctYear, currentPlayerName) {
+function renderPlayerDotAxis(allGuesses, correctYear, currentPlayerName, players) {
     if (!allGuesses || allGuesses.length === 0) {
         return '<div class="histogram-empty">' + utils.t('analytics.noGuesses') + '</div>';
     }
@@ -1312,7 +1314,8 @@ function renderPlayerDotAxis(allGuesses, correctYear, currentPlayerName) {
         var isMe = dot.isMe;
         var meCls = (isMe ? ' dotaxis-dot--me' : '') + (dot.plus ? ' dotaxis-dot--more' : '');
         var glowCls = (g.years_off === 0) ? ' dotaxis-dot--correct' : '';
-        var score = g.round_score || 0;
+        var row = (players || []).find(function(pl) { return pl.name === g.name; });
+        var score = computeTotalPoints(row || g);
         var scoreCls = score > 0 ? 'dotaxis-score--pos' : 'dotaxis-score--zero';
         var scoreText = score > 0 ? '+' + score : '+0';
         // #1663 item 3: fold the accuracy WORD into the dot's accessible label so
@@ -1816,18 +1819,9 @@ export function renderSuddenDeathStanding(data, currentPlayer) {
     el.classList.toggle('is-out', amOut);
 }
 
-/**
- * Total round points = round_score + streak_bonus + artist_bonus
- * (bet multiplier is already folded into round_score on the server).
- */
+/** Total round points; the formula lives in utils.js (#4167). */
 function computeTotalPoints(player) {
-    if (!player) return 0;
-    var base = player.round_score || 0;
-    var streak = player.streak_bonus || 0;
-    var artist = player.artist_bonus || 0;
-    var movie = player.movie_bonus || 0;
-    var intro = player.intro_bonus || 0;
-    return base + streak + artist + movie + intro;
+    return utils.computeTotalPoints(player);
 }
 
 /**
@@ -2372,7 +2366,7 @@ export function renderRoundStatsSheet() {
                     '<span class="icon" aria-hidden="true">🎯</span>' +
                     '<span>' + escapeHtml(utils.t('analytics.guessAxis') || 'Where everyone guessed') + '</span>' +
                 '</div>' +
-                renderPlayerDotAxis(analytics.all_guesses, correctYear, state.playerName) +
+                renderPlayerDotAxis(analytics.all_guesses, correctYear, state.playerName, ctx.players) +
             '</div>'
         );
     }

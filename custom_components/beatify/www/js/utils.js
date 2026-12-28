@@ -1557,6 +1557,21 @@ window.BeatifyUtils = (function() {
     }
 
     /**
+     * #4167: a player's total for the round, shared by phone, host and TV:
+     * round_score + streak, artist, movie and intro bonus (the bet multiplier
+     * is already folded into round_score on the server).
+     *
+     * @param {Object} player - broadcast player row
+     * @returns {number}
+     */
+    function computeTotalPoints(player) {
+        if (!player) return 0;
+        return (player.round_score || 0) + (player.streak_bonus || 0) +
+            (player.artist_bonus || 0) + (player.movie_bonus || 0) +
+            (player.intro_bonus || 0);
+    }
+
+    /**
      * Competition ranks (1,1,3) for a list already sorted best-first, the same
      * tie rule the server applies to the leaderboard (#3855): equal scores share
      * the number, the next distinct score skips the tied places.
@@ -1804,6 +1819,7 @@ window.BeatifyUtils = (function() {
         podiumTies: podiumTies,
         podiumMedal: podiumMedal,
         competitionRanks: competitionRanks,
+        computeTotalPoints: computeTotalPoints,
 
         // i18n
         waitForI18n: waitForI18n,

@@ -3740,7 +3740,7 @@ function showAdminRevealView(data) {
                             data.title_artist_mode ? data.title_artist_challenge : null);
                     }
                 }
-                if (scoreEl) scoreEl.textContent = '+' + (adminPlayer.round_score || 0);
+                if (scoreEl) scoreEl.textContent = '+' + utils.computeTotalPoints(adminPlayer);
                 personalEl.classList.remove('hidden');
             } else {
                 personalEl.classList.add('hidden');

@@ -43,6 +43,12 @@ function escapeHtml(value) {
     return value == null ? '' : String(value);
 }
 
+// #4167: the same round total the phone and the TV show.
+function computeTotalPoints(player) {
+    const g = typeof window !== 'undefined' ? window : globalThis;
+    return g.BeatifyUtils.computeTotalPoints(player);
+}
+
 // Resolve BeatifyI18n.t with a fallback that returns the key (callers always
 // supply their own `|| 'literal'` fallback after the call, matching admin.js).
 function t(key, params) {
@@ -231,13 +237,13 @@ export function renderAdminResultCards(players, closestWinsMode, correctYear, ti
         });
     }
 
-    var sorted = players.slice().sort(function(a, b) { return (b.round_score || 0) - (a.round_score || 0); });
+    var sorted = players.slice().sort(function(a, b) { return computeTotalPoints(b) - computeTotalPoints(a); });
     var html = '<div class="results-cards-scroll">';
 
     sorted.forEach(function(p) {
         var isMissed = p.missed_round === true;
         var yearsOff = p.years_off || 0;
-        var roundScore = p.round_score || 0;
+        var roundScore = computeTotalPoints(p);
         var scoreClass = isMissed ? 'is-score-zero' : roundScore >= 10 ? 'is-score-high' : roundScore >= 1 ? 'is-score-medium' : 'is-score-zero';
         var isClosest = closestWinsMode && !isMissed && bestDiff !== null && yearsOff === bestDiff;
         var closestClass = isClosest ? ' is-closest-winner' : '';
@@ -252,7 +258,7 @@ export function renderAdminResultCards(players, closestWinsMode, correctYear, ti
             (t('reveal.shortOff', { years: yearsOff }) || yearsOff + ' off');
         var betIndicator = p.bet ? '<span class="card-bet">🎲</span>' : '';
         var closestBadge = isClosest ? '<span class="closest-winner-badge">🎯</span>' : '';
-        var artistBadge = p.artist_bonus > 0 ? '<span class="player-card-artist-badge">🎤 +' + p.artist_bonus + '</span>' : '';
+        var artistBadge = p.artist_bonus > 0 ? '<span class="player-card-artist-badge">🎤</span>' : '';
 
         html += '<div class="result-card ' + scoreClass + closestClass + '">' +
             '<div class="card-name">' + escapeHtml(p.name) + betIndicator + closestBadge + '</div>' +

@@ -23,6 +23,7 @@
  * key is missing.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { totalPoints } from './helpers/js-source.js';
 import {
     renderAdminLeaderboard,
     renderAdminResultCards,
@@ -47,7 +48,7 @@ function makeEl() {
 beforeEach(() => {
     els = {};
     globalThis.window = globalThis;
-    globalThis.BeatifyUtils = { escapeHtml: realEscape };
+    globalThis.BeatifyUtils = { escapeHtml: realEscape, computeTotalPoints: totalPoints() };
     // i18n stub: return the key (so the helpers fall through to their `|| 'literal'`)
     globalThis.BeatifyI18n = { t: (k) => k };
     globalThis.document = {

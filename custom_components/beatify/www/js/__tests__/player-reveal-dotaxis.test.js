@@ -9,12 +9,13 @@
  * fails if the wiring is removed again (dot-axis goes back to never rendering).
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { totalPoints } from './helpers/js-source.js';
 
 // vitest runs in node env — stub browser globals BEFORE importing the module
 // so its top-level `var utils = window.BeatifyUtils || {};` doesn't throw.
 let statsContentEl;
 global.window = {
-    BeatifyUtils: { t: (key) => key },
+    BeatifyUtils: { t: (key) => key, computeTotalPoints: totalPoints() },
 };
 global.document = {
     getElementById: (id) => (id === 'round-stats-content' ? statsContentEl : null),

@@ -18,7 +18,7 @@
  *     would make a fast round flash all three at once.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { declaration, evaluate, readSource } from './helpers/js-source.js';
+import { declaration, evaluate, readSource, totalPoints } from './helpers/js-source.js';
 import { doc, el, translator } from './helpers/mini-dom.js';
 import { locale } from './helpers/js-source.js';
 
@@ -27,7 +27,7 @@ import { locale } from './helpers/js-source.js';
 // ---------------------------------------------------------------------------
 
 let dom;
-global.window = { BeatifyUtils: translator(locale('en')) };
+global.window = { BeatifyUtils: { ...translator(locale('en')), computeTotalPoints: totalPoints() } };
 global.document = {
     getElementById: (id) => dom.getElementById(id),
 };

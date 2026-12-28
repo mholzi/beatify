@@ -24,6 +24,7 @@
  * accepts.
  */
 import { describe, it, expect, beforeEach } from 'vitest';
+import { totalPoints } from './helpers/js-source.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -95,6 +96,7 @@ const visible = (id) => !byId(id).classList.contains('hidden');
 
 global.window = {
     BeatifyUtils: {
+        computeTotalPoints: totalPoints(),
         t: translate,
         escapeHtml: (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
         debug: () => {},
