@@ -1673,6 +1673,34 @@ class GameState(
             return False
         return release(1) > 0
 
+    def _release_finale_playoff(self) -> None:
+        """Take back a playoff round that never started (#4194).
+
+        Nobody stays a spectator, and the attempt does not count against
+        ``FINALE_PLAYOFF_MAX_ROUNDS``.
+        """
+        for player in self.players.values():
+            player.playoff_spectator = False
+        self._finale_playoff_rounds = max(0, self._finale_playoff_rounds - 1)
+        self._finale_playoff_active = False
+
+    async def _settle_failed_playoff_start(self) -> None:
+        """Resolve a playoff whose deferred intro song could not start (#4194).
+
+        A pause on REVEAL is retried by the host's Next after resuming. With no
+        song left the game is over: run the ceremony, the winners share.
+        """
+        if not self._finale_playoff_active:
+            return
+        if self.phase == GamePhase.PAUSED and self._previous_phase == GamePhase.REVEAL:
+            self._release_finale_playoff()
+        elif self.phase == GamePhase.END:
+            self._release_finale_playoff()
+            if self._on_game_end is not None:
+                await self._on_game_end()
+            else:
+                await self.advance_to_end()
+
     async def maybe_start_finale_playoff(self) -> bool:
         """Arm + start a finale tiebreaker playoff round, if one is warranted.
 
@@ -1685,8 +1713,9 @@ class GameState(
         ONLY the tied leaders. The tied players' scores then diverge and the next
         end-check resolves to a single winner.
 
-        Returns ``True`` when a playoff round was started (the game continues in
-        PLAYING and the caller should re-broadcast instead of finalizing), or
+        Returns ``True`` when a playoff round was started, or when its start
+        paused the game on a speaker error (#4194; Next after resuming retries).
+        Either way the caller re-broadcasts instead of finalizing. Returns
         ``False`` — keeping today's shared-winner behavior — in every other case:
 
         * the setting is off,
@@ -1754,10 +1783,11 @@ class GameState(
         )
         started = await self.start_round()
         if not started:
-            # start_round couldn't launch (e.g. it paused / exhausted under us).
-            # Drop the active flag; the caller will finalize as usual.
-            self._finale_playoff_active = False
-            return False
+            # #4194: a speaker error pauses the game; it must not be ended
+            # over that pause. Anything else (pool exhausted) is finalized by
+            # the caller as a shared win.
+            self._release_finale_playoff()
+            return self.phase == GamePhase.PAUSED
 
         # #2734: speak it, but only now. The announcement waited a whole issue
         # for this line to be trustworthy — announcing a playoff that then does

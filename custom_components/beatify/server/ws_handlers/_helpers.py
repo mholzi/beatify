@@ -199,7 +199,7 @@ async def finalize_and_end(
     finalize path runs.
     """
     if allow_playoff and await game_state.maybe_start_finale_playoff():
-        _LOGGER.info("Finale tiebreaker armed — playoff round started, not ending")
+        _LOGGER.info("Finale tiebreaker: playoff started or paused, not ending")
         return
 
     if not handler._claim_game_end(game_state.game_id):
