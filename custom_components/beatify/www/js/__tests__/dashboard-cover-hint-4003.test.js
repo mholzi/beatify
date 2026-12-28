@@ -72,8 +72,8 @@ describe('#4003 cover hint on the TV', () => {
         expect(songInfo.appended).toEqual([hint, fact]);
     });
 
-    it('has the cyan edge and gives the fact one line in the song card', () => {
+    it('has the cyan edge, and the fact is not cut to one line behind it (#4169)', () => {
         expect(CSS).toMatch(/\.dashboard-cover-hint \{[^}]*border-left: 3px solid var\(--color-accent-secondary\)/);
-        expect(CSS).toMatch(/\.dashboard-cover-hint:not\(\.hidden\) \+ \.dashboard-fun-fact \.fun-fact-text \{\s*-webkit-line-clamp: 1;/);
+        expect(CSS).not.toMatch(/\.dashboard-cover-hint:not\(\.hidden\) \+ \.dashboard-fun-fact \.fun-fact-text/);
     });
 });

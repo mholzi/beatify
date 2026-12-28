@@ -84,7 +84,7 @@ describe('#4001 fact pills on the TV reveal', () => {
         expect(DASHBOARD).toMatch(/renderRevealSongFacts\(song\);/);
     });
 
-    it('sits under the artist, neutral, and gives the fun fact one line', () => {
+    it('sits under the artist, neutral, and leaves the fun fact whole (#4169)', () => {
         const artist = HTML.indexOf('id="reveal-artist"');
         const row = HTML.indexOf('id="reveal-song-facts"');
         expect(row).toBeGreaterThan(artist);
@@ -93,6 +93,6 @@ describe('#4001 fact pills on the TV reveal', () => {
         expect(block).toMatch(/font-size: 22px/);
         expect(block).toMatch(/color: var\(--color-text-neon-muted\)/);
         expect(block).not.toMatch(/accent|fbbf24|gold/i);
-        expect(CSS).toMatch(/\.reveal-axis-mode\.reveal-has-song-facts \.reveal-song-info \.dashboard-fun-fact \.fun-fact-text \{\s*-webkit-line-clamp: 1;/);
+        expect(CSS).not.toMatch(/\.reveal-has-song-facts \.reveal-song-info \.dashboard-fun-fact/);
     });
 });

@@ -81,7 +81,7 @@ describe('#4145 — joint winners on the TV keep their whole name', () => {
         expect(vars(out, 3)).toEqual([11, 4]);
     });
 
-    const scope = '#dashboard-end .end-stage-layout .dashboard-podium:has(> .podium-2.podium-place--first) > .podium-place--first';
+    const scope = '#dashboard-end .end-stage-layout .dashboard-podium > .podium-place--first';
     const rule = (selector) => {
         const start = CSS.indexOf(`\n${selector} {`);
         expect(start, selector).toBeGreaterThan(-1);

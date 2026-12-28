@@ -4,6 +4,12 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+### Fixed
+- **A single winner's long name on the TV** (#4160): the end podium shrinks and wraps it like joint winners' names instead of cutting it to "Bartholomä…".
+- **Crowns over the statistics line on the TV** (#4161): when the end screen is full, the podium is scaled down to stay below the header.
+- **Award names on the TV** (#4162): long and shared names are shown in full, in a smaller font, and wrap only at spaces or hyphens.
+- **Long fun facts on the TV reveal** (#4169): the fact is no longer cut off after one or two lines.
+
 ## [5.1.5-rc9] - 2026-12-28
 
 Ninth candidate for 5.1.5: two fixes from the live test of rc6 and rc8.

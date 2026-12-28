@@ -52,6 +52,9 @@ function dispatch(data) {
         stopRevealStaging: () => calls.push({ fn: 'stopRevealStaging' }),
         // #3604: and clears the song-start pill with them.
         setSongStartHint: () => {},
+        // #4161: the END case fits the screen after rendering it.
+        fitEndScreen: () => {},
+        document: {},
         debug: () => calls.push({ fn: 'debug' }),
     };
     for (const [, renderer] of PHASES) {

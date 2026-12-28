@@ -1066,6 +1066,11 @@
                 stopCountdown();
                 showView('dashboard-end');
                 renderEndView(data);
+                // After everything is on the screen: chips, awards and the
+                // next-step line all take height from the podium. Again once
+                // the web font has changed the text sizes.
+                fitEndScreen();
+                if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitEndScreen);
                 break;
             case 'PAUSED':
                 stopCountdown();
@@ -4203,7 +4208,7 @@
             // as "A&amp;B" on the podium. Assign the raw name directly.
             if (nameEl) {
                 nameEl.textContent = player ? player.name : '---';
-                // #4145: joint winners size their font by the name length and by
+                // #4145, #4160: winners size their font by the name length and by
                 // the longest part that cannot wrap (spaces and hyphens can).
                 var lengthOf = function(s) { return Array.from(s).length; };
                 // No lookbehind: older TV browsers cannot parse it.
@@ -4306,6 +4311,35 @@
             container.classList.toggle('hidden', rest.length === 0);
             container.classList.toggle('end-rest--dense', rest.length > 10);
         }
+    }
+
+    /**
+     * Fit the end screen to what this game put on it.
+     * #4162: an award card whose names are cut gets the --long layout.
+     * #4161: the podium is bottom-aligned, so when it is taller than the room
+     * left for it, it sticks out upwards and the crowns cover the statistics
+     * line. It is then scaled down by exactly that much; the stands stay level.
+     */
+    function fitEndScreen() {
+        var cards = document.querySelectorAll ? document.querySelectorAll('#superlatives-container .superlative-card') : [];
+        Array.prototype.forEach.call(cards, function(card) {
+            var player = card.querySelector('.superlative-player');
+            if (!player || card.classList.contains('superlative-card--long')) return;
+            if (player.scrollWidth <= player.clientWidth && player.scrollHeight <= player.clientHeight + 1) return;
+            var text = player.textContent;
+            var parts = text.replace(/-/g, '- ').split(/\s+/);
+            player.style.setProperty('--name-len', Array.from(text).length);
+            player.style.setProperty('--word-len', Math.max.apply(null, parts.map(function(s) { return Array.from(s).length; })));
+            card.classList.add('superlative-card--long');
+        });
+
+        var wrap = document.querySelector && document.querySelector('#dashboard-end .end-podium-wrap');
+        var podium = wrap && wrap.querySelector('.dashboard-podium');
+        if (!podium) return;
+        podium.style.zoom = '';
+        var height = podium.getBoundingClientRect().height;
+        var over = wrap.getBoundingClientRect().top - podium.getBoundingClientRect().top;
+        if (height > 0 && over > 0.5) podium.style.zoom = String((height - over) / height);
     }
 
     /**

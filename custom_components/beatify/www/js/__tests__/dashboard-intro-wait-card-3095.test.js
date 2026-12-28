@@ -97,6 +97,7 @@ beforeEach(() => {
         renderLobbyView: noop,
         renderRevealView: noop,
         renderEndView: noop,
+        fitEndScreen: noop,
         renderPausedView: noop,
     });
 });
