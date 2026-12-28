@@ -1537,6 +1537,26 @@ window.BeatifyUtils = (function() {
     }
 
     /**
+     * Players sharing a rank share one podium name size (#4147, #4163).
+     * `nameLen` is the longest unbreakable part among their names (they may wrap
+     * after a space or hyphen), so one long name does not push every card of the
+     * tie down to the minimum size (#4166).
+     * @param {Array} leaderboard - Final leaderboard entries carrying `rank`
+     * @returns {Object} rank -> { count, nameLen }
+     */
+    function podiumTies(leaderboard) {
+        var ties = {};
+        (leaderboard || []).forEach(function(p) {
+            var tie = ties[p.rank] || (ties[p.rank] = { count: 0, nameLen: 0 });
+            tie.count++;
+            String(p.name).split(/\s+|(?<=-)/).forEach(function(part) {
+                tie.nameLen = Math.max(tie.nameLen, Array.from(part).length);
+            });
+        });
+        return ties;
+    }
+
+    /**
      * Competition ranks (1,1,3) for a list already sorted best-first, the same
      * tie rule the server applies to the leaderboard (#3855): equal scores share
      * the number, the next distinct score skips the tied places.
@@ -1781,6 +1801,7 @@ window.BeatifyUtils = (function() {
 
         // Podium (#2835)
         podiumStands: podiumStands,
+        podiumTies: podiumTies,
         podiumMedal: podiumMedal,
         competitionRanks: competitionRanks,
 

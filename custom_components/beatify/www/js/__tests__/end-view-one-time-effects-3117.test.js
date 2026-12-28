@@ -38,6 +38,7 @@ global.window = {
     BeatifyUtils: {
         t: (k) => k,
         podiumStands: (lb) => ({ stands: [lb[0], lb[1], lb[2]], rest: lb.slice(3) }),
+        podiumTies: () => ({}),
         podiumMedal: () => '',
     },
     scrollTo,
@@ -175,7 +176,7 @@ describe('TV end view (#3117)', () => {
         const confetti = vi.fn();
         const scope = {
             document: { getElementById: () => null, querySelector: () => null },
-            utils: { podiumStands: (lb) => ({ stands: lb.slice(0, 3), rest: lb.slice(3) }), podiumMedal: () => '', t: (k) => k, escapeHtml: (s) => s },
+            utils: { podiumStands: (lb) => ({ stands: lb.slice(0, 3), rest: lb.slice(3) }), podiumTies: () => ({}), podiumMedal: () => '', t: (k) => k, escapeHtml: (s) => s },
             playClosingMoment: () => false,
             _motionGate: null,
             renderSuddenDeathLastStanding: () => {},

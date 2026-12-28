@@ -57,7 +57,7 @@ function cards(leaderboard) {
 const player = (rank, name) => ({ rank, name, score: 100 - rank });
 
 describe('#4147 — cards of the same rank', () => {
-    it('share the longest name length and the second-place frame', () => {
+    it('share the longest unbroken name part and the second-place frame', () => {
         const [first, ...tied] = cards([
             player(1, 'Maximiliane'),
             player(2, 'Zoe'), player(2, 'Christopher-Lee'), player(2, 'Bo'), player(2, 'Anna'),
@@ -65,7 +65,7 @@ describe('#4147 — cards of the same rank', () => {
         expect(first).toEqual({ name: 'Maximiliane', len: '11', state: ['first'] });
         expect(tied).toHaveLength(4);
         for (const card of tied) {
-            expect([card.len, card.state]).toEqual(['15', ['second', 'tied']]);
+            expect([card.len, card.state]).toEqual(['12', ['second', 'tied']]);
         }
     });
 

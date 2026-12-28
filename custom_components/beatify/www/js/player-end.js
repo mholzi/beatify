@@ -157,7 +157,7 @@ function _endText(key, paramsOrFallback, fallback) {
  * are stands left. Everyone else ranked 1-3 gets one more card of the same
  * kind, so a tie never drops a player (or the phone's owner) from the podium.
  * @param {Array} rest - ranked players not on one of the three stands
- * @param {Object} [ties] - rank -> { count, nameLen } over the whole leaderboard
+ * @param {Object} [ties] - utils.podiumTies over the whole leaderboard
  */
 function renderTiedPodiumCards(rest, ties) {
     var podiumEl = document.querySelector('.podium');
@@ -172,7 +172,7 @@ function renderTiedPodiumCards(rest, ties) {
             (tie && tie.count > 1 ? ' podium-place--tied' : '') + '">' +
             '<div class="podium-medal">' + utils.podiumMedal(p.rank) + '</div>' +
             '<div class="podium-name" style="--name-len: ' +
-                (tie ? tie.nameLen : Array.from(String(p.name)).length) + '">' +
+                (tie && tie.count > 1 ? tie.nameLen : Array.from(String(p.name)).length) + '">' +
                 escapeHtml(p.name) + '</div>' +
             '<div class="podium-score">' + p.score + '</div>' +
             '<div class="podium-stand">' + p.rank + '</div>' +
@@ -315,14 +315,8 @@ export function updateEndView(data) {
     // #2835: filled by position, not by rank value, so a tie for first puts
     // both winners up; label and medal follow the rank of whoever stands there.
     var podium = utils.podiumStands(leaderboard);
-    // #4147: players sharing a rank share one name size, set by the longest
-    // name among them.
-    var ties = {};
-    leaderboard.forEach(function(p) {
-        var tie = ties[p.rank] || (ties[p.rank] = { count: 0, nameLen: 0 });
-        tie.count++;
-        tie.nameLen = Math.max(tie.nameLen, Array.from(String(p.name)).length);
-    });
+    // #4147: players sharing a rank share one name size.
+    var ties = utils.podiumTies(leaderboard);
     [1, 2, 3].forEach(function(place) {
         var player = podium.stands[place - 1];
         var slotEl = document.querySelector('.podium-place.podium-' + place);
@@ -348,8 +342,9 @@ export function updateEndView(data) {
         if (nameEl) {
             nameEl.textContent = player ? player.name : '---';
             // #4125: the runner-up card sizes its font by name length.
-            nameEl.style.setProperty('--name-len',
-                player ? ties[player.rank].nameLen : Array.from(nameEl.textContent).length);
+            // #4166: only tied cards share a length; a lone card keeps its own.
+            nameEl.style.setProperty('--name-len', player && ties[player.rank].count > 1
+                ? ties[player.rank].nameLen : Array.from(nameEl.textContent).length);
         }
         if (scoreEl) scoreEl.textContent = player ? player.score : '0';
     });
