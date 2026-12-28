@@ -4,6 +4,10 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.5-rc10] - 2026-12-28
+
+Tenth candidate for 5.1.5: seven fixes from the live test of rc9, all on the game-over and reveal screens.
+
 ### Fixed
 - **A single winner's long name on the TV** (#4160): the end podium shrinks and wraps it like joint winners' names instead of cutting it to "Bartholomä…".
 - **Crowns over the statistics line on the TV** (#4161): when the end screen is full, the podium is scaled down to stay below the header.
