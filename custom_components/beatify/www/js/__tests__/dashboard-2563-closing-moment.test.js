@@ -5,7 +5,7 @@
  * had existed on the player since the beginning — `clutch_player` and
  * `comeback_king` are computed from it — but it was never serialized, so the
  * TV could only ever print the final number. It now rides along on each final
- * leaderboard entry, and three seconds of the end screen are spent on the one
+ * leaderboard entry (since #4177 as `round_totals`, bonuses included), and three seconds of the end screen are spent on the one
  * round where the lead last changed hands.
  *
  * What matters about that choice of round is that it is mechanical. There is
@@ -30,7 +30,7 @@ const findClosingMoment = evaluate(
 
 /** A leaderboard entry carrying a per-round delta series. */
 function player(rank, name, rounds) {
-    return { rank, name, score: rounds.reduce((a, b) => a + b, 0), round_scores: rounds };
+    return { rank, name, score: rounds.reduce((a, b) => a + b, 0), round_totals: rounds };
 }
 
 describe('#2563 — which round the closing moment lands on', () => {

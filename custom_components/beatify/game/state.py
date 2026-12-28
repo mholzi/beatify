@@ -886,6 +886,8 @@ class GameState(
                 player.round_score += bonus
                 if player.round_scores:
                     player.round_scores[-1] = player.round_score
+            # #4177: after Finale ×2; Closest-Wins rewrites the entry later.
+            player.round_totals.append(player.round_total)
 
     async def _fetch_metadata_async(self, uri: str) -> None:
         """
@@ -1332,13 +1334,7 @@ class GameState(
         player who scored 0 on the year but won the movie quiz is no longer cut
         ahead of a survivor whose leaderboard actually moved less.
         """
-        return (
-            player.round_score
-            + player.streak_bonus
-            + player.artist_bonus
-            + player.movie_bonus
-            + player.intro_bonus
-        )
+        return player.round_total
 
     @staticmethod
     def _sudden_death_order_key(

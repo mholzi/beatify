@@ -339,7 +339,7 @@ class RoundScoringMixin(GameStateBase):
             # Bet win
             if player.bet_outcome == "won" and player.round_score >= 10:
                 self.highlights_tracker.record_bet_win(
-                    player.name, player.round_score, self.round
+                    player.name, player.round_total, self.round
                 )
 
             # Comeback (gained 2+ positions)
@@ -365,8 +365,8 @@ class RoundScoringMixin(GameStateBase):
                     fastest_player.name, fastest_time, self.round
                 )
 
-        # Photo finish (tied round scores among top players) — Issue #414
-        scores = [p.round_score for p in self.players.values()]
+        # Photo finish (tied round totals among top players) — #414, #4177
+        scores = [p.round_total for p in self.players.values()]
         if len(scores) >= 2:
             from collections import Counter
 
@@ -374,7 +374,7 @@ class RoundScoringMixin(GameStateBase):
             for score, count in score_counts.items():
                 if count >= 2 and score > 0:
                     tied_names = [
-                        p.name for p in self.players.values() if p.round_score == score
+                        p.name for p in self.players.values() if p.round_total == score
                     ]
                     # Only record if it's among the top scores
                     top_score = max(scores)

@@ -178,6 +178,9 @@ class LeaderboardMixin(GameStateBase):
                 # replay would need all of them without another backend change.
                 # These are per-round deltas, not a running total.
                 "round_scores": list(player.round_scores),
+                # #4177: the same rounds with all bonuses; the END chart draws
+                # these so each line ends at the leaderboard score.
+                "round_totals": list(player.round_totals),
             }
             leaderboard.append(entry)
 
