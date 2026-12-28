@@ -1,5 +1,6 @@
 /** #3831: late joiner in REVEAL sees no "MISSED IT" face and no score row. */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { totalPoints } from './helpers/js-source.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -43,6 +44,7 @@ let els = {};
 let scoreRow = null;
 global.window = {
     BeatifyUtils: {
+        computeTotalPoints: totalPoints(),
         t: (key, params) => {
             const v = key.split('.').reduce((n, p) => (n && typeof n === 'object' ? n[p] : undefined), EN);
             if (v === undefined) return key;

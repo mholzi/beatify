@@ -9,6 +9,7 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 Tenth candidate for 5.1.5: seven fixes from the live test of rc9, all on the game-over and reveal screens.
 
 ### Fixed
+- **Round points on the host screen and the TV** (#4167): "All Guesses", the host's own result, "Top Guesses" and the guess line on the phone now show the same round total as the phone, streak and other bonuses included.
 - **A single winner's long name on the TV** (#4160): the end podium shrinks and wraps it like joint winners' names instead of cutting it to "Bartholomä…".
 - **Crowns over the statistics line on the TV** (#4161): when the end screen is full, the podium is scaled down to stay below the header.
 - **Award names on the TV** (#4162): long and shared names are shown in full, in a smaller font, and wrap only at spaces or hyphens.

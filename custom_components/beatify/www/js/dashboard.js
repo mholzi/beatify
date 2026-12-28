@@ -3343,11 +3343,11 @@
         var container = document.getElementById('reveal-top-guesses-list');
         if (!container) return;
 
-        // Sort by round_score descending, take top 3
+        // Sort by round total (#4167) descending, take top 3
         var sorted = players
-            .filter(function(p) { return !p.missed_round && (!taMode || (p.round_score || 0) > 0); })
+            .filter(function(p) { return !p.missed_round && (!taMode || utils.computeTotalPoints(p) > 0); })
             .sort(function(a, b) {
-                return (b.round_score || 0) - (a.round_score || 0);
+                return utils.computeTotalPoints(b) - utils.computeTotalPoints(a);
             })
             .slice(0, 3);
 
@@ -3356,7 +3356,7 @@
             heading.classList.toggle('hidden', taMode && sorted.length === 0);
         }
 
-        var ranks = utils.competitionRanks(sorted, function(p) { return p.round_score || 0; });
+        var ranks = utils.competitionRanks(sorted, utils.computeTotalPoints);
         var html = '';
         sorted.forEach(function(player, index) {
             // Show guessed year in brackets
@@ -3374,7 +3374,7 @@
             html += '<div class="top-guess-entry">' +
                 '<span class="top-guess-rank">#' + ranks[index] + '</span>' +
                 '<span class="top-guess-name">' + utils.escapeHtml(player.name) + yearDisplay + '</span>' +
-                '<span class="top-guess-points">+' + (player.round_score || 0) + betBadge + '</span>' +
+                '<span class="top-guess-points">+' + utils.computeTotalPoints(player) + betBadge + '</span>' +
             '</div>';
         });
 

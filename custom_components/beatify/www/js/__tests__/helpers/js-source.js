@@ -112,3 +112,8 @@ export function evaluate(snippets, returnExpr, scope = {}) {
     const body = `'use strict';\n${[].concat(snippets).join('\n')}\nreturn (${returnExpr});`;
     return new Function(...names, body)(...names.map((n) => scope[n]));
 }
+
+/** The real `computeTotalPoints` from utils.js, for `BeatifyUtils` stubs (#4167). */
+export function totalPoints() {
+    return evaluate([declaration(readSource('utils.js'), 'computeTotalPoints')], 'computeTotalPoints');
+}
