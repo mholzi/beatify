@@ -4,6 +4,8 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+- Added 77 tracks to Top 100 Dutch Classics (#4181).
+
 ## [5.1.5-rc12] - 2026-12-28
 
 Twelfth candidate for 5.1.5: one fix from the live test of rc11, for the round points on the host screen and the TV.

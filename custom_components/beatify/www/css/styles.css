@@ -9771,6 +9771,12 @@ body.device-tier-low .reveal-skip-hint {
     white-space: nowrap;
 }
 
+@media (max-width: 767px) {
+    .party-light-item { touch-action: manipulation; }
+    .party-light-item input[type="checkbox"] { width: 24px; height: 24px; }
+    .party-light-item .light-name { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+}
+
 .light-cap-badge {
     font-size: 0.7rem;
     padding: 2px 6px;
