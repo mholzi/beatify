@@ -14526,8 +14526,9 @@ body.theme-dark .podium-place.podium-place--first.podium-3 .podium-score {
     margin-bottom: 0;
 }
 
-/* #4147: phone end screen only (#end-view), the admin podium keeps its rules.
+/* #4147, #4163: phone and host end screens (the TV has its own rules).
    The teal frame belongs to second place, not to stand 2. */
+#admin-end-section .podium-place.podium-place--second,
 #end-view .podium-place.podium-place--second {
     border-color: rgba(0, 245, 255, 0.28);
     box-shadow: 0 0 18px rgba(0, 245, 255, 0.1);
@@ -14536,20 +14537,24 @@ body.theme-dark .podium-place.podium-place--first.podium-3 .podium-score {
 /* #4147: cards sharing a rank share one name size. A full-width card and a
    half-width card must not measure the name against their own width, so tied
    cards size it against the whole podium. */
+#admin-end-section .podium,
 #end-view .podium {
     width: 100%;
     container-type: inline-size;
 }
 
+#admin-end-section .podium-place.podium-place--tied,
 #end-view .podium-place.podium-place--tied {
     min-width: 0;
     container-type: normal;
 }
 
+#admin-end-section .podium-place.podium-place--tied .podium-name,
 #end-view .podium-place.podium-place--tied .podium-name {
     font-size: clamp(var(--font-size-sm), calc(60cqi / var(--name-len, 8)), var(--font-size-lg));
 }
 
+#admin-end-section .podium-place.podium-place--tied.podium-place--first .podium-name,
 #end-view .podium-place.podium-place--tied.podium-place--first .podium-name {
     font-size: clamp(var(--font-size-sm), calc(60cqi / var(--name-len, 8)), clamp(28px, 9vw, 44px));
 }
@@ -14566,6 +14571,25 @@ body.theme-dark .podium-place.podium-place--first.podium-3 .podium-score {
     box-sizing: border-box;
     height: var(--end-row-height);
     scroll-snap-align: start;
+}
+
+/* #4164: the same for the host's box, whose rows are .leaderboard-entry and
+   48px high. A sat-out row wraps to two lines and takes two rows. */
+#admin-end-section .final-leaderboard-list {
+    --end-row-height: 3rem;
+    max-height: calc(8 * var(--end-row-height));
+    scroll-snap-type: y mandatory;
+}
+
+#admin-end-section .final-leaderboard-list .leaderboard-entry {
+    box-sizing: border-box;
+    height: var(--end-row-height);
+    margin-block: 0;
+    scroll-snap-align: start;
+}
+
+#admin-end-section .final-leaderboard-list .leaderboard-entry--wrap {
+    height: calc(2 * var(--end-row-height));
 }
 
 /* "Your Result" card — celebratory pink-leaning treatment, larger rank. */

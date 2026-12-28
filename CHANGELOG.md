@@ -9,6 +9,9 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 - **Crowns over the statistics line on the TV** (#4161): when the end screen is full, the podium is scaled down to stay below the header.
 - **Award names on the TV** (#4162): long and shared names are shown in full, in a smaller font, and wrap only at spaces or hyphens.
 - **Long fun facts on the TV reveal** (#4169): the fact is no longer cut off after one or two lines.
+- **Tie cards on the host's game-over screen** (#4163): players sharing a place now get one name size, and every second-place card has the teal frame, like on the phone.
+- **Leaderboard on the host's game-over screen** (#4164): the box now ends on a whole row, shows up to eight players without scrolling and scrolls row by row beyond that.
+- **Name size in a tie** (#4166): one long name no longer shrinks every tied name to the smallest size; the size follows the longest part a name can wrap to.
 
 ## [5.1.5-rc9] - 2026-12-28
 

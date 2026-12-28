@@ -3951,17 +3951,22 @@ function _updateRevealAdvanceCountdown(data) {
  * ranked 1-3 who is not on one of the three stands gets one more card of the
  * same kind, so the host and the phones agree on who is on the podium.
  * @param {Array} rest - ranked players not on one of the three stands
+ * @param {Object} ties - utils.podiumTies over the whole leaderboard
  */
-function renderAdminTiedPodiumCards(rest) {
+function renderAdminTiedPodiumCards(rest, ties) {
     var podiumEl = document.getElementById('admin-podium');
     if (!podiumEl) return;
     // A repeated END frame redraws the extra cards rather than adding to them.
     podiumEl.querySelectorAll('.podium-extra').forEach(function(card) { card.remove(); });
     var html = rest.filter(function(p) { return p.rank <= 3; }).map(function(p) {
+        var tied = ties[p.rank].count > 1;
         return '<div class="podium-place podium-3 podium-extra' +
-            (p.rank === 1 ? ' podium-place--first' : '') + '">' +
+            (p.rank === 1 ? ' podium-place--first' : '') +
+            (p.rank === 2 ? ' podium-place--second' : '') +
+            (tied ? ' podium-place--tied' : '') + '">' +
             '<div class="podium-medal">' + utils.podiumMedal(p.rank) + '</div>' +
-            '<div class="podium-name" style="--name-len: ' + Array.from(String(p.name)).length + '">' +
+            '<div class="podium-name" style="--name-len: ' +
+                (tied ? ties[p.rank].nameLen : Array.from(String(p.name)).length) + '">' +
                 escapeHtml(p.name) + '</div>' +
             '<div class="podium-score">' + p.score + '</div>' +
             '<div class="podium-stand">' + p.rank + '</div>' +
@@ -3980,6 +3985,8 @@ function showAdminEndView(data) {
         // #2835: filled by position, not by rank value — a tie for first used
         // to leave stand 2 empty and drop the second winner.
         var podium = utils.podiumStands(data.leaderboard);
+        // #4163: players sharing a rank share one name size, as on the phone.
+        var ties = utils.podiumTies(data.leaderboard);
         for (var i = 1; i <= 3; i++) {
             var entry = podium.stands[i - 1];
             var nameEl = document.getElementById('admin-podium-' + i + '-name');
@@ -3987,7 +3994,8 @@ function showAdminEndView(data) {
             if (nameEl) {
                 nameEl.textContent = entry ? entry.name : '---';
                 // #4125: the runner-up card sizes its font by name length.
-                nameEl.style.setProperty('--name-len', Array.from(nameEl.textContent).length);
+                nameEl.style.setProperty('--name-len', entry && ties[entry.rank].count > 1
+                    ? ties[entry.rank].nameLen : Array.from(nameEl.textContent).length);
             }
             if (scoreEl) scoreEl.textContent = entry ? entry.score : '0';
 
@@ -4007,13 +4015,16 @@ function showAdminEndView(data) {
             if (placeEl) placeEl.classList.toggle('hidden', !entry);
             // #4144: joint winners get the winner card, as on the phone (#3888).
             if (placeEl) placeEl.classList.toggle('podium-place--first', !!entry && entry.rank === 1);
+            // #4163: the teal frame means second place, whichever card holds it.
+            if (placeEl) placeEl.classList.toggle('podium-place--second', !!entry && entry.rank === 2);
+            if (placeEl) placeEl.classList.toggle('podium-place--tied', !!entry && ties[entry.rank].count > 1);
             // #2835: label and medal follow the rank of whoever stands there.
             var standEl = placeEl && placeEl.querySelector ? placeEl.querySelector('.podium-stand') : null;
             if (standEl) standEl.textContent = entry ? entry.rank : i;
             var medalEl = placeEl && placeEl.querySelector ? placeEl.querySelector('.podium-medal') : null;
             if (medalEl) medalEl.textContent = utils.podiumMedal(entry ? entry.rank : i);
         }
-        renderAdminTiedPodiumCards(podium.rest);
+        renderAdminTiedPodiumCards(podium.rest, ties);
     }
 
     // Final leaderboard (player-style entries)
