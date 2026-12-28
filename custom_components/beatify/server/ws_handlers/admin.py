@@ -923,7 +923,18 @@ async def admin_confirm_intro_splash(
     game_state: GameState,
 ) -> None:
     """Handle admin confirm_intro_splash action (#403)."""
+    round_before = game_state.round
+    uri_before = (game_state.current_song or {}).get("uri")
     await game_state.confirm_intro_splash()
+    if (
+        game_state.phase == GamePhase.PLAYING
+        and game_state.round == round_before
+        and (game_state.current_song or {}).get("uri") != uri_before
+    ):
+        # #4192: the intro song failed and the round runs with another one.
+        # Its guesses were cleared; same round number, so the clients need the
+        # #3261 signal to reset theirs.
+        await handler.broadcast({"type": "song_skipped", "round": game_state.round})
     await handler.broadcast_state()
 
 

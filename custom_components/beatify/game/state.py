@@ -981,6 +981,12 @@ class GameState(
         if self._song_swap_pending:
             _LOGGER.debug("end_round skipped — song swap in progress (#3261)")
             return
+        # #4192: a song nobody heard is never scored. While its replacement is
+        # loading the round simply runs on with the new song; otherwise
+        # (unconfirmed or still starting intro) the round is dropped.
+        if self._round_manager.song_never_started():
+            await self._void_round_unlocked(None)
+            return
 
         # Cancel timer if still running
         self.cancel_timer()
@@ -1075,6 +1081,11 @@ class GameState(
     # Dropping a round without scoring it (Issue #2646)
     # ------------------------------------------------------------------
 
+    def _replacement_loading(self) -> bool:
+        """Whether a failed intro song's replacement is still loading (#4192)."""
+        rm = self._round_manager
+        return rm.replacement_loading and rm.replacement_pending
+
     async def void_round(self, reason: str | None = None) -> bool:
         """End the current round WITHOUT scoring it. Issue #2646.
 
@@ -1133,10 +1144,15 @@ class GameState(
         if self._song_swap_pending:
             _LOGGER.debug("void_round skipped — song swap in progress (#3261)")
             return False
+        # #4192: a REVEAL now would be overwritten by the pending round start.
+        if self._replacement_loading():
+            _LOGGER.debug("void_round skipped — replacement song loading (#4192)")
+            return False
 
         self.cancel_timer()
         self._round_manager._cancel_intro_timer()
         self._round_manager._cancel_sample_timer()  # #3152
+        self._round_manager.clear_intro_splash()  # #3093
 
         song = self.current_song or {}
         self.round_voided = True
@@ -1223,7 +1239,11 @@ class GameState(
             ``SKIP_SONG_*`` refusals.
 
         """
-        if self.phase != GamePhase.PLAYING or self._song_swap_pending:
+        if (
+            self.phase != GamePhase.PLAYING
+            or self._song_swap_pending
+            or self._replacement_loading()
+        ):
             return SKIP_SONG_NOT_PLAYING
         if self._songs_left_for_swap() < 1:
             return SKIP_SONG_NO_SONGS

@@ -208,6 +208,10 @@ class RevealTransitionMixin(GameStateBase):
                     "Early reveal skipped — phase already %s", self.phase.value
                 )
                 return
+            # #4192: guesses on a song nobody has heard do not end the round.
+            if self._round_manager.song_never_started():
+                _LOGGER.debug("Early reveal skipped — song not started (#4192)")
+                return
 
             _LOGGER.info(
                 "All guesses complete - triggering early reveal (phase=%s, callback=%s)",
@@ -410,6 +414,9 @@ class RevealTransitionMixin(GameStateBase):
             # #3286: same skip path as a normal round's failed start.
             await self._skip_failed_intro_start()
             return
+        # #4192: the round was dropped while this song was starting.
+        if self.phase == GamePhase.REVEAL and self.round_voided:
+            await self.stop_media()
         # #3152: the round clock was stamped just now, so the sample counts
         # from here too. Skipped when the round left PLAYING during the start.
         if self.phase == GamePhase.PLAYING and not self.intro_splash_pending:

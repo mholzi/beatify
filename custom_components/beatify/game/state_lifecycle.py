@@ -290,8 +290,14 @@ class RoundLifecycleMixin(GameStateBase):
         """
         song = self._round_manager.current_song or {}
         self._round_manager.abort_intro_round()
-        if await self._skip_failed_start(song, pause_to_reveal=True):
-            await self.start_round(_retry_count=1)
+        # #4192: the phase stays PLAYING until the replacement is committed;
+        # this keeps the round end from scoring the song that never played.
+        self._round_manager.replacement_loading = True
+        try:
+            if await self._skip_failed_start(song, pause_to_reveal=True):
+                await self.start_round(_retry_count=1)
+        finally:
+            self._round_manager.replacement_loading = False
 
     async def _skip_failed_start(
         self, song: dict, *, pause_to_reveal: bool = False
