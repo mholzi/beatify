@@ -254,6 +254,13 @@
     <header class="admin-header">
         <h1 class="wordmark"><span class="wordmark-beat">Beat</span><span class="wordmark-gradient">ify</span></h1>
         <div class="admin-header-actions">
+            <button type="button" class="host-menu-btn" id="host-tv-btn" aria-haspopup="dialog"
+                    data-i18n-aria-label="dashboard.castToTv" aria-label="Cast to TV">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="14" rx="2"/>
+                    <path d="M7 21h10"/>
+                </svg>
+            </button>
             <!-- #3800 (KISS option A): Stats, Install app, End game and Reset sit in
                  one ⋯ menu instead of a row of icons next to the wordmark. The
                  items keep their ids, so their existing handlers still apply. -->
@@ -1943,6 +1950,7 @@
     <!-- Story 18.4: Use minified JS in production with fallback to source -->
     <!-- Version query strings prevent browser caching issues -->
     <!-- #998: HA OAuth client — must load before any admin script uses BeatifyAuth -->
+    <script defer src="/beatify/static/js/cast.js?v={{ASSET_VER}}"></script>
     <script src="/beatify/static/js/ha-auth.js?v={{ASSET_VER}}"></script>
     <script src="/beatify/static/js/i18n.js?v={{ASSET_VER}}"></script>
     <script src="/beatify/static/js/utils.js?v={{ASSET_VER}}"></script>

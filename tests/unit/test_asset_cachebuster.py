@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 import threading
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -171,7 +172,7 @@ class TestServedPagesHaveNoUnresolvedTokens:
 
     async def _serve(self, view_cls):  # noqa: ANN001
         view = view_cls(_FakeHass("9.9.9"))
-        return await view.get(object())
+        return await view.get(SimpleNamespace(query={}))
 
     async def test_admin_html_resolves_tokens(self) -> None:
         resp = await self._serve(AdminView)

@@ -3,7 +3,8 @@
   "name": "Beatify",
   "after_dependencies": [
     "cloud",
-    "music_assistant"
+    "music_assistant",
+    "lovelace"
   ],
   "codeowners": [
     "@mholzi"

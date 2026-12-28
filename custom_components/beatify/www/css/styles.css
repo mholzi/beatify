@@ -19659,3 +19659,69 @@ main:has(.admin-control-bar:not(.hidden)) .reveal-song-hint {
         animation: none;
     }
 }
+
+/* Shared by the host console and host's player lobby. */
+#cast-tv-modal {
+    color-scheme: dark;
+    color: var(--color-text-white);
+    background: var(--color-bg-primary);
+    margin: auto;
+    border: 1px solid var(--color-border-neon);
+    border-radius: var(--radius-xl);
+    width: min(440px, 94vw);
+    max-height: 92dvh;
+    padding: var(--space-md);
+    overflow: auto;
+    overscroll-behavior: contain;
+    text-align: center;
+}
+
+#cast-tv-modal::backdrop { background: rgb(0 0 0 / 70%); }
+#cast-tv-modal [hidden] { display: none; }
+#cast-tv-modal h2 { font-size: var(--font-size-xl); }
+#cast-display {
+    width: 100%;
+    padding: var(--space-sm);
+    min-height: 44px;
+    font: inherit;
+    border-radius: var(--radius-md);
+}
+#cast-zoom {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-sm);
+}
+#cast-zoom input, #cast-zoom small {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+#cast-zoom input { height: 36px; accent-color: var(--color-accent-primary); }
+#cast-tv-modal .cast-qr-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    min-height: 44px;
+    cursor: pointer;
+}
+#cast-tv-modal .cast-qr-option[hidden] { display: none; }
+#cast-show-qr { width: 22px; height: 22px; accent-color: var(--color-accent-primary); }
+#cast-controls, .cast-actions {
+    display: grid;
+    gap: var(--space-sm);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#cast-tv-modal .btn {
+    min-height: 44px;
+    min-width: 0;
+    font-size: 1rem;
+    padding: var(--space-sm);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+#cast-tv-modal :is(#cast-display, #cast-zoom, #cast-controls, .cast-actions) {
+    margin-top: var(--space-md);
+}
+#cast-status { margin-block: var(--space-sm); color: var(--color-accent-secondary); }
+#cast-tv-url { overflow-wrap: anywhere; font-weight: bold; }

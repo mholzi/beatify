@@ -64,7 +64,7 @@ def test_missing_files_are_not_an_error(tmp_path: Path) -> None:
 
 
 @pytest.mark.asyncio
-async def test_removes_both_library_stores(tmp_path: Path) -> None:
+async def test_removes_library_and_cast_stores(tmp_path: Path) -> None:
     _write_both(tmp_path)
     hass = _Hass(tmp_path)
     created: list[str] = []
@@ -80,6 +80,8 @@ async def test_removes_both_library_stores(tmp_path: Path) -> None:
     assert created == [
         "beatify.library_settings",
         "beatify.game_output_settings",
+        "beatify.tv_zoom",
+        "beatify.last_display",
     ]
 
 
@@ -108,4 +110,9 @@ async def test_a_failing_step_does_not_abort_the_removal(tmp_path: Path) -> None
         await async_remove_entry(hass, MagicMock())
 
     # The second Store is still attempted after the first one raised.
-    assert seen == ["beatify.library_settings", "beatify.game_output_settings"]
+    assert seen == [
+        "beatify.library_settings",
+        "beatify.game_output_settings",
+        "beatify.tv_zoom",
+        "beatify.last_display",
+    ]

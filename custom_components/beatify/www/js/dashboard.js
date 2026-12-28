@@ -9,6 +9,22 @@
     var utils = window.BeatifyUtils || {};
     var debug = utils.debug || function() {};
 
+    // A native Cast receiver has no touch input. Ordinary dashboard tabs
+    // and HA panel previews keep their interactive prompts.
+    var nativeCast = window.parent !== window &&
+        new URLSearchParams(window.location.search).get('cast') === '1';
+
+    function applyCastSettings(event) {
+        if (event.source !== window.parent || event.origin !== 'https://cast.home-assistant.io') return;
+        var data = event.data;
+        if (!data || data.type !== 'beatify:qr' || typeof data.visible !== 'boolean') return;
+        document.body.classList.toggle('cast-hide-qr', !data.visible);
+        var corner = document.getElementById('dashboard-join-corner');
+        document.body.classList.toggle('join-corner-open',
+            data.visible && !!corner && !corner.classList.contains('hidden'));
+    }
+    if (nativeCast) window.addEventListener('message', applyCastSettings);
+
     // View elements
     var loadingView = document.getElementById('dashboard-loading');
     var startingView = document.getElementById('dashboard-starting');  // #1287 cold-start vinyl loader
@@ -229,6 +245,19 @@
 
     // Utility functions from BeatifyUtils
     // waitForI18n, t, getLocalizedSongField, escapeHtml moved to BeatifyUtils
+
+    // Only a visible, non-loading view can confirm a Cast launch.
+    if (nativeCast && typeof ResizeObserver !== 'undefined') {
+        var readyObserver = new ResizeObserver(function (entries) {
+            if (entries.some(function (entry) { return entry.contentRect.height > 0; })) {
+                readyObserver.disconnect();
+                window.parent.postMessage('beatify:rendered', 'https://cast.home-assistant.io');
+            }
+        });
+        allViews.forEach(function (view) {
+            if (view && view !== loadingView) readyObserver.observe(view);
+        });
+    }
 
     /**
      * Show a specific view and hide all others
@@ -578,7 +607,7 @@
     }
 
     function _showWakeBanner() {
-        if (_wakeBannerDismissed()) return;
+        if (nativeCast || _wakeBannerDismissed()) return;
         var banner = document.getElementById('dashboard-wakelock-banner');
         if (!banner) return;
         banner.classList.remove('hidden');
@@ -1414,7 +1443,10 @@
         el.setAttribute('aria-hidden', show ? 'false' : 'true');
         // #2833/#2834: the corner is fixed and paints over what lies beneath;
         // the stylesheet keeps its footprint free while this class is on.
-        if (document.body) document.body.classList.toggle('join-corner-open', show);
+        if (document.body) {
+            document.body.classList.toggle('join-corner-open',
+                show && !document.body.classList.contains('cast-hide-qr'));
+        }
         if (!show) return;
 
         renderQRCode(data.join_url, 'join-corner-qr', 96);
@@ -4987,7 +5019,9 @@
 
     var _browserAudioLib = window.BeatifyBrowserAudio || null;
     var _tvAudio = null;
-    var _tvSoundOn = false;      // the host tapped "Sound on" on this page
+    // Delegate playback to the Cast iframe when permitted. Audio is still
+    // sent only to the registered TV when the host chose TV playback.
+    var _tvSoundOn = nativeCast;
     var _tvHoldsRole = false;    // the server plays the previews on this page
     var _tvTargetActive = false; // the running game plays on the TV screen
     var _tvClipWaiting = false;  // a clip arrived before the tap
@@ -5033,6 +5067,7 @@
     }
 
     function _syncSoundGate() {
+        if (nativeCast) return;
         var gate = document.getElementById('dashboard-sound-gate');
         if (!gate) return;
         var visible = soundGateVisible({

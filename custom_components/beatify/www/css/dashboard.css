@@ -4502,3 +4502,8 @@ body.join-corner-open #dashboard-reveal {
     background: var(--color-warning-alt);
     box-shadow: var(--glow-warning-alt);
 }
+
+/* Hide the join address along with the QR on this Cast receiver only. */
+body.cast-hide-qr .lobby-qr-section,
+body.cast-hide-qr #dashboard-join-corner { display: none; }
+body.cast-hide-qr .dashboard-lobby-content { grid-template-columns: minmax(0, 1fr); }

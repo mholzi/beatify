@@ -45,6 +45,7 @@ from .server.views import (
     BeatifyAuthCallbackView,
     BeatifyAuthRefreshView,
     CapabilitiesView,
+    CastView,
     DashboardView,
     EndGameView,
     ForceResetView,
@@ -331,6 +332,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         )  # #780 — SW at /beatify/sw.js for /beatify/ scope
         hass.http.register_view(GameStatusView(hass))
         hass.http.register_view(DashboardView(hass))
+        hass.http.register_view(CastView(hass))
         hass.http.register_view(StatsView(hass))
         hass.http.register_view(AnalyticsView(hass))
         hass.http.register_view(AnalyticsPageView(hass))
@@ -372,6 +374,18 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # so an automation (the doorbell) can drive the game. Admin-only for user
     # calls; see ha_services.py for the rule.
     async_register_services(hass)
+
+    # Cast is optional. A missing Lovelace installation must not block hosting.
+    try:
+        from .cast import BeatifyTV
+
+        tv = BeatifyTV(hass)
+        entry.async_on_unload(tv.unregister)
+        await tv.register(version)
+    except Exception:
+        _LOGGER.warning(
+            "Beatify TV unavailable. Browser dashboard still enabled", exc_info=True
+        )
 
     # Register sidebar panel (Story 10.3)
     # Points to launcher page which opens game in a new tab (fullscreen, no HA chrome)
@@ -557,7 +571,12 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     except Exception:  # noqa: BLE001
         _LOGGER.warning("Could not clear persisted files on removal", exc_info=True)
 
-    for key in (LIBRARY_SETTINGS_STORE_KEY, LIBRARY_GAME_OUTPUT_STORE_KEY):
+    for key in (
+        LIBRARY_SETTINGS_STORE_KEY,
+        LIBRARY_GAME_OUTPUT_STORE_KEY,
+        "beatify.tv_zoom",
+        "beatify.last_display",
+    ):
         try:
             await Store(hass, LIBRARY_STORE_VERSION, key).async_remove()
         except Exception:  # noqa: BLE001

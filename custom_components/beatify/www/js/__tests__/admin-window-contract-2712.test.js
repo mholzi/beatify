@@ -132,15 +132,17 @@ const CROSSINGS = [
     // still be in this table in a year — what they needed was the pin, not a
     // refactor. `BeatifyUtils` reaching playlist-requests.min.js is exactly as
     // unguarded as `loadStatus` reaching wizard.js.
-    'admin.html  BeatifyAuth: ha-auth.js -> admin.min.js, playlist-generator.min.js',
+    'admin.html  BeatifyAuth: ha-auth.js -> admin.min.js, cast.js, playlist-generator.min.js',
     'admin.html  BeatifyI18n: i18n.js -> admin.min.js, ha-auth.js, playlist-generator.min.js',
+    'admin.html  t: i18n.js -> cast.js',
     'admin.html  BeatifyUtils: utils.js -> admin.min.js, playlist-requests.min.js',
     // #4009: analytics.html loads ha-auth.js for the admin-only "Last games".
     'analytics.html  BeatifyAuth: ha-auth.js -> analytics.min.js',
     'analytics.html  BeatifyI18n: i18n.js -> analytics.min.js, ha-auth.js',
     'dashboard.html  BeatifyUtils: utils.js -> dashboard.min.js',
-    'player.html  BeatifyAuth: ha-auth.js -> player.bundle.min.js',
+    'player.html  BeatifyAuth: ha-auth.js -> cast.js, player.bundle.min.js',
     'player.html  BeatifyI18n: i18n.min.js -> ha-auth.js, player.bundle.min.js',
+    'player.html  t: i18n.min.js -> cast.js',
     'player.html  BeatifyUtils: utils.min.js -> player.bundle.min.js',
 ];
 
