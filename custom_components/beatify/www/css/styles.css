@@ -11284,6 +11284,19 @@ body.home-mode .home-view {
     line-height: 1.6;
 }
 
+@media (max-width: 767px) {
+    body.home-mode #home-view {
+        min-height: 0;
+        margin-bottom: 0;
+    }
+    body.theme-dark main.admin-content, .home-stage, .home-hero-card {
+        padding: var(--space-sm);
+    }
+    .admin-header { padding: var(--space-xs) var(--space-sm); }
+    .admin-header .wordmark { font-size: clamp(2rem, 11vw, 3rem); }
+    .home-stage { gap: var(--space-sm); }
+}
+
 /* Sticky CTA bar at the bottom of the home card */
 .home-cta-bar {
     display: flex;
