@@ -191,6 +191,9 @@ class PlayerSession:
     round_scores: list[int] = field(
         default_factory=list
     )  # All round scores for final 3 calc
+    # #4177: per-round gains including every bonus, so they add up to ``score``.
+    # Separate from round_scores, which the superlatives read without bonuses.
+    round_totals: list[int] = field(default_factory=list)
 
     # Title & Artist superlative tracking (#1180) - CUMULATIVE, NOT reset per round
     exact_titles: int = 0  # Rounds with an exact title match (Name Dropper)
@@ -372,6 +375,7 @@ class PlayerSession:
         self.bets_placed = 0
         self.close_calls = 0
         self.round_scores = []
+        self.round_totals = []
 
         # Reset title & artist superlative tracking (#1180)
         self.exact_titles = 0
@@ -425,6 +429,20 @@ class PlayerSession:
         if len(self.submission_times) < MIN_SUBMISSIONS_FOR_SPEED:
             return None
         return sum(self.submission_times) / len(self.submission_times)
+
+    @property
+    def round_total(self) -> int:
+        """Everything this round added to ``score`` (#4177).
+
+        Server twin of ``BeatifyUtils.computeTotalPoints``.
+        """
+        return (
+            self.round_score
+            + self.streak_bonus
+            + self.artist_bonus
+            + self.movie_bonus
+            + self.intro_bonus
+        )
 
     @property
     def final_three_score(self) -> int:

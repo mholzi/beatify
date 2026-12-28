@@ -924,6 +924,9 @@ class ScoringService:
                         p.best_streak = pre_round_streak
                     p.previous_streak = pre_round_streak
                     p.streak = 0
+                # #4177: the chart history loses the same voided points.
+                if p.round_totals:
+                    p.round_totals[-1] = p.round_total
 
     @staticmethod
     def calculate_superlatives(

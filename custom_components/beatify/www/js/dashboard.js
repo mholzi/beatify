@@ -3861,11 +3861,10 @@
        #2563 — the closing moment
 
        The end screen has always shown the result and never the route to it.
-       round_scores has existed on the player since the beginning (it is what
-       clutch_player and comeback_king are computed from) but was never
-       serialized; it now arrives on each final leaderboard entry as per-round
-       deltas. Three seconds of the TV are spent on the single round where the
-       lead last changed hands, and then the podium stage resolves as before.
+       Each final leaderboard entry carries round_totals: per-round deltas with
+       every bonus, so a line ends at the player's score (#4177). Three seconds
+       of the TV are spent on the single round where the lead last changed
+       hands, and then the podium stage resolves as before.
        ---------------------------------------------------------------- */
 
     // The game_id the moment has already played for. State updates repeat on
@@ -3996,7 +3995,8 @@
      * one.
      *
      * @param {Array} leaderboard - final leaderboard entries; each may carry
-     *   round_scores, a list of per-round deltas (NOT a running total).
+     *   round_totals, a list of per-round deltas including bonuses (#4177,
+     *   NOT a running total).
      * @returns {Object|null} { round, winner, loser } where winner/loser each
      *   hold { name, cum } with cum[0] = 0 and cum[i] = total after round i.
      */
@@ -4004,13 +4004,13 @@
         if (!leaderboard || leaderboard.length < 2) return null;
 
         var rows = leaderboard.filter(function(entry) {
-            return entry && Array.isArray(entry.round_scores) && entry.round_scores.length > 0;
+            return entry && Array.isArray(entry.round_totals) && entry.round_totals.length > 0;
         });
         if (rows.length < 2) return null;
 
         var rounds = 0;
         rows.forEach(function(entry) {
-            if (entry.round_scores.length > rounds) rounds = entry.round_scores.length;
+            if (entry.round_totals.length > rounds) rounds = entry.round_totals.length;
         });
         if (rounds < 2) return null;
 
@@ -4019,7 +4019,7 @@
             var cum = [0];
             var sum = 0;
             for (var i = 0; i < rounds; i++) {
-                var delta = Number(entry.round_scores[i]);
+                var delta = Number(entry.round_totals[i]);
                 sum += isFinite(delta) ? delta : 0;
                 cum.push(sum);
             }
