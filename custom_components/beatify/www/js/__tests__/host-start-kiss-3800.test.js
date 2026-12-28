@@ -34,9 +34,9 @@ const targets = (src) => [...src.matchAll(/<(button|a)\b[^>]*>/g)].map((m) => m[
 const idOf = (tag) => (tag.match(/\bid="([^"]+)"/) || [])[1];
 
 describe('#3800 header: one ⋯ menu', () => {
-    it('shows a single tap target next to the wordmark', () => {
+    it('keeps only TV and the menu next to the wordmark', () => {
         const outsideMenu = header.slice(0, header.indexOf('id="host-menu"'));
-        expect(targets(outsideMenu).map(idOf)).toEqual(['host-menu-btn']);
+        expect(targets(outsideMenu).map(idOf)).toEqual(['host-tv-btn', 'host-menu-btn']);
     });
 
     it('holds Stats, Install app, End game and Reset in the menu, ids unchanged', () => {

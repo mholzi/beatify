@@ -38,19 +38,76 @@ class DashboardView(HomeAssistantView):
         """Initialize the dashboard view."""
         self.hass = hass
 
-    async def get(self, request: web.Request) -> web.Response:  # noqa: ARG002
+    async def get(self, request: web.Request) -> web.Response:
         """Serve the dashboard HTML page."""
         html_path = Path(__file__).parent.parent / "www" / "dashboard.html"
         html_content = await _get_html(self.hass, html_path)
         if html_content is None:
             _LOGGER.error("Dashboard page not found: %s", html_path)
             return web.Response(text="Dashboard page not found", status=500)
-        return web.Response(
+        response = web.Response(
             text=_apply_html_lang(
                 await async_apply_cache_tokens(self.hass, html_content), self.hass
             ),
             content_type="text/html",
         )
+        if request.query.get("cast") == "1":
+            response.headers["Content-Security-Policy"] = (
+                "frame-ancestors 'self' https://cast.home-assistant.io"
+            )
+        return response
+
+
+class CastView(HomeAssistantView):
+    """Use HA authentication even when LAN guests can host a game."""
+
+    url = "/beatify/api/cast"
+    name = "beatify:api:cast"
+    requires_auth = True
+
+    def __init__(self, hass: HomeAssistant) -> None:
+        self.hass = hass
+
+    async def get(self, request: web.Request) -> web.Response:
+        """List displays without changing the receiver."""
+        return await self._handle(request)
+
+    async def post(self, request: web.Request) -> web.Response:
+        """Control a display with the administrator's HA context."""
+        return await self._handle(request)
+
+    async def _handle(self, request: web.Request) -> web.Response:
+        user = request.get("hass_user")
+        if not user or not user.is_admin:
+            return web.json_response({"status": "signin"}, status=403)
+        if request.headers.get("Sec-Fetch-Site", "same-origin") == "cross-site":
+            return web.json_response({"status": "signin"}, status=403)
+        tv = self.hass.data.get("beatify_cast")
+        if not tv or not self.hass.services.has_service("cast", "show_lovelace_view"):
+            return web.json_response({"status": "unavailable"})
+        if request.method == "GET":
+            return web.json_response({"players": tv.players(user.id)})
+        player = request.query.get("entity_id", "")
+        action = request.query.get("action", "start")
+        if action == "select":
+            return web.json_response(
+                {"status": await tv.select_player(player, user.id)}
+            )
+        if action in ("show_qr", "hide_qr"):
+            return web.json_response(
+                {"status": tv.set_qr_visible(player, action == "show_qr")}
+            )
+        if action == "zoom":
+            try:
+                percent = int(request.query.get("percent", ""))
+            except ValueError:
+                return web.json_response({"status": "unsupported"}, status=400)
+            return web.json_response({"status": await tv.set_zoom(player, percent)})
+        if action != "start":
+            return web.json_response(
+                {"status": await tv.control(player, action, user.id)}
+            )
+        return web.json_response({"status": await tv.launch(player, user.id)})
 
 
 class StatsView(HomeAssistantView):

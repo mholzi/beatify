@@ -105,6 +105,7 @@ from custom_components.beatify.server.mix_views import (  # noqa: F401
 from custom_components.beatify.server.stats_views import (  # noqa: F401
     AnalyticsPageView,
     AnalyticsView,
+    CastView,
     DashboardView,
     SongStatsView,
     StatsView,

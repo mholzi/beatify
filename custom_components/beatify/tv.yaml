@@ -1,0 +1,6 @@
+views:
+  - title: Beatify TV
+    path: game
+    type: panel
+    cards:
+      - type: custom:beatify-tv

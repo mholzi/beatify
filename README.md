@@ -278,10 +278,33 @@ TV is the shared "stage" everyone watches.
 The TV URL:
 
 ```
-http://YOUR-HA-IP:8123/beatify/static/dashboard.html
+http://YOUR-HA-IP:8123/beatify/dashboard
 ```
 
-### Three ways to put it on the TV
+### Native Home Assistant Cast
+
+After updating the integration files, restart Home Assistant and reopen Beatify.
+Reloading the page alone can leave the new picker talking to an older backend.
+
+Open Beatify from the Home Assistant sidebar.
+Use the TV icon in the host header or the TV link in the lobby. Sign in
+as a Home Assistant administrator, choose a Google Cast display and press
+**Start**. Beatify registers a hidden Lovelace view at `/beatify-tv/game`.
+The receiver must reach Home Assistant over HTTPS and load the custom card.
+If needed, add `https://cast.home-assistant.io` to the existing
+`http.cors_allowed_origins` list in Home Assistant.
+
+Beatify remembers the last display for each administrator and saves zoom
+from 70% to 120% per TV. Opening the picker leaves playback alone. A launch
+retries once after eight seconds if the Home Assistant receiver is still
+active, and times out after 30 seconds. **Stop**, **On** and **Off** control
+the receiver where supported. Physical TV power depends on your hardware.
+Use **Show QR code on TV** to hide or restore the lobby QR and in-game join
+panel on the selected receiver. This resets when Beatify reloads. Cast screens
+skip the wake and sound prompts. If your receiver blocks automatic TV audio,
+choose another speaker in Beatify.
+
+### Other ways to put it on the TV
 
 1. **Smart TV / Fire TV browser (cleanest)** — Open the URL
    directly in the TV's built-in browser. No laptop in the loop, no browser
@@ -296,7 +319,7 @@ http://YOUR-HA-IP:8123/beatify/static/dashboard.html
 
    ```yaml
    type: iframe
-   url: /beatify/static/dashboard.html
+   url: /beatify/dashboard
    aspect_ratio: 56.25%   # 16:9
    ```
 
