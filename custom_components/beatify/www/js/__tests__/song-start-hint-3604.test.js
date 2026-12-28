@@ -93,6 +93,7 @@ describe('#3604 TV song-start pill', () => {
             renderPlayingView: noop,
             renderRevealView: noop,
             renderEndView: noop,
+            fitEndScreen: noop,
             renderPausedView: noop,
         })({ phase, game_id: 'g1' });
         return calls;

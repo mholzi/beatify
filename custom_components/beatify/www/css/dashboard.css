@@ -2894,15 +2894,14 @@ body.theme-dark .end-stage-layout .podium-place.podium-1 .podium-name {
 #dashboard-end .end-stage-layout .podium-place.podium-place--first .podium-name { font-size: calc(3 * var(--u)); color: transparent; }
 #dashboard-end .end-stage-layout .podium-place.podium-place--first .podium-score { font-size: calc(2.2 * var(--u)); }
 #dashboard-end .end-stage-layout .podium-place.podium-place--first .podium-pts { display: inline; }
-/* #4145: joint winners share the row, so a long name no longer fits its column
-   at full size. A tie puts a rank-1 player on stand 2; then every winner name
-   shrinks down to the runner-up size (2u), wraps at spaces and hyphens below
-   that, and a single long word shrinks further instead of breaking. A sole
-   winner keeps the rule above. */
-#dashboard-end .end-stage-layout .dashboard-podium:has(> .podium-2.podium-place--first) > .podium-place--first {
+/* #4145, #4160: a long winner name does not fit its stand at full size. Every
+   winner name, sole or joint, shrinks down to the runner-up size (2u), wraps at
+   spaces and hyphens below that, and a single long word shrinks further instead
+   of breaking. */
+#dashboard-end .end-stage-layout .dashboard-podium > .podium-place--first {
     container-type: inline-size; /* for the name's cqi font size */
 }
-#dashboard-end .end-stage-layout .dashboard-podium:has(> .podium-2.podium-place--first) > .podium-place--first .podium-name {
+#dashboard-end .end-stage-layout .dashboard-podium > .podium-place--first .podium-name {
     white-space: normal;
     font-size: min(
         calc(3 * var(--u)),
@@ -3020,6 +3019,9 @@ body.theme-dark .end-stage-layout .podium-place.podium-1 .podium-name {
        room. */
     max-width: none;
     align-items: center;
+    /* #4162: in a row stretched by a tall neighbour, title, names and value
+       stay together. */
+    align-content: center;
 }
 .end-stage-layout .superlative-emoji { grid-area: emoji; font-size: 44px; align-self: center; margin: 0; }
 .end-stage-layout .superlative-title {
@@ -3048,6 +3050,25 @@ body.theme-dark .end-stage-layout .podium-place.podium-1 .podium-name {
     grid-area: value; font-size: 20px; color: #b3b3c2; font-weight: 600; font-variant-numeric: tabular-nums;
     text-align: right; overflow-wrap: anywhere;
 }
+/* #4162: names break at spaces and hyphens only, never inside a word. */
+.end-stage-layout .superlative-player { overflow-wrap: normal; word-break: normal; }
+/* A card whose names do not fit beside the value (marked by fitEndScreen):
+   the names take the value's column too, the value moves below, the font
+   shrinks (a long single word further) and every name is shown. */
+.end-stage-layout .superlative-card--long {
+    grid-template-areas: "emoji title title" "emoji player player" "emoji value value";
+    container-type: inline-size; /* for the names' cqi font size */
+}
+.end-stage-layout .superlative-card--long .superlative-player {
+    display: block; white-space: normal; overflow: visible;
+    /* 72px: the emoji column and its gap. */
+    font-size: min(
+        30px,
+        calc((100cqi - 72px) * 1.45 / var(--word-len, 8)),
+        max(22px, calc((100cqi - 72px) * 1.45 / var(--name-len, 8)))
+    );
+}
+.end-stage-layout .superlative-card--long .superlative-value { text-align: left; }
 
 
 /* ==========================================================================
@@ -3811,8 +3832,10 @@ body.join-corner-open #dashboard-reveal {
     max-width: none;
     align-items: flex-start;
 }
+/* #4169: the room has to be able to read the whole fact. The card grows with it
+   and the band below gives the room; six lines hold the longest fact we ship. */
 #dashboard-reveal.reveal-axis-mode .reveal-song-info .dashboard-fun-fact .fun-fact-text {
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 6;
 }
 #dashboard-reveal.reveal-axis-mode .reveal-song-info .dashboard-fun-fact.hidden { display: none; }
 
@@ -3830,13 +3853,6 @@ body.join-corner-open #dashboard-reveal {
 }
 #dashboard-reveal .dashboard-cover-hint.hidden { display: none; }
 #dashboard-reveal.reveal-axis-mode .reveal-song-info .dashboard-cover-hint { order: 3; }
-/* The 350 px song card has no room for a two-line title, the hint and a
-   two-line fact. The draft's space rule: the fact gives way first and keeps
-   one line; the hint stays whole. */
-#dashboard-reveal.reveal-axis-mode .reveal-song-info .dashboard-cover-hint:not(.hidden) + .dashboard-fun-fact .fun-fact-text {
-    -webkit-line-clamp: 1;
-}
-
 /* #4001 (design variant A): the phone's fact pills (#3982) under the artist.
    Glass surface, hairline, white figure, the rest muted: no accent colour, so
    the year in the band stays the one loud number. Gold is the winner's colour
@@ -3868,12 +3884,6 @@ body.join-corner-open #dashboard-reveal {
     font-weight: 700;
     color: var(--color-text-white);
 }
-/* The draft's space rule: with pills in the 350 px song card, the fun fact
-   gives way first and keeps one line; the pills stay whole. */
-#dashboard-reveal.reveal-axis-mode.reveal-has-song-facts .reveal-song-info .dashboard-fun-fact .fun-fact-text {
-    -webkit-line-clamp: 1;
-}
-
 /* Standings: plain 34 px rows instead of the tall cards, 24 px type. */
 #dashboard-reveal.reveal-axis-mode .reveal-standings-card { padding: 18px 26px; }
 #dashboard-reveal.reveal-axis-mode .reveal-standings-card .leaderboard-title { margin: 0 0 6px; }
