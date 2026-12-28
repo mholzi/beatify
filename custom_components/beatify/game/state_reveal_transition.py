@@ -409,6 +409,7 @@ class RevealTransitionMixin(GameStateBase):
         if not started:
             # #3286: same skip path as a normal round's failed start.
             await self._skip_failed_intro_start()
+            await self._settle_failed_playoff_start()  # #4194
             return
         # #3152: the round clock was stamped just now, so the sample counts
         # from here too. Skipped when the round left PLAYING during the start.
