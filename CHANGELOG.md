@@ -4,9 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
-### Fixed
+## [5.1.5-rc9] - 2026-12-28
 
+Ninth candidate for 5.1.5: two fixes from the live test of rc6 and rc8.
+
+### Fixed
 - **Tied places on the host's game-over screen** (#4144): the admin podium now shows every player who shares a podium place, like the phone, and joint winners get the winner card.
+- **Switching the speaker while a round starts** (#4151): the round start now picks up the new speaker after every wait instead of failing with an error.
 
 ## [5.1.5-rc8] - 2026-12-27
 
