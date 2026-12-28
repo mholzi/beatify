@@ -783,7 +783,10 @@ class BeatifyWebSocketHandler:
                 self.SEND_TIMEOUT,
             )
             self._drop_stalled_socket(ws)
-        except (ConnectionError, RuntimeError) as err:
+        except ConnectionError as err:
+            # #4170: a socket that is closing is a normal disconnect.
+            _LOGGER.debug("Failed to send to WebSocket: %s", err)
+        except RuntimeError as err:
             _LOGGER.warning("Failed to send to WebSocket: %s", err)
 
     def _drop_stalled_socket(self, ws: web.WebSocketResponse) -> None:

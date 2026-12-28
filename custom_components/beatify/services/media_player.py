@@ -455,6 +455,12 @@ class MediaPlayerService:
         self._strategy.forget_pending_starts()
         return armed
 
+    async def abandon_start(self, keep: str | None) -> None:
+        """#4159: the host switched speakers mid-start: silence this one."""
+        self._context.audio_wanted = False
+        if self._strategy is not None:
+            await self._strategy.abandon_start(keep)
+
     async def silence_late_starts(self) -> bool:
         """#4058: paused on a playback failure: keep abandoned starts silent.
 

@@ -160,6 +160,11 @@ class MediaControlMixin(GameStateBase):
             if snapshot:
                 self._pending_speaker_states.update(snapshot)
         self._media_player_service = None
+        # #4159: a round start parked in the old speaker's play_song stops
+        # waiting for it now, not when that speaker gets round to answering.
+        task = self._start_play_task
+        if task is not None and not task.done():
+            task.cancel()
 
     async def play_deferred_song(self, song: dict) -> bool:
         """Play a song that was deferred for intro splash (#321).

@@ -404,6 +404,11 @@ class GameState(
         # switch throws away. `release_media_player_service` fills it,
         # `_ensure_media_player_service` hands it to the replacement.
         self._pending_speaker_states: dict[str, dict[str, Any]] = {}
+        # #4159: the round start's pending play_song, the speakers a switch
+        # took it away from, and their running stop calls.
+        self._start_play_task: asyncio.Future[bool] | None = None
+        self._retired_speakers: dict[str, MediaPlayerProtocol] = {}
+        self._retiring_tasks: set[asyncio.Future[None]] = set()
         # #4146: True once this game has asked a speaker to start a song.
         self._playback_start_attempted: bool = False
 

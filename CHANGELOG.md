@@ -4,6 +4,10 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+### Fixed
+- **Old speaker playing along after a switch** (#4159): switching the speaker while a round starts now stops the old one at once instead of waiting for it, keeps it silent if the song arrives late, and no longer logs an error when it does not answer.
+- **Warning when players leave** (#4170): a broadcast to a connection that is just closing is now logged at debug level, not as a warning.
+
 ## [5.1.5-rc10] - 2026-12-28
 
 Tenth candidate for 5.1.5: seven fixes from the live test of rc9, all on the game-over and reveal screens.
