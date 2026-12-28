@@ -73,7 +73,7 @@ function presetValues(name) {
 
 // Shared with the setup wizard (wizard.js step 5) so its verbosity chips
 // expand to the same 23 booleans without duplicating the preset table.
-// #2637: same DOM-less-import guard as the auto-init at the bottom.
+// Keep preset exports safe for DOM-less imports.
 if (typeof window !== 'undefined') {
     window.BeatifyTtsPresets = {
         KEYS: KEYS,
@@ -232,7 +232,7 @@ function _selectedSpeaker() {
     } catch (e) { return ''; }
 }
 
-function init() {
+export function initTtsSettings() {
     loadState();
 
     // Enable toggle
@@ -370,19 +370,4 @@ export function ttsConfig() {
     };
     KEYS.forEach(function(k) { cfg[k] = announce[k]; });
     return cfg;
-}
-
-// #2637: as a bundle module this file is now reachable from the DOM-less vitest
-// environment (a test importing game-settings.js pulls it in). Guard the
-// auto-init on `document` so importing the config getter costs nothing outside a
-// browser. In a browser the guard is always true and the timing is what it was:
-// the bundle is a deferred module, so parsing is finished and `init()` runs
-// straight away, exactly where the old classic script's DOMContentLoaded
-// listener would have fired.
-if (typeof document !== 'undefined') {
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
 }

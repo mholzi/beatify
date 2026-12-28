@@ -90,10 +90,6 @@ def _is_ha_authenticated(
        Android Companion WebView. Same trust model as the HTTP helper in
        ``companion_auth.py``.
 
-    rc6 (#1120 diagnostics): logs *why* path 1 was rejected at warning
-    level. We log only the first 12 chars of the token (HA tokens are JWT
-    so the header prefix is deterministic and not secret) plus the length
-    and exception class.
     """
     token = data.get("ha_token")
     if not token or not isinstance(token, str):
@@ -120,10 +116,8 @@ def _is_ha_authenticated(
             )
             return True
         _LOGGER.warning(
-            "[WS auth] admin_connect rejected: validator raised %s (len=%d, prefix=%s)",
+            "[WS auth] admin_connect rejected: validator raised %s",
             type(err).__name__,
-            len(token),
-            token[:12],
         )
         return False
     if result is None:
@@ -134,12 +128,7 @@ def _is_ha_authenticated(
             )
             return True
         _LOGGER.warning(
-            "[WS auth] admin_connect rejected: HA auth manager returned None "
-            "(len=%d, prefix=%s) — token is well-formed but no refresh_token in "
-            "hass.auth matched it (HA restarted? user logged out? Companion "
-            "token from a different HA install?)",
-            len(token),
-            token[:12],
+            "[WS auth] admin_connect rejected: invalid or expired Home Assistant session"
         )
         return False
     if not refresh_token_may_host(handler.hass, result):

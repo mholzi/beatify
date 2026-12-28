@@ -1056,6 +1056,7 @@
     "lastGameTied": "La dernière fois : {names} à égalité avec {score} points"
   },
   "launcher": {
+    "openEmbedded": "Ouvrir dans Home Assistant",
     "title": "Beatify",
     "openBeatify": "Ouvrir Beatify",
     "openedInNewTab": "Beatify ouvert dans un nouvel onglet !",
@@ -1863,6 +1864,8 @@
   "auth": {
     "errorTitle": "Échec de la connexion",
     "errorBody": "Beatify n'a pas pu se connecter à Home Assistant. Vérifie la configuration de Beatify (URL interne / SSL) et réessaie.",
+    "panelMissing": "Session de l’application inaccessible. Relancez Home Assistant ou ouvrez Beatify dans votre navigateur.",
+    "panelRejected": "Connexion du jeu à votre session Home Assistant impossible. Réessayez ou ouvrez Beatify dans un navigateur.",
     "errorRetry": "Réessayer"
   },
   "browserTarget": {

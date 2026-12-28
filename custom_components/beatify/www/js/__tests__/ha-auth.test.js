@@ -954,6 +954,103 @@ describe('Companion iframe uses the HA frontend token (#3275)', () => {
         return { auth, parent: { hassConnection: Promise.resolve({ auth, conn: {} }) } };
     }
 
+    it('shares panel sign-in with lights and TTS requests made before DOMContentLoaded', async () => {
+        const { parent } = frontendParent();
+        const calls = [];
+        const { BeatifyAuth, bodyShim } = loadHaAuth({
+            parent, withDomBody: true,
+            userAgent: 'Mozilla/5.0 (iPhone) Mobile Home Assistant',
+            fetchFn: async (url, opts) => {
+                calls.push([url, opts.headers.Authorization]);
+                return url.endsWith('/auth/refresh') ? { ok: false, status: 401 } : { ok: true, status: 200 };
+            },
+        });
+        const early = ['/beatify/api/lights', '/beatify/api/tts-entities'].map(url => BeatifyAuth.fetch(url));
+        const ready = BeatifyAuth.init({ requireAuth: true });
+        const results = await Promise.allSettled(early);
+        expect(await ready).toBe(true);
+        expect(bodyShim.children).toHaveLength(0);
+        expect(calls).toEqual([
+            ['/beatify/api/lights', 'Bearer ha-frontend-token'],
+            ['/beatify/api/tts-entities', 'Bearer ha-frontend-token'],
+        ]);
+        expect(results.every(r => r.status === 'fulfilled')).toBe(true);
+    });
+
+    it('uses the parent session in an iPhone admin panel, including after a 401', async () => {
+        const { parent, auth } = frontendParent();
+        const calls = [];
+        const { BeatifyAuth, sandboxWindow } = loadHaAuth({
+            parent,
+            userAgent: 'Mozilla/5.0 (iPhone) Mobile Home Assistant',
+            fetchFn: async (url, opts) => {
+                calls.push([url, opts.headers.Authorization]);
+                return { status: calls.length === 1 ? 401 : 200 };
+            },
+        });
+        expect(await BeatifyAuth.init({ requireAuth: true })).toBe(true);
+        expect(BeatifyAuth.isCompanionBypassMode()).toBe(false);
+        expect(await BeatifyAuth.ensureAuthenticated()).toBe('ha-frontend-token');
+        await BeatifyAuth.fetch('/beatify/api/cast');
+        expect(calls).toEqual([
+            ['/beatify/api/cast', 'Bearer ha-frontend-token'],
+            ['/beatify/api/cast', 'Bearer ha-refreshed-token'],
+        ]);
+        expect(auth.refreshCalls).toBe(1);
+        expect(sandboxWindow.location._lastReplace).toBeUndefined();
+    });
+
+    it('uses the live mobile dashboard after reconnect and refreshes an empty token', async () => {
+        const { auth } = frontendParent({ token: '', refreshed: 'mobile-session' });
+        const parent = {
+            document: { querySelector: name => name === 'home-assistant' ? { hass: { auth } } : null },
+        };
+        const { BeatifyAuth, sandboxWindow } = loadHaAuth({
+            parent,
+            userAgent: 'Mozilla/5.0 (iPhone) Mobile Home Assistant',
+        });
+        expect(await BeatifyAuth.init({ requireAuth: true })).toBe(true);
+        expect(await BeatifyAuth.getAccessToken()).toBe('mobile-session');
+        expect(auth.refreshCalls).toBe(1);
+        parent.hassConnection = Promise.resolve({ auth });
+        const current = frontendParent({ refreshed: 'new-session' });
+        parent.document.querySelector = () => ({ hass: { auth: current.auth } });
+        expect(await BeatifyAuth.handleServerRejection()).toBe('new-session');
+        expect(sandboxWindow.location._lastReplace).toBeUndefined();
+    });
+
+    it('rechecks the app session when the dashboard resumes after Beatify starts', async () => {
+        const parent = {};
+        const { BeatifyAuth } = loadHaAuth({
+            parent,
+            userAgent: 'Mozilla/5.0 (iPhone) Mobile Home Assistant',
+        });
+        const startup = BeatifyAuth.init({ requireAuth: true });
+        parent.hassConnection = frontendParent().parent.hassConnection;
+        expect(await startup).toBe(true);
+        expect(await BeatifyAuth.getAccessToken()).toBe('ha-frontend-token');
+    });
+
+    it('avoids nested OAuth when the iOS app panel has no connection', async () => {
+        const { BeatifyAuth, sandboxWindow } = loadHaAuth({
+            parent: {},
+            userAgent: 'Mozilla/5.0 (iPhone) Mobile Home Assistant',
+            withDomBody: true,
+        });
+        expect(await BeatifyAuth.init({ requireAuth: true })).toBe(false);
+        expect(await BeatifyAuth.ensureAuthenticated()).toBeNull();
+        expect(sandboxWindow.location._lastReplace).toBeUndefined();
+    });
+
+    it('stops embedded admin startup if the parent has no session', async () => {
+        const { BeatifyAuth, sandboxWindow } = loadHaAuth({
+            parent: { hassConnection: Promise.resolve({ auth: null }) },
+            withDomBody: true,
+        });
+        expect(await BeatifyAuth.init({ requireAuth: true })).toBe(false);
+        expect(sandboxWindow.location._lastReplace).toBeUndefined();
+    });
+
     it('authedFetch() sends the HA frontend token as Bearer instead of no header', async () => {
         const calls = [];
         const { auth, parent } = frontendParent();
