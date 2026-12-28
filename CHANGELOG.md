@@ -16,6 +16,7 @@ Tenth candidate for 5.1.5: seven fixes from the live test of rc9, all on the gam
 - **Tie cards on the host's game-over screen** (#4163): players sharing a place now get one name size, and every second-place card has the teal frame, like on the phone.
 - **Leaderboard on the host's game-over screen** (#4164): the box now ends on a whole row, shows up to eight players without scrolling and scrolls row by row beyond that.
 - **Name size in a tie** (#4166): one long name no longer shrinks every tied name to the smallest size; the size follows the longest part a name can wrap to.
+- **Fourth and fifth joint winner on the TV** (#4165): every player sharing first place now gets a winner card with crown, like on the phone and the host screen, instead of a small chip.
 
 ## [5.1.5-rc9] - 2026-12-28
 

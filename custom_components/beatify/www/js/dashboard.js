@@ -4197,6 +4197,15 @@
         // #2835: stands are filled by position, not by rank value — a tie for
         // first used to leave stand 2 empty and drop the second winner.
         var podium = utils.podiumStands(leaderboard);
+        // #4145, #4160: winners size their font by the name length and by the
+        // longest part that cannot wrap (spaces and hyphens can).
+        var setNameLengths = function(el) {
+            var lengthOf = function(s) { return Array.from(s).length; };
+            // No lookbehind: older TV browsers cannot parse it.
+            var parts = el.textContent.replace(/-/g, '- ').split(/\s+/);
+            el.style.setProperty('--name-len', lengthOf(el.textContent));
+            el.style.setProperty('--word-len', Math.max.apply(null, parts.map(lengthOf)));
+        };
         [1, 2, 3].forEach(function(place) {
             var player = podium.stands[place - 1];
             var nameEl = document.getElementById('end-podium-' + place + '-name');
@@ -4208,13 +4217,7 @@
             // as "A&amp;B" on the podium. Assign the raw name directly.
             if (nameEl) {
                 nameEl.textContent = player ? player.name : '---';
-                // #4145, #4160: winners size their font by the name length and by
-                // the longest part that cannot wrap (spaces and hyphens can).
-                var lengthOf = function(s) { return Array.from(s).length; };
-                // No lookbehind: older TV browsers cannot parse it.
-                var parts = nameEl.textContent.replace(/-/g, '- ').split(/\s+/);
-                nameEl.style.setProperty('--name-len', lengthOf(nameEl.textContent));
-                nameEl.style.setProperty('--word-len', Math.max.apply(null, parts.map(lengthOf)));
+                setNameLengths(nameEl);
             }
             if (scoreEl) scoreEl.textContent = player ? player.score : '0';
 
@@ -4246,6 +4249,52 @@
                 avatarEl.style.background = nm ? endAvatarGradient(nm) : 'transparent';
             }
         });
+
+        // #4165: a fourth, fifth... joint winner gets the same winner card as
+        // the three on the stands, as on the phone (#4135) and the admin page
+        // (#4144). Lower places without a stand stay chips.
+        var extraWinners = podium.rest.filter(function(p) { return p.rank === 1; });
+        var podiumEl = document.querySelector && document.querySelector('#dashboard-end .dashboard-podium');
+        if (podiumEl) {
+            // A repeated END frame redraws the extra cards rather than adding to them.
+            podiumEl.querySelectorAll('.podium-extra').forEach(function(card) { card.remove(); });
+            // One row up to six winners, two rows beyond that; fitEndScreen
+            // scales the podium if that gets too tall.
+            var cards = 3 + extraWinners.length;
+            podiumEl.style.setProperty('--winner-cols', cards > 6 ? Math.ceil(cards / 2) : cards);
+            var pts = utils.escapeHtml(utils.t('reveal.pointsShort') || 'PTS');
+            var extraHtml = extraWinners.map(function(p) {
+                var name = String(p.name);
+                return '<div class="podium-place podium-3 podium-extra podium-place--first">' +
+                    '<div class="podium-info">' +
+                        '<div class="podium-crown" aria-hidden="true">👑</div>' +
+                        '<div class="podium-avatar" aria-hidden="true" style="background:' + endAvatarGradient(name) + '">' +
+                            utils.escapeHtml(name.trim().charAt(0).toUpperCase()) + '</div>' +
+                        '<div class="podium-name">' + utils.escapeHtml(name) + '</div>' +
+                        '<div class="podium-score"><span>' + p.score + '</span>' +
+                            '<span class="podium-pts" data-i18n="reveal.pointsShort">' + pts + '</span></div>' +
+                    '</div>' +
+                    '<div class="podium-stand">' +
+                        '<span class="podium-medal">' + utils.podiumMedal(p.rank) + '</span>' +
+                        '<span class="podium-place-lbl">' + p.rank + '</span>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+            if (extraHtml) {
+                podiumEl.insertAdjacentHTML('beforeend', extraHtml);
+                podiumEl.querySelectorAll('.podium-extra').forEach(function(card) {
+                    setNameLengths(card.querySelector('.podium-name'));
+                    // They did not exist when playPodiumBuild ran: they rise
+                    // with the third stand.
+                    if (podiumBuilds && card.animate) {
+                        card.animate(
+                            [{ transform: 'translateY(100%)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+                            { delay: stageAt + PODIUM_BUILD[0][1], duration: PODIUM_RISE_MS, easing: MOTION_EASE, fill: 'backwards' }
+                        );
+                    }
+                });
+            }
+        }
 
         // Header meta — rounds + players (icon-led so it needs no translation).
         var stats = data.game_stats || {};
@@ -4289,7 +4338,8 @@
         // included — `rank > 3` used to lose them.
         var container = document.getElementById('end-leaderboard');
         if (container) {
-            var rest = podium.rest;
+            // #4165: joint winners have a card above, not a chip.
+            var rest = podium.rest.filter(function(p) { return !podiumEl || p.rank !== 1; });
             var html = '';
             rest.forEach(function(entry) {
                 var classes = ['end-rest-chip'];

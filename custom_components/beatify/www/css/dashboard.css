@@ -2910,6 +2910,19 @@ body.theme-dark .end-stage-layout .podium-place.podium-1 .podium-name {
     );
 }
 
+/* #4165: more than three joint winners — every one gets a winner card, all
+   equally wide. --winner-cols is set by renderEndView. */
+#dashboard-end .end-stage-layout .dashboard-podium:has(> .podium-extra) {
+    grid-template-columns: repeat(var(--winner-cols, 4), minmax(0, 1fr));
+}
+/* Narrow columns: avatar and score shrink with the card instead of overlapping. */
+#dashboard-end .end-stage-layout .dashboard-podium:has(> .podium-extra) .podium-place--first .podium-avatar {
+    width: min(calc(8.5 * var(--u)), 100cqi); height: min(calc(8.5 * var(--u)), 100cqi);
+}
+#dashboard-end .end-stage-layout .dashboard-podium:has(> .podium-extra) .podium-place--first .podium-score {
+    font-size: min(calc(2.2 * var(--u)), 24cqi);
+}
+
 /* Places 4+ as chips directly under the podium (#2960). They wrap into a
    second row past ~10 players; the podium above gives way (min-height: 0). */
 .end-stage-layout .end-rest {
