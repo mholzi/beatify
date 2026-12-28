@@ -197,6 +197,10 @@ class BrowserPlayerService:
         sent = self._send({"type": "browser_audio", "action": "stop"})
         return bool(await sent) if sent is not None else False
 
+    async def abandon_start(self, keep: str | None) -> None:
+        """The page stops at once; it holds no request that could land late."""
+        await self.stop()
+
     async def play(self) -> bool:
         self._context.audio_wanted = True
         sent = self._send({"type": "browser_audio", "action": "resume"})

@@ -23,7 +23,7 @@ from homeassistant.exceptions import HomeAssistantError, ServiceNotFound
 from homeassistant.helpers.event import async_track_state_change_event
 
 from ...providers import get_provider, name_fallback_providers, provider_uri_fields
-from .base import PlaybackStrategy
+from .base import RETIRED_STOP_TIMEOUT, PlaybackStrategy
 from .late_start_guard import (  # noqa: F401  (re-exported: tests and docs use them)
     MA_ENDGAME_MAX_STOPS,
     MA_STALE_START_MAX_CORRECTIONS,
@@ -565,6 +565,30 @@ class MusicAssistantStrategy(PlaybackStrategy):
             entities.extend(m for m in members if isinstance(m, str))
         return list(dict.fromkeys(entities))
 
+    async def abandon_start(self, keep: str | None) -> None:
+        """Speaker switch mid-start: silence this speaker, now and later (#4159).
+
+        Music Assistant can deliver the cancelled request seconds later, so the
+        #3628 silence watch is kept on the old speaker too. ``keep`` (and a
+        group it belongs to) is never watched: it plays the same song.
+        """
+        self._cancel_playing_check()
+        request = self._last_play_request
+        group = self._speaker_group()
+        if request is None:
+            # Nothing was asked of it yet, so the host's queue stays.
+            await self._retired_call("media_stop", self._entity_id)
+            return
+        self._guard.on_abandoned(request["media_id"], self._guard.current_song_key)
+        if keep not in group:
+            self._guard.arm_endgame(dict(self._guard.live_starts()), group)
+        # Both sent at once: a clear that waits for a slow stop could wipe what
+        # a switch back has queued in the meantime.
+        await asyncio.gather(
+            self._retired_call("media_stop", self._entity_id),
+            self._retired_call("clear_playlist", self._entity_id),
+        )
+
     async def silence_late_starts(self) -> bool:
         """End of game or error pause: stop requests MA may still deliver (#3628).
 
@@ -610,14 +634,19 @@ class MusicAssistantStrategy(PlaybackStrategy):
     async def _stop_entity(self, entity_id: str) -> None:
         """Best-effort media_stop for one speaker (#3628)."""
         try:
-            await self._hass.services.async_call(
-                "media_player",
-                "media_stop",
-                {"entity_id": entity_id},
-                blocking=False,
+            async with asyncio.timeout(RETIRED_STOP_TIMEOUT):
+                await self._hass.services.async_call(
+                    "media_player",
+                    "media_stop",
+                    {"entity_id": entity_id},
+                    blocking=True,
+                )
+        except Exception as err:  # noqa: BLE001 — best effort
+            _LOGGER.warning(
+                "MA: stop of late start on %s failed: %s",
+                entity_id,
+                err or type(err).__name__,
             )
-        except (HomeAssistantError, ServiceNotFound, ConnectionError, OSError) as err:
-            _LOGGER.debug("MA: stop of late start on %s failed: %s", entity_id, err)
 
     async def _correct_stale_landing(self, request: dict[str, Any]) -> None:
         """Cut the abandoned song, then bring the round's song back (#3678).

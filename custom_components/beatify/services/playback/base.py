@@ -13,12 +13,16 @@ Adding a platform (Plex, Jellyfin) is a new file plus one entry in
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+import asyncio
+import logging
 from typing import TYPE_CHECKING, Any, ClassVar
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
 
     from .context import PlayerContext
+
+_LOGGER = logging.getLogger(__name__)
 
 # Timeout for play_song service calls (seconds) - prevents long hangs (#179).
 # Shared by the two strategies that make a single blocking play_media call;
@@ -32,6 +36,10 @@ PLAYBACK_TIMEOUT = 8.0
 # attempt at the cold-start budget (45 s + 5 s grace, #3640) plus two
 # ordinary ones (25 s + 5 s each) fit.
 ROUND_START_HARD_DEADLINE = 120.0
+
+# #4159: how long a stop sent to a speaker we switched away from, or that an
+# abandoned start landed on, may take. MA gives Sonos 10 s to answer.
+RETIRED_STOP_TIMEOUT = 15.0
 
 
 class PlaybackStrategy(ABC):
@@ -125,6 +133,35 @@ class PlaybackStrategy(ABC):
             track, its position, shuffle and repeat mode.
         """
         return None
+
+    async def abandon_start(self, keep: str | None) -> None:
+        """The host switched away from this speaker mid-start (#4159).
+
+        ``keep`` is the newly selected speaker. Never raises.
+        """
+        await self._retired_call("media_stop", self.context.entity_id)
+
+    async def _retired_call(self, service: str, entity_id: str) -> None:
+        """One awaited ``media_player`` call to a speaker nobody listens to (#4159).
+
+        Awaited, so a failure is logged here instead of by Home Assistant's
+        service runner as an ERROR.
+        """
+        try:
+            async with asyncio.timeout(RETIRED_STOP_TIMEOUT):
+                await self.context.hass.services.async_call(
+                    "media_player",
+                    service,
+                    {"entity_id": entity_id},
+                    blocking=True,
+                )
+        except Exception as err:  # noqa: BLE001 — best effort
+            _LOGGER.warning(
+                "%s on %s after a speaker switch failed: %s (#4159)",
+                service,
+                entity_id,
+                err or type(err).__name__,
+            )
 
     async def silence_late_starts(self) -> bool:
         """The game is over: keep abandoned starts from playing later (#3628).

@@ -593,6 +593,7 @@ class RoundLifecycleMixin(GameStateBase):
         waited = False
         while self._media_player_service and not will_defer_for_splash:
             service = self._media_player_service
+            service_entity = self.media_player  # #4159: the one it was built for
             if not service.is_available():
                 self.last_error_kind = ""
                 self.last_error_detail = (
@@ -667,9 +668,24 @@ class RoundLifecycleMixin(GameStateBase):
             slow_start_hint = None
             if self.phase == GamePhase.REVEAL:
                 slow_start_hint = asyncio.ensure_future(self._hint_slow_song_start())
+            # #4159: a speaker picked again must not be silenced by the
+            # watch its own abandoned start left behind.
+            retired = self._retired_speakers.pop(self.media_player, None)
+            if retired is not None:
+                retired.end_late_start_watch()
+            success = False
             try:
                 self._mark_playback_start()
-                success = await service.play_song(song)
+                # #4159: a task of its own, so a speaker switch can cancel it.
+                task = asyncio.ensure_future(service.play_song(song))
+                self._start_play_task = task
+                try:
+                    await asyncio.wait({task})
+                finally:
+                    self._start_play_task = None
+                    task.cancel()  # no-op unless the start itself was cancelled
+                if not task.cancelled():
+                    success = task.result()
             finally:
                 if slow_start_hint is not None:
                     slow_start_hint.cancel()
@@ -681,10 +697,12 @@ class RoundLifecycleMixin(GameStateBase):
                 # Silence it and start the same song on the new one.
                 if await self._round_start_aborted(start_epoch, stop_playback=True):
                     return False
-                try:
-                    await service.stop()
-                except Exception as err:  # noqa: BLE001 — must not raise
-                    _LOGGER.warning("Stop after speaker switch failed: %s", err)
+                # #4159: not awaited, a slow old speaker must not delay the
+                # new one. abandon_start logs its own failures.
+                self._retired_speakers[service_entity] = service
+                stop = asyncio.ensure_future(service.abandon_start(self.media_player))
+                self._retiring_tasks.add(stop)
+                stop.add_done_callback(self._retiring_tasks.discard)
                 if await self._round_start_aborted(start_epoch):
                     return False
                 self._ensure_media_player_service()

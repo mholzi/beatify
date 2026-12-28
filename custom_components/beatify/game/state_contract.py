@@ -119,6 +119,9 @@ if TYPE_CHECKING:
 
         # --- Output settings
         _pending_speaker_states: dict[str, dict[str, Any]]
+        _start_play_task: asyncio.Future[bool] | None
+        _retired_speakers: dict[str, MediaPlayerProtocol]
+        _retiring_tasks: set[asyncio.Future[None]]
         party_lights_config: dict[str, Any] | None
         volume_level: float
         platform: str

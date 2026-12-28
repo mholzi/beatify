@@ -32,6 +32,7 @@ def _game(platform: str = "music_assistant"):
         service.verify_responsive = AsyncMock(return_value=(True, ""))
         service.play_song = AsyncMock(return_value=True)
         service.stop = AsyncMock()
+        service.abandon_start = AsyncMock()
         service.wait_for_metadata_update = AsyncMock(return_value={})
         service.snapshot_saved_states.return_value = {}
         built.append(service)
@@ -114,7 +115,7 @@ async def test_a_switch_during_play_song_moves_the_song(old_succeeds):
     assert await gs.start_round()
 
     old, new = built
-    old.stop.assert_awaited_once()
+    old.abandon_start.assert_awaited_once_with(NEW)
     new.play_song.assert_awaited_once()
     assert new.play_song.await_args == old.play_song.await_args
     assert gs.phase is GamePhase.PLAYING
