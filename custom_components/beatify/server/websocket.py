@@ -900,6 +900,15 @@ class BeatifyWebSocketHandler:
         )
         await self.broadcast({"type": "metadata_update", "song": metadata})
 
+        # #4168: an early reveal can beat the album art. `metadata_update` only
+        # refreshes the playing views, so a REVEAL needs a fresh state frame or
+        # every screen keeps the placeholder cover.
+        from custom_components.beatify.game.state import GamePhase  # noqa: PLC0415
+
+        game_state = get_game_state(self.hass)
+        if game_state is not None and game_state.phase == GamePhase.REVEAL:
+            await self.broadcast_state()
+
     async def broadcast_song_start_notice(self, message_type: str) -> None:
         """Tell the room a round 2+ song start is slow or failed (#3604).
 
