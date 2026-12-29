@@ -307,8 +307,10 @@ describe('#3365 TV standings', () => {
             const score = el('score-' + key);
             const node = animated('row-' + key, { offsetHeight: 40, offsetTop: top });
             node.setAttribute('data-row-key', key);
-            node.querySelector = () => score;
+            const badge = { style: {} };
+            node.querySelector = (sel) => (sel === '.streak-indicator' ? badge : score);
             node.score = score;
+            node.badge = badge;
             return node;
         };
         const rows = [row('Anna', 0), row('Micha', 44), row('Lea', 88)];
@@ -355,6 +357,14 @@ describe('#3365 TV standings', () => {
         expect(b.rows.map((r) => r.score.textContent)).toEqual([220, 200, 175]);
         vi.advanceTimersByTime(5000);
         expect(b.rows.map((r) => r.score.textContent)).toEqual([220, 200, 175]);
+    });
+
+    it('shows the streak badge only together with the final score (#4219)', () => {
+        const b = board();
+        setup().play(b.container, LB, BEFORE, 100);
+        expect(b.rows[0].badge.style.visibility).toBe('hidden');
+        vi.advanceTimersByTime(100 + 620 + 100);
+        expect(b.rows[0].badge.style.visibility).toBe('');
     });
 
     it('does not touch hidden rows of a capped board', () => {

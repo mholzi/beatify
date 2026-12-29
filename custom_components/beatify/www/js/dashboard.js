@@ -2616,7 +2616,11 @@
             var from = before.score[key];
             if (scoreEl && typeof from === 'number' && from !== finalScore[key]) {
                 scoreEl.textContent = from;
-                items.push({ el: scoreEl, from: from, to: finalScore[key] });
+                // #4219: the badge already counts this round, so it waits
+                // for the score and never contradicts it.
+                var badge = el.querySelector('.streak-indicator');
+                if (badge) badge.style.visibility = 'hidden';
+                items.push({ el: scoreEl, badge: badge, from: from, to: finalScore[key] });
             }
         });
         if (!items.length) return;
@@ -2652,7 +2656,10 @@
         if (!_rowCount) return;
         clearTimeout(_rowCount.wait);
         if (_rowCount.tick !== null) clearInterval(_rowCount.tick);
-        _rowCount.items.forEach(function(item) { item.el.textContent = item.to; });
+        _rowCount.items.forEach(function(item) {
+            item.el.textContent = item.to;
+            if (item.badge) item.badge.style.visibility = '';
+        });
         _rowCount = null;
     }
 
