@@ -4,8 +4,23 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
-- Added 77 tracks to Top 100 Dutch Classics (#4181).
+## [5.1.5-rc13] - 2026-12-29
+
+Thirteenth candidate for 5.1.5: Beatify opens inside Home Assistant, four game fixes, smaller host and TV polish, and two playlist updates.
+
+### Added
+- **Open in Home Assistant** (#4186): the sidebar offers "Open in Home Assistant" next to "Open Beatify"; the embedded host uses the signed-in Home Assistant session. Lights and text-to-speech settings now load after sign-in, so the Companion app no longer shows a login error over a working session.
 - New community playlist Italian Hits Through the Decades: 99 Italian songs from the 1960s to the 2020s (#4191).
+- Added 77 tracks to Top 100 Dutch Classics (#4181).
+
+### Fixed
+- **Intro round whose song never played** (#4192): the round is no longer scored; it is dropped without points, stats or a broken streak.
+- **Final tie-break after a speaker error** (#4194): the game pauses instead of ending, and nobody stays marked as spectator.
+- **Song stats in title & artist rounds** (#4193): those guesses no longer count as exact year hits.
+- **TV end-screen chart and highlights** (#4177): they now include streak and other bonuses, so each line ends at the leaderboard score.
+- **Long titles on the TV reveal** (#4187): song titles and artist names wrap and shrink to fit.
+- **Mobile host screen** (#4188, #4189): less empty space, and larger party light checkboxes.
+- **Playlist data** (#4182, #4195, #4201): broken URIs in Greatest Hits of All Time fixed, missing fun facts added to Best of Pinkpop, year of Höhner "Echte Fründe" corrected to 1984.
 
 ## [5.1.5-rc12] - 2026-12-28
 
