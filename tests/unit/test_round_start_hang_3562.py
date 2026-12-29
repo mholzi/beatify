@@ -222,19 +222,29 @@ async def test_hung_queue_snapshot_does_not_hold_the_start(caplog):
 # ---------------------------------------------------------------------------
 
 
-async def test_late_confirmation_inside_the_grace_still_plays_this_song():
+async def test_late_confirmation_inside_the_grace_still_plays_this_song(
+    monkeypatch,
+):
     """Music Assistant answers after the budget but the post-budget read is slow
     too: both finish inside the grace, so nothing is cut short."""
+    # A generous grace: what is left of it is the room a stalled CI runner has
+    # before the hard deadline fires. With 0.2 s it was 0.15 s, and it did.
+    grace = 2.0
+    monkeypatch.setattr(ma, "MA_ATTEMPT_GRACE", grace)
+    budget = BUDGET * ma.MA_FIRST_PLAY_TIMEOUT_FACTOR
+    reads: list[bool] = []
 
     async def play_media(speaker, data):
-        await asyncio.sleep(BUDGET * 1.5)  # past the 0.27 s first-play budget
+        await asyncio.sleep(budget + 0.1)  # past the first-play budget
         await _plays_at_once(speaker, data)
 
     svc, speaker = _service(play_media=play_media)
     real = svc._context.state_with_retry
 
     async def slow_read(*args, **kwargs):
-        await asyncio.sleep(GRACE / 4)
+        # Longer than the lateness above, so the song is up when it answers.
+        await asyncio.sleep(0.5)
+        reads.append(bool(speaker.play_requests))
         return await real(*args, **kwargs)
 
     svc._context.state_with_retry = slow_read
@@ -244,6 +254,7 @@ async def test_late_confirmation_inside_the_grace_still_plays_this_song():
 
     assert ok is True
     assert gs.phase == GamePhase.PLAYING
+    assert reads == [True], "the budget ran out and the late song was found"
     assert speaker.play_requests == [gs.current_song["_resolved_uri"]]
     assert len(speaker.play_requests) == 1, "no skip, no second request"
 
