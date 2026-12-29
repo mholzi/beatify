@@ -4,6 +4,14 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.5-rc18] - 2026-12-29
+
+Eighteenth candidate for 5.1.5: two fixes from the live test of rc17, for the phone reaction bar and the service API.
+
+### Fixed
+- **Reaction bar docked to the bottom** (#4249): on the player phone the emoji reaction bar is now a full-width bar fixed to the bottom edge, and the content ends above it, so it never covers the collectible cards or other content.
+- **max_rounds minimum is reported** (#4256): when a game started through the service asks for fewer rounds than the minimum, Beatify logs a warning and the response says the value was raised; the service description states the minimum.
+
 ## [5.1.5-rc17] - 2026-12-29
 
 Seventeenth candidate for 5.1.5: three fixes from the live test of rc16, for end-of-game highlights, the phone reveal and the speaker restore after a game.
