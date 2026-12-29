@@ -204,11 +204,11 @@ class HighlightsTracker:
     def get_top_highlights(self, limit: int = 3) -> list[GameHighlight]:
         """Return the most interesting highlights (max 3 to keep the reel tight).
 
-        Repetitive low-priority types (speed_record, heartbreaker) are
+        Repetitive types (speed_record, heartbreaker, photo_finish) are
         deduplicated: only the single best instance per type is kept so that
-        one fast player in a 7-round game does not fill every slot.
+        one fast player or a run of tied rounds does not fill every slot.
         """
-        _DEDUPE_TYPES = {"speed_record", "heartbreaker"}
+        _DEDUPE_TYPES = {"speed_record", "heartbreaker", "photo_finish"}
         seen_dedupe: set[str] = set()
         deduped: list[GameHighlight] = []
 
