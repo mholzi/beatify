@@ -3305,7 +3305,8 @@
         if (!key) return message.message || '';
         // Every template that interpolates states the direction in words, so
         // the number itself is always unsigned.
-        var diff = utils.formatNumber(Math.abs(typeof difference === 'number' ? difference : 0));
+        // #4240: always one decimal, so "8.0" does not jump against "6.9".
+        var diff = utils.formatNumber(Math.abs(typeof difference === 'number' ? difference : 0), 1, 1);
         var translated = utils.t(key, { diff: diff });
         if (!translated || translated === key) return message.message || '';
         return translated;
@@ -4516,7 +4517,7 @@
         var icon, text;
         var cssClass = 'stats-comparison';
 
-        var avg = utils.formatNumber(performance.current_avg);
+        var avg = utils.formatNumber(performance.current_avg, 1, 1);
 
         if (performance.is_first_game) {
             icon = '🌟';
@@ -4526,7 +4527,7 @@
             icon = '🏆';
             text = utils.t('stats.newRecordEnd', {
                 avg: avg,
-                prev: utils.formatNumber(performance.all_time_avg)
+                prev: utils.formatNumber(performance.all_time_avg, 1, 1)
             });
             cssClass += ' stats-comparison--record';
         } else if (performance.is_above_average) {
@@ -4534,7 +4535,7 @@
             icon = '📈';
             text = utils.t('stats.aboveAverageEnd', {
                 avg: avg,
-                diff: utils.formatNumber(performance.difference)
+                diff: utils.formatNumber(performance.difference, 1, 1)
             });
             cssClass += ' stats-comparison--above';
         } else {
@@ -4542,7 +4543,7 @@
             icon = '📊';
             text = utils.t('stats.belowAverageEnd', {
                 avg: avg,
-                diff: utils.formatNumber(performance.difference)
+                diff: utils.formatNumber(performance.difference, 1, 1)
             });
             cssClass += ' stats-comparison--below';
         }

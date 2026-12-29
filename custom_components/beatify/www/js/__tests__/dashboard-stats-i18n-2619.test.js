@@ -114,16 +114,23 @@ describe('#2619 end-screen stats line', () => {
         // These four failed before the fix: the literals were English whatever
         // the locale said.
         expect(renderStats(FIRST, 'de').text).toBe('Erstes Spiel erfasst! Durchschnitt: 12,3 Pkt/Runde');
-        expect(renderStats(RECORD, 'de').text).toBe('NEUER REKORD! 12,3 Pkt/Runde (vorher: 10)');
+        expect(renderStats(RECORD, 'de').text).toBe('NEUER REKORD! 12,3 Pkt/Runde (vorher: 10,0)');
         expect(renderStats(ABOVE, 'de').text).toBe('12,3 Pkt/Runde (+2,3 vs Gesamtdurchschnitt)');
         expect(renderStats(BELOW, 'de').text).toBe('7,7 Pkt/Runde (-2,3 vs Gesamtdurchschnitt)');
     });
 
-    it('leaves the English wording identical apart from trailing zeros (#4068)', () => {
+    it('leaves the English wording identical, with one decimal throughout (#4240)', () => {
         expect(renderStats(FIRST, 'en').text).toBe('First game recorded! Avg: 12.3 pts/round');
-        expect(renderStats(RECORD, 'en').text).toBe('NEW RECORD! 12.3 pts/round (prev: 10)');
+        expect(renderStats(RECORD, 'en').text).toBe('NEW RECORD! 12.3 pts/round (prev: 10.0)');
         expect(renderStats(ABOVE, 'en').text).toBe('12.3 pts/round (+2.3 vs all-time avg)');
         expect(renderStats(BELOW, 'en').text).toBe('7.7 pts/round (-2.3 vs all-time avg)');
+    });
+
+    it('keeps one decimal on whole values, on the reveal and the end screen (#4240)', () => {
+        const performance = { ...ABOVE, current_avg: 18, difference: 8, message: { type: 'above', message: '' } };
+        expect(renderChip(performance, 'en').text).toBe('Strong game! 8.0 pts above average');
+        expect(renderChip(performance, 'de').text).toContain('8,0');
+        expect(renderStats(performance, 'en').text).toBe('18.0 pts/round (+8.0 vs all-time avg)');
     });
 
     it('renders no English in any non-English locale', () => {
