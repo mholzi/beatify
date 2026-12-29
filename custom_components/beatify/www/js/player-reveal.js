@@ -158,13 +158,19 @@ export function renderCollection(player) {
     // Bring the freshly kept card into view. A long row scrolls off the right
     // edge of a phone, and the one card the player wants to see is the one
     // that just appeared.
+    //
+    // #4237: scroll the row itself, never scrollIntoView(). That also scrolls
+    // every ancestor, and .reveal-container (overflow: hidden, with a backdrop
+    // wider than itself) got pushed sideways, cutting off the whole reveal.
     var newCard = row.querySelector('.collection-card--new');
-    if (newCard && newCard.scrollIntoView) {
+    if (newCard && row.scrollTo) {
+        var cardBox = newCard.getBoundingClientRect();
+        var rowBox = row.getBoundingClientRect();
         try {
-            newCard.scrollIntoView({
+            row.scrollTo({
+                left: row.scrollLeft
+                    + (cardBox.left + cardBox.width / 2) - (rowBox.left + rowBox.width / 2),
                 behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-                block: 'nearest',
-                inline: 'center',
             });
         } catch (e) {
             // Older WebViews reject the options object — the row is still
