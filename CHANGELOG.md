@@ -4,6 +4,15 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.5-rc17] - 2026-12-29
+
+Seventeenth candidate for 5.1.5: three fixes from the live test of rc16, for end-of-game highlights, the phone reveal and the speaker restore after a game.
+
+### Fixed
+- **One "Photo finish" at most** (#4248): the end-of-game highlights show a single Photo finish (the earliest), so other highlights get their places.
+- **Collectible cards can be scrolled clear of the reaction bar** (#4249, partial): the phone reveal reserves space at the bottom, so the floating emoji bar no longer hides the last cards once you scroll down.
+- **Silent speaker restore** (#4250): the speaker is muted while Beatify restores the previous queue after a game and unmuted once the pause holds, so the old song is no longer heard for a moment. Speakers that were already muted stay muted.
+
 ## [5.1.5-rc16] - 2026-12-29
 
 Sixteenth candidate for 5.1.5: five fixes from the live test of rc15, for the phone reveal, the TV end screen, the Speed Demon award and the end-of-game speaker restore.
