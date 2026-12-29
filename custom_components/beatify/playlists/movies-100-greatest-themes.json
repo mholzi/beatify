@@ -1,6 +1,6 @@
 {
   "name": "Movie & TV Soundtracks 🎬",
-  "version": "1.50",
+  "version": "1.51",
   "tags": [
     "movies",
     "soundtrack",
@@ -369,6 +369,31 @@
         "Grease",
         "Saturday Night Fever"
       ],
+      "movie_choices_de": [
+        "Xanadu",
+        "Grease",
+        "Saturday Night Fever"
+      ],
+      "movie_choices_es": [
+        "Xanadu",
+        "Grease",
+        "Fiebre del sábado noche"
+      ],
+      "movie_choices_fr": [
+        "Xanadu",
+        "Grease",
+        "La Fièvre du samedi soir"
+      ],
+      "movie_choices_it": [
+        "Xanadu",
+        "Grease (Brillantina)",
+        "La febbre del sabato sera"
+      ],
+      "movie_choices_nl": [
+        "Xanadu",
+        "Grease",
+        "Saturday Night Fever"
+      ],
       "uri_tidal": "tidal://track/174991330",
       "uri_deezer": "deezer://track/1153504182",
       "fun_fact_nl": "De soundtrack van Saturday Night Fever stond 24 weken op nummer 1 en verkocht meer dan 40 miljoen exemplaren, waardoor het een van de best verkochte soundtracks ooit is.",
@@ -632,6 +657,31 @@
         "Saturday Night Fever",
         "Grease"
       ],
+      "movie_choices_de": [
+        "Footloose",
+        "Saturday Night Fever",
+        "Grease"
+      ],
+      "movie_choices_es": [
+        "Footloose",
+        "Fiebre del sábado noche",
+        "Grease"
+      ],
+      "movie_choices_fr": [
+        "Footloose",
+        "La Fièvre du samedi soir",
+        "Grease"
+      ],
+      "movie_choices_it": [
+        "Footloose",
+        "La febbre del sabato sera",
+        "Grease (Brillantina)"
+      ],
+      "movie_choices_nl": [
+        "Footloose",
+        "Saturday Night Fever",
+        "Grease"
+      ],
       "uri_tidal": "tidal://track/77625022",
       "uri_deezer": "deezer://track/781563032",
       "fun_fact_nl": "Frankie Valli nam de titelsong van Grease speciaal voor de film op. Het werd zijn grootste solohit en hielp de nostalgische toon van de film te bepalen.",
@@ -690,6 +740,31 @@
         "Shaft",
         "Foxy Brown",
         "Superfly"
+      ],
+      "movie_choices_de": [
+        "Shaft",
+        "Foxy Brown",
+        "Superfly"
+      ],
+      "movie_choices_es": [
+        "Shaft",
+        "Foxy Brown",
+        "Superfly"
+      ],
+      "movie_choices_fr": [
+        "Les Nuits rouges de Harlem",
+        "Foxy Brown",
+        "Super Fly"
+      ],
+      "movie_choices_it": [
+        "Shaft il detective",
+        "Foxy Brown",
+        "Super Fly"
+      ],
+      "movie_choices_nl": [
+        "Shaft",
+        "Foxy Brown",
+        "Super Fly"
       ],
       "uri_tidal": "tidal://track/55025996",
       "uri_deezer": "deezer://track/4639913",
@@ -1431,6 +1506,31 @@
         "Risky Business",
         "Sorcerer"
       ],
+      "movie_choices_de": [
+        "Der Einzelgänger",
+        "Lockere Geschäfte",
+        "Atemlos vor Angst"
+      ],
+      "movie_choices_es": [
+        "Thief",
+        "Risky Business",
+        "Carga maldita"
+      ],
+      "movie_choices_fr": [
+        "Le Solitaire",
+        "Risky Business",
+        "Le Convoi de la peur"
+      ],
+      "movie_choices_it": [
+        "Strade violente",
+        "Risky Business - Fuori i vecchi... i figli ballano",
+        "Il salario della paura"
+      ],
+      "movie_choices_nl": [
+        "Thief",
+        "Risky Business",
+        "Sorcerer"
+      ],
       "uri_tidal": "tidal://track/159644701",
       "uri_deezer": "deezer://track/1118037542",
       "fun_fact_nl": "De score van Risky Business van Tangerine Dream hielp elektronische filmmuziek populair te worden. Het synthesizergeluid beïnvloedde de jaren 80 cinema.",
@@ -1535,6 +1635,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=SNQRiiocNx8",
       "movie": "Interstellar",
       "movie_choices": [
+        "The Dark Knight",
+        "Inception",
+        "Interstellar"
+      ],
+      "movie_choices_de": [
+        "The Dark Knight",
+        "Inception",
+        "Interstellar"
+      ],
+      "movie_choices_es": [
+        "The Dark Knight",
+        "Origen",
+        "Interstellar"
+      ],
+      "movie_choices_fr": [
+        "The Dark Knight : Le Chevalier noir",
+        "Inception",
+        "Interstellar"
+      ],
+      "movie_choices_it": [
+        "Il cavaliere oscuro",
+        "Inception",
+        "Interstellar"
+      ],
+      "movie_choices_nl": [
         "The Dark Knight",
         "Inception",
         "Interstellar"
@@ -2410,6 +2535,31 @@
         "Midnight Express",
         "Flashdance"
       ],
+      "movie_choices_de": [
+        "Scarface",
+        "12 Uhr nachts – Midnight Express",
+        "Flashdance"
+      ],
+      "movie_choices_es": [
+        "Scarface",
+        "Midnight Express",
+        "Flashdance"
+      ],
+      "movie_choices_fr": [
+        "Scarface",
+        "Midnight Express",
+        "Flashdance"
+      ],
+      "movie_choices_it": [
+        "Scarface",
+        "Fuga di mezzanotte",
+        "Flashdance"
+      ],
+      "movie_choices_nl": [
+        "Scarface",
+        "Midnight Express",
+        "Flashdance"
+      ],
       "uri_tidal": "tidal://track/573224",
       "uri_deezer": "deezer://track/2446608",
       "fun_fact_nl": "Giorgio Moroder's Midnight Express score won een Oscar en hielp elektronische muziek als legitieme filmmuziek te vestigen.",
@@ -2472,6 +2622,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=6eyCDj1s4NI",
       "movie": "Dirty Dancing",
       "movie_choices": [
+        "Dirty Dancing",
+        "Footloose",
+        "Flashdance"
+      ],
+      "movie_choices_de": [
+        "Dirty Dancing",
+        "Footloose",
+        "Flashdance"
+      ],
+      "movie_choices_es": [
+        "Dirty Dancing",
+        "Footloose",
+        "Flashdance"
+      ],
+      "movie_choices_fr": [
+        "Dirty Dancing",
+        "Footloose",
+        "Flashdance"
+      ],
+      "movie_choices_it": [
+        "Dirty Dancing (Balli proibiti)",
+        "Footloose",
+        "Flashdance"
+      ],
+      "movie_choices_nl": [
         "Dirty Dancing",
         "Footloose",
         "Flashdance"
@@ -2599,6 +2774,31 @@
         "The Matrix",
         "Dark City"
       ],
+      "movie_choices_de": [
+        "Blade Runner",
+        "Matrix",
+        "Dark City"
+      ],
+      "movie_choices_es": [
+        "Blade Runner",
+        "The Matrix",
+        "Dark City"
+      ],
+      "movie_choices_fr": [
+        "Blade Runner",
+        "Matrix",
+        "Dark City"
+      ],
+      "movie_choices_it": [
+        "Blade Runner",
+        "Matrix",
+        "Dark City"
+      ],
+      "movie_choices_nl": [
+        "Blade Runner",
+        "The Matrix",
+        "Dark City"
+      ],
       "uri_tidal": "tidal://track/35122144",
       "uri_deezer": "deezer://track/119871440",
       "fun_fact_nl": "De score van Don Davis voor Matrix combineert orkest met elektronische muziek om de kenmerkende digital reality soundscape van de film te creëren.",
@@ -2698,6 +2898,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=uTOVKHbOsSw",
       "movie": "The Avengers",
       "movie_choices": [
+        "The Avengers",
+        "Captain America: The First Avenger",
+        "Iron Man"
+      ],
+      "movie_choices_de": [
+        "Marvel’s The Avengers",
+        "Captain America – The First Avenger",
+        "Iron Man"
+      ],
+      "movie_choices_es": [
+        "The Avengers",
+        "Capitán América: el primer vengador",
+        "Iron Man"
+      ],
+      "movie_choices_fr": [
+        "Avengers",
+        "Captain America: First Avenger",
+        "Iron Man"
+      ],
+      "movie_choices_it": [
+        "The Avengers",
+        "Captain America - Il primo Vendicatore",
+        "Iron Man"
+      ],
+      "movie_choices_nl": [
         "The Avengers",
         "Captain America: The First Avenger",
         "Iron Man"
@@ -2809,6 +3034,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=DSE5IlMirVY",
       "movie": "McVicar",
       "movie_choices": [
+        "Tommy",
+        "McVicar",
+        "Quadrophenia"
+      ],
+      "movie_choices_de": [
+        "Tommy",
+        "L.A. Prisoner",
+        "Quadrophenia"
+      ],
+      "movie_choices_es": [
+        "Tommy",
+        "McVicar",
+        "Quadrophenia"
+      ],
+      "movie_choices_fr": [
+        "Tommy",
+        "McVicar",
+        "Quadrophenia"
+      ],
+      "movie_choices_it": [
+        "Tommy",
+        "McVicar",
+        "Quadrophenia"
+      ],
+      "movie_choices_nl": [
         "Tommy",
         "McVicar",
         "Quadrophenia"
@@ -3415,6 +3665,31 @@
         "Catch-22",
         "M*A*S*H"
       ],
+      "movie_choices_de": [
+        "Apocalypse Now",
+        "Catch-22 – Der böse Trick",
+        "MASH"
+      ],
+      "movie_choices_es": [
+        "Apocalypse Now",
+        "Catch-22",
+        "MASH"
+      ],
+      "movie_choices_fr": [
+        "Apocalypse Now",
+        "Catch 22",
+        "MASH"
+      ],
+      "movie_choices_it": [
+        "Apocalypse Now",
+        "Comma 22",
+        "M*A*S*H"
+      ],
+      "movie_choices_nl": [
+        "Apocalypse Now",
+        "Catch-22",
+        "MASH"
+      ],
       "uri_tidal": "tidal://track/359734459",
       "uri_deezer": "deezer://track/2766878181",
       "fun_fact_nl": "Suicide Is Painless werd geschreven voor M*A*S*H door Johnny Mandel. De tienerzoon van de songwriter schreef de opzettelijk domme tekst.",
@@ -3835,6 +4110,31 @@
         "Batman Returns",
         "Spider-Man 2"
       ],
+      "movie_choices_de": [
+        "Spider-Man",
+        "Batmans Rückkehr",
+        "Spider-Man 2"
+      ],
+      "movie_choices_es": [
+        "Spider-Man",
+        "Batman Returns",
+        "Spider-Man 2"
+      ],
+      "movie_choices_fr": [
+        "Spider-Man",
+        "Batman : Le Défi",
+        "Spider-Man 2"
+      ],
+      "movie_choices_it": [
+        "Spider-Man",
+        "Batman - Il ritorno",
+        "Spider-Man 2"
+      ],
+      "movie_choices_nl": [
+        "Spider-Man",
+        "Batman Returns",
+        "Spider-Man 2"
+      ],
       "uri_tidal": "tidal://track/1315755",
       "uri_deezer": "deezer://track/586314",
       "fun_fact_nl": "Het thema van Danny Elfman voor Spider-Man combineert heldhaftig koper met zijn kenmerkende eigenzinnige stijl en is bepalend voor het geluid van de Sam Raimi trilogie.",
@@ -3951,6 +4251,31 @@
       "movie": "Black Caesar",
       "movie_choices": [
         "Superfly",
+        "Shaft",
+        "Black Caesar"
+      ],
+      "movie_choices_de": [
+        "Superfly",
+        "Shaft",
+        "Der Pate von Harlem"
+      ],
+      "movie_choices_es": [
+        "Superfly",
+        "Shaft",
+        "El padrino de Harlem"
+      ],
+      "movie_choices_fr": [
+        "Super Fly",
+        "Les Nuits rouges de Harlem",
+        "Black Caesar, le parrain de Harlem"
+      ],
+      "movie_choices_it": [
+        "Super Fly",
+        "Shaft il detective",
+        "Black Caesar - Il Padrino nero"
+      ],
+      "movie_choices_nl": [
+        "Super Fly",
         "Shaft",
         "Black Caesar"
       ],
@@ -4341,6 +4666,31 @@
         "Cabaret",
         "All That Jazz"
       ],
+      "movie_choices_de": [
+        "A Chorus Line",
+        "Cabaret",
+        "Hinter dem Rampenlicht"
+      ],
+      "movie_choices_es": [
+        "A Chorus Line",
+        "Cabaret",
+        "All That Jazz"
+      ],
+      "movie_choices_fr": [
+        "Chorus Line",
+        "Cabaret",
+        "Que le spectacle commence"
+      ],
+      "movie_choices_it": [
+        "Chorus Line",
+        "Cabaret",
+        "All That Jazz - Lo spettacolo comincia"
+      ],
+      "movie_choices_nl": [
+        "A Chorus Line",
+        "Cabaret",
+        "All That Jazz"
+      ],
       "fun_fact_nl": "A Chorus Line's One is een showstoppende finale over de anonimiteit van chorusdansers. De film bewaarde de Broadway-sensatie.",
       "awards_nl": [],
       "uri_deezer": "deezer://track/1480164972",
@@ -4503,6 +4853,31 @@
         "Fame",
         "Foxes"
       ],
+      "movie_choices_de": [
+        "Flashdance",
+        "Fame – Der Weg zum Ruhm",
+        "Jeanies Clique"
+      ],
+      "movie_choices_es": [
+        "Flashdance",
+        "Fame",
+        "Zorras"
+      ],
+      "movie_choices_fr": [
+        "Flashdance",
+        "Fame",
+        "Ça plane, les filles !"
+      ],
+      "movie_choices_it": [
+        "Flashdance",
+        "Saranno famosi",
+        "A donne con gli amici"
+      ],
+      "movie_choices_nl": [
+        "Flashdance",
+        "Fame",
+        "Foxes"
+      ],
       "uri_tidal": "tidal://track/184933857",
       "uri_deezer": "deezer://track/1379125732",
       "fun_fact_nl": "Op de soundtrack van Giorgio Moroder's Foxes staan Donna Summer en andere discoartiesten, die de late jaren 70 clubscene van LA vastleggen.",
@@ -4602,6 +4977,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=ixQFjy6crAU",
       "movie": "Once Upon a Time in Hollywood",
       "movie_choices": [
+        "Once Upon a Time in Hollywood",
+        "Pulp Fiction",
+        "Inglourious Basterds"
+      ],
+      "movie_choices_de": [
+        "Once Upon a Time in Hollywood",
+        "Pulp Fiction",
+        "Inglourious Basterds"
+      ],
+      "movie_choices_es": [
+        "Once Upon a Time in Hollywood",
+        "Pulp Fiction",
+        "Malditos bastardos"
+      ],
+      "movie_choices_fr": [
+        "Once Upon a Time in... Hollywood",
+        "Pulp Fiction",
+        "Inglourious Basterds"
+      ],
+      "movie_choices_it": [
+        "C'era una volta a... Hollywood",
+        "Pulp Fiction",
+        "Bastardi senza gloria"
+      ],
+      "movie_choices_nl": [
         "Once Upon a Time in Hollywood",
         "Pulp Fiction",
         "Inglourious Basterds"
@@ -4804,6 +5204,31 @@
         "Men in Black",
         "Beetlejuice"
       ],
+      "movie_choices_de": [
+        "Mars Attacks!",
+        "Men in Black",
+        "Beetlejuice"
+      ],
+      "movie_choices_es": [
+        "Mars Attacks!",
+        "Hombres de negro",
+        "Beetlejuice"
+      ],
+      "movie_choices_fr": [
+        "Mars Attacks!",
+        "Men in Black",
+        "Beetlejuice"
+      ],
+      "movie_choices_it": [
+        "Mars Attacks!",
+        "Men in Black",
+        "Beetlejuice - Spiritello porcello"
+      ],
+      "movie_choices_nl": [
+        "Mars Attacks!",
+        "Men in Black",
+        "Beetlejuice"
+      ],
       "uri_tidal": "tidal://track/4916791",
       "uri_deezer": "deezer://track/13147190",
       "fun_fact_nl": "Het Men in Black-thema van Danny Elfman combineert de spanning van spionagefilms met sci-fi-komedie, passend bij de oneerbiedige toon van de film.",
@@ -4839,6 +5264,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=zb02-s7l_30",
       "movie": "Elvis",
       "movie_choices": [
+        "Bohemian Rhapsody",
+        "Walk the Line",
+        "Elvis"
+      ],
+      "movie_choices_de": [
+        "Bohemian Rhapsody",
+        "Walk the Line",
+        "Elvis"
+      ],
+      "movie_choices_es": [
+        "Bohemian Rhapsody",
+        "Walk the Line",
+        "Elvis"
+      ],
+      "movie_choices_fr": [
+        "Bohemian Rhapsody",
+        "Walk the Line",
+        "Elvis"
+      ],
+      "movie_choices_it": [
+        "Bohemian Rhapsody",
+        "Quando l'amore brucia l'anima - Walk the Line",
+        "Elvis"
+      ],
+      "movie_choices_nl": [
         "Bohemian Rhapsody",
         "Walk the Line",
         "Elvis"
@@ -4887,6 +5337,31 @@
       ],
       "movie": "Spartacus",
       "movie_choices": [
+        "Cleopatra",
+        "Spartacus",
+        "Ben-Hur"
+      ],
+      "movie_choices_de": [
+        "Cleopatra",
+        "Spartacus",
+        "Ben-Hur"
+      ],
+      "movie_choices_es": [
+        "Cleopatra",
+        "Espartaco",
+        "Ben-Hur"
+      ],
+      "movie_choices_fr": [
+        "Cléopâtre",
+        "Spartacus",
+        "Ben-Hur"
+      ],
+      "movie_choices_it": [
+        "Cleopatra",
+        "Spartacus",
+        "Ben-Hur"
+      ],
+      "movie_choices_nl": [
         "Cleopatra",
         "Spartacus",
         "Ben-Hur"
@@ -5199,6 +5674,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=qtEZoAwtyyA",
       "movie": "Django Unchained",
       "movie_choices": [
+        "The Hateful Eight",
+        "Inglourious Basterds",
+        "Django Unchained"
+      ],
+      "movie_choices_de": [
+        "The Hateful Eight",
+        "Inglourious Basterds",
+        "Django Unchained"
+      ],
+      "movie_choices_es": [
+        "Los odiosos ocho",
+        "Malditos bastardos",
+        "Django desencadenado"
+      ],
+      "movie_choices_fr": [
+        "Les Huit Salopards",
+        "Inglourious Basterds",
+        "Django Unchained"
+      ],
+      "movie_choices_it": [
+        "The Hateful Eight",
+        "Bastardi senza gloria",
+        "Django Unchained"
+      ],
+      "movie_choices_nl": [
         "The Hateful Eight",
         "Inglourious Basterds",
         "Django Unchained"
@@ -5745,6 +6245,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=PEyK-3yDDcY",
       "movie": "Chariots of Fire",
       "movie_choices": [
+        "Blade Runner",
+        "Gallipoli",
+        "Chariots of Fire"
+      ],
+      "movie_choices_de": [
+        "Blade Runner",
+        "Gallipoli",
+        "Die Stunde des Siegers"
+      ],
+      "movie_choices_es": [
+        "Blade Runner",
+        "Gallipoli",
+        "Chariots of Fire"
+      ],
+      "movie_choices_fr": [
+        "Blade Runner",
+        "Gallipoli",
+        "Les Chariots de feu"
+      ],
+      "movie_choices_it": [
+        "Blade Runner",
+        "Gli anni spezzati",
+        "Momenti di gloria"
+      ],
+      "movie_choices_nl": [
         "Blade Runner",
         "Gallipoli",
         "Chariots of Fire"
@@ -6384,6 +6909,31 @@
         "Car Wash",
         "Sparkle"
       ],
+      "movie_choices_de": [
+        "Saturday Night Fever",
+        "Car Wash – Der ausgeflippte Waschsalon",
+        "Sparkle – Der Weg zum Star"
+      ],
+      "movie_choices_es": [
+        "Fiebre del sábado noche",
+        "Car Wash",
+        "Sparkle"
+      ],
+      "movie_choices_fr": [
+        "La Fièvre du samedi soir",
+        "Car Wash",
+        "Sparkle"
+      ],
+      "movie_choices_it": [
+        "La febbre del sabato sera",
+        "Car Wash",
+        "Sparkle"
+      ],
+      "movie_choices_nl": [
+        "Saturday Night Fever",
+        "Car Wash",
+        "Sparkle"
+      ],
       "uri_tidal": "tidal://track/131949535",
       "uri_deezer": "deezer://track/2230407",
       "fun_fact_nl": "Rose Royce's Car Wash is geschreven door Norman Whitfield. De funky hymne past perfect bij de werkplekkomedie uit de jaren 70.",
@@ -6824,6 +7374,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=PF5-llgf04A",
       "movie": "Cat People",
       "movie_choices": [
+        "Scarface",
+        "American Gigolo",
+        "Cat People"
+      ],
+      "movie_choices_de": [
+        "Scarface",
+        "Ein Mann für gewisse Stunden",
+        "Katzenmenschen"
+      ],
+      "movie_choices_es": [
+        "Scarface",
+        "American Gigolo",
+        "Cat People"
+      ],
+      "movie_choices_fr": [
+        "Scarface",
+        "American Gigolo",
+        "La Féline"
+      ],
+      "movie_choices_it": [
+        "Scarface",
+        "American Gigolò",
+        "Il bacio della pantera"
+      ],
+      "movie_choices_nl": [
         "Scarface",
         "American Gigolo",
         "Cat People"
@@ -7286,6 +7861,31 @@
         "Ben-Hur",
         "Spartacus"
       ],
+      "movie_choices_de": [
+        "Cleopatra",
+        "Ben-Hur",
+        "Spartacus"
+      ],
+      "movie_choices_es": [
+        "Cleopatra",
+        "Ben-Hur",
+        "Espartaco"
+      ],
+      "movie_choices_fr": [
+        "Cléopâtre",
+        "Ben-Hur",
+        "Spartacus"
+      ],
+      "movie_choices_it": [
+        "Cleopatra",
+        "Ben-Hur",
+        "Spartacus"
+      ],
+      "movie_choices_nl": [
+        "Cleopatra",
+        "Ben-Hur",
+        "Spartacus"
+      ],
       "uri_tidal": "tidal://track/105513377",
       "uri_deezer": "deezer://track/647718302",
       "fun_fact_nl": "Miklos Rozsa's Ben-Hur score vereiste het grootste orkest ooit bijeengebracht voor een film. Het won de Oscar voor Beste Score.",
@@ -7463,6 +8063,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=KxGwvJPycwo",
       "movie": "Taxi Driver",
       "movie_choices": [
+        "Taxi Driver",
+        "Vertigo",
+        "Psycho"
+      ],
+      "movie_choices_de": [
+        "Taxi Driver",
+        "Vertigo",
+        "Psycho"
+      ],
+      "movie_choices_es": [
+        "Taxi Driver",
+        "Vértigo",
+        "Psicosis"
+      ],
+      "movie_choices_fr": [
+        "Taxi Driver",
+        "Sueurs froides",
+        "Psychose"
+      ],
+      "movie_choices_it": [
+        "Taxi Driver",
+        "La donna che visse due volte",
+        "Psyco"
+      ],
+      "movie_choices_nl": [
         "Taxi Driver",
         "Vertigo",
         "Psycho"
@@ -7790,6 +8415,31 @@
         "Saturday Night Fever",
         "Xanadu"
       ],
+      "movie_choices_de": [
+        "Grease",
+        "Saturday Night Fever",
+        "Xanadu"
+      ],
+      "movie_choices_es": [
+        "Grease",
+        "Fiebre del sábado noche",
+        "Xanadu"
+      ],
+      "movie_choices_fr": [
+        "Grease",
+        "La Fièvre du samedi soir",
+        "Xanadu"
+      ],
+      "movie_choices_it": [
+        "Grease (Brillantina)",
+        "La febbre del sabato sera",
+        "Xanadu"
+      ],
+      "movie_choices_nl": [
+        "Grease",
+        "Saturday Night Fever",
+        "Xanadu"
+      ],
       "uri_tidal": "tidal://track/20313830",
       "uri_deezer": "deezer://track/13163936",
       "fun_fact_nl": "Xanadu van Olivia Newton-John combineerde disco met ELO-rock. De film flopte maar de soundtrack was een commercieel succes.",
@@ -7841,6 +8491,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=V3h7rRyMZO8",
       "movie": "West Side Story",
       "movie_choices": [
+        "Grease",
+        "West Side Story",
+        "Chicago"
+      ],
+      "movie_choices_de": [
+        "Grease",
+        "West Side Story",
+        "Chicago"
+      ],
+      "movie_choices_es": [
+        "Grease",
+        "West Side Story",
+        "Chicago"
+      ],
+      "movie_choices_fr": [
+        "Grease",
+        "West Side Story",
+        "Chicago"
+      ],
+      "movie_choices_it": [
+        "Grease (Brillantina)",
+        "West Side Story",
+        "Chicago"
+      ],
+      "movie_choices_nl": [
         "Grease",
         "West Side Story",
         "Chicago"
@@ -7966,6 +8641,31 @@
         "Godspell",
         "Hair"
       ],
+      "movie_choices_de": [
+        "Jesus Christ Superstar",
+        "Godspell",
+        "Hair"
+      ],
+      "movie_choices_es": [
+        "Jesus Christ Superstar",
+        "Godspell",
+        "Hair"
+      ],
+      "movie_choices_fr": [
+        "Jesus Christ Superstar",
+        "Godspell",
+        "Hair"
+      ],
+      "movie_choices_it": [
+        "Jesus Christ Superstar",
+        "Godspell",
+        "Hair"
+      ],
+      "movie_choices_nl": [
+        "Jesus Christ Superstar",
+        "Godspell",
+        "Hair"
+      ],
       "uri_tidal": "tidal://track/4681614",
       "uri_deezer": "deezer://track/7398186",
       "fun_fact_nl": "Day by Day uit Godspell werd een pophit. Het zachte folkrocknummer verspreidde de gospelboodschap van de musical wereldwijd.",
@@ -8076,6 +8776,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=yc94TrMnwaw",
       "movie": "Alien",
       "movie_choices": [
+        "Aliens",
+        "Alien",
+        "Blade Runner"
+      ],
+      "movie_choices_de": [
+        "Aliens",
+        "Alien",
+        "Blade Runner"
+      ],
+      "movie_choices_es": [
+        "Aliens, el regreso",
+        "Alien, el octavo pasajero",
+        "Blade Runner"
+      ],
+      "movie_choices_fr": [
+        "Aliens, le retour",
+        "Alien, le huitième passager",
+        "Blade Runner"
+      ],
+      "movie_choices_it": [
+        "Aliens - Scontro finale",
+        "Alien",
+        "Blade Runner"
+      ],
+      "movie_choices_nl": [
         "Aliens",
         "Alien",
         "Blade Runner"
@@ -8208,6 +8933,31 @@
         "10",
         "Arthur",
         "Micki & Maude"
+      ],
+      "movie_choices_de": [
+        "Zehn – Die Traumfrau",
+        "Arthur – Kein Kind von Traurigkeit",
+        "Micki & Maude"
+      ],
+      "movie_choices_es": [
+        "10",
+        "Arthur",
+        "Micki y Maude"
+      ],
+      "movie_choices_fr": [
+        "Elle",
+        "Arthur",
+        "Micki et Maude"
+      ],
+      "movie_choices_it": [
+        "10",
+        "Arturo",
+        "Micki e Maude"
+      ],
+      "movie_choices_nl": [
+        "10",
+        "Arthur",
+        "Micki + Maude"
       ],
       "uri_tidal": "tidal://track/1627881",
       "uri_deezer": "deezer://track/3872734",
@@ -8348,6 +9098,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=gfHjh8KLURI",
       "movie": "Braveheart",
       "movie_choices": [
+        "Rob Roy",
+        "Braveheart",
+        "Gladiator"
+      ],
+      "movie_choices_de": [
+        "Rob Roy",
+        "Braveheart",
+        "Gladiator"
+      ],
+      "movie_choices_es": [
+        "Rob Roy",
+        "Braveheart",
+        "Gladiator"
+      ],
+      "movie_choices_fr": [
+        "Rob Roy",
+        "Braveheart",
+        "Gladiator"
+      ],
+      "movie_choices_it": [
+        "Rob Roy",
+        "Braveheart - Cuore impavido",
+        "Il gladiatore"
+      ],
+      "movie_choices_nl": [
         "Rob Roy",
         "Braveheart",
         "Gladiator"
@@ -8982,6 +9757,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=CdqoNKCCt7A",
       "movie": "The Breakfast Club",
       "movie_choices": [
+        "The Breakfast Club",
+        "Sixteen Candles",
+        "Pretty in Pink"
+      ],
+      "movie_choices_de": [
+        "The Breakfast Club",
+        "Das darf man nur als Erwachsener",
+        "Pretty in Pink"
+      ],
+      "movie_choices_es": [
+        "El club de los cinco",
+        "Sixteen Candles",
+        "La chica de rosa"
+      ],
+      "movie_choices_fr": [
+        "Breakfast Club",
+        "Seize Bougies pour Sam",
+        "Rose bonbon"
+      ],
+      "movie_choices_it": [
+        "Breakfast Club",
+        "Sixteen Candles - Un compleanno da ricordare",
+        "Bella in rosa"
+      ],
+      "movie_choices_nl": [
         "The Breakfast Club",
         "Sixteen Candles",
         "Pretty in Pink"
@@ -10454,6 +11254,31 @@
         "Taxi Driver",
         "Easy Rider"
       ],
+      "movie_choices_de": [
+        "Midnight Cowboy",
+        "Taxi Driver",
+        "Easy Rider"
+      ],
+      "movie_choices_es": [
+        "Cowboy de medianoche",
+        "Taxi Driver",
+        "Easy Rider"
+      ],
+      "movie_choices_fr": [
+        "Macadam Cowboy",
+        "Taxi Driver",
+        "Easy Rider"
+      ],
+      "movie_choices_it": [
+        "Un uomo da marciapiede",
+        "Taxi Driver",
+        "Easy Rider - Libertà e paura"
+      ],
+      "movie_choices_nl": [
+        "Midnight Cowboy",
+        "Taxi Driver",
+        "Easy Rider"
+      ],
       "uri_tidal": null,
       "uri_deezer": "deezer://track/417842972",
       "fun_fact_nl": "Everybody's Talkin' van Harry Nilsson won een Grammy voor Midnight Cowboy. Het weemoedige nummer beschrijft dromen van ontsnapping.",
@@ -10494,6 +11319,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=H88biGPCMqg",
       "movie": "Foxes",
       "movie_choices": [
+        "Foxes",
+        "Fame",
+        "Valley Girl"
+      ],
+      "movie_choices_de": [
+        "Jeanies Clique",
+        "Fame – Der Weg zum Ruhm",
+        "Valley Girl"
+      ],
+      "movie_choices_es": [
+        "Zorras",
+        "Fame",
+        "La chica del valle"
+      ],
+      "movie_choices_fr": [
+        "Ça plane, les filles !",
+        "Fame",
+        "Valley Girl"
+      ],
+      "movie_choices_it": [
+        "A donne con gli amici",
+        "Saranno famosi",
+        "La ragazza di San Diego"
+      ],
+      "movie_choices_nl": [
         "Foxes",
         "Fame",
         "Valley Girl"
@@ -10731,6 +11581,31 @@
       "awards": [],
       "movie": "Pearl & Dean Cinema Advertising",
       "movie_choices": [
+        "Pathé News",
+        "Pearl & Dean Cinema Advertising",
+        "Odeon Idents"
+      ],
+      "movie_choices_de": [
+        "Pathé News",
+        "Pearl & Dean Cinema Advertising",
+        "Odeon Idents"
+      ],
+      "movie_choices_es": [
+        "Pathé News",
+        "Pearl & Dean Cinema Advertising",
+        "Odeon Idents"
+      ],
+      "movie_choices_fr": [
+        "Pathé News",
+        "Pearl & Dean Cinema Advertising",
+        "Odeon Idents"
+      ],
+      "movie_choices_it": [
+        "Pathé News",
+        "Pearl & Dean Cinema Advertising",
+        "Odeon Idents"
+      ],
+      "movie_choices_nl": [
         "Pathé News",
         "Pearl & Dean Cinema Advertising",
         "Odeon Idents"
@@ -13038,6 +13913,31 @@
         "A Star Is Born (2018)",
         "Titanic"
       ],
+      "movie_choices_de": [
+        "Wicked: Teil 1",
+        "A Star Is Born (2018)",
+        "Titanic"
+      ],
+      "movie_choices_es": [
+        "Wicked",
+        "Ha nacido una estrella (2018)",
+        "Titanic"
+      ],
+      "movie_choices_fr": [
+        "Wicked",
+        "Une étoile est née (2018)",
+        "Titanic"
+      ],
+      "movie_choices_it": [
+        "Wicked",
+        "A Star Is Born (2018)",
+        "Titanic"
+      ],
+      "movie_choices_nl": [
+        "Wicked",
+        "A Star Is Born (2018)",
+        "Titanic"
+      ],
       "fun_fact": "“Defying Gravity” by Cynthia Erivo, Ariana Grande is associated with film “Wicked”. The track was first released in 2024.",
       "fun_fact_de": "„Defying Gravity“ von Cynthia Erivo, Ariana Grande ist mit dem Film „Wicked“ verbunden. Die Aufnahme erschien erstmals 2024.",
       "fun_fact_es": "«Defying Gravity», de Cynthia Erivo, Ariana Grande, está relacionada con la película «Wicked». La grabación apareció originalmente en 2024.",
@@ -13075,6 +13975,31 @@
       "uri_deezer": "deezer://track/624823",
       "movie": "Armageddon",
       "movie_choices": [
+        "Pretty Woman",
+        "Armageddon",
+        "Titanic"
+      ],
+      "movie_choices_de": [
+        "Pretty Woman",
+        "Armageddon – Das jüngste Gericht",
+        "Titanic"
+      ],
+      "movie_choices_es": [
+        "Pretty Woman",
+        "Armagedón",
+        "Titanic"
+      ],
+      "movie_choices_fr": [
+        "Pretty Woman",
+        "Armageddon",
+        "Titanic"
+      ],
+      "movie_choices_it": [
+        "Pretty Woman",
+        "Armageddon - Giudizio finale",
+        "Titanic"
+      ],
+      "movie_choices_nl": [
         "Pretty Woman",
         "Armageddon",
         "Titanic"
@@ -13186,6 +14111,31 @@
         "Titanic",
         "Pretty Woman"
       ],
+      "movie_choices_de": [
+        "Rocky III",
+        "Titanic",
+        "Pretty Woman"
+      ],
+      "movie_choices_es": [
+        "Rocky III",
+        "Titanic",
+        "Pretty Woman"
+      ],
+      "movie_choices_fr": [
+        "Rocky 3",
+        "Titanic",
+        "Pretty Woman"
+      ],
+      "movie_choices_it": [
+        "Rocky III",
+        "Titanic",
+        "Pretty Woman"
+      ],
+      "movie_choices_nl": [
+        "Rocky III",
+        "Titanic",
+        "Pretty Woman"
+      ],
       "fun_fact": "\"Eye of the Tiger\" is a song by the American rock band Survivor.",
       "fun_fact_de": "Eye of the Tiger (englisch für „Das Auge des Tigers“) ist ein Lied der US-amerikanischen Rockband Survivor. Es erschien im Mai 1982 und diente als Teil des Soundtracks zu Sylvester Stallones Rocky III – Das Auge des Tigers.",
       "fun_fact_es": "«Eye of the Tiger» es una famosa canción hard rock del grupo de rock estadounidense Survivor, y pertenece al álbum de mismo nombre.",
@@ -13227,6 +14177,31 @@
         "Moulin Rouge!",
         "Pretty Woman"
       ],
+      "movie_choices_de": [
+        "A Star Is Born (2018)",
+        "Moulin Rouge!",
+        "Pretty Woman"
+      ],
+      "movie_choices_es": [
+        "Ha nacido una estrella (2018)",
+        "Moulin Rouge!",
+        "Pretty Woman"
+      ],
+      "movie_choices_fr": [
+        "Une étoile est née (2018)",
+        "Moulin Rouge!",
+        "Pretty Woman"
+      ],
+      "movie_choices_it": [
+        "A Star Is Born (2018)",
+        "Moulin Rouge!",
+        "Pretty Woman"
+      ],
+      "movie_choices_nl": [
+        "A Star Is Born (2018)",
+        "Moulin Rouge!",
+        "Pretty Woman"
+      ],
       "fun_fact": "\"Oh, Pretty Woman\" (or simply \"Pretty Woman\") is a song recorded by Roy Orbison and written by Orbison and Bill Dees.",
       "fun_fact_de": "Oh, Pretty Woman (ursprünglich veröffentlicht als Pretty Woman) ist der Titel eines der weltweit erfolgreichsten Hits des Jahres 1964 von Roy Orbison, der in vielen Ländern den ersten Rang der Hitparade einnahm.",
       "fun_fact_es": "«Oh, Pretty Woman» es una canción del cantante estadounidense Roy Orbison, grabado en los estudios Monument Records, en Nashville, Tennessee, y compuesto por Orbison y Bill Dees.",
@@ -13264,6 +14239,31 @@
       "uri_deezer": "deezer://track/63035921",
       "movie": "The Breakfast Club",
       "movie_choices": [
+        "Titanic",
+        "The Breakfast Club",
+        "Moulin Rouge!"
+      ],
+      "movie_choices_de": [
+        "Titanic",
+        "The Breakfast Club",
+        "Moulin Rouge!"
+      ],
+      "movie_choices_es": [
+        "Titanic",
+        "El club de los cinco",
+        "Moulin Rouge!"
+      ],
+      "movie_choices_fr": [
+        "Titanic",
+        "Breakfast Club",
+        "Moulin Rouge!"
+      ],
+      "movie_choices_it": [
+        "Titanic",
+        "Breakfast Club",
+        "Moulin Rouge!"
+      ],
+      "movie_choices_nl": [
         "Titanic",
         "The Breakfast Club",
         "Moulin Rouge!"
@@ -13440,6 +14440,31 @@
         "My Girl",
         "Titanic"
       ],
+      "movie_choices_de": [
+        "Pretty Woman",
+        "My Girl – Meine erste Liebe",
+        "Titanic"
+      ],
+      "movie_choices_es": [
+        "Pretty Woman",
+        "My Girl",
+        "Titanic"
+      ],
+      "movie_choices_fr": [
+        "Pretty Woman",
+        "My Girl",
+        "Titanic"
+      ],
+      "movie_choices_it": [
+        "Pretty Woman",
+        "Papà, ho trovato un amico",
+        "Titanic"
+      ],
+      "movie_choices_nl": [
+        "Pretty Woman",
+        "My Girl",
+        "Titanic"
+      ],
       "fun_fact": "\"My Girl\" is a song recorded by American vocal group the Temptations for the Gordy (Motown) record label in 1964.",
       "fun_fact_de": "My Girl ist ein Lied der Gruppe The Temptations, der 1964 von Smokey Robinson und Ronald White für das Label Motown geschrieben wurde und 1965 ein Nummer-eins-Hit in den amerikanischen Billboard Hot 100 war.",
       "fun_fact_es": "«My Girl» (en español: «Mi Chica») es una canción de estilo soul compuesta para The Temptations, por Smokey Robinson y Ronald White, miembros de The Miracles.",
@@ -13477,6 +14502,31 @@
       "uri_deezer": "deezer://track/730428",
       "movie": "Batman Forever",
       "movie_choices": [
+        "Mission: Impossible",
+        "Skyfall",
+        "Batman Forever"
+      ],
+      "movie_choices_de": [
+        "Mission: Impossible",
+        "Skyfall",
+        "Batman Forever"
+      ],
+      "movie_choices_es": [
+        "Misión: Imposible",
+        "Skyfall",
+        "Batman Forever"
+      ],
+      "movie_choices_fr": [
+        "Mission: Impossible",
+        "Skyfall",
+        "Batman Forever"
+      ],
+      "movie_choices_it": [
+        "Mission: Impossible",
+        "Skyfall",
+        "Batman Forever"
+      ],
+      "movie_choices_nl": [
         "Mission: Impossible",
         "Skyfall",
         "Batman Forever"
@@ -13786,6 +14836,31 @@
         "Moulin Rouge!",
         "Footloose"
       ],
+      "movie_choices_de": [
+        "The Greatest Showman",
+        "Moulin Rouge!",
+        "Footloose"
+      ],
+      "movie_choices_es": [
+        "El gran showman",
+        "Moulin Rouge!",
+        "Footloose"
+      ],
+      "movie_choices_fr": [
+        "The Greatest Showman",
+        "Moulin Rouge!",
+        "Footloose"
+      ],
+      "movie_choices_it": [
+        "The Greatest Showman",
+        "Moulin Rouge!",
+        "Footloose"
+      ],
+      "movie_choices_nl": [
+        "The Greatest Showman",
+        "Moulin Rouge!",
+        "Footloose"
+      ],
       "fun_fact": "“Holding Out for a Hero - From \"Footloose\" Soundtrack” by Bonnie Tyler is associated with film “Footloose”. The track was first released in 1984.",
       "fun_fact_de": "„Holding Out for a Hero - From \"Footloose\" Soundtrack“ von Bonnie Tyler ist mit dem Film „Footloose“ verbunden. Die Aufnahme erschien erstmals 1984.",
       "fun_fact_es": "«Holding Out for a Hero - From \"Footloose\" Soundtrack», de Bonnie Tyler, está relacionada con la película «Footloose». La grabación apareció originalmente en 1984.",
@@ -14025,6 +15100,31 @@
         "Titanic",
         "A Star Is Born (2018)"
       ],
+      "movie_choices_de": [
+        "Moulin Rouge!",
+        "Titanic",
+        "A Star Is Born (2018)"
+      ],
+      "movie_choices_es": [
+        "Moulin Rouge!",
+        "Titanic",
+        "Ha nacido una estrella (2018)"
+      ],
+      "movie_choices_fr": [
+        "Moulin Rouge!",
+        "Titanic",
+        "Une étoile est née (2018)"
+      ],
+      "movie_choices_it": [
+        "Moulin Rouge!",
+        "Titanic",
+        "A Star Is Born (2018)"
+      ],
+      "movie_choices_nl": [
+        "Moulin Rouge!",
+        "Titanic",
+        "A Star Is Born (2018)"
+      ],
       "fun_fact": "“Lady Marmalade - From \"Moulin Rouge\" Soundtrack” by Christina Aguilera, Lil' Kim, Mýa, P!nk is associated with film “Moulin Rouge!”. The track was first released in 2001.",
       "fun_fact_de": "„Lady Marmalade - From \"Moulin Rouge\" Soundtrack“ von Christina Aguilera, Lil' Kim, Mýa, P!nk ist mit dem Film „Moulin Rouge!“ verbunden. Die Aufnahme erschien erstmals 2001.",
       "fun_fact_es": "«Lady Marmalade - From \"Moulin Rouge\" Soundtrack», de Christina Aguilera, Lil' Kim, Mýa, P!nk, está relacionada con la película «Moulin Rouge!». La grabación apareció originalmente en 2001.",
@@ -14066,6 +15166,31 @@
         "Titanic",
         "Notting Hill"
       ],
+      "movie_choices_de": [
+        "Pretty Woman",
+        "Titanic",
+        "Notting Hill"
+      ],
+      "movie_choices_es": [
+        "Pretty Woman",
+        "Titanic",
+        "Notting Hill"
+      ],
+      "movie_choices_fr": [
+        "Pretty Woman",
+        "Titanic",
+        "Coup de foudre à Notting Hill"
+      ],
+      "movie_choices_it": [
+        "Pretty Woman",
+        "Titanic",
+        "Notting Hill"
+      ],
+      "movie_choices_nl": [
+        "Pretty Woman",
+        "Titanic",
+        "Notting Hill"
+      ],
       "fun_fact": "“My Heart Will Go On - Love Theme from \"Titanic\"” by Céline Dion is associated with film “Titanic”. The track was first released in 1996.",
       "fun_fact_de": "„My Heart Will Go On - Love Theme from \"Titanic\"“ von Céline Dion ist mit dem Film „Titanic“ verbunden. Die Aufnahme erschien erstmals 1996.",
       "fun_fact_es": "«My Heart Will Go On - Love Theme from \"Titanic\"», de Céline Dion, está relacionada con la película «Titanic». La grabación apareció originalmente en 1996.",
@@ -14103,6 +15228,31 @@
       "uri_deezer": "deezer://track/907753",
       "movie": "Reservoir Dogs",
       "movie_choices": [
+        "Reservoir Dogs",
+        "A Star Is Born (2018)",
+        "La La Land"
+      ],
+      "movie_choices_de": [
+        "Reservoir Dogs – Wilde Hunde",
+        "A Star Is Born (2018)",
+        "La La Land"
+      ],
+      "movie_choices_es": [
+        "Reservoir Dogs",
+        "Ha nacido una estrella (2018)",
+        "La La Land"
+      ],
+      "movie_choices_fr": [
+        "Reservoir Dogs",
+        "Une étoile est née (2018)",
+        "La La Land"
+      ],
+      "movie_choices_it": [
+        "Le iene",
+        "A Star Is Born (2018)",
+        "La La Land"
+      ],
+      "movie_choices_nl": [
         "Reservoir Dogs",
         "A Star Is Born (2018)",
         "La La Land"
@@ -14280,6 +15430,31 @@
         "Romeo + Juliet",
         "Titanic"
       ],
+      "movie_choices_de": [
+        "A Star Is Born (2018)",
+        "William Shakespeares Romeo + Julia",
+        "Titanic"
+      ],
+      "movie_choices_es": [
+        "Ha nacido una estrella (2018)",
+        "Romeo + Juliet",
+        "Titanic"
+      ],
+      "movie_choices_fr": [
+        "Une étoile est née (2018)",
+        "Roméo + Juliette",
+        "Titanic"
+      ],
+      "movie_choices_it": [
+        "A Star Is Born (2018)",
+        "Romeo + Giulietta di William Shakespeare",
+        "Titanic"
+      ],
+      "movie_choices_nl": [
+        "A Star Is Born (2018)",
+        "Romeo + Juliet",
+        "Titanic"
+      ],
       "fun_fact": "\"Lovefool\" is a song written by Peter Svensson and Nina Persson for Swedish rock band the Cardigans' third studio album, First Band on the Moon (1996). It was released as the album's lead single on 10 August 1996 in Japan.",
       "fun_fact_de": "„Lovefool“ von The Cardigans ist mit dem Film „Romeo + Juliet“ verbunden. Die Aufnahme erschien erstmals 1996.",
       "fun_fact_es": "«Lovefool» es una canción escrita por Peter Svensson y Nina Persson de The Cardigans para el tercer álbum de estudio del grupo, First Band on the Moon, lanzado el 10 de agosto de 1996 como el primer sencillo.",
@@ -14317,6 +15492,31 @@
       "uri_deezer": "deezer://track/9581200",
       "movie": "Donnie Darko",
       "movie_choices": [
+        "Titanic",
+        "A Star Is Born (2018)",
+        "Donnie Darko"
+      ],
+      "movie_choices_de": [
+        "Titanic",
+        "A Star Is Born (2018)",
+        "Donnie Darko"
+      ],
+      "movie_choices_es": [
+        "Titanic",
+        "Ha nacido una estrella (2018)",
+        "Donnie Darko"
+      ],
+      "movie_choices_fr": [
+        "Titanic",
+        "Une étoile est née (2018)",
+        "Donnie Darko"
+      ],
+      "movie_choices_it": [
+        "Titanic",
+        "A Star Is Born (2018)",
+        "Donnie Darko"
+      ],
+      "movie_choices_nl": [
         "Titanic",
         "A Star Is Born (2018)",
         "Donnie Darko"
@@ -14484,6 +15684,31 @@
         "La La Land",
         "Moulin Rouge!"
       ],
+      "movie_choices_de": [
+        "Twilight – Biss zum Morgengrauen",
+        "La La Land",
+        "Moulin Rouge!"
+      ],
+      "movie_choices_es": [
+        "Crepúsculo",
+        "La La Land",
+        "Moulin Rouge!"
+      ],
+      "movie_choices_fr": [
+        "Twilight, chapitre I : Fascination",
+        "La La Land",
+        "Moulin Rouge!"
+      ],
+      "movie_choices_it": [
+        "Twilight",
+        "La La Land",
+        "Moulin Rouge!"
+      ],
+      "movie_choices_nl": [
+        "Twilight",
+        "La La Land",
+        "Moulin Rouge!"
+      ],
       "fun_fact": "\"Supermassive Black Hole\" is a song by the English rock band Muse, released as the lead single from their fourth studio album, Black Holes and Revelations, on 19 June 2006.",
       "fun_fact_de": "„Supermassive Black Hole“ von Muse ist mit dem Film „Twilight“ verbunden. Die Aufnahme erschien erstmals 2006.",
       "fun_fact_es": "«Supermassive Black Hole» es una canción de la banda inglesa de rock alternativo Muse y es la tercera pista de su álbum de 2006 Black Holes and Revelations. Fue lanzada como el primer sencillo de ese álbum el 19 de junio de 2006.",
@@ -14525,6 +15750,31 @@
         "Pretty Woman",
         "Dirty Dancing"
       ],
+      "movie_choices_de": [
+        "La La Land",
+        "Pretty Woman",
+        "Dirty Dancing"
+      ],
+      "movie_choices_es": [
+        "La La Land",
+        "Pretty Woman",
+        "Dirty Dancing"
+      ],
+      "movie_choices_fr": [
+        "La La Land",
+        "Pretty Woman",
+        "Dirty Dancing"
+      ],
+      "movie_choices_it": [
+        "La La Land",
+        "Pretty Woman",
+        "Dirty Dancing (Balli proibiti)"
+      ],
+      "movie_choices_nl": [
+        "La La Land",
+        "Pretty Woman",
+        "Dirty Dancing"
+      ],
       "fun_fact": "“City Of Stars - From \"La La Land\" Soundtrack” by Ryan Gosling, Emma Stone is associated with film “La La Land”. The track was first released in 2016.",
       "fun_fact_de": "„City Of Stars - From \"La La Land\" Soundtrack“ von Ryan Gosling, Emma Stone ist mit dem Film „La La Land“ verbunden. Die Aufnahme erschien erstmals 2016.",
       "fun_fact_es": "«City Of Stars - From \"La La Land\" Soundtrack», de Ryan Gosling, Emma Stone, está relacionada con la película «La La Land». La grabación apareció originalmente en 2016.",
@@ -14562,6 +15812,31 @@
       "uri_deezer": "deezer://track/1109731",
       "movie": "8 Mile",
       "movie_choices": [
+        "Titanic",
+        "8 Mile",
+        "Dirty Dancing"
+      ],
+      "movie_choices_de": [
+        "Titanic",
+        "8 Mile",
+        "Dirty Dancing"
+      ],
+      "movie_choices_es": [
+        "Titanic",
+        "8 Mile",
+        "Dirty Dancing"
+      ],
+      "movie_choices_fr": [
+        "Titanic",
+        "8 Mile",
+        "Dirty Dancing"
+      ],
+      "movie_choices_it": [
+        "Titanic",
+        "8 Mile",
+        "Dirty Dancing (Balli proibiti)"
+      ],
+      "movie_choices_nl": [
         "Titanic",
         "8 Mile",
         "Dirty Dancing"
@@ -14673,6 +15948,31 @@
         "Dangerous Minds",
         "Pretty Woman"
       ],
+      "movie_choices_de": [
+        "Moulin Rouge!",
+        "Dangerous Minds – Wilde Gedanken",
+        "Pretty Woman"
+      ],
+      "movie_choices_es": [
+        "Moulin Rouge!",
+        "Mentes peligrosas",
+        "Pretty Woman"
+      ],
+      "movie_choices_fr": [
+        "Moulin Rouge!",
+        "Esprits rebelles",
+        "Pretty Woman"
+      ],
+      "movie_choices_it": [
+        "Moulin Rouge!",
+        "Pensieri pericolosi",
+        "Pretty Woman"
+      ],
+      "movie_choices_nl": [
+        "Moulin Rouge!",
+        "Dangerous Minds",
+        "Pretty Woman"
+      ],
       "fun_fact": "Gangsta’s Paradise draws on Stevie Wonder’s 1976 song Pastime Paradise.",
       "fun_fact_de": "„Gangsta's Paradise“ von Coolio, L.V. ist mit dem Film „Dangerous Minds“ verbunden. Die Aufnahme erschien erstmals 1995.",
       "fun_fact_es": "«Gangsta's Paradise», de Coolio, L.V., está relacionada con la película «Dangerous Minds». La grabación apareció originalmente en 1995.",
@@ -14710,6 +16010,31 @@
       "uri_deezer": "deezer://track/1016002",
       "movie": "Men in Black",
       "movie_choices": [
+        "The Greatest Showman",
+        "Men in Black",
+        "Titanic"
+      ],
+      "movie_choices_de": [
+        "The Greatest Showman",
+        "Men in Black",
+        "Titanic"
+      ],
+      "movie_choices_es": [
+        "El gran showman",
+        "Hombres de negro",
+        "Titanic"
+      ],
+      "movie_choices_fr": [
+        "The Greatest Showman",
+        "Men in Black",
+        "Titanic"
+      ],
+      "movie_choices_it": [
+        "The Greatest Showman",
+        "Men in Black",
+        "Titanic"
+      ],
+      "movie_choices_nl": [
         "The Greatest Showman",
         "Men in Black",
         "Titanic"
@@ -14816,6 +16141,31 @@
       "uri_deezer": "deezer://track/124237488",
       "movie": "Trolls",
       "movie_choices": [
+        "Trolls World Tour",
+        "Shrek",
+        "Trolls"
+      ],
+      "movie_choices_de": [
+        "Trolls World Tour",
+        "Shrek",
+        "Trolls"
+      ],
+      "movie_choices_es": [
+        "Trolls 2: Gira mundial",
+        "Shrek",
+        "Trolls"
+      ],
+      "movie_choices_fr": [
+        "Les Trolls 2 : Tournée mondiale",
+        "Shrek",
+        "Les Trolls"
+      ],
+      "movie_choices_it": [
+        "Trolls World Tour",
+        "Shrek",
+        "Trolls"
+      ],
+      "movie_choices_nl": [
         "Trolls World Tour",
         "Shrek",
         "Trolls"
@@ -15058,6 +16408,31 @@
         "KPop Demon Hunters",
         "The Lego Movie"
       ],
+      "movie_choices_de": [
+        "Kung Fu Panda",
+        "KPop Demon Hunters",
+        "The Lego Movie"
+      ],
+      "movie_choices_es": [
+        "Kung Fu Panda",
+        "Las guerreras K-pop",
+        "The Lego Movie"
+      ],
+      "movie_choices_fr": [
+        "Kung Fu Panda",
+        "KPop Demon Hunters",
+        "La Grande Aventure Lego"
+      ],
+      "movie_choices_it": [
+        "Kung Fu Panda",
+        "KPop Demon Hunters",
+        "The Lego Movie"
+      ],
+      "movie_choices_nl": [
+        "Kung Fu Panda",
+        "KPop Demon Hunters",
+        "The Lego Movie"
+      ],
       "fun_fact": "\"Soda Pop\" is a song performed by Andrew Choi, Neckwav, Danny Chung, Kevin Woo, and SamUIL Lee as the fictional boy band the Saja Boys in the 2025 animated musical fantasy film KPop Demon Hunters.",
       "fun_fact_de": "„Soda Pop“ von Saja Boys, Andrew Choi, Neckwav, Danny Chung, KEVIN WOO, samUIL Lee, KPop Demon Hunters Cast ist mit dem Film „KPop Demon Hunters“ verbunden. Die Aufnahme erschien erstmals 2025.",
       "fun_fact_es": "«Soda Pop», de Saja Boys, Andrew Choi, Neckwav, Danny Chung, KEVIN WOO, samUIL Lee, KPop Demon Hunters Cast, está relacionada con la película «KPop Demon Hunters». La grabación apareció originalmente en 2025.",
@@ -15165,6 +16540,31 @@
         "Titanic",
         "Lilo & Stitch (2025)"
       ],
+      "movie_choices_de": [
+        "Moulin Rouge!",
+        "Titanic",
+        "Lilo & Stitch (2025)"
+      ],
+      "movie_choices_es": [
+        "Moulin Rouge!",
+        "Titanic",
+        "Lilo & Stitch (2025)"
+      ],
+      "movie_choices_fr": [
+        "Moulin Rouge!",
+        "Titanic",
+        "Lilo et Stitch (2025)"
+      ],
+      "movie_choices_it": [
+        "Moulin Rouge!",
+        "Titanic",
+        "Lilo & Stitch (2025)"
+      ],
+      "movie_choices_nl": [
+        "Moulin Rouge!",
+        "Titanic",
+        "Lilo & Stitch (2025)"
+      ],
       "fun_fact": "“Hawaiian Roller Coaster Ride - From \"Lilo & Stitch\"” by Iam Tongi, Kamehameha Schools Children's Chorus, Disney is associated with film “Lilo & Stitch (2025)”. The track was first released in 2025.",
       "fun_fact_de": "„Hawaiian Roller Coaster Ride - From \"Lilo & Stitch\"“ von Iam Tongi, Kamehameha Schools Children's Chorus, Disney ist mit dem Film „Lilo & Stitch (2025)“ verbunden. Die Aufnahme erschien erstmals 2025.",
       "fun_fact_es": "«Hawaiian Roller Coaster Ride - From \"Lilo & Stitch\"», de Iam Tongi, Kamehameha Schools Children's Chorus, Disney, está relacionada con la película «Lilo & Stitch (2025)». La grabación apareció originalmente en 2025.",
@@ -15204,6 +16604,31 @@
       "movie_choices": [
         "The Greatest Showman",
         "GOAT (2026)",
+        "A Star Is Born (2018)"
+      ],
+      "movie_choices_de": [
+        "The Greatest Showman",
+        "G.O.A.T. – Bock auf große Sprünge (2026)",
+        "A Star Is Born (2018)"
+      ],
+      "movie_choices_es": [
+        "El gran showman",
+        "Goat (2026)",
+        "Ha nacido una estrella (2018)"
+      ],
+      "movie_choices_fr": [
+        "The Greatest Showman",
+        "Goat : Rêver plus haut (2026)",
+        "Une étoile est née (2018)"
+      ],
+      "movie_choices_it": [
+        "The Greatest Showman",
+        "Goat - Sogna in grande (2026)",
+        "A Star Is Born (2018)"
+      ],
+      "movie_choices_nl": [
+        "The Greatest Showman",
+        "Goat (2026)",
         "A Star Is Born (2018)"
       ],
       "fun_fact": "“I’m Good - From The Movie “GOAT”” by Jelly Roll is associated with film “GOAT (2026)”. The track was first released in 2026.",
@@ -15379,6 +16804,31 @@
         "Trolls World Tour",
         "Shrek 2"
       ],
+      "movie_choices_de": [
+        "Rot",
+        "Trolls World Tour",
+        "Shrek 2"
+      ],
+      "movie_choices_es": [
+        "Red",
+        "Trolls 2: Gira mundial",
+        "Shrek 2"
+      ],
+      "movie_choices_fr": [
+        "Alerte rouge",
+        "Les Trolls 2 : Tournée mondiale",
+        "Shrek 2"
+      ],
+      "movie_choices_it": [
+        "Red",
+        "Trolls World Tour",
+        "Shrek 2"
+      ],
+      "movie_choices_nl": [
+        "Turning Red",
+        "Trolls World Tour",
+        "Shrek 2"
+      ],
       "fun_fact": "“Nobody Like U - From \"Turning Red\"” by 4*TOWN (From Disney and Pixar’s Turning Red), Jordan Fisher, Topher Ngo, Grayson Villanueva, Josh Levi is associated with film “Turning Red”. The track was first released in 2022.",
       "fun_fact_de": "„Nobody Like U - From \"Turning Red\"“ von 4*TOWN (From Disney and Pixar’s Turning Red), Jordan Fisher, Topher Ngo, Grayson Villanueva, Josh Levi ist mit dem Film „Turning Red“ verbunden. Die Aufnahme erschien erstmals 2022.",
       "fun_fact_es": "«Nobody Like U - From \"Turning Red\"», de 4*TOWN (From Disney and Pixar’s Turning Red), Jordan Fisher, Topher Ngo, Grayson Villanueva, Josh Levi, está relacionada con la película «Turning Red». La grabación apareció originalmente en 2022.",
@@ -15480,6 +16930,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=eFqGDvm-Qeg",
       "movie": "Sonic the Hedgehog",
       "movie_choices": [
+        "Sonic the Hedgehog",
+        "La La Land",
+        "The Greatest Showman"
+      ],
+      "movie_choices_de": [
+        "Sonic the Hedgehog",
+        "La La Land",
+        "The Greatest Showman"
+      ],
+      "movie_choices_es": [
+        "Sonic, la película",
+        "La La Land",
+        "El gran showman"
+      ],
+      "movie_choices_fr": [
+        "Sonic, le film",
+        "La La Land",
+        "The Greatest Showman"
+      ],
+      "movie_choices_it": [
+        "Sonic - Il film",
+        "La La Land",
+        "The Greatest Showman"
+      ],
+      "movie_choices_nl": [
         "Sonic the Hedgehog",
         "La La Land",
         "The Greatest Showman"
@@ -15789,6 +17264,31 @@
         "Smurfs (2025)",
         "Notting Hill"
       ],
+      "movie_choices_de": [
+        "Dirty Dancing",
+        "Die Schlümpfe: Der große Kinofilm (2025)",
+        "Notting Hill"
+      ],
+      "movie_choices_es": [
+        "Dirty Dancing",
+        "Pitufos (2025)",
+        "Notting Hill"
+      ],
+      "movie_choices_fr": [
+        "Dirty Dancing",
+        "Les Schtroumpfs, le film (2025)",
+        "Coup de foudre à Notting Hill"
+      ],
+      "movie_choices_it": [
+        "Dirty Dancing (Balli proibiti)",
+        "I Puffi - Il film (2025)",
+        "Notting Hill"
+      ],
+      "movie_choices_nl": [
+        "Dirty Dancing",
+        "Smurfs (2025)",
+        "Notting Hill"
+      ],
       "fun_fact": "“Everything Goes With Blue - from the Smurfs Movie Soundtrack” by Tyla is associated with film “Smurfs (2025)”. The track was first released in 2025.",
       "fun_fact_de": "„Everything Goes With Blue - from the Smurfs Movie Soundtrack“ von Tyla ist mit dem Film „Smurfs (2025)“ verbunden. Die Aufnahme erschien erstmals 2025.",
       "fun_fact_es": "«Everything Goes With Blue - from the Smurfs Movie Soundtrack», de Tyla, está relacionada con la película «Smurfs (2025)». La grabación apareció originalmente en 2025.",
@@ -15826,6 +17326,31 @@
       "uri_deezer": "deezer://track/2674697362",
       "movie": "Kung Fu Panda 4",
       "movie_choices": [
+        "A Star Is Born (2018)",
+        "Kung Fu Panda 4",
+        "Dirty Dancing"
+      ],
+      "movie_choices_de": [
+        "A Star Is Born (2018)",
+        "Kung Fu Panda 4",
+        "Dirty Dancing"
+      ],
+      "movie_choices_es": [
+        "Ha nacido una estrella (2018)",
+        "Kung Fu Panda 4",
+        "Dirty Dancing"
+      ],
+      "movie_choices_fr": [
+        "Une étoile est née (2018)",
+        "Kung Fu Panda 4",
+        "Dirty Dancing"
+      ],
+      "movie_choices_it": [
+        "A Star Is Born (2018)",
+        "Kung Fu Panda 4",
+        "Dirty Dancing (Balli proibiti)"
+      ],
+      "movie_choices_nl": [
         "A Star Is Born (2018)",
         "Kung Fu Panda 4",
         "Dirty Dancing"
@@ -16064,6 +17589,31 @@
       "uri_deezer": "deezer://track/424600042",
       "movie": "Coco",
       "movie_choices": [
+        "Sing",
+        "Trolls World Tour",
+        "Coco"
+      ],
+      "movie_choices_de": [
+        "Sing",
+        "Trolls World Tour",
+        "Coco"
+      ],
+      "movie_choices_es": [
+        "Sing: ¡Ven y canta!",
+        "Trolls 2: Gira mundial",
+        "Coco"
+      ],
+      "movie_choices_fr": [
+        "Tous en scène",
+        "Les Trolls 2 : Tournée mondiale",
+        "Coco"
+      ],
+      "movie_choices_it": [
+        "Sing",
+        "Trolls World Tour",
+        "Coco"
+      ],
+      "movie_choices_nl": [
         "Sing",
         "Trolls World Tour",
         "Coco"
@@ -16481,6 +18031,31 @@
         "Moulin Rouge!",
         "UglyDolls"
       ],
+      "movie_choices_de": [
+        "The Greatest Showman",
+        "Moulin Rouge!",
+        "UglyDolls"
+      ],
+      "movie_choices_es": [
+        "El gran showman",
+        "Moulin Rouge!",
+        "UglyDolls: Extraordinariamente feos"
+      ],
+      "movie_choices_fr": [
+        "The Greatest Showman",
+        "Moulin Rouge!",
+        "UglyDolls"
+      ],
+      "movie_choices_it": [
+        "The Greatest Showman",
+        "Moulin Rouge!",
+        "Pupazzi alla riscossa"
+      ],
+      "movie_choices_nl": [
+        "The Greatest Showman",
+        "Moulin Rouge!",
+        "UglyDolls"
+      ],
       "fun_fact": "\"Broken & Beautiful\" is a song by American singer Kelly Clarkson from the soundtrack to the 2019 animated film UglyDolls.",
       "fun_fact_de": "„Broken & Beautiful“ von Kelly Clarkson ist mit dem Film „UglyDolls“ verbunden. Die Aufnahme erschien erstmals 2019.",
       "fun_fact_es": "«Broken & Beautiful», de Kelly Clarkson, está relacionada con la película «UglyDolls». La grabación apareció originalmente en 2019.",
@@ -16583,6 +18158,31 @@
       "uri_deezer": "deezer://track/137729345",
       "movie": "Sing",
       "movie_choices": [
+        "Kung Fu Panda",
+        "Shrek 2",
+        "Sing"
+      ],
+      "movie_choices_de": [
+        "Kung Fu Panda",
+        "Shrek 2",
+        "Sing"
+      ],
+      "movie_choices_es": [
+        "Kung Fu Panda",
+        "Shrek 2",
+        "Sing: ¡Ven y canta!"
+      ],
+      "movie_choices_fr": [
+        "Kung Fu Panda",
+        "Shrek 2",
+        "Tous en scène"
+      ],
+      "movie_choices_it": [
+        "Kung Fu Panda",
+        "Shrek 2",
+        "Sing"
+      ],
+      "movie_choices_nl": [
         "Kung Fu Panda",
         "Shrek 2",
         "Sing"
@@ -16814,6 +18414,31 @@
         "Trolls World Tour",
         "The Lego Movie"
       ],
+      "movie_choices_de": [
+        "Shrek",
+        "Trolls World Tour",
+        "The Lego Movie"
+      ],
+      "movie_choices_es": [
+        "Shrek",
+        "Trolls 2: Gira mundial",
+        "The Lego Movie"
+      ],
+      "movie_choices_fr": [
+        "Shrek",
+        "Les Trolls 2 : Tournée mondiale",
+        "La Grande Aventure Lego"
+      ],
+      "movie_choices_it": [
+        "Shrek",
+        "Trolls World Tour",
+        "The Lego Movie"
+      ],
+      "movie_choices_nl": [
+        "Shrek",
+        "Trolls World Tour",
+        "The Lego Movie"
+      ],
       "fun_fact": "“I'm A Believer” by Smash Mouth is associated with film “Shrek”. The track was first released in 2001.",
       "fun_fact_de": "„I'm A Believer“ von Smash Mouth ist mit dem Film „Shrek“ verbunden. Die Aufnahme erschien erstmals 2001.",
       "fun_fact_es": "«I'm A Believer», de Smash Mouth, está relacionada con la película «Shrek». La grabación apareció originalmente en 2001.",
@@ -16851,6 +18476,31 @@
       "uri_deezer": "deezer://track/647445312",
       "movie": "The Lego Movie",
       "movie_choices": [
+        "Sing",
+        "The Lego Movie",
+        "Kung Fu Panda"
+      ],
+      "movie_choices_de": [
+        "Sing",
+        "The Lego Movie",
+        "Kung Fu Panda"
+      ],
+      "movie_choices_es": [
+        "Sing: ¡Ven y canta!",
+        "The Lego Movie",
+        "Kung Fu Panda"
+      ],
+      "movie_choices_fr": [
+        "Tous en scène",
+        "La Grande Aventure Lego",
+        "Kung Fu Panda"
+      ],
+      "movie_choices_it": [
+        "Sing",
+        "The Lego Movie",
+        "Kung Fu Panda"
+      ],
+      "movie_choices_nl": [
         "Sing",
         "The Lego Movie",
         "Kung Fu Panda"
@@ -17094,6 +18744,31 @@
         "Avatar: Fire and Ash",
         "La La Land"
       ],
+      "movie_choices_de": [
+        "A Star Is Born (2018)",
+        "Avatar: Fire and Ash",
+        "La La Land"
+      ],
+      "movie_choices_es": [
+        "Ha nacido una estrella (2018)",
+        "Avatar: Fire and Ash",
+        "La La Land"
+      ],
+      "movie_choices_fr": [
+        "Une étoile est née (2018)",
+        "Avatar : De feu et de cendres",
+        "La La Land"
+      ],
+      "movie_choices_it": [
+        "A Star Is Born (2018)",
+        "Avatar - Fuoco e cenere",
+        "La La Land"
+      ],
+      "movie_choices_nl": [
+        "A Star Is Born (2018)",
+        "Avatar: Fire and Ash",
+        "La La Land"
+      ],
       "fun_fact": "“Dream As One - from Avatar: Fire and Ash” by Miley Cyrus is associated with film “Avatar: Fire and Ash”. The track was first released in 2025.",
       "fun_fact_de": "„Dream As One - from Avatar: Fire and Ash“ von Miley Cyrus ist mit dem Film „Avatar: Fire and Ash“ verbunden. Die Aufnahme erschien erstmals 2025.",
       "fun_fact_es": "«Dream As One - from Avatar: Fire and Ash», de Miley Cyrus, está relacionada con la película «Avatar: Fire and Ash». La grabación apareció originalmente en 2025.",
@@ -17201,6 +18876,31 @@
         "Moulin Rouge!",
         "A Star Is Born (2018)"
       ],
+      "movie_choices_de": [
+        "Song Sung Blue",
+        "Moulin Rouge!",
+        "A Star Is Born (2018)"
+      ],
+      "movie_choices_es": [
+        "Song Sung Blue",
+        "Moulin Rouge!",
+        "Ha nacido una estrella (2018)"
+      ],
+      "movie_choices_fr": [
+        "Sur un air de blues",
+        "Moulin Rouge!",
+        "Une étoile est née (2018)"
+      ],
+      "movie_choices_it": [
+        "Song Sung Blue - Una melodia d'amore",
+        "Moulin Rouge!",
+        "A Star Is Born (2018)"
+      ],
+      "movie_choices_nl": [
+        "Song Sung Blue",
+        "Moulin Rouge!",
+        "A Star Is Born (2018)"
+      ],
       "fun_fact": "“Sweet Caroline (from Song Sung Blue)” by Hugh Jackman, Kate Hudson is associated with film “Song Sung Blue”. The track was first released in 2025.",
       "fun_fact_de": "„Sweet Caroline (from Song Sung Blue)“ von Hugh Jackman, Kate Hudson ist mit dem Film „Song Sung Blue“ verbunden. Die Aufnahme erschien erstmals 2025.",
       "fun_fact_es": "«Sweet Caroline (from Song Sung Blue)», de Hugh Jackman, Kate Hudson, está relacionada con la película «Song Sung Blue». La grabación apareció originalmente en 2025.",
@@ -17238,6 +18938,31 @@
       "uri_deezer": "deezer://track/3460072291",
       "movie": "Tron: Ares",
       "movie_choices": [
+        "Tron: Ares",
+        "La La Land",
+        "Pretty Woman"
+      ],
+      "movie_choices_de": [
+        "Tron: Ares",
+        "La La Land",
+        "Pretty Woman"
+      ],
+      "movie_choices_es": [
+        "Tron: Ares",
+        "La La Land",
+        "Pretty Woman"
+      ],
+      "movie_choices_fr": [
+        "Tron: Ares",
+        "La La Land",
+        "Pretty Woman"
+      ],
+      "movie_choices_it": [
+        "Tron: Ares",
+        "La La Land",
+        "Pretty Woman"
+      ],
+      "movie_choices_nl": [
         "Tron: Ares",
         "La La Land",
         "Pretty Woman"
@@ -17799,6 +19524,31 @@
         "Titanic",
         "Notting Hill"
       ],
+      "movie_choices_de": [
+        "Casablanca",
+        "Titanic",
+        "Notting Hill"
+      ],
+      "movie_choices_es": [
+        "Casablanca",
+        "Titanic",
+        "Notting Hill"
+      ],
+      "movie_choices_fr": [
+        "Casablanca",
+        "Titanic",
+        "Coup de foudre à Notting Hill"
+      ],
+      "movie_choices_it": [
+        "Casablanca",
+        "Titanic",
+        "Notting Hill"
+      ],
+      "movie_choices_nl": [
+        "Casablanca",
+        "Titanic",
+        "Notting Hill"
+      ],
       "fun_fact": "“As Time Goes By from \"Casablanca\" (1942)” by Herman Hupfeld, Itzhak Perlman, John Williams, Boston Pops Orchestra is associated with film “Casablanca”. The track was first released in 1999.",
       "fun_fact_de": "„As Time Goes By from \"Casablanca\" (1942)“ von Herman Hupfeld, Itzhak Perlman, John Williams, Boston Pops Orchestra ist mit dem Film „Casablanca“ verbunden. Die Aufnahme erschien erstmals 1999.",
       "fun_fact_es": "«As Time Goes By from \"Casablanca\" (1942)», de Herman Hupfeld, Itzhak Perlman, John Williams, Boston Pops Orchestra, está relacionada con la película «Casablanca». La grabación apareció originalmente en 1999.",
@@ -17837,6 +19587,31 @@
       "uri_deezer": "deezer://track/88725241",
       "movie": "The Imitation Game",
       "movie_choices": [
+        "Dirty Dancing",
+        "A Star Is Born (2018)",
+        "The Imitation Game"
+      ],
+      "movie_choices_de": [
+        "Dirty Dancing",
+        "A Star Is Born (2018)",
+        "The Imitation Game – Ein streng geheimes Leben"
+      ],
+      "movie_choices_es": [
+        "Dirty Dancing",
+        "Ha nacido una estrella (2018)",
+        "The Imitation Game"
+      ],
+      "movie_choices_fr": [
+        "Dirty Dancing",
+        "Une étoile est née (2018)",
+        "Imitation Game"
+      ],
+      "movie_choices_it": [
+        "Dirty Dancing (Balli proibiti)",
+        "A Star Is Born (2018)",
+        "The Imitation Game"
+      ],
+      "movie_choices_nl": [
         "Dirty Dancing",
         "A Star Is Born (2018)",
         "The Imitation Game"
@@ -18080,6 +19855,31 @@
         "La La Land",
         "Moulin Rouge!"
       ],
+      "movie_choices_de": [
+        "Apollo 13",
+        "La La Land",
+        "Moulin Rouge!"
+      ],
+      "movie_choices_es": [
+        "Apolo 13",
+        "La La Land",
+        "Moulin Rouge!"
+      ],
+      "movie_choices_fr": [
+        "Apollo 13",
+        "La La Land",
+        "Moulin Rouge!"
+      ],
+      "movie_choices_it": [
+        "Apollo 13",
+        "La La Land",
+        "Moulin Rouge!"
+      ],
+      "movie_choices_nl": [
+        "Apollo 13",
+        "La La Land",
+        "Moulin Rouge!"
+      ],
       "fun_fact": "“Main Title / Apollo 13 / James Horner - From \"Apollo 13\" Soundtrack” by James Horner is associated with film “Apollo 13”. The track was first released in 1995.",
       "fun_fact_de": "„Main Title / Apollo 13 / James Horner - From \"Apollo 13\" Soundtrack“ von James Horner ist mit dem Film „Apollo 13“ verbunden. Die Aufnahme erschien erstmals 1995.",
       "fun_fact_es": "«Main Title / Apollo 13 / James Horner - From \"Apollo 13\" Soundtrack», de James Horner, está relacionada con la película «Apollo 13». La grabación apareció originalmente en 1995.",
@@ -18183,6 +19983,31 @@
       "uri_deezer": "deezer://track/119438044",
       "movie": "Mission: Impossible",
       "movie_choices": [
+        "The Dark Knight",
+        "Skyfall",
+        "Mission: Impossible"
+      ],
+      "movie_choices_de": [
+        "The Dark Knight",
+        "Skyfall",
+        "Mission: Impossible"
+      ],
+      "movie_choices_es": [
+        "The Dark Knight",
+        "Skyfall",
+        "Misión: Imposible"
+      ],
+      "movie_choices_fr": [
+        "The Dark Knight : Le Chevalier noir",
+        "Skyfall",
+        "Mission: Impossible"
+      ],
+      "movie_choices_it": [
+        "Il cavaliere oscuro",
+        "Skyfall",
+        "Mission: Impossible"
+      ],
+      "movie_choices_nl": [
         "The Dark Knight",
         "Skyfall",
         "Mission: Impossible"
@@ -18416,6 +20241,31 @@
         "Brokeback Mountain",
         "Dirty Dancing"
       ],
+      "movie_choices_de": [
+        "The Greatest Showman",
+        "Brokeback Mountain",
+        "Dirty Dancing"
+      ],
+      "movie_choices_es": [
+        "El gran showman",
+        "Brokeback Mountain",
+        "Dirty Dancing"
+      ],
+      "movie_choices_fr": [
+        "The Greatest Showman",
+        "Le Secret de Brokeback Mountain",
+        "Dirty Dancing"
+      ],
+      "movie_choices_it": [
+        "The Greatest Showman",
+        "I segreti di Brokeback Mountain",
+        "Dirty Dancing (Balli proibiti)"
+      ],
+      "movie_choices_nl": [
+        "The Greatest Showman",
+        "Brokeback Mountain",
+        "Dirty Dancing"
+      ],
       "fun_fact": "“The Wings” by Gustavo Santaolalla is associated with film “Brokeback Mountain”. The track was first released in 2005.",
       "fun_fact_de": "„The Wings“ von Gustavo Santaolalla ist mit dem Film „Brokeback Mountain“ verbunden. Die Aufnahme erschien erstmals 2005.",
       "fun_fact_es": "«The Wings», de Gustavo Santaolalla, está relacionada con la película «Brokeback Mountain». La grabación apareció originalmente en 2005.",
@@ -18579,6 +20429,31 @@
         "Modern Family",
         "Knight Rider"
       ],
+      "movie_choices_de": [
+        "Full House",
+        "Modern Family",
+        "Knight Rider"
+      ],
+      "movie_choices_es": [
+        "Padres forzosos",
+        "Familia Moderna",
+        "Knight Rider"
+      ],
+      "movie_choices_fr": [
+        "La Fête à la maison",
+        "Modern Family",
+        "K 2000"
+      ],
+      "movie_choices_it": [
+        "Gli amici di papà",
+        "Modern Family",
+        "Supercar"
+      ],
+      "movie_choices_nl": [
+        "Full House",
+        "Modern Family",
+        "Knight Rider"
+      ],
       "fun_fact": "“Knight Rider” by TV Themes is associated with TV series “Knight Rider”. The track was first released in 2016.",
       "fun_fact_de": "„Knight Rider“ von TV Themes ist mit der Fernsehserie „Knight Rider“ verbunden. Die Aufnahme erschien erstmals 2016.",
       "fun_fact_es": "«Knight Rider», de TV Themes, está relacionada con la serie «Knight Rider». La grabación apareció originalmente en 2016.",
@@ -18620,6 +20495,31 @@
         "Modern Family",
         "How I Met Your Mother"
       ],
+      "movie_choices_de": [
+        "Miami Vice",
+        "Modern Family",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_es": [
+        "Miami Vice",
+        "Familia Moderna",
+        "Cómo conocí a vuestra madre"
+      ],
+      "movie_choices_fr": [
+        "Deux Flics à Miami",
+        "Modern Family",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_it": [
+        "Miami Vice",
+        "Modern Family",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_nl": [
+        "Miami Vice",
+        "Modern Family",
+        "How I Met Your Mother"
+      ],
       "fun_fact": "“Original Miami Vice Theme” by Jan Hammer is associated with TV series “Miami Vice”. The track was first released in 1985.",
       "fun_fact_de": "„Original Miami Vice Theme“ von Jan Hammer ist mit der Fernsehserie „Miami Vice“ verbunden. Die Aufnahme erschien erstmals 1985.",
       "fun_fact_es": "«Original Miami Vice Theme», de Jan Hammer, está relacionada con la serie «Miami Vice». La grabación apareció originalmente en 1985.",
@@ -18657,6 +20557,31 @@
       "uri_deezer": "deezer://track/25237021",
       "movie": "MacGyver",
       "movie_choices": [
+        "Full House",
+        "MacGyver",
+        "Modern Family"
+      ],
+      "movie_choices_de": [
+        "Full House",
+        "MacGyver",
+        "Modern Family"
+      ],
+      "movie_choices_es": [
+        "Padres forzosos",
+        "MacGyver",
+        "Familia Moderna"
+      ],
+      "movie_choices_fr": [
+        "La Fête à la maison",
+        "MacGyver",
+        "Modern Family"
+      ],
+      "movie_choices_it": [
+        "Gli amici di papà",
+        "MacGyver",
+        "Modern Family"
+      ],
+      "movie_choices_nl": [
         "Full House",
         "MacGyver",
         "Modern Family"
@@ -18900,6 +20825,31 @@
         "Beverly Hills, 90210",
         "The Office (US)"
       ],
+      "movie_choices_de": [
+        "Friends",
+        "Beverly Hills, 90210",
+        "The Office (US)"
+      ],
+      "movie_choices_es": [
+        "Friends",
+        "Beverly Hills",
+        "The Office (US)"
+      ],
+      "movie_choices_fr": [
+        "Friends",
+        "Beverly Hills 90210",
+        "The Office (US)"
+      ],
+      "movie_choices_it": [
+        "Friends",
+        "Beverly Hills 90210",
+        "The Office (US)"
+      ],
+      "movie_choices_nl": [
+        "Friends",
+        "Beverly Hills, 90210",
+        "The Office (US)"
+      ],
       "fun_fact": "“Theme from Beverly Hills, 90210” by John Davis is associated with TV series “Beverly Hills, 90210”. The track was first released in 1992.",
       "fun_fact_de": "„Theme from Beverly Hills, 90210“ von John Davis ist mit der Fernsehserie „Beverly Hills, 90210“ verbunden. Die Aufnahme erschien erstmals 1992.",
       "fun_fact_es": "«Theme from Beverly Hills, 90210», de John Davis, está relacionada con la serie «Beverly Hills, 90210». La grabación apareció originalmente en 1992.",
@@ -18941,6 +20891,31 @@
         "Friends",
         "Law & Order"
       ],
+      "movie_choices_de": [
+        "The Office (US)",
+        "Friends",
+        "Law & Order"
+      ],
+      "movie_choices_es": [
+        "The Office (US)",
+        "Friends",
+        "Ley y orden"
+      ],
+      "movie_choices_fr": [
+        "The Office (US)",
+        "Friends",
+        "New York, police judiciaire"
+      ],
+      "movie_choices_it": [
+        "The Office (US)",
+        "Friends",
+        "Law & Order - I due volti della giustizia"
+      ],
+      "movie_choices_nl": [
+        "The Office (US)",
+        "Friends",
+        "Law & Order"
+      ],
       "fun_fact": "“Law & Order - Main Theme” by Geek Music is associated with TV series “Law & Order”. The track was first released in 2017.",
       "fun_fact_de": "„Law & Order - Main Theme“ von Geek Music ist mit der Fernsehserie „Law & Order“ verbunden. Die Aufnahme erschien erstmals 2017.",
       "fun_fact_es": "«Law & Order - Main Theme», de Geek Music, está relacionada con la serie «Law & Order». La grabación apareció originalmente en 2017.",
@@ -18972,6 +20947,31 @@
         "Modern Family",
         "Friends"
       ],
+      "movie_choices_de": [
+        "Cheers",
+        "Modern Family",
+        "Friends"
+      ],
+      "movie_choices_es": [
+        "Cheers",
+        "Familia Moderna",
+        "Friends"
+      ],
+      "movie_choices_fr": [
+        "Cheers",
+        "Modern Family",
+        "Friends"
+      ],
+      "movie_choices_it": [
+        "Cin cin",
+        "Modern Family",
+        "Friends"
+      ],
+      "movie_choices_nl": [
+        "Cheers",
+        "Modern Family",
+        "Friends"
+      ],
       "fun_fact": "“I'll Be There for You - TV Version with Dialogue” by The Rembrandts is associated with TV series “Friends”. The track was first released in 1995.",
       "fun_fact_de": "„I'll Be There for You - TV Version with Dialogue“ von The Rembrandts ist mit der Fernsehserie „Friends“ verbunden. Die Aufnahme erschien erstmals 1995.",
       "fun_fact_es": "«I'll Be There for You - TV Version with Dialogue», de The Rembrandts, está relacionada con la serie «Friends». La grabación apareció originalmente en 1995.",
@@ -18999,6 +20999,31 @@
         "Modern Family",
         "Grey's Anatomy",
         "M*A*S*H"
+      ],
+      "movie_choices_de": [
+        "Modern Family",
+        "Grey's Anatomy",
+        "MASH"
+      ],
+      "movie_choices_es": [
+        "Familia Moderna",
+        "Anatomía de Grey",
+        "MASH"
+      ],
+      "movie_choices_fr": [
+        "Modern Family",
+        "Grey's Anatomy",
+        "MASH"
+      ],
+      "movie_choices_it": [
+        "Modern Family",
+        "Grey's Anatomy",
+        "M*A*S*H"
+      ],
+      "movie_choices_nl": [
+        "Modern Family",
+        "Grey's Anatomy",
+        "MASH"
       ],
       "fun_fact": "“Suicide Is Painless (From M*A*S*H)” by TV Themes is associated with TV series “M*A*S*H”. The track was first released in 2021.",
       "fun_fact_de": "„Suicide Is Painless (From M*A*S*H)“ von TV Themes ist mit der Fernsehserie „M*A*S*H“ verbunden. Die Aufnahme erschien erstmals 2021.",
@@ -19340,6 +21365,31 @@
         "Grey's Anatomy",
         "ER"
       ],
+      "movie_choices_de": [
+        "Modern Family",
+        "Grey's Anatomy",
+        "ER"
+      ],
+      "movie_choices_es": [
+        "Familia Moderna",
+        "Anatomía de Grey",
+        "Urgencias"
+      ],
+      "movie_choices_fr": [
+        "Modern Family",
+        "Grey's Anatomy",
+        "Urgences"
+      ],
+      "movie_choices_it": [
+        "Modern Family",
+        "Grey's Anatomy",
+        "E.R. - Medici in prima linea"
+      ],
+      "movie_choices_nl": [
+        "Modern Family",
+        "Grey's Anatomy",
+        "ER"
+      ],
       "fun_fact": "“Theme From E.R.” by The Remotes is associated with TV series “ER”. The track was first released in 2004.",
       "fun_fact_de": "„Theme From E.R.“ von The Remotes ist mit der Fernsehserie „ER“ verbunden. Die Aufnahme erschien erstmals 2004.",
       "fun_fact_es": "«Theme From E.R.», de The Remotes, está relacionada con la serie «ER». La grabación apareció originalmente en 2004.",
@@ -19367,6 +21417,31 @@
       "uri_deezer": "deezer://track/88337575",
       "movie": "Happy Days",
       "movie_choices": [
+        "The Big Bang Theory",
+        "Happy Days",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_de": [
+        "The Big Bang Theory",
+        "Happy Days",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_es": [
+        "The Big Bang Theory",
+        "Días felices",
+        "Cómo conocí a vuestra madre"
+      ],
+      "movie_choices_fr": [
+        "The Big Bang Theory",
+        "Happy Days",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_it": [
+        "The Big Bang Theory",
+        "Happy Days",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_nl": [
         "The Big Bang Theory",
         "Happy Days",
         "How I Met Your Mother"
@@ -19599,6 +21674,31 @@
         "Cheers",
         "Batman (TV series)"
       ],
+      "movie_choices_de": [
+        "The Big Bang Theory",
+        "Cheers",
+        "Batman"
+      ],
+      "movie_choices_es": [
+        "The Big Bang Theory",
+        "Cheers",
+        "Batman"
+      ],
+      "movie_choices_fr": [
+        "The Big Bang Theory",
+        "Cheers",
+        "Batman"
+      ],
+      "movie_choices_it": [
+        "The Big Bang Theory",
+        "Cin cin",
+        "Batman"
+      ],
+      "movie_choices_nl": [
+        "The Big Bang Theory",
+        "Cheers",
+        "Batman"
+      ],
       "fun_fact": "“Batman” by The Royal Philharmonic Concert Orchestra is associated with TV series “Batman (TV series)”. The track was first released in 1996.",
       "fun_fact_de": "„Batman“ von The Royal Philharmonic Concert Orchestra ist mit der Fernsehserie „Batman (TV series)“ verbunden. Die Aufnahme erschien erstmals 1996.",
       "fun_fact_es": "«Batman», de The Royal Philharmonic Concert Orchestra, está relacionada con la serie «Batman (TV series)». La grabación apareció originalmente en 1996.",
@@ -19637,6 +21737,31 @@
       "uri_deezer": "deezer://track/11967379",
       "movie": "Battlestar Galactica",
       "movie_choices": [
+        "The Big Bang Theory",
+        "Battlestar Galactica",
+        "Friends"
+      ],
+      "movie_choices_de": [
+        "The Big Bang Theory",
+        "Battlestar Galactica",
+        "Friends"
+      ],
+      "movie_choices_es": [
+        "The Big Bang Theory",
+        "Battlestar Galactica",
+        "Friends"
+      ],
+      "movie_choices_fr": [
+        "The Big Bang Theory",
+        "Battlestar Galactica",
+        "Friends"
+      ],
+      "movie_choices_it": [
+        "The Big Bang Theory",
+        "Battlestar Galactica",
+        "Friends"
+      ],
+      "movie_choices_nl": [
         "The Big Bang Theory",
         "Battlestar Galactica",
         "Friends"
@@ -19682,6 +21807,31 @@
         "M*A*S*H",
         "Full House"
       ],
+      "movie_choices_de": [
+        "How I Met Your Mother",
+        "MASH",
+        "Full House"
+      ],
+      "movie_choices_es": [
+        "Cómo conocí a vuestra madre",
+        "MASH",
+        "Padres forzosos"
+      ],
+      "movie_choices_fr": [
+        "How I Met Your Mother",
+        "MASH",
+        "La Fête à la maison"
+      ],
+      "movie_choices_it": [
+        "How I Met Your Mother",
+        "M*A*S*H",
+        "Gli amici di papà"
+      ],
+      "movie_choices_nl": [
+        "How I Met Your Mother",
+        "MASH",
+        "Full House"
+      ],
       "fun_fact": "“MASH” by Mark Ayres is associated with TV series “M*A*S*H”. The track was first released in 1997.",
       "fun_fact_de": "„MASH“ von Mark Ayres ist mit der Fernsehserie „M*A*S*H“ verbunden. Die Aufnahme erschien erstmals 1997.",
       "fun_fact_es": "«MASH», de Mark Ayres, está relacionada con la serie «M*A*S*H». La grabación apareció originalmente en 1997.",
@@ -19723,6 +21873,31 @@
         "Roseanne",
         "Cheers"
       ],
+      "movie_choices_de": [
+        "The Big Bang Theory",
+        "Roseanne",
+        "Cheers"
+      ],
+      "movie_choices_es": [
+        "The Big Bang Theory",
+        "Roseanne",
+        "Cheers"
+      ],
+      "movie_choices_fr": [
+        "The Big Bang Theory",
+        "Roseanne",
+        "Cheers"
+      ],
+      "movie_choices_it": [
+        "The Big Bang Theory",
+        "Pappa e ciccia",
+        "Cin cin"
+      ],
+      "movie_choices_nl": [
+        "The Big Bang Theory",
+        "Roseanne",
+        "Cheers"
+      ],
       "fun_fact": "“Roseanne” by Daniel Caine Orchestra is associated with TV series “Roseanne”. The track was first released in 1999.",
       "fun_fact_de": "„Roseanne“ von Daniel Caine Orchestra ist mit der Fernsehserie „Roseanne“ verbunden. Die Aufnahme erschien erstmals 1999.",
       "fun_fact_es": "«Roseanne», de Daniel Caine Orchestra, está relacionada con la serie «Roseanne». La grabación apareció originalmente en 1999.",
@@ -19760,6 +21935,31 @@
       "uri_deezer": "deezer://track/3504037671",
       "movie": "Pokémon",
       "movie_choices": [
+        "The Big Bang Theory",
+        "Pokémon",
+        "Modern Family"
+      ],
+      "movie_choices_de": [
+        "The Big Bang Theory",
+        "Pokémon",
+        "Modern Family"
+      ],
+      "movie_choices_es": [
+        "The Big Bang Theory",
+        "Pokémon",
+        "Familia Moderna"
+      ],
+      "movie_choices_fr": [
+        "The Big Bang Theory",
+        "Pokémon, la série",
+        "Modern Family"
+      ],
+      "movie_choices_it": [
+        "The Big Bang Theory",
+        "Pokémon",
+        "Modern Family"
+      ],
+      "movie_choices_nl": [
         "The Big Bang Theory",
         "Pokémon",
         "Modern Family"
@@ -19867,6 +22067,31 @@
       "uri_deezer": "deezer://track/69838319",
       "movie": "Breaking Bad",
       "movie_choices": [
+        "Cheers",
+        "Breaking Bad",
+        "Modern Family"
+      ],
+      "movie_choices_de": [
+        "Cheers",
+        "Breaking Bad",
+        "Modern Family"
+      ],
+      "movie_choices_es": [
+        "Cheers",
+        "Breaking Bad",
+        "Familia Moderna"
+      ],
+      "movie_choices_fr": [
+        "Cheers",
+        "Breaking Bad",
+        "Modern Family"
+      ],
+      "movie_choices_it": [
+        "Cin cin",
+        "Breaking Bad",
+        "Modern Family"
+      ],
+      "movie_choices_nl": [
         "Cheers",
         "Breaking Bad",
         "Modern Family"
@@ -20043,6 +22268,31 @@
         "The Office (US)",
         "The Walking Dead"
       ],
+      "movie_choices_de": [
+        "ER",
+        "The Office (US)",
+        "The Walking Dead"
+      ],
+      "movie_choices_es": [
+        "Urgencias",
+        "The Office (US)",
+        "The Walking Dead"
+      ],
+      "movie_choices_fr": [
+        "Urgences",
+        "The Office (US)",
+        "The Walking Dead"
+      ],
+      "movie_choices_it": [
+        "E.R. - Medici in prima linea",
+        "The Office (US)",
+        "The Walking Dead"
+      ],
+      "movie_choices_nl": [
+        "ER",
+        "The Office (US)",
+        "The Walking Dead"
+      ],
       "fun_fact": "“The Walking Dead Theme” by Retrospectre is associated with TV series “The Walking Dead”. The track was first released in 2013.",
       "fun_fact_de": "„The Walking Dead Theme“ von Retrospectre ist mit der Fernsehserie „The Walking Dead“ verbunden. Die Aufnahme erschien erstmals 2013.",
       "fun_fact_es": "«The Walking Dead Theme», de Retrospectre, está relacionada con la serie «The Walking Dead». La grabación apareció originalmente en 2013.",
@@ -20211,6 +22461,31 @@
       "uri_deezer": "deezer://track/117728240",
       "movie": "House of Cards",
       "movie_choices": [
+        "Grey's Anatomy",
+        "House of Cards",
+        "Full House"
+      ],
+      "movie_choices_de": [
+        "Grey's Anatomy",
+        "House of Cards",
+        "Full House"
+      ],
+      "movie_choices_es": [
+        "Anatomía de Grey",
+        "House of Cards",
+        "Padres forzosos"
+      ],
+      "movie_choices_fr": [
+        "Grey's Anatomy",
+        "House of Cards",
+        "La Fête à la maison"
+      ],
+      "movie_choices_it": [
+        "Grey's Anatomy",
+        "House of Cards - Gli intrighi del potere",
+        "Gli amici di papà"
+      ],
+      "movie_choices_nl": [
         "Grey's Anatomy",
         "House of Cards",
         "Full House"
@@ -20450,6 +22725,31 @@
         "The Greatest Showman",
         "Orange Is the New Black"
       ],
+      "movie_choices_de": [
+        "Notting Hill",
+        "The Greatest Showman",
+        "Orange Is the New Black"
+      ],
+      "movie_choices_es": [
+        "Notting Hill",
+        "El gran showman",
+        "Orange Is the New Black"
+      ],
+      "movie_choices_fr": [
+        "Coup de foudre à Notting Hill",
+        "The Greatest Showman",
+        "Orange Is the New Black"
+      ],
+      "movie_choices_it": [
+        "Notting Hill",
+        "The Greatest Showman",
+        "Orange Is the New Black"
+      ],
+      "movie_choices_nl": [
+        "Notting Hill",
+        "The Greatest Showman",
+        "Orange Is the New Black"
+      ],
       "fun_fact": "\"You've Got Time\" is the main title theme song for the Netflix Original Series Orange Is the New Black, written, composed and performed by Regina Spektor.",
       "fun_fact_de": "„You've Got Time“ von Regina Spektor ist mit der Fernsehserie „Orange Is the New Black“ verbunden. Die Aufnahme erschien erstmals 2013.",
       "fun_fact_es": "«You’ve Got Time» es el tema musical de apertura de la serie de televisión Orange Is the New Black.",
@@ -20487,6 +22787,31 @@
       "uri_deezer": "deezer://track/1057674452",
       "movie": "Tenet",
       "movie_choices": [
+        "Dirty Dancing",
+        "A Star Is Born (2018)",
+        "Tenet"
+      ],
+      "movie_choices_de": [
+        "Dirty Dancing",
+        "A Star Is Born (2018)",
+        "Tenet"
+      ],
+      "movie_choices_es": [
+        "Dirty Dancing",
+        "Ha nacido una estrella (2018)",
+        "Tenet"
+      ],
+      "movie_choices_fr": [
+        "Dirty Dancing",
+        "Une étoile est née (2018)",
+        "Tenet"
+      ],
+      "movie_choices_it": [
+        "Dirty Dancing (Balli proibiti)",
+        "A Star Is Born (2018)",
+        "Tenet"
+      ],
+      "movie_choices_nl": [
         "Dirty Dancing",
         "A Star Is Born (2018)",
         "Tenet"
@@ -20850,6 +23175,31 @@
         "A Star Is Born (2018)",
         "Indiana Jones"
       ],
+      "movie_choices_de": [
+        "Notting Hill",
+        "A Star Is Born (2018)",
+        "Indiana Jones"
+      ],
+      "movie_choices_es": [
+        "Notting Hill",
+        "Ha nacido una estrella (2018)",
+        "Indiana Jones"
+      ],
+      "movie_choices_fr": [
+        "Coup de foudre à Notting Hill",
+        "Une étoile est née (2018)",
+        "Indiana Jones"
+      ],
+      "movie_choices_it": [
+        "Notting Hill",
+        "A Star Is Born (2018)",
+        "Indiana Jones"
+      ],
+      "movie_choices_nl": [
+        "Notting Hill",
+        "A Star Is Born (2018)",
+        "Indiana Jones"
+      ],
       "fun_fact": "“Indiana Jones Theme” by John Williams, Philharmonic Symphony Orchestra, Richard Hayman is associated with film “Indiana Jones”. The track was first released in 1990.",
       "fun_fact_de": "„Indiana Jones Theme“ von John Williams, Philharmonic Symphony Orchestra, Richard Hayman ist mit dem Film „Indiana Jones“ verbunden. Die Aufnahme erschien erstmals 1990.",
       "fun_fact_es": "«Indiana Jones Theme», de John Williams, Philharmonic Symphony Orchestra, Richard Hayman, está relacionada con la película «Indiana Jones». La grabación apareció originalmente en 1990.",
@@ -20888,6 +23238,31 @@
       "uri_deezer": "deezer://track/44793891",
       "movie": "Forrest Gump",
       "movie_choices": [
+        "A Star Is Born (2018)",
+        "Forrest Gump",
+        "Dirty Dancing"
+      ],
+      "movie_choices_de": [
+        "A Star Is Born (2018)",
+        "Forrest Gump",
+        "Dirty Dancing"
+      ],
+      "movie_choices_es": [
+        "Ha nacido una estrella (2018)",
+        "Forrest Gump",
+        "Dirty Dancing"
+      ],
+      "movie_choices_fr": [
+        "Une étoile est née (2018)",
+        "Forrest Gump",
+        "Dirty Dancing"
+      ],
+      "movie_choices_it": [
+        "A Star Is Born (2018)",
+        "Forrest Gump",
+        "Dirty Dancing (Balli proibiti)"
+      ],
+      "movie_choices_nl": [
         "A Star Is Born (2018)",
         "Forrest Gump",
         "Dirty Dancing"
@@ -21527,6 +23902,31 @@
         "Notting Hill",
         "Guardians of the Galaxy Vol. 2"
       ],
+      "movie_choices_de": [
+        "A Star Is Born (2018)",
+        "Notting Hill",
+        "Guardians of the Galaxy Vol. 2"
+      ],
+      "movie_choices_es": [
+        "Ha nacido una estrella (2018)",
+        "Notting Hill",
+        "Guardianes de la Galaxia vol. 2"
+      ],
+      "movie_choices_fr": [
+        "Une étoile est née (2018)",
+        "Coup de foudre à Notting Hill",
+        "Les Gardiens de la Galaxie Vol. 2"
+      ],
+      "movie_choices_it": [
+        "A Star Is Born (2018)",
+        "Notting Hill",
+        "Guardiani della Galassia Vol. 2"
+      ],
+      "movie_choices_nl": [
+        "A Star Is Born (2018)",
+        "Notting Hill",
+        "Guardians of the Galaxy Vol. 2"
+      ],
       "fun_fact": "“Showtime, A-holes” by Tyler Bates is associated with film “Guardians of the Galaxy Vol. 2”. The track was first released in 2017.",
       "fun_fact_de": "„Showtime, A-holes“ von Tyler Bates ist mit dem Film „Guardians of the Galaxy Vol. 2“ verbunden. Die Aufnahme erschien erstmals 2017.",
       "fun_fact_es": "«Showtime, A-holes», de Tyler Bates, está relacionada con la película «Guardians of the Galaxy Vol. 2». La grabación apareció originalmente en 2017.",
@@ -21885,6 +24285,31 @@
         "A Star Is Born (2018)",
         "Buffy the Vampire Slayer"
       ],
+      "movie_choices_de": [
+        "Notting Hill",
+        "A Star Is Born (2018)",
+        "Buffy – Im Bann der Dämonen"
+      ],
+      "movie_choices_es": [
+        "Notting Hill",
+        "Ha nacido una estrella (2018)",
+        "Buffy the Vampire Slayer"
+      ],
+      "movie_choices_fr": [
+        "Coup de foudre à Notting Hill",
+        "Une étoile est née (2018)",
+        "Buffy contre les vampires"
+      ],
+      "movie_choices_it": [
+        "Notting Hill",
+        "A Star Is Born (2018)",
+        "Buffy l'ammazzavampiri"
+      ],
+      "movie_choices_nl": [
+        "Notting Hill",
+        "A Star Is Born (2018)",
+        "Buffy the Vampire Slayer"
+      ],
       "fun_fact": "“Buffy The Vampire Slayer - The Theme Music” by TV Themes is associated with TV series “Buffy the Vampire Slayer”. The track was first released in 2015.",
       "fun_fact_de": "„Buffy The Vampire Slayer - The Theme Music“ von TV Themes ist mit der Fernsehserie „Buffy the Vampire Slayer“ verbunden. Die Aufnahme erschien erstmals 2015.",
       "fun_fact_es": "«Buffy The Vampire Slayer - The Theme Music», de TV Themes, está relacionada con la serie «Buffy the Vampire Slayer». La grabación apareció originalmente en 2015.",
@@ -21923,6 +24348,31 @@
       "uri_deezer": "deezer://track/84605675",
       "movie": "Beetlejuice",
       "movie_choices": [
+        "The Greatest Showman",
+        "La La Land",
+        "Beetlejuice"
+      ],
+      "movie_choices_de": [
+        "The Greatest Showman",
+        "La La Land",
+        "Beetlejuice"
+      ],
+      "movie_choices_es": [
+        "El gran showman",
+        "La La Land",
+        "Beetlejuice"
+      ],
+      "movie_choices_fr": [
+        "The Greatest Showman",
+        "La La Land",
+        "Beetlejuice"
+      ],
+      "movie_choices_it": [
+        "The Greatest Showman",
+        "La La Land",
+        "Beetlejuice - Spiritello porcello"
+      ],
+      "movie_choices_nl": [
         "The Greatest Showman",
         "La La Land",
         "Beetlejuice"
@@ -21968,6 +24418,31 @@
         "Encanto",
         "Mulan"
       ],
+      "movie_choices_de": [
+        "Pocahontas",
+        "Encanto",
+        "Mulan"
+      ],
+      "movie_choices_es": [
+        "Pocahontas",
+        "Encanto",
+        "Mulan"
+      ],
+      "movie_choices_fr": [
+        "Pocahontas : Une légende indienne",
+        "Encanto : La Fantastique Famille Madrigal",
+        "Mulan"
+      ],
+      "movie_choices_it": [
+        "Pocahontas",
+        "Encanto",
+        "Mulan"
+      ],
+      "movie_choices_nl": [
+        "Pocahontas",
+        "Encanto",
+        "Mulan"
+      ],
       "fun_fact": "\"Surface Pressure\" is a song from Disney's 2021 animated musical film Encanto, released by Walt Disney Records as part of the film's soundtrack on November 19, 2021.",
       "fun_fact_de": "Surface Pressure ist ein Lied der US-amerikanischen Sängerin und Synchronsprecherin Jessica Darrow aus dem Jahre 2021. Es ist Teil des Soundtracks des animierten Musicals Encanto und wurde von Lin-Manuel Miranda geschrieben und produziert.",
       "fun_fact_es": "«Surface Pressure» —en Hispanoamérica titulada en su propia versión como «En lo profundo/Peso»— es una canción de la película musical animada Encanto de Disney de 2021, con música y letra escrita por Lin-Manuel Miranda.",
@@ -22005,6 +24480,31 @@
       "uri_deezer": "deezer://track/913656212",
       "movie": "Futurama",
       "movie_choices": [
+        "La La Land",
+        "Titanic",
+        "Futurama"
+      ],
+      "movie_choices_de": [
+        "La La Land",
+        "Titanic",
+        "Futurama"
+      ],
+      "movie_choices_es": [
+        "La La Land",
+        "Titanic",
+        "Futurama"
+      ],
+      "movie_choices_fr": [
+        "La La Land",
+        "Titanic",
+        "Futurama"
+      ],
+      "movie_choices_it": [
+        "La La Land",
+        "Titanic",
+        "Futurama"
+      ],
+      "movie_choices_nl": [
         "La La Land",
         "Titanic",
         "Futurama"
@@ -22244,6 +24744,31 @@
       "uri_deezer": "deezer://track/3118641",
       "movie": "Pocahontas",
       "movie_choices": [
+        "Encanto",
+        "Aladdin",
+        "Pocahontas"
+      ],
+      "movie_choices_de": [
+        "Encanto",
+        "Aladdin",
+        "Pocahontas"
+      ],
+      "movie_choices_es": [
+        "Encanto",
+        "Aladdín",
+        "Pocahontas"
+      ],
+      "movie_choices_fr": [
+        "Encanto : La Fantastique Famille Madrigal",
+        "Aladdin",
+        "Pocahontas : Une légende indienne"
+      ],
+      "movie_choices_it": [
+        "Encanto",
+        "Aladdin",
+        "Pocahontas"
+      ],
+      "movie_choices_nl": [
         "Encanto",
         "Aladdin",
         "Pocahontas"
@@ -22542,6 +25067,31 @@
         "The Greatest Showman",
         "A Star Is Born (2018)"
       ],
+      "movie_choices_de": [
+        "Animaniacs",
+        "The Greatest Showman",
+        "A Star Is Born (2018)"
+      ],
+      "movie_choices_es": [
+        "Animaniacs",
+        "El gran showman",
+        "Ha nacido una estrella (2018)"
+      ],
+      "movie_choices_fr": [
+        "Animaniacs",
+        "The Greatest Showman",
+        "Une étoile est née (2018)"
+      ],
+      "movie_choices_it": [
+        "Animaniacs",
+        "The Greatest Showman",
+        "A Star Is Born (2018)"
+      ],
+      "movie_choices_nl": [
+        "Animaniacs",
+        "The Greatest Showman",
+        "A Star Is Born (2018)"
+      ],
       "fun_fact": "“Yakko's World” by Animaniacs is associated with TV series “Animaniacs”. The track was first released in 1993.",
       "fun_fact_de": "„Yakko's World“ von Animaniacs ist mit der Fernsehserie „Animaniacs“ verbunden. Die Aufnahme erschien erstmals 1993.",
       "fun_fact_es": "«Yakko's World», de Animaniacs, está relacionada con la serie «Animaniacs». La grabación apareció originalmente en 1993.",
@@ -22579,6 +25129,31 @@
       "uri_deezer": "deezer://track/1127264222",
       "movie": "Animaniacs",
       "movie_choices": [
+        "Notting Hill",
+        "Animaniacs",
+        "A Star Is Born (2018)"
+      ],
+      "movie_choices_de": [
+        "Notting Hill",
+        "Animaniacs",
+        "A Star Is Born (2018)"
+      ],
+      "movie_choices_es": [
+        "Notting Hill",
+        "Animaniacs",
+        "Ha nacido una estrella (2018)"
+      ],
+      "movie_choices_fr": [
+        "Coup de foudre à Notting Hill",
+        "Animaniacs",
+        "Une étoile est née (2018)"
+      ],
+      "movie_choices_it": [
+        "Notting Hill",
+        "Animaniacs",
+        "A Star Is Born (2018)"
+      ],
+      "movie_choices_nl": [
         "Notting Hill",
         "Animaniacs",
         "A Star Is Born (2018)"
@@ -22689,6 +25264,31 @@
         "True Blood",
         "Titanic"
       ],
+      "movie_choices_de": [
+        "A Star Is Born (2018)",
+        "True Blood",
+        "Titanic"
+      ],
+      "movie_choices_es": [
+        "Ha nacido una estrella (2018)",
+        "True Blood",
+        "Titanic"
+      ],
+      "movie_choices_fr": [
+        "Une étoile est née (2018)",
+        "True Blood",
+        "Titanic"
+      ],
+      "movie_choices_it": [
+        "A Star Is Born (2018)",
+        "True Blood",
+        "Titanic"
+      ],
+      "movie_choices_nl": [
+        "A Star Is Born (2018)",
+        "True Blood",
+        "Titanic"
+      ],
       "fun_fact": "“Bad Things - Soundtrack Version” by Jace Everett is associated with TV series “True Blood”. The track was first released in 2005.",
       "fun_fact_de": "„Bad Things - Soundtrack Version“ von Jace Everett ist mit der Fernsehserie „True Blood“ verbunden. Die Aufnahme erschien erstmals 2005.",
       "fun_fact_es": "«Bad Things - Soundtrack Version», de Jace Everett, está relacionada con la serie «True Blood». La grabación apareció originalmente en 2005.",
@@ -22726,6 +25326,31 @@
       "uri_deezer": "deezer://track/2233871817",
       "movie": "The Vampire Diaries",
       "movie_choices": [
+        "A Star Is Born (2018)",
+        "Pretty Woman",
+        "The Vampire Diaries"
+      ],
+      "movie_choices_de": [
+        "A Star Is Born (2018)",
+        "Pretty Woman",
+        "Vampire Diaries"
+      ],
+      "movie_choices_es": [
+        "Ha nacido una estrella (2018)",
+        "Pretty Woman",
+        "The Vampire Diaries"
+      ],
+      "movie_choices_fr": [
+        "Une étoile est née (2018)",
+        "Pretty Woman",
+        "Vampire Diaries"
+      ],
+      "movie_choices_it": [
+        "A Star Is Born (2018)",
+        "Pretty Woman",
+        "The Vampire Diaries"
+      ],
+      "movie_choices_nl": [
         "A Star Is Born (2018)",
         "Pretty Woman",
         "The Vampire Diaries"
@@ -23101,6 +25726,31 @@
         "Titanic",
         "Dirty Dancing"
       ],
+      "movie_choices_de": [
+        "Tarzan",
+        "Titanic",
+        "Dirty Dancing"
+      ],
+      "movie_choices_es": [
+        "Tarzán",
+        "Titanic",
+        "Dirty Dancing"
+      ],
+      "movie_choices_fr": [
+        "Tarzan",
+        "Titanic",
+        "Dirty Dancing"
+      ],
+      "movie_choices_it": [
+        "Tarzan",
+        "Titanic",
+        "Dirty Dancing (Balli proibiti)"
+      ],
+      "movie_choices_nl": [
+        "Tarzan",
+        "Titanic",
+        "Dirty Dancing"
+      ],
       "fun_fact": "\"You'll Be in My Heart\" is a song by the English musician Phil Collins from the 1999 Disney animated feature Tarzan. It appeared on Tarzan: An Original Walt Disney Records Soundtrack as well as various other Disney compilations.",
       "fun_fact_de": "You’ll Be in My Heart ist ein Song von Phil Collins aus dem Disney-Film Tarzan (1999). Der Song erschien sowohl auf dem Soundtrack des Films als auch auf anderen Disney-Kompilationen.",
       "fun_fact_es": "«You'll Be In My Heart», de Phil Collins, está relacionada con la película «Tarzan». La grabación apareció originalmente en 1999.",
@@ -23339,6 +25989,31 @@
         "Dumbo (2019)",
         "Pretty Woman"
       ],
+      "movie_choices_de": [
+        "Notting Hill",
+        "Dumbo (2019)",
+        "Pretty Woman"
+      ],
+      "movie_choices_es": [
+        "Notting Hill",
+        "Dumbo (2019)",
+        "Pretty Woman"
+      ],
+      "movie_choices_fr": [
+        "Coup de foudre à Notting Hill",
+        "Dumbo (2019)",
+        "Pretty Woman"
+      ],
+      "movie_choices_it": [
+        "Notting Hill",
+        "Dumbo (2019)",
+        "Pretty Woman"
+      ],
+      "movie_choices_nl": [
+        "Notting Hill",
+        "Dombo (2019)",
+        "Pretty Woman"
+      ],
       "fun_fact": "“Baby Mine - From \"Dumbo\"/Soundtrack Version” by Arcade Fire is associated with film “Dumbo (2019)”. The track was first released in 2019.",
       "fun_fact_de": "„Baby Mine - From \"Dumbo\"/Soundtrack Version“ von Arcade Fire ist mit dem Film „Dumbo (2019)“ verbunden. Die Aufnahme erschien erstmals 2019.",
       "fun_fact_es": "«Baby Mine - From \"Dumbo\"/Soundtrack Version», de Arcade Fire, está relacionada con la película «Dumbo (2019)». La grabación apareció originalmente en 2019.",
@@ -23504,6 +26179,31 @@
       "movie": "Pinocchio",
       "movie_choices": [
         "Pinocchio",
+        "A Star Is Born (2018)",
+        "La La Land"
+      ],
+      "movie_choices_de": [
+        "Pinocchio",
+        "A Star Is Born (2018)",
+        "La La Land"
+      ],
+      "movie_choices_es": [
+        "Pinocho",
+        "Ha nacido una estrella (2018)",
+        "La La Land"
+      ],
+      "movie_choices_fr": [
+        "Pinocchio",
+        "Une étoile est née (2018)",
+        "La La Land"
+      ],
+      "movie_choices_it": [
+        "Pinocchio",
+        "A Star Is Born (2018)",
+        "La La Land"
+      ],
+      "movie_choices_nl": [
+        "Pinokkio",
         "A Star Is Born (2018)",
         "La La Land"
       ],
@@ -23799,6 +26499,31 @@
         "Dirty Dancing",
         "Dallas"
       ],
+      "movie_choices_de": [
+        "Pretty Woman",
+        "Dirty Dancing",
+        "Dallas"
+      ],
+      "movie_choices_es": [
+        "Pretty Woman",
+        "Dirty Dancing",
+        "Dallas"
+      ],
+      "movie_choices_fr": [
+        "Pretty Woman",
+        "Dirty Dancing",
+        "Dallas"
+      ],
+      "movie_choices_it": [
+        "Pretty Woman",
+        "Dirty Dancing (Balli proibiti)",
+        "Dallas"
+      ],
+      "movie_choices_nl": [
+        "Pretty Woman",
+        "Dirty Dancing",
+        "Dallas"
+      ],
       "fun_fact": "“Dallas - Theme from the TV Series - Season 1” by Dominik Hauser is associated with TV series “Dallas”. The track was first released in 2012.",
       "fun_fact_de": "„Dallas - Theme from the TV Series - Season 1“ von Dominik Hauser ist mit der Fernsehserie „Dallas“ verbunden. Die Aufnahme erschien erstmals 2012.",
       "fun_fact_es": "«Dallas - Theme from the TV Series - Season 1», de Dominik Hauser, está relacionada con la serie «Dallas». La grabación apareció originalmente en 2012.",
@@ -23824,6 +26549,31 @@
       "uri_deezer": "deezer://track/10726631",
       "movie": "Star Trek",
       "movie_choices": [
+        "Scrubs",
+        "Star Trek",
+        "Seinfeld"
+      ],
+      "movie_choices_de": [
+        "Scrubs",
+        "Raumschiff Enterprise",
+        "Seinfeld"
+      ],
+      "movie_choices_es": [
+        "Scrubs",
+        "Star Trek: la serie original",
+        "Seinfeld"
+      ],
+      "movie_choices_fr": [
+        "Scrubs",
+        "Star Trek",
+        "Seinfeld"
+      ],
+      "movie_choices_it": [
+        "Scrubs - Medici ai primi ferri",
+        "Star Trek",
+        "Seinfeld"
+      ],
+      "movie_choices_nl": [
         "Scrubs",
         "Star Trek",
         "Seinfeld"
@@ -23855,6 +26605,31 @@
       "uri_deezer": "deezer://track/76015061",
       "movie": "Happy Days",
       "movie_choices": [
+        "ER",
+        "Happy Days",
+        "Seinfeld"
+      ],
+      "movie_choices_de": [
+        "ER",
+        "Happy Days",
+        "Seinfeld"
+      ],
+      "movie_choices_es": [
+        "Urgencias",
+        "Días felices",
+        "Seinfeld"
+      ],
+      "movie_choices_fr": [
+        "Urgences",
+        "Happy Days",
+        "Seinfeld"
+      ],
+      "movie_choices_it": [
+        "E.R. - Medici in prima linea",
+        "Happy Days",
+        "Seinfeld"
+      ],
+      "movie_choices_nl": [
         "ER",
         "Happy Days",
         "Seinfeld"
@@ -23950,6 +26725,31 @@
       "uri_deezer": "deezer://track/81898266",
       "movie": "Growing Pains",
       "movie_choices": [
+        "Seinfeld",
+        "Full House",
+        "Growing Pains"
+      ],
+      "movie_choices_de": [
+        "Seinfeld",
+        "Full House",
+        "Unser lautes Heim"
+      ],
+      "movie_choices_es": [
+        "Seinfeld",
+        "Padres forzosos",
+        "Growing Pains"
+      ],
+      "movie_choices_fr": [
+        "Seinfeld",
+        "La Fête à la maison",
+        "Quoi de neuf docteur ?"
+      ],
+      "movie_choices_it": [
+        "Seinfeld",
+        "Gli amici di papà",
+        "Genitori in blue jeans"
+      ],
+      "movie_choices_nl": [
         "Seinfeld",
         "Full House",
         "Growing Pains"
@@ -24062,6 +26862,31 @@
         "The Dark Knight",
         "The Batman (2022)"
       ],
+      "movie_choices_de": [
+        "Star Wars",
+        "The Dark Knight",
+        "Der Batman (2022)"
+      ],
+      "movie_choices_es": [
+        "Star Wars",
+        "The Dark Knight",
+        "The Batman (2022)"
+      ],
+      "movie_choices_fr": [
+        "Star Wars",
+        "The Dark Knight : Le Chevalier noir",
+        "Le Batman (2022)"
+      ],
+      "movie_choices_it": [
+        "Guerre stellari",
+        "Il cavaliere oscuro",
+        "The Batman (2022)"
+      ],
+      "movie_choices_nl": [
+        "Star Wars",
+        "The Dark Knight",
+        "The Batman (2022)"
+      ],
       "fun_fact": "“The Batman - from \"The Batman\"” by Michael Giacchino is associated with film “The Batman (2022)”. The track was first released in 2022.",
       "fun_fact_de": "„The Batman - from \"The Batman\"“ von Michael Giacchino ist mit dem Film „The Batman (2022)“ verbunden. Die Aufnahme erschien erstmals 2022.",
       "fun_fact_es": "«The Batman - from \"The Batman\"», de Michael Giacchino, está relacionada con la película «The Batman (2022)». La grabación apareció originalmente en 2022.",
@@ -24099,6 +26924,31 @@
       "uri_deezer": "deezer://track/2364462315",
       "movie": "Oppenheimer",
       "movie_choices": [
+        "Oppenheimer",
+        "How I Met Your Mother",
+        "The Big Bang Theory"
+      ],
+      "movie_choices_de": [
+        "Oppenheimer",
+        "How I Met Your Mother",
+        "The Big Bang Theory"
+      ],
+      "movie_choices_es": [
+        "Oppenheimer",
+        "Cómo conocí a vuestra madre",
+        "The Big Bang Theory"
+      ],
+      "movie_choices_fr": [
+        "Oppenheimer",
+        "How I Met Your Mother",
+        "The Big Bang Theory"
+      ],
+      "movie_choices_it": [
+        "Oppenheimer",
+        "How I Met Your Mother",
+        "The Big Bang Theory"
+      ],
+      "movie_choices_nl": [
         "Oppenheimer",
         "How I Met Your Mother",
         "The Big Bang Theory"
@@ -24195,6 +27045,31 @@
       "uri_deezer": "deezer://track/881800812",
       "movie": "Penny Dreadful",
       "movie_choices": [
+        "Penny Dreadful",
+        "Friends",
+        "Cheers"
+      ],
+      "movie_choices_de": [
+        "Penny Dreadful",
+        "Friends",
+        "Cheers"
+      ],
+      "movie_choices_es": [
+        "Penny Dreadful",
+        "Friends",
+        "Cheers"
+      ],
+      "movie_choices_fr": [
+        "Penny Dreadful",
+        "Friends",
+        "Cheers"
+      ],
+      "movie_choices_it": [
+        "Penny Dreadful",
+        "Friends",
+        "Cin cin"
+      ],
+      "movie_choices_nl": [
         "Penny Dreadful",
         "Friends",
         "Cheers"
@@ -24306,6 +27181,31 @@
         "Star Trek",
         "The Big Bang Theory"
       ],
+      "movie_choices_de": [
+        "ER",
+        "Raumschiff Enterprise",
+        "The Big Bang Theory"
+      ],
+      "movie_choices_es": [
+        "Urgencias",
+        "Star Trek: la serie original",
+        "The Big Bang Theory"
+      ],
+      "movie_choices_fr": [
+        "Urgences",
+        "Star Trek",
+        "The Big Bang Theory"
+      ],
+      "movie_choices_it": [
+        "E.R. - Medici in prima linea",
+        "Star Trek",
+        "The Big Bang Theory"
+      ],
+      "movie_choices_nl": [
+        "ER",
+        "Star Trek",
+        "The Big Bang Theory"
+      ],
       "fun_fact": "“Star Trek: Main Theme - From \"Star Trek\"” by Alexander Courage, Fred Steiner, Royal Philharmonic Orchestra is associated with TV series “Star Trek”. The track was first released in 2000.",
       "fun_fact_de": "„Star Trek: Main Theme - From \"Star Trek\"“ von Alexander Courage, Fred Steiner, Royal Philharmonic Orchestra ist mit der Fernsehserie „Star Trek“ verbunden. Die Aufnahme erschien erstmals 2000.",
       "fun_fact_es": "«Star Trek: Main Theme - From \"Star Trek\"», de Alexander Courage, Fred Steiner, Royal Philharmonic Orchestra, está relacionada con la serie «Star Trek». La grabación apareció originalmente en 2000.",
@@ -24403,6 +27303,31 @@
         "Stargate SG-1",
         "Full House"
       ],
+      "movie_choices_de": [
+        "The Big Bang Theory",
+        "Stargate – Kommando SG-1",
+        "Full House"
+      ],
+      "movie_choices_es": [
+        "The Big Bang Theory",
+        "Stargate SG-1",
+        "Padres forzosos"
+      ],
+      "movie_choices_fr": [
+        "The Big Bang Theory",
+        "Stargate SG-1",
+        "La Fête à la maison"
+      ],
+      "movie_choices_it": [
+        "The Big Bang Theory",
+        "Stargate SG-1",
+        "Gli amici di papà"
+      ],
+      "movie_choices_nl": [
+        "The Big Bang Theory",
+        "Stargate SG-1",
+        "Full House"
+      ],
       "fun_fact": "“Stargate SG-1: Main Title” by David Arnold, arr. Joel Goldsmith is associated with TV series “Stargate SG-1”. The track was first released in 1997.",
       "fun_fact_de": "„Stargate SG-1: Main Title“ von David Arnold, arr. Joel Goldsmith ist mit der Fernsehserie „Stargate SG-1“ verbunden. Die Aufnahme erschien erstmals 1997.",
       "fun_fact_es": "«Stargate SG-1: Main Title», de David Arnold, arr. Joel Goldsmith, está relacionada con la serie «Stargate SG-1». La grabación apareció originalmente en 1997.",
@@ -24441,6 +27366,31 @@
         "The Office (US)",
         "Modern Family"
       ],
+      "movie_choices_de": [
+        "Empire",
+        "The Office (US)",
+        "Modern Family"
+      ],
+      "movie_choices_es": [
+        "Empire",
+        "The Office (US)",
+        "Familia Moderna"
+      ],
+      "movie_choices_fr": [
+        "Empire",
+        "The Office (US)",
+        "Modern Family"
+      ],
+      "movie_choices_it": [
+        "Empire",
+        "The Office (US)",
+        "Modern Family"
+      ],
+      "movie_choices_nl": [
+        "Empire",
+        "The Office (US)",
+        "Modern Family"
+      ],
       "fun_fact": "“No Apologies (feat. Jussie Smollett & Yazz)” by Empire Cast, Jussie Smollett, Yazz is associated with TV series “Empire”. The track was first released in 2015.",
       "fun_fact_de": "„No Apologies (feat. Jussie Smollett & Yazz)“ von Empire Cast, Jussie Smollett, Yazz ist mit der Fernsehserie „Empire“ verbunden. Die Aufnahme erschien erstmals 2015.",
       "fun_fact_es": "«No Apologies (feat. Jussie Smollett & Yazz)», de Empire Cast, Jussie Smollett, Yazz, está relacionada con la serie «Empire». La grabación apareció originalmente en 2015.",
@@ -24472,6 +27422,31 @@
       "uri_deezer": "deezer://track/83938573",
       "movie": "Power",
       "movie_choices": [
+        "Power",
+        "The Big Bang Theory",
+        "Cheers"
+      ],
+      "movie_choices_de": [
+        "Power",
+        "The Big Bang Theory",
+        "Cheers"
+      ],
+      "movie_choices_es": [
+        "Power",
+        "The Big Bang Theory",
+        "Cheers"
+      ],
+      "movie_choices_fr": [
+        "Power",
+        "The Big Bang Theory",
+        "Cheers"
+      ],
+      "movie_choices_it": [
+        "Power",
+        "The Big Bang Theory",
+        "Cin cin"
+      ],
+      "movie_choices_nl": [
         "Power",
         "The Big Bang Theory",
         "Cheers"
@@ -24556,6 +27531,31 @@
       "uri_deezer": "deezer://track/3831308801",
       "movie": "Nip/Tuck",
       "movie_choices": [
+        "Nip/Tuck",
+        "The Big Bang Theory",
+        "Grey's Anatomy"
+      ],
+      "movie_choices_de": [
+        "Nip/Tuck – Schönheit hat ihren Preis",
+        "The Big Bang Theory",
+        "Grey's Anatomy"
+      ],
+      "movie_choices_es": [
+        "Nip/Tuck",
+        "The Big Bang Theory",
+        "Anatomía de Grey"
+      ],
+      "movie_choices_fr": [
+        "Nip/Tuck",
+        "The Big Bang Theory",
+        "Grey's Anatomy"
+      ],
+      "movie_choices_it": [
+        "Nip/Tuck",
+        "The Big Bang Theory",
+        "Grey's Anatomy"
+      ],
+      "movie_choices_nl": [
         "Nip/Tuck",
         "The Big Bang Theory",
         "Grey's Anatomy"
@@ -24724,6 +27724,31 @@
         "Seinfeld",
         "How I Met Your Mother"
       ],
+      "movie_choices_de": [
+        "CSI: Vegas",
+        "Seinfeld",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_es": [
+        "CSI: Crime Scene Investigation",
+        "Seinfeld",
+        "Cómo conocí a vuestra madre"
+      ],
+      "movie_choices_fr": [
+        "Les Experts",
+        "Seinfeld",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_it": [
+        "CSI - Scena del crimine",
+        "Seinfeld",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_nl": [
+        "CSI: Crime Scene Investigation",
+        "Seinfeld",
+        "How I Met Your Mother"
+      ],
       "fun_fact": "“Who Are You” by The Who is associated with TV series “CSI: Crime Scene Investigation”. The track was first released in 1977.",
       "fun_fact_de": "„Who Are You“ von The Who ist mit der Fernsehserie „CSI: Crime Scene Investigation“ verbunden. Die Aufnahme erschien erstmals 1977.",
       "fun_fact_es": "«Who Are You» es una canción escrita por Pete Townshend de la banda de rock británico The Who.",
@@ -24825,6 +27850,31 @@
       "uri_deezer": "deezer://track/60737060",
       "movie": "Dexter",
       "movie_choices": [
+        "Dexter",
+        "Cheers",
+        "Scrubs"
+      ],
+      "movie_choices_de": [
+        "Dexter",
+        "Cheers",
+        "Scrubs"
+      ],
+      "movie_choices_es": [
+        "Dexter",
+        "Cheers",
+        "Scrubs"
+      ],
+      "movie_choices_fr": [
+        "Dexter",
+        "Cheers",
+        "Scrubs"
+      ],
+      "movie_choices_it": [
+        "Dexter",
+        "Cin cin",
+        "Scrubs - Medici ai primi ferri"
+      ],
+      "movie_choices_nl": [
         "Dexter",
         "Cheers",
         "Scrubs"
@@ -24937,6 +27987,31 @@
         "Friends",
         "Agents of S.H.I.E.L.D."
       ],
+      "movie_choices_de": [
+        "Seinfeld",
+        "Friends",
+        "Marvel’s Agents of S.H.I.E.L.D."
+      ],
+      "movie_choices_es": [
+        "Seinfeld",
+        "Friends",
+        "Marvel's Agents of S.H.I.E.L.D."
+      ],
+      "movie_choices_fr": [
+        "Seinfeld",
+        "Friends",
+        "Marvel : Les Agents du SHIELD"
+      ],
+      "movie_choices_it": [
+        "Seinfeld",
+        "Friends",
+        "Agents of S.H.I.E.L.D."
+      ],
+      "movie_choices_nl": [
+        "Seinfeld",
+        "Friends",
+        "Agents of S.H.I.E.L.D."
+      ],
       "fun_fact": "“Agents of S.H.I.E.L.D. Overture” by Bear McCreary is associated with TV series “Agents of S.H.I.E.L.D.”. The track was first released in 2015.",
       "fun_fact_de": "„Agents of S.H.I.E.L.D. Overture“ von Bear McCreary ist mit der Fernsehserie „Agents of S.H.I.E.L.D.“ verbunden. Die Aufnahme erschien erstmals 2015.",
       "fun_fact_es": "«Agents of S.H.I.E.L.D. Overture», de Bear McCreary, está relacionada con la serie «Agents of S.H.I.E.L.D.». La grabación apareció originalmente en 2015.",
@@ -24974,6 +28049,31 @@
       "uri_deezer": "deezer://track/125970195",
       "movie": "Jessica Jones",
       "movie_choices": [
+        "Seinfeld",
+        "Jessica Jones",
+        "Grey's Anatomy"
+      ],
+      "movie_choices_de": [
+        "Seinfeld",
+        "Marvel’s Jessica Jones",
+        "Grey's Anatomy"
+      ],
+      "movie_choices_es": [
+        "Seinfeld",
+        "A.K.A. Jessica Jones",
+        "Anatomía de Grey"
+      ],
+      "movie_choices_fr": [
+        "Seinfeld",
+        "Jessica Jones",
+        "Grey's Anatomy"
+      ],
+      "movie_choices_it": [
+        "Seinfeld",
+        "Jessica Jones",
+        "Grey's Anatomy"
+      ],
+      "movie_choices_nl": [
         "Seinfeld",
         "Jessica Jones",
         "Grey's Anatomy"
@@ -25085,6 +28185,31 @@
         "The Punisher",
         "Seinfeld"
       ],
+      "movie_choices_de": [
+        "The Big Bang Theory",
+        "Marvel’s The Punisher",
+        "Seinfeld"
+      ],
+      "movie_choices_es": [
+        "The Big Bang Theory",
+        "The Punisher",
+        "Seinfeld"
+      ],
+      "movie_choices_fr": [
+        "The Big Bang Theory",
+        "The Punisher",
+        "Seinfeld"
+      ],
+      "movie_choices_it": [
+        "The Big Bang Theory",
+        "The Punisher",
+        "Seinfeld"
+      ],
+      "movie_choices_nl": [
+        "The Big Bang Theory",
+        "The Punisher",
+        "Seinfeld"
+      ],
       "fun_fact": "“The Punisher Main Title” by Tyler Bates is associated with TV series “The Punisher”. The track was first released in 2017.",
       "fun_fact_de": "„The Punisher Main Title“ von Tyler Bates ist mit der Fernsehserie „The Punisher“ verbunden. Die Aufnahme erschien erstmals 2017.",
       "fun_fact_es": "«The Punisher Main Title», de Tyler Bates, está relacionada con la serie «The Punisher». La grabación apareció originalmente en 2017.",
@@ -25109,6 +28234,31 @@
       "uri": "spotify:track:5NUCLgfK7d3zJeOJN0hZIv",
       "movie": "The Office (US)",
       "movie_choices": [
+        "The Office (US)",
+        "How I Met Your Mother",
+        "ER"
+      ],
+      "movie_choices_de": [
+        "The Office (US)",
+        "How I Met Your Mother",
+        "ER"
+      ],
+      "movie_choices_es": [
+        "The Office (US)",
+        "Cómo conocí a vuestra madre",
+        "Urgencias"
+      ],
+      "movie_choices_fr": [
+        "The Office (US)",
+        "How I Met Your Mother",
+        "Urgences"
+      ],
+      "movie_choices_it": [
+        "The Office (US)",
+        "How I Met Your Mother",
+        "E.R. - Medici in prima linea"
+      ],
+      "movie_choices_nl": [
         "The Office (US)",
         "How I Met Your Mother",
         "ER"
@@ -25155,6 +28305,31 @@
         "How I Met Your Mother",
         "Modern Family"
       ],
+      "movie_choices_de": [
+        "Parks and Recreation",
+        "How I Met Your Mother",
+        "Modern Family"
+      ],
+      "movie_choices_es": [
+        "Parks and Recreation",
+        "Cómo conocí a vuestra madre",
+        "Familia Moderna"
+      ],
+      "movie_choices_fr": [
+        "Parks and Recreation",
+        "How I Met Your Mother",
+        "Modern Family"
+      ],
+      "movie_choices_it": [
+        "Parks and Recreation",
+        "How I Met Your Mother",
+        "Modern Family"
+      ],
+      "movie_choices_nl": [
+        "Parks and Recreation",
+        "How I Met Your Mother",
+        "Modern Family"
+      ],
       "fun_fact": "“Parks And Recreation - Main Theme” by Geek Music is associated with TV series “Parks and Recreation”. The track was first released in 2017.",
       "fun_fact_de": "„Parks And Recreation - Main Theme“ von Geek Music ist mit der Fernsehserie „Parks and Recreation“ verbunden. Die Aufnahme erschien erstmals 2017.",
       "fun_fact_es": "«Parks And Recreation - Main Theme», de Geek Music, está relacionada con la serie «Parks and Recreation». La grabación apareció originalmente en 2017.",
@@ -25196,6 +28371,31 @@
         "Brooklyn Nine-Nine",
         "How I Met Your Mother"
       ],
+      "movie_choices_de": [
+        "The Office (US)",
+        "Brooklyn Nine-Nine",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_es": [
+        "The Office (US)",
+        "Brooklyn Nine-Nine",
+        "Cómo conocí a vuestra madre"
+      ],
+      "movie_choices_fr": [
+        "The Office (US)",
+        "Brooklyn Nine-Nine",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_it": [
+        "The Office (US)",
+        "Brooklyn Nine-Nine",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_nl": [
+        "The Office (US)",
+        "Brooklyn Nine-Nine",
+        "How I Met Your Mother"
+      ],
       "fun_fact": "“Brooklyn Nine-Nine” by Stuart Petty is associated with TV series “Brooklyn Nine-Nine”. The track was first released in 2018.",
       "fun_fact_de": "„Brooklyn Nine-Nine“ von Stuart Petty ist mit der Fernsehserie „Brooklyn Nine-Nine“ verbunden. Die Aufnahme erschien erstmals 2018.",
       "fun_fact_es": "«Brooklyn Nine-Nine», de Stuart Petty, está relacionada con la serie «Brooklyn Nine-Nine». La grabación apareció originalmente en 2018.",
@@ -25233,6 +28433,31 @@
       "uri_deezer": "deezer://track/4018045991",
       "movie": "It's Always Sunny in Philadelphia",
       "movie_choices": [
+        "The Office (US)",
+        "ER",
+        "It's Always Sunny in Philadelphia"
+      ],
+      "movie_choices_de": [
+        "The Office (US)",
+        "ER",
+        "It’s Always Sunny in Philadelphia"
+      ],
+      "movie_choices_es": [
+        "The Office (US)",
+        "Urgencias",
+        "It's Always Sunny in Philadelphia"
+      ],
+      "movie_choices_fr": [
+        "The Office (US)",
+        "Urgences",
+        "Philadelphia"
+      ],
+      "movie_choices_it": [
+        "The Office (US)",
+        "E.R. - Medici in prima linea",
+        "C'è sempre il sole a Philadelphia"
+      ],
+      "movie_choices_nl": [
         "The Office (US)",
         "ER",
         "It's Always Sunny in Philadelphia"
@@ -25344,6 +28569,31 @@
         "Dawson's Creek",
         "The Office (US)"
       ],
+      "movie_choices_de": [
+        "Cheers",
+        "Dawson’s Creek",
+        "The Office (US)"
+      ],
+      "movie_choices_es": [
+        "Cheers",
+        "Dawson's Creek",
+        "The Office (US)"
+      ],
+      "movie_choices_fr": [
+        "Cheers",
+        "Dawson",
+        "The Office (US)"
+      ],
+      "movie_choices_it": [
+        "Cin cin",
+        "Dawson's Creek",
+        "The Office (US)"
+      ],
+      "movie_choices_nl": [
+        "Cheers",
+        "Dawson's Creek",
+        "The Office (US)"
+      ],
       "fun_fact": "\"I Don't Want to Wait\" is a song written, recorded, and produced by American singer-songwriter Paula Cole. Cole wrote the song in mid-1996 and released it as second single from her second studio album, This Fire (1996), on October 14, 1997.",
       "fun_fact_de": "„I Don't Want to Wait“ von Paula Cole ist mit der Fernsehserie „Dawson's Creek“ verbunden. Die Aufnahme erschien erstmals 1996.",
       "fun_fact_es": "«I Don't Want to Wait», de Paula Cole, está relacionada con la serie «Dawson's Creek». La grabación apareció originalmente en 1996.",
@@ -25379,6 +28629,31 @@
       "uri_deezer": "deezer://track/570585",
       "movie": "One Tree Hill",
       "movie_choices": [
+        "Friends",
+        "One Tree Hill",
+        "Cheers"
+      ],
+      "movie_choices_de": [
+        "Friends",
+        "One Tree Hill",
+        "Cheers"
+      ],
+      "movie_choices_es": [
+        "Friends",
+        "One Tree Hill",
+        "Cheers"
+      ],
+      "movie_choices_fr": [
+        "Friends",
+        "Les Frères Scott",
+        "Cheers"
+      ],
+      "movie_choices_it": [
+        "Friends",
+        "One Tree Hill",
+        "Cin cin"
+      ],
+      "movie_choices_nl": [
         "Friends",
         "One Tree Hill",
         "Cheers"
@@ -25420,6 +28695,31 @@
       "uri_deezer": "deezer://track/26754081",
       "movie": "Gilmore Girls",
       "movie_choices": [
+        "Grey's Anatomy",
+        "The Big Bang Theory",
+        "Gilmore Girls"
+      ],
+      "movie_choices_de": [
+        "Grey's Anatomy",
+        "The Big Bang Theory",
+        "Gilmore Girls"
+      ],
+      "movie_choices_es": [
+        "Anatomía de Grey",
+        "The Big Bang Theory",
+        "Gilmore Girls"
+      ],
+      "movie_choices_fr": [
+        "Grey's Anatomy",
+        "The Big Bang Theory",
+        "Gilmore Girls"
+      ],
+      "movie_choices_it": [
+        "Grey's Anatomy",
+        "The Big Bang Theory",
+        "Una mamma per amica"
+      ],
+      "movie_choices_nl": [
         "Grey's Anatomy",
         "The Big Bang Theory",
         "Gilmore Girls"
@@ -25531,6 +28831,31 @@
         "30 Rock",
         "Full House"
       ],
+      "movie_choices_de": [
+        "The Office (US)",
+        "30 Rock",
+        "Full House"
+      ],
+      "movie_choices_es": [
+        "The Office (US)",
+        "30 Rock",
+        "Padres forzosos"
+      ],
+      "movie_choices_fr": [
+        "The Office (US)",
+        "30 Rock",
+        "La Fête à la maison"
+      ],
+      "movie_choices_it": [
+        "The Office (US)",
+        "30 Rock",
+        "Gli amici di papà"
+      ],
+      "movie_choices_nl": [
+        "The Office (US)",
+        "30 Rock",
+        "Full House"
+      ],
       "fun_fact": "“Page Off Intro / Theme From 30 Rock / Kenneth Chokes - Medley” by Jeff Richmond is associated with TV series “30 Rock”. The track was first released in 2010.",
       "fun_fact_de": "„Page Off Intro / Theme From 30 Rock / Kenneth Chokes - Medley“ von Jeff Richmond ist mit der Fernsehserie „30 Rock“ verbunden. Die Aufnahme erschien erstmals 2010.",
       "fun_fact_es": "«Page Off Intro / Theme From 30 Rock / Kenneth Chokes - Medley», de Jeff Richmond, está relacionada con la serie «30 Rock». La grabación apareció originalmente en 2010.",
@@ -25557,6 +28882,31 @@
       "uri_deezer": "deezer://track/33784661",
       "movie": "Arrested Development",
       "movie_choices": [
+        "Arrested Development",
+        "Friends",
+        "Seinfeld"
+      ],
+      "movie_choices_de": [
+        "Arrested Development",
+        "Friends",
+        "Seinfeld"
+      ],
+      "movie_choices_es": [
+        "Arrested Development",
+        "Friends",
+        "Seinfeld"
+      ],
+      "movie_choices_fr": [
+        "Arrested Development",
+        "Friends",
+        "Seinfeld"
+      ],
+      "movie_choices_it": [
+        "Arrested Development - Ti presento i miei",
+        "Friends",
+        "Seinfeld"
+      ],
+      "movie_choices_nl": [
         "Arrested Development",
         "Friends",
         "Seinfeld"
@@ -25593,6 +28943,31 @@
         "Seinfeld",
         "Friends"
       ],
+      "movie_choices_de": [
+        "The Office (US)",
+        "Seinfeld",
+        "Friends"
+      ],
+      "movie_choices_es": [
+        "The Office (US)",
+        "Seinfeld",
+        "Friends"
+      ],
+      "movie_choices_fr": [
+        "The Office (US)",
+        "Seinfeld",
+        "Friends"
+      ],
+      "movie_choices_it": [
+        "The Office (US)",
+        "Seinfeld",
+        "Friends"
+      ],
+      "movie_choices_nl": [
+        "The Office (US)",
+        "Seinfeld",
+        "Friends"
+      ],
       "fun_fact": "“Seinfeld” by TV Themes is associated with TV series “Seinfeld”. The track was first released in 2015.",
       "fun_fact_de": "„Seinfeld“ von TV Themes ist mit der Fernsehserie „Seinfeld“ verbunden. Die Aufnahme erschien erstmals 2015.",
       "fun_fact_es": "«Seinfeld», de TV Themes, está relacionada con la serie «Seinfeld». La grabación apareció originalmente en 2015.",
@@ -25619,6 +28994,31 @@
       "uri_deezer": "deezer://track/17502759",
       "movie": "Californication",
       "movie_choices": [
+        "How I Met Your Mother",
+        "Californication",
+        "The Big Bang Theory"
+      ],
+      "movie_choices_de": [
+        "How I Met Your Mother",
+        "Californication",
+        "The Big Bang Theory"
+      ],
+      "movie_choices_es": [
+        "Cómo conocí a vuestra madre",
+        "Californication",
+        "The Big Bang Theory"
+      ],
+      "movie_choices_fr": [
+        "How I Met Your Mother",
+        "Californication",
+        "The Big Bang Theory"
+      ],
+      "movie_choices_it": [
+        "How I Met Your Mother",
+        "Californication",
+        "The Big Bang Theory"
+      ],
+      "movie_choices_nl": [
         "How I Met Your Mother",
         "Californication",
         "The Big Bang Theory"
@@ -25659,6 +29059,31 @@
       "uri_deezer": "deezer://track/891160232",
       "movie": "24",
       "movie_choices": [
+        "24",
+        "Full House",
+        "Cheers"
+      ],
+      "movie_choices_de": [
+        "24",
+        "Full House",
+        "Cheers"
+      ],
+      "movie_choices_es": [
+        "24",
+        "Padres forzosos",
+        "Cheers"
+      ],
+      "movie_choices_fr": [
+        "24 Heures chrono",
+        "La Fête à la maison",
+        "Cheers"
+      ],
+      "movie_choices_it": [
+        "24",
+        "Gli amici di papà",
+        "Cin cin"
+      ],
+      "movie_choices_nl": [
         "24",
         "Full House",
         "Cheers"
@@ -25770,6 +29195,31 @@
         "The Office (US)",
         "Full House"
       ],
+      "movie_choices_de": [
+        "Desperate Housewives",
+        "The Office (US)",
+        "Full House"
+      ],
+      "movie_choices_es": [
+        "Desperate Housewives",
+        "The Office (US)",
+        "Padres forzosos"
+      ],
+      "movie_choices_fr": [
+        "Desperate Housewives",
+        "The Office (US)",
+        "La Fête à la maison"
+      ],
+      "movie_choices_it": [
+        "Desperate Housewives",
+        "The Office (US)",
+        "Gli amici di papà"
+      ],
+      "movie_choices_nl": [
+        "Desperate Housewives",
+        "The Office (US)",
+        "Full House"
+      ],
       "fun_fact": "“Desperate Housewives Theme” by Danny Elfman is associated with TV series “Desperate Housewives”. The track was first released in 2004.",
       "fun_fact_de": "„Desperate Housewives Theme“ von Danny Elfman ist mit der Fernsehserie „Desperate Housewives“ verbunden. Die Aufnahme erschien erstmals 2004.",
       "fun_fact_es": "«Desperate Housewives Theme», de Danny Elfman, está relacionada con la serie «Desperate Housewives». La grabación apareció originalmente en 2004.",
@@ -25795,6 +29245,31 @@
       "uri_deezer": "deezer://track/4315934",
       "movie": "Sex and the City",
       "movie_choices": [
+        "Sex and the City",
+        "Scrubs",
+        "Seinfeld"
+      ],
+      "movie_choices_de": [
+        "Sex and the City",
+        "Scrubs",
+        "Seinfeld"
+      ],
+      "movie_choices_es": [
+        "Sex and the City",
+        "Scrubs",
+        "Seinfeld"
+      ],
+      "movie_choices_fr": [
+        "Sex and the City",
+        "Scrubs",
+        "Seinfeld"
+      ],
+      "movie_choices_it": [
+        "Sex and the City",
+        "Scrubs - Medici ai primi ferri",
+        "Seinfeld"
+      ],
+      "movie_choices_nl": [
         "Sex and the City",
         "Scrubs",
         "Seinfeld"
@@ -25831,6 +29306,31 @@
         "Once Upon a Time",
         "Friends"
       ],
+      "movie_choices_de": [
+        "Full House",
+        "Once Upon a Time – Es war einmal …",
+        "Friends"
+      ],
+      "movie_choices_es": [
+        "Padres forzosos",
+        "Érase una vez",
+        "Friends"
+      ],
+      "movie_choices_fr": [
+        "La Fête à la maison",
+        "Once Upon a Time",
+        "Friends"
+      ],
+      "movie_choices_it": [
+        "Gli amici di papà",
+        "C'era una volta",
+        "Friends"
+      ],
+      "movie_choices_nl": [
+        "Full House",
+        "Once Upon a Time",
+        "Friends"
+      ],
       "fun_fact": "“Once Upon A Time” by TV Themes is associated with TV series “Once Upon a Time”. The track was first released in 2015.",
       "fun_fact_de": "„Once Upon A Time“ von TV Themes ist mit der Fernsehserie „Once Upon a Time“ verbunden. Die Aufnahme erschien erstmals 2015.",
       "fun_fact_es": "«Once Upon A Time», de TV Themes, está relacionada con la serie «Once Upon a Time». La grabación apareció originalmente en 2015.",
@@ -25862,6 +29362,31 @@
       "uri_deezer": "deezer://track/69001869",
       "movie": "Vikings",
       "movie_choices": [
+        "Modern Family",
+        "How I Met Your Mother",
+        "Vikings"
+      ],
+      "movie_choices_de": [
+        "Modern Family",
+        "How I Met Your Mother",
+        "Vikings"
+      ],
+      "movie_choices_es": [
+        "Familia Moderna",
+        "Cómo conocí a vuestra madre",
+        "Vikingos"
+      ],
+      "movie_choices_fr": [
+        "Modern Family",
+        "How I Met Your Mother",
+        "Vikings"
+      ],
+      "movie_choices_it": [
+        "Modern Family",
+        "How I Met Your Mother",
+        "Vikings"
+      ],
+      "movie_choices_nl": [
         "Modern Family",
         "How I Met Your Mother",
         "Vikings"
@@ -25907,6 +29432,31 @@
         "Xena: Warrior Princess",
         "How I Met Your Mother"
       ],
+      "movie_choices_de": [
+        "The Big Bang Theory",
+        "Xena – Die Kriegerprinzessin",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_es": [
+        "The Big Bang Theory",
+        "Xena: la princesa guerrera",
+        "Cómo conocí a vuestra madre"
+      ],
+      "movie_choices_fr": [
+        "The Big Bang Theory",
+        "Xena, la guerrière",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_it": [
+        "The Big Bang Theory",
+        "Xena - Principessa guerriera",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_nl": [
+        "The Big Bang Theory",
+        "Xena: Warrior Princess",
+        "How I Met Your Mother"
+      ],
       "fun_fact": "“Main Title” by Joseph Loduca is associated with TV series “Xena: Warrior Princess”. The track was first released in 1995.",
       "fun_fact_de": "„Main Title“ von Joseph Loduca ist mit der Fernsehserie „Xena: Warrior Princess“ verbunden. Die Aufnahme erschien erstmals 1995.",
       "fun_fact_es": "«Main Title», de Joseph Loduca, está relacionada con la serie «Xena: Warrior Princess». La grabación apareció originalmente en 1995.",
@@ -25944,6 +29494,31 @@
       "uri_deezer": "deezer://track/1383425272",
       "movie": "Justified",
       "movie_choices": [
+        "Justified",
+        "Grey's Anatomy",
+        "The Office (US)"
+      ],
+      "movie_choices_de": [
+        "Justified",
+        "Grey's Anatomy",
+        "The Office (US)"
+      ],
+      "movie_choices_es": [
+        "Justified",
+        "Anatomía de Grey",
+        "The Office (US)"
+      ],
+      "movie_choices_fr": [
+        "Justified",
+        "Grey's Anatomy",
+        "The Office (US)"
+      ],
+      "movie_choices_it": [
+        "Justified",
+        "Grey's Anatomy",
+        "The Office (US)"
+      ],
+      "movie_choices_nl": [
         "Justified",
         "Grey's Anatomy",
         "The Office (US)"
@@ -25989,6 +29564,31 @@
         "ER",
         "Seinfeld"
       ],
+      "movie_choices_de": [
+        "Fargo",
+        "ER",
+        "Seinfeld"
+      ],
+      "movie_choices_es": [
+        "Fargo",
+        "Urgencias",
+        "Seinfeld"
+      ],
+      "movie_choices_fr": [
+        "Fargo",
+        "Urgences",
+        "Seinfeld"
+      ],
+      "movie_choices_it": [
+        "Fargo",
+        "E.R. - Medici in prima linea",
+        "Seinfeld"
+      ],
+      "movie_choices_nl": [
+        "Fargo",
+        "ER",
+        "Seinfeld"
+      ],
       "fun_fact": "“Bemidji, MN (Fargo Series Main Theme)” by Jeff Russo, Adam Klemens, Fargo Television Orchestra is associated with TV series “Fargo”. The track was first released in 2014.",
       "fun_fact_de": "„Bemidji, MN (Fargo Series Main Theme)“ von Jeff Russo, Adam Klemens, Fargo Television Orchestra ist mit der Fernsehserie „Fargo“ verbunden. Die Aufnahme erschien erstmals 2014.",
       "fun_fact_es": "«Bemidji, MN (Fargo Series Main Theme)», de Jeff Russo, Adam Klemens, Fargo Television Orchestra, está relacionada con la serie «Fargo». La grabación apareció originalmente en 2014.",
@@ -26016,6 +29616,31 @@
       "uri_deezer": "deezer://track/113489502",
       "movie": "Scooby-Doo",
       "movie_choices": [
+        "Scooby-Doo",
+        "Full House",
+        "Cheers"
+      ],
+      "movie_choices_de": [
+        "Scooby-Doo",
+        "Full House",
+        "Cheers"
+      ],
+      "movie_choices_es": [
+        "Scooby-Doo",
+        "Padres forzosos",
+        "Cheers"
+      ],
+      "movie_choices_fr": [
+        "Scooby-Doo",
+        "La Fête à la maison",
+        "Cheers"
+      ],
+      "movie_choices_it": [
+        "Scooby-Doo",
+        "Gli amici di papà",
+        "Cin cin"
+      ],
+      "movie_choices_nl": [
         "Scooby-Doo",
         "Full House",
         "Cheers"
@@ -26113,6 +29738,31 @@
       "uri_deezer": "deezer://track/113489542",
       "movie": "Inspector Gadget",
       "movie_choices": [
+        "Inspector Gadget",
+        "Grey's Anatomy",
+        "Full House"
+      ],
+      "movie_choices_de": [
+        "Inspector Gadget",
+        "Grey's Anatomy",
+        "Full House"
+      ],
+      "movie_choices_es": [
+        "Inspector Gadget",
+        "Anatomía de Grey",
+        "Padres forzosos"
+      ],
+      "movie_choices_fr": [
+        "Inspecteur Gadget",
+        "Grey's Anatomy",
+        "La Fête à la maison"
+      ],
+      "movie_choices_it": [
+        "L'ispettore Gadget",
+        "Grey's Anatomy",
+        "Gli amici di papà"
+      ],
+      "movie_choices_nl": [
         "Inspector Gadget",
         "Grey's Anatomy",
         "Full House"
@@ -26325,6 +29975,31 @@
         "The Big Bang Theory",
         "Scrubs"
       ],
+      "movie_choices_de": [
+        "Roseanne",
+        "The Big Bang Theory",
+        "Scrubs"
+      ],
+      "movie_choices_es": [
+        "Roseanne",
+        "The Big Bang Theory",
+        "Scrubs"
+      ],
+      "movie_choices_fr": [
+        "Roseanne",
+        "The Big Bang Theory",
+        "Scrubs"
+      ],
+      "movie_choices_it": [
+        "Pappa e ciccia",
+        "The Big Bang Theory",
+        "Scrubs - Medici ai primi ferri"
+      ],
+      "movie_choices_nl": [
+        "Roseanne",
+        "The Big Bang Theory",
+        "Scrubs"
+      ],
       "fun_fact": "“Roseanne” by TV Themes is associated with TV series “Roseanne”. The track was first released in 2015.",
       "fun_fact_de": "„Roseanne“ von TV Themes ist mit der Fernsehserie „Roseanne“ verbunden. Die Aufnahme erschien erstmals 2015.",
       "fun_fact_es": "«Roseanne», de TV Themes, está relacionada con la serie «Roseanne». La grabación apareció originalmente en 2015.",
@@ -26362,6 +30037,31 @@
       "uri_deezer": "deezer://track/685881",
       "movie": "Friends",
       "movie_choices": [
+        "Scrubs",
+        "Grey's Anatomy",
+        "Friends"
+      ],
+      "movie_choices_de": [
+        "Scrubs",
+        "Grey's Anatomy",
+        "Friends"
+      ],
+      "movie_choices_es": [
+        "Scrubs",
+        "Anatomía de Grey",
+        "Friends"
+      ],
+      "movie_choices_fr": [
+        "Scrubs",
+        "Grey's Anatomy",
+        "Friends"
+      ],
+      "movie_choices_it": [
+        "Scrubs - Medici ai primi ferri",
+        "Grey's Anatomy",
+        "Friends"
+      ],
+      "movie_choices_nl": [
         "Scrubs",
         "Grey's Anatomy",
         "Friends"
@@ -26594,6 +30294,31 @@
         "Ballers",
         "Cheers"
       ],
+      "movie_choices_de": [
+        "Friends",
+        "Ballers",
+        "Cheers"
+      ],
+      "movie_choices_es": [
+        "Friends",
+        "Ballers",
+        "Cheers"
+      ],
+      "movie_choices_fr": [
+        "Friends",
+        "Ballers",
+        "Cheers"
+      ],
+      "movie_choices_it": [
+        "Friends",
+        "Ballers",
+        "Cin cin"
+      ],
+      "movie_choices_nl": [
+        "Friends",
+        "Ballers",
+        "Cheers"
+      ],
       "fun_fact": "\"Right Above It\" is a hip hop song by American rapper Lil Wayne, released as the first single off his eighth studio album, I Am Not a Human Being (2010).",
       "fun_fact_de": "„Right Above It“ von Lil Wayne, Drake ist mit der Fernsehserie „Ballers“ verbunden. Die Aufnahme erschien erstmals 2010.",
       "fun_fact_es": "«Right Above It», de Lil Wayne, Drake, está relacionada con la serie «Ballers». La grabación apareció originalmente en 2010.",
@@ -26690,6 +30415,31 @@
         "Modern Family",
         "The Office (US)"
       ],
+      "movie_choices_de": [
+        "The Office (UK)",
+        "Modern Family",
+        "The Office (US)"
+      ],
+      "movie_choices_es": [
+        "The Office (UK)",
+        "Familia Moderna",
+        "The Office (US)"
+      ],
+      "movie_choices_fr": [
+        "The Office (UK)",
+        "Modern Family",
+        "The Office (US)"
+      ],
+      "movie_choices_it": [
+        "The Office (UK)",
+        "Modern Family",
+        "The Office (US)"
+      ],
+      "movie_choices_nl": [
+        "The Office (UK)",
+        "Modern Family",
+        "The Office (US)"
+      ],
       "fun_fact": "\"Handbags and Gladrags\" is a song written in 1967 by Mike d'Abo, who was then the lead singer of Manfred Mann.",
       "fun_fact_de": "„Handbags And Gladrags“ von Stereophonics ist mit der Fernsehserie „The Office (UK)“ verbunden. Die Aufnahme erschien erstmals 2001.",
       "fun_fact_es": "«Handbags And Gladrags», de Stereophonics, está relacionada con la serie «The Office (UK)». La grabación apareció originalmente en 2001.",
@@ -26730,6 +30480,31 @@
         "Seinfeld",
         "Family Guy"
       ],
+      "movie_choices_de": [
+        "ER",
+        "Seinfeld",
+        "Family Guy"
+      ],
+      "movie_choices_es": [
+        "Urgencias",
+        "Seinfeld",
+        "Padre de familia"
+      ],
+      "movie_choices_fr": [
+        "Urgences",
+        "Seinfeld",
+        "Les Griffin"
+      ],
+      "movie_choices_it": [
+        "E.R. - Medici in prima linea",
+        "Seinfeld",
+        "I Griffin"
+      ],
+      "movie_choices_nl": [
+        "ER",
+        "Seinfeld",
+        "Family Guy"
+      ],
       "fun_fact": "“Family Guy Main Title” by Family Guy is associated with TV series “Family Guy”. The track was first released in 2016.",
       "fun_fact_de": "„Family Guy Main Title“ von Family Guy ist mit der Fernsehserie „Family Guy“ verbunden. Die Aufnahme erschien erstmals 2016.",
       "fun_fact_es": "«Family Guy Main Title», de Family Guy, está relacionada con la serie «Family Guy». La grabación apareció originalmente en 2016.",
@@ -26761,6 +30536,31 @@
       "uri_deezer": "deezer://track/14457219",
       "movie": "The Muppet Show",
       "movie_choices": [
+        "Grey's Anatomy",
+        "Seinfeld",
+        "The Muppet Show"
+      ],
+      "movie_choices_de": [
+        "Grey's Anatomy",
+        "Seinfeld",
+        "Die Muppet Show"
+      ],
+      "movie_choices_es": [
+        "Anatomía de Grey",
+        "Seinfeld",
+        "El show de los Muppets"
+      ],
+      "movie_choices_fr": [
+        "Grey's Anatomy",
+        "Seinfeld",
+        "Le Muppet Show"
+      ],
+      "movie_choices_it": [
+        "Grey's Anatomy",
+        "Seinfeld",
+        "Muppet Show"
+      ],
+      "movie_choices_nl": [
         "Grey's Anatomy",
         "Seinfeld",
         "The Muppet Show"
@@ -26806,6 +30606,31 @@
         "Modern Family",
         "The Office (US)"
       ],
+      "movie_choices_de": [
+        "Flipper",
+        "Modern Family",
+        "The Office (US)"
+      ],
+      "movie_choices_es": [
+        "Flipper",
+        "Familia Moderna",
+        "The Office (US)"
+      ],
+      "movie_choices_fr": [
+        "Flipper le dauphin",
+        "Modern Family",
+        "The Office (US)"
+      ],
+      "movie_choices_it": [
+        "Flipper",
+        "Modern Family",
+        "The Office (US)"
+      ],
+      "movie_choices_nl": [
+        "Flipper",
+        "Modern Family",
+        "The Office (US)"
+      ],
       "fun_fact": "“Flipper le dauphin” by The Towenda Choir Orchestra is associated with TV series “Flipper”. The track was first released in 2008.",
       "fun_fact_de": "„Flipper le dauphin“ von The Towenda Choir Orchestra ist mit der Fernsehserie „Flipper“ verbunden. Die Aufnahme erschien erstmals 2008.",
       "fun_fact_es": "«Flipper le dauphin», de The Towenda Choir Orchestra, está relacionada con la serie «Flipper». La grabación apareció originalmente en 2008.",
@@ -26843,6 +30668,31 @@
       "uri_deezer": "deezer://track/62091162",
       "movie": "Full House",
       "movie_choices": [
+        "Full House",
+        "Friends",
+        "Scrubs"
+      ],
+      "movie_choices_de": [
+        "Full House",
+        "Friends",
+        "Scrubs"
+      ],
+      "movie_choices_es": [
+        "Padres forzosos",
+        "Friends",
+        "Scrubs"
+      ],
+      "movie_choices_fr": [
+        "La Fête à la maison",
+        "Friends",
+        "Scrubs"
+      ],
+      "movie_choices_it": [
+        "Gli amici di papà",
+        "Friends",
+        "Scrubs - Medici ai primi ferri"
+      ],
+      "movie_choices_nl": [
         "Full House",
         "Friends",
         "Scrubs"
@@ -27140,6 +30990,31 @@
         "Scrubs",
         "Sherlock"
       ],
+      "movie_choices_de": [
+        "Cheers",
+        "Scrubs",
+        "Sherlock"
+      ],
+      "movie_choices_es": [
+        "Cheers",
+        "Scrubs",
+        "Sherlock"
+      ],
+      "movie_choices_fr": [
+        "Cheers",
+        "Scrubs",
+        "Sherlock"
+      ],
+      "movie_choices_it": [
+        "Cin cin",
+        "Scrubs - Medici ai primi ferri",
+        "Sherlock"
+      ],
+      "movie_choices_nl": [
+        "Cheers",
+        "Scrubs",
+        "Sherlock"
+      ],
       "fun_fact": "“The Game is On” by David Arnold & Michael Price is associated with TV series “Sherlock”. The track was first released in 2012.",
       "fun_fact_de": "„The Game is On“ von David Arnold & Michael Price ist mit der Fernsehserie „Sherlock“ verbunden. Die Aufnahme erschien erstmals 2012.",
       "fun_fact_es": "«The Game is On», de David Arnold & Michael Price, está relacionada con la serie «Sherlock». La grabación apareció originalmente en 2012.",
@@ -27177,6 +31052,31 @@
       "uri_deezer": "deezer://track/3256172991",
       "movie": "Teletubbies",
       "movie_choices": [
+        "Grey's Anatomy",
+        "Teletubbies",
+        "ER"
+      ],
+      "movie_choices_de": [
+        "Grey's Anatomy",
+        "Teletubbies",
+        "ER"
+      ],
+      "movie_choices_es": [
+        "Anatomía de Grey",
+        "Teletubbies",
+        "Urgencias"
+      ],
+      "movie_choices_fr": [
+        "Grey's Anatomy",
+        "Les Télétubbies",
+        "Urgences"
+      ],
+      "movie_choices_it": [
+        "Grey's Anatomy",
+        "Teletubbies",
+        "E.R. - Medici in prima linea"
+      ],
+      "movie_choices_nl": [
         "Grey's Anatomy",
         "Teletubbies",
         "ER"
@@ -27222,6 +31122,31 @@
         "Friends",
         "Supergirl"
       ],
+      "movie_choices_de": [
+        "ER",
+        "Friends",
+        "Supergirl"
+      ],
+      "movie_choices_es": [
+        "Urgencias",
+        "Friends",
+        "Supergirl"
+      ],
+      "movie_choices_fr": [
+        "Urgences",
+        "Friends",
+        "Supergirl"
+      ],
+      "movie_choices_it": [
+        "E.R. - Medici in prima linea",
+        "Friends",
+        "Supergirl"
+      ],
+      "movie_choices_nl": [
+        "ER",
+        "Friends",
+        "Supergirl"
+      ],
       "fun_fact": "“Theme from Supergirl” by Blake Neely is associated with TV series “Supergirl”. The track was first released in 2016.",
       "fun_fact_de": "„Theme from Supergirl“ von Blake Neely ist mit der Fernsehserie „Supergirl“ verbunden. Die Aufnahme erschien erstmals 2016.",
       "fun_fact_es": "«Theme from Supergirl», de Blake Neely, está relacionada con la serie «Supergirl». La grabación apareció originalmente en 2016.",
@@ -27258,6 +31183,31 @@
       "uri_deezer": "deezer://track/647740092",
       "movie": "Arrow",
       "movie_choices": [
+        "Modern Family",
+        "Friends",
+        "Arrow"
+      ],
+      "movie_choices_de": [
+        "Modern Family",
+        "Friends",
+        "Arrow"
+      ],
+      "movie_choices_es": [
+        "Familia Moderna",
+        "Friends",
+        "Arrow"
+      ],
+      "movie_choices_fr": [
+        "Modern Family",
+        "Friends",
+        "Arrow"
+      ],
+      "movie_choices_it": [
+        "Modern Family",
+        "Friends",
+        "Arrow"
+      ],
+      "movie_choices_nl": [
         "Modern Family",
         "Friends",
         "Arrow"
@@ -27299,6 +31249,31 @@
       "uri_deezer": "deezer://track/405753232",
       "movie": "Teen Wolf",
       "movie_choices": [
+        "Teen Wolf",
+        "Cheers",
+        "Seinfeld"
+      ],
+      "movie_choices_de": [
+        "Teen Wolf",
+        "Cheers",
+        "Seinfeld"
+      ],
+      "movie_choices_es": [
+        "Teen Wolf",
+        "Cheers",
+        "Seinfeld"
+      ],
+      "movie_choices_fr": [
+        "Teen Wolf",
+        "Cheers",
+        "Seinfeld"
+      ],
+      "movie_choices_it": [
+        "Teen Wolf",
+        "Cin cin",
+        "Seinfeld"
+      ],
+      "movie_choices_nl": [
         "Teen Wolf",
         "Cheers",
         "Seinfeld"
@@ -27531,6 +31506,31 @@
         "Riverdale",
         "The Office (US)"
       ],
+      "movie_choices_de": [
+        "Seinfeld",
+        "Riverdale",
+        "The Office (US)"
+      ],
+      "movie_choices_es": [
+        "Seinfeld",
+        "Riverdale",
+        "The Office (US)"
+      ],
+      "movie_choices_fr": [
+        "Seinfeld",
+        "Riverdale",
+        "The Office (US)"
+      ],
+      "movie_choices_it": [
+        "Seinfeld",
+        "Riverdale",
+        "The Office (US)"
+      ],
+      "movie_choices_nl": [
+        "Seinfeld",
+        "Riverdale",
+        "The Office (US)"
+      ],
       "fun_fact": "“Riverdale” by Blake Neely is associated with TV series “Riverdale”. The track was first released in 2017.",
       "fun_fact_de": "„Riverdale“ von Blake Neely ist mit der Fernsehserie „Riverdale“ verbunden. Die Aufnahme erschien erstmals 2017.",
       "fun_fact_es": "«Riverdale», de Blake Neely, está relacionada con la serie «Riverdale». La grabación apareció originalmente en 2017.",
@@ -27568,6 +31568,31 @@
       "uri_deezer": "deezer://track/11007001",
       "movie": "Pretty Little Liars",
       "movie_choices": [
+        "The Office (US)",
+        "How I Met Your Mother",
+        "Pretty Little Liars"
+      ],
+      "movie_choices_de": [
+        "The Office (US)",
+        "How I Met Your Mother",
+        "Pretty Little Liars"
+      ],
+      "movie_choices_es": [
+        "The Office (US)",
+        "Cómo conocí a vuestra madre",
+        "Pretty Little Liars"
+      ],
+      "movie_choices_fr": [
+        "The Office (US)",
+        "How I Met Your Mother",
+        "Pretty Little Liars"
+      ],
+      "movie_choices_it": [
+        "The Office (US)",
+        "How I Met Your Mother",
+        "Pretty Little Liars"
+      ],
+      "movie_choices_nl": [
         "The Office (US)",
         "How I Met Your Mother",
         "Pretty Little Liars"
@@ -27613,6 +31638,31 @@
         "Full House",
         "Veronica Mars"
       ],
+      "movie_choices_de": [
+        "Friends",
+        "Full House",
+        "Veronica Mars"
+      ],
+      "movie_choices_es": [
+        "Friends",
+        "Padres forzosos",
+        "Veronica Mars"
+      ],
+      "movie_choices_fr": [
+        "Friends",
+        "La Fête à la maison",
+        "Veronica Mars"
+      ],
+      "movie_choices_it": [
+        "Friends",
+        "Gli amici di papà",
+        "Veronica Mars"
+      ],
+      "movie_choices_nl": [
+        "Friends",
+        "Full House",
+        "Veronica Mars"
+      ],
       "fun_fact": "\"We Used to Be Friends\" is a song by American alternative rock band the Dandy Warhols. It was released as the lead single from their fourth studio album, Welcome to the Monkey House, in May 2003.",
       "fun_fact_de": "„We Used To Be Friends“ von The Dandy Warhols ist mit der Fernsehserie „Veronica Mars“ verbunden. Die Aufnahme erschien erstmals 2003.",
       "fun_fact_es": "«We Used To Be Friends», de The Dandy Warhols, está relacionada con la serie «Veronica Mars». La grabación apareció originalmente en 2003.",
@@ -27640,6 +31690,31 @@
       "uri_deezer": "deezer://track/16607564",
       "movie": "The Walking Dead",
       "movie_choices": [
+        "The Big Bang Theory",
+        "The Walking Dead",
+        "Modern Family"
+      ],
+      "movie_choices_de": [
+        "The Big Bang Theory",
+        "The Walking Dead",
+        "Modern Family"
+      ],
+      "movie_choices_es": [
+        "The Big Bang Theory",
+        "The Walking Dead",
+        "Familia Moderna"
+      ],
+      "movie_choices_fr": [
+        "The Big Bang Theory",
+        "The Walking Dead",
+        "Modern Family"
+      ],
+      "movie_choices_it": [
+        "The Big Bang Theory",
+        "The Walking Dead",
+        "Modern Family"
+      ],
+      "movie_choices_nl": [
         "The Big Bang Theory",
         "The Walking Dead",
         "Modern Family"
@@ -27685,6 +31760,31 @@
         "Orphan Black",
         "Cheers"
       ],
+      "movie_choices_de": [
+        "Scrubs",
+        "Orphan Black",
+        "Cheers"
+      ],
+      "movie_choices_es": [
+        "Scrubs",
+        "Orphan Black",
+        "Cheers"
+      ],
+      "movie_choices_fr": [
+        "Scrubs",
+        "Orphan Black",
+        "Cheers"
+      ],
+      "movie_choices_it": [
+        "Scrubs - Medici ai primi ferri",
+        "Orphan Black",
+        "Cin cin"
+      ],
+      "movie_choices_nl": [
+        "Scrubs",
+        "Orphan Black",
+        "Cheers"
+      ],
       "fun_fact": "“Orphan Black Theme” by Two Fingers is associated with TV series “Orphan Black”. The track was first released in 2015.",
       "fun_fact_de": "„Orphan Black Theme“ von Two Fingers ist mit der Fernsehserie „Orphan Black“ verbunden. Die Aufnahme erschien erstmals 2015.",
       "fun_fact_es": "«Orphan Black Theme», de Two Fingers, está relacionada con la serie «Orphan Black». La grabación apareció originalmente en 2015.",
@@ -27722,6 +31822,31 @@
       "uri_deezer": "deezer://track/118188506",
       "movie": "Fringe",
       "movie_choices": [
+        "Fringe",
+        "The Big Bang Theory",
+        "Seinfeld"
+      ],
+      "movie_choices_de": [
+        "Fringe – Grenzfälle des FBI",
+        "The Big Bang Theory",
+        "Seinfeld"
+      ],
+      "movie_choices_es": [
+        "Fringe",
+        "The Big Bang Theory",
+        "Seinfeld"
+      ],
+      "movie_choices_fr": [
+        "Fringe",
+        "The Big Bang Theory",
+        "Seinfeld"
+      ],
+      "movie_choices_it": [
+        "Fringe",
+        "The Big Bang Theory",
+        "Seinfeld"
+      ],
+      "movie_choices_nl": [
         "Fringe",
         "The Big Bang Theory",
         "Seinfeld"
@@ -27811,6 +31936,31 @@
         "Modern Family",
         "Full House"
       ],
+      "movie_choices_de": [
+        "Heroes",
+        "Modern Family",
+        "Full House"
+      ],
+      "movie_choices_es": [
+        "Héroes",
+        "Familia Moderna",
+        "Padres forzosos"
+      ],
+      "movie_choices_fr": [
+        "Heroes",
+        "Modern Family",
+        "La Fête à la maison"
+      ],
+      "movie_choices_it": [
+        "Heroes",
+        "Modern Family",
+        "Gli amici di papà"
+      ],
+      "movie_choices_nl": [
+        "Heroes",
+        "Modern Family",
+        "Full House"
+      ],
       "fun_fact": "“Heroes (Main Theme)” by TV Theme Song Library is associated with TV series “Heroes”. The track was first released in 2017.",
       "fun_fact_de": "„Heroes (Main Theme)“ von TV Theme Song Library ist mit der Fernsehserie „Heroes“ verbunden. Die Aufnahme erschien erstmals 2017.",
       "fun_fact_es": "«Heroes (Main Theme)», de TV Theme Song Library, está relacionada con la serie «Heroes». La grabación apareció originalmente en 2017.",
@@ -27852,6 +32002,31 @@
         "The Big Bang Theory",
         "Scrubs"
       ],
+      "movie_choices_de": [
+        "Punky Brewster",
+        "The Big Bang Theory",
+        "Scrubs"
+      ],
+      "movie_choices_es": [
+        "Punky Brewster",
+        "The Big Bang Theory",
+        "Scrubs"
+      ],
+      "movie_choices_fr": [
+        "Punky Brewster",
+        "The Big Bang Theory",
+        "Scrubs"
+      ],
+      "movie_choices_it": [
+        "Punky Brewster",
+        "The Big Bang Theory",
+        "Scrubs - Medici ai primi ferri"
+      ],
+      "movie_choices_nl": [
+        "Punky Brewster",
+        "The Big Bang Theory",
+        "Scrubs"
+      ],
       "fun_fact": "“Punky Brewster Theme (TV Version)” by Gary Portnoy is associated with TV series “Punky Brewster”. The track was first released in 2007.",
       "fun_fact_de": "„Punky Brewster Theme (TV Version)“ von Gary Portnoy ist mit der Fernsehserie „Punky Brewster“ verbunden. Die Aufnahme erschien erstmals 2007.",
       "fun_fact_es": "«Punky Brewster Theme (TV Version)», de Gary Portnoy, está relacionada con la serie «Punky Brewster». La grabación apareció originalmente en 2007.",
@@ -27879,6 +32054,31 @@
       "uri_deezer": "deezer://track/386294061",
       "movie": "How I Met Your Mother",
       "movie_choices": [
+        "The Office (US)",
+        "ER",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_de": [
+        "The Office (US)",
+        "ER",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_es": [
+        "The Office (US)",
+        "Urgencias",
+        "Cómo conocí a vuestra madre"
+      ],
+      "movie_choices_fr": [
+        "The Office (US)",
+        "Urgences",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_it": [
+        "The Office (US)",
+        "E.R. - Medici in prima linea",
+        "How I Met Your Mother"
+      ],
+      "movie_choices_nl": [
         "The Office (US)",
         "ER",
         "How I Met Your Mother"
@@ -27914,6 +32114,31 @@
         "Friends",
         "Sex and the City"
       ],
+      "movie_choices_de": [
+        "Grey's Anatomy",
+        "Friends",
+        "Sex and the City"
+      ],
+      "movie_choices_es": [
+        "Anatomía de Grey",
+        "Friends",
+        "Sex and the City"
+      ],
+      "movie_choices_fr": [
+        "Grey's Anatomy",
+        "Friends",
+        "Sex and the City"
+      ],
+      "movie_choices_it": [
+        "Grey's Anatomy",
+        "Friends",
+        "Sex and the City"
+      ],
+      "movie_choices_nl": [
+        "Grey's Anatomy",
+        "Friends",
+        "Sex and the City"
+      ],
       "fun_fact": "“Sex & the City (Main Theme)” by TV Themes is associated with TV series “Sex and the City”. The track was first released in 2017.",
       "fun_fact_de": "„Sex & the City (Main Theme)“ von TV Themes ist mit der Fernsehserie „Sex and the City“ verbunden. Die Aufnahme erschien erstmals 2017.",
       "fun_fact_es": "«Sex & the City (Main Theme)», de TV Themes, está relacionada con la serie «Sex and the City». La grabación apareció originalmente en 2017.",
@@ -27941,6 +32166,31 @@
       "uri_deezer": "deezer://track/60021001",
       "movie": "Dirty Dancing",
       "movie_choices": [
+        "Titanic",
+        "Dirty Dancing",
+        "The Greatest Showman"
+      ],
+      "movie_choices_de": [
+        "Titanic",
+        "Dirty Dancing",
+        "The Greatest Showman"
+      ],
+      "movie_choices_es": [
+        "Titanic",
+        "Dirty Dancing",
+        "El gran showman"
+      ],
+      "movie_choices_fr": [
+        "Titanic",
+        "Dirty Dancing",
+        "The Greatest Showman"
+      ],
+      "movie_choices_it": [
+        "Titanic",
+        "Dirty Dancing (Balli proibiti)",
+        "The Greatest Showman"
+      ],
+      "movie_choices_nl": [
         "Titanic",
         "Dirty Dancing",
         "The Greatest Showman"
@@ -27982,6 +32232,31 @@
       "uri_deezer": "deezer://track/3098301",
       "movie": "Pretty Woman",
       "movie_choices": [
+        "Titanic",
+        "Notting Hill",
+        "Pretty Woman"
+      ],
+      "movie_choices_de": [
+        "Titanic",
+        "Notting Hill",
+        "Pretty Woman"
+      ],
+      "movie_choices_es": [
+        "Titanic",
+        "Notting Hill",
+        "Pretty Woman"
+      ],
+      "movie_choices_fr": [
+        "Titanic",
+        "Coup de foudre à Notting Hill",
+        "Pretty Woman"
+      ],
+      "movie_choices_it": [
+        "Titanic",
+        "Notting Hill",
+        "Pretty Woman"
+      ],
+      "movie_choices_nl": [
         "Titanic",
         "Notting Hill",
         "Pretty Woman"
@@ -28158,6 +32433,31 @@
         "A Star Is Born (2018)",
         "La La Land"
       ],
+      "movie_choices_de": [
+        "Pretty Woman",
+        "A Star Is Born (2018)",
+        "La La Land"
+      ],
+      "movie_choices_es": [
+        "Pretty Woman",
+        "Ha nacido una estrella (2018)",
+        "La La Land"
+      ],
+      "movie_choices_fr": [
+        "Pretty Woman",
+        "Une étoile est née (2018)",
+        "La La Land"
+      ],
+      "movie_choices_it": [
+        "Pretty Woman",
+        "A Star Is Born (2018)",
+        "La La Land"
+      ],
+      "movie_choices_nl": [
+        "Pretty Woman",
+        "A Star Is Born (2018)",
+        "La La Land"
+      ],
       "fun_fact": "\"Shallow\" is a song performed by American singer Lady Gaga and American actor and filmmaker Bradley Cooper.",
       "fun_fact_de": "Shallow (in der Bedeutung „flache Gewässer“) ist ein von Lady Gaga, Mark Ronson, Andrew Wyatt und Anthony Rossomando geschriebener Country-Pop-Song.",
       "fun_fact_es": "«Shallow» es una canción interpretada por Lady Gaga y Bradley Cooper para la película A Star Is Born (2018), dirigida por Cooper y protagonizada por ambos. Fue lanzada el 27 de septiembre de 2018 como primer sencillo de la banda sonora.",
@@ -28255,6 +32555,31 @@
       "uri_deezer": "deezer://track/1043544",
       "movie": "Dirty Dancing",
       "movie_choices": [
+        "Pretty Woman",
+        "Moulin Rouge!",
+        "Dirty Dancing"
+      ],
+      "movie_choices_de": [
+        "Pretty Woman",
+        "Moulin Rouge!",
+        "Dirty Dancing"
+      ],
+      "movie_choices_es": [
+        "Pretty Woman",
+        "Moulin Rouge!",
+        "Dirty Dancing"
+      ],
+      "movie_choices_fr": [
+        "Pretty Woman",
+        "Moulin Rouge!",
+        "Dirty Dancing"
+      ],
+      "movie_choices_it": [
+        "Pretty Woman",
+        "Moulin Rouge!",
+        "Dirty Dancing (Balli proibiti)"
+      ],
+      "movie_choices_nl": [
         "Pretty Woman",
         "Moulin Rouge!",
         "Dirty Dancing"
@@ -28628,6 +32953,31 @@
         "Clueless",
         "Notting Hill"
       ],
+      "movie_choices_de": [
+        "Moulin Rouge!",
+        "Clueless – Was sonst!",
+        "Notting Hill"
+      ],
+      "movie_choices_es": [
+        "Moulin Rouge!",
+        "Clueless",
+        "Notting Hill"
+      ],
+      "movie_choices_fr": [
+        "Moulin Rouge!",
+        "Clueless",
+        "Coup de foudre à Notting Hill"
+      ],
+      "movie_choices_it": [
+        "Moulin Rouge!",
+        "Ragazze a Beverly Hills",
+        "Notting Hill"
+      ],
+      "movie_choices_nl": [
+        "Moulin Rouge!",
+        "Clueless",
+        "Notting Hill"
+      ],
       "fun_fact": "\"Supermodel\" is a song by American singer-songwriter Jill Sobule from the soundtrack to the teen comedy film Clueless (1995), and the reissue of her self-titled second studio album (1995).",
       "fun_fact_de": "„Supermodel“ von Jill Sobule ist mit dem Film „Clueless“ verbunden. Die Aufnahme erschien erstmals 1995.",
       "fun_fact_es": "«Supermodel», de Jill Sobule, está relacionada con la película «Clueless». La grabación apareció originalmente en 1995.",
@@ -28665,6 +33015,31 @@
       "uri_deezer": "deezer://track/498392452",
       "movie": "The Beach",
       "movie_choices": [
+        "The Beach",
+        "Titanic",
+        "Pretty Woman"
+      ],
+      "movie_choices_de": [
+        "The Beach",
+        "Titanic",
+        "Pretty Woman"
+      ],
+      "movie_choices_es": [
+        "La playa",
+        "Titanic",
+        "Pretty Woman"
+      ],
+      "movie_choices_fr": [
+        "La Plage",
+        "Titanic",
+        "Pretty Woman"
+      ],
+      "movie_choices_it": [
+        "The Beach",
+        "Titanic",
+        "Pretty Woman"
+      ],
+      "movie_choices_nl": [
         "The Beach",
         "Titanic",
         "Pretty Woman"
@@ -28771,6 +33146,31 @@
       "uri_deezer": "deezer://track/140857827",
       "movie": "Trainspotting",
       "movie_choices": [
+        "Dirty Dancing",
+        "A Star Is Born (2018)",
+        "Trainspotting"
+      ],
+      "movie_choices_de": [
+        "Dirty Dancing",
+        "A Star Is Born (2018)",
+        "Trainspotting – Neue Helden"
+      ],
+      "movie_choices_es": [
+        "Dirty Dancing",
+        "Ha nacido una estrella (2018)",
+        "Trainspotting"
+      ],
+      "movie_choices_fr": [
+        "Dirty Dancing",
+        "Une étoile est née (2018)",
+        "Trainspotting"
+      ],
+      "movie_choices_it": [
+        "Dirty Dancing (Balli proibiti)",
+        "A Star Is Born (2018)",
+        "Trainspotting"
+      ],
+      "movie_choices_nl": [
         "Dirty Dancing",
         "A Star Is Born (2018)",
         "Trainspotting"

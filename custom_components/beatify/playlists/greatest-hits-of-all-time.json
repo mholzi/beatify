@@ -1,6 +1,6 @@
 {
   "name": "Greatest Hits of All Time",
-  "version": "2.36",
+  "version": "2.37",
   "tags": [
     "classics",
     "top-hits",
@@ -10058,6 +10058,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=zb02-s7l_30",
       "movie": "Elvis",
       "movie_choices": [
+        "Bohemian Rhapsody",
+        "Walk the Line",
+        "Elvis"
+      ],
+      "movie_choices_de": [
+        "Bohemian Rhapsody",
+        "Walk the Line",
+        "Elvis"
+      ],
+      "movie_choices_es": [
+        "Bohemian Rhapsody",
+        "Walk the Line",
+        "Elvis"
+      ],
+      "movie_choices_fr": [
+        "Bohemian Rhapsody",
+        "Walk the Line",
+        "Elvis"
+      ],
+      "movie_choices_it": [
+        "Bohemian Rhapsody",
+        "Quando l'amore brucia l'anima - Walk the Line",
+        "Elvis"
+      ],
+      "movie_choices_nl": [
         "Bohemian Rhapsody",
         "Walk the Line",
         "Elvis"
