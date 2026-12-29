@@ -244,6 +244,16 @@ class StateSerializationMixin(GameStateBase):
 
         return total_points / (self.round * player_count)
 
+    def set_recorded_comparison(self, comparison: dict[str, Any]) -> None:
+        """
+        Keep the comparison ``record_game`` returned for this game (#4220).
+
+        Once recorded, the game is part of the all-time average, so comparing
+        again would measure it against itself and the end screen would show a
+        different difference than the last reveal.
+        """
+        self._recorded_comparison = (self.game_id, comparison)
+
     def get_game_performance(self) -> dict[str, Any] | None:
         """
         Get game performance comparison data (Story 14.4).
@@ -262,7 +272,11 @@ class StateSerializationMixin(GameStateBase):
             return None
 
         current_avg = self._calculate_current_avg()
-        comparison = self._stats_service.get_game_comparison(current_avg)
+        recorded = self._recorded_comparison
+        if recorded and recorded[0] == self.game_id:
+            comparison = recorded[1]
+        else:
+            comparison = self._stats_service.get_game_comparison(current_avg)
         message_data = self._stats_service.get_motivational_message(comparison)
 
         return {

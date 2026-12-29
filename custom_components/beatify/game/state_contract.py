@@ -74,6 +74,7 @@ if TYPE_CHECKING:
         _celebration_task: asyncio.Task | None
         _tts_service: TtsProtocol | None
         _stats_service: StatsService | None
+        _recorded_comparison: tuple[str | None, dict[str, Any]] | None
         last_game: dict[str, Any] | None
         highlights_tracker: HighlightsTracker
         _default_config: GameStateConfig
