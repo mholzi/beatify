@@ -676,6 +676,11 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
             # Kept for the whole session so a rematch can re-arm it (#3710).
             game_state.library_regen_hook = _regen_library_songs
 
+        # #4210: only the admin page marks its creates. Anyone else (REST
+        # client, automation, ``beatify.start_game``) chose these settings, and
+        # the admin page's saved setup must not replace them.
+        game_state.keeps_own_setup = body.get("from_admin_page") is not True
+
         result["warnings"] = warnings
         result["admin_token"] = (
             game_state.admin_token
@@ -1492,6 +1497,16 @@ class UpdateLobbyView(BeatifyAdminView):
             body = await request.json()
         except ValueError:
             return _json_error("Invalid JSON", 400, code="INVALID_REQUEST")
+
+        # #4210: ``setup_sync`` marks a push the admin page makes on its own
+        # to mirror the saved setup (before start, speaker re-select on load).
+        # A lobby that keeps its own setup ignores it. ``setup_edited`` is the
+        # host finishing the wizard: from then on the lobby is the host's.
+        if game_state.phase == GamePhase.LOBBY:
+            if body.get("setup_edited") is True:
+                game_state.keeps_own_setup = False
+            elif body.get("setup_sync") is True and game_state.keeps_own_setup:
+                return web.json_response({"updated": False, "kept": True})
 
         updated: list[str] = []
         # #4110: the admin sends speaker, TTS and party lights with every

@@ -327,6 +327,11 @@ class GameState(
         # game-status endpoint uses it to point them at the rematch lobby
         # instead of answering "does not exist". One generation only.
         self.rematched_from_game_id: str | None = None
+        #: #4210: True when the lobby was not opened by the admin page (API,
+        #: automation, script), so the admin page's saved setup must not
+        #: replace its settings. A wizard run by the host clears it; a rematch
+        #: keeps it, because it carries the same settings over.
+        self.keeps_own_setup: bool = False
         # #1358: monotonic game-identity epoch. Bumped by create_game /
         # end_game / rematch_game so a long-running start_round can detect that
         # the game it was launched for has been torn down or replaced while it

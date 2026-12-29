@@ -3236,7 +3236,7 @@ async function _advance() {
         // recognised as configured on any other device — even before the first
         // game starts. Best-effort; localStorage still drives this device.
         if (typeof window !== 'undefined' && typeof window.BeatifyPersistSetup === 'function') {
-            try { await window.BeatifyPersistSetup(); } catch (e) { /* non-fatal */ }
+            try { await window.BeatifyPersistSetup({ edited: true }); } catch (e) { /* non-fatal */ }
         }
         if (typeof window !== 'undefined' && typeof window.loadStatus === 'function') {
             window.loadStatus();

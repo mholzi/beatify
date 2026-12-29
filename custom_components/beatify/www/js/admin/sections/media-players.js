@@ -503,7 +503,12 @@ export function handleMediaPlayerSelect(radio, skipSave = false, opts = {}) {
     // #3236: `skipSave` is the auto-select of the stored speaker on render,
     // which the page does by itself on every load.
     if (opts.pushToLobby !== false) {
-        postLobbyUpdate({ media_player: entityId }, { auto: !!skipSave });
+        // #4210: the re-select on load is not the host's choice and must not
+        // move a lobby that was opened with its own speaker.
+        postLobbyUpdate(
+            { media_player: entityId, ...(skipSave ? { setup_sync: true } : {}) },
+            { auto: !!skipSave }
+        );
     }
 
     // Update visual selection

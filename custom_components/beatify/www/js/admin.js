@@ -867,7 +867,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // The persisted blob uses `provider`; `selectedProvider` is only
                 // the in-memory name in adminState. Accept both so a
                 // half-migrated blob can't misreport the setup.
-                const meta = buildHomeMeta({
+                const setup = {
                     speakerLabel: speakerLabelFor(speakerId, adminState.mediaPlayers, tr),
                     playlists: s.selectedPlaylists,
                     playlistData: adminState.playlistData,
@@ -877,7 +877,23 @@ document.addEventListener('DOMContentLoaded', async () => {
                     language: s.language,
                     revealAutoAdvance: s.revealAutoAdvance,
                     sampleDuration: activeSampleDuration(adminState, s.sampleDuration),  // #3738
-                }, tr);
+                };
+                // #4210: a lobby opened outside this page plays its own
+                // settings, not the saved ones.
+                const game = adminState.currentGame;
+                const own = game && game.phase === 'LOBBY' && game.own_setup;
+                if (own) {
+                    Object.assign(setup, {
+                        speakerLabel: speakerLabelFor(own.media_player, adminState.mediaPlayers, tr),
+                        playlists: own.playlists,
+                        isLibrary: own.provider === 'ma_library',
+                        difficulty: game.difficulty,
+                        roundDurationLabel: roundDurationLabel({ currentGame: game, selectedDuration: null }),
+                        language: game.language,
+                        revealAutoAdvance: own.reveal_auto_advance,
+                    });
+                }
+                const meta = buildHomeMeta(setup, tr);
                 const metaEl = document.getElementById('home-meta');
                 if (metaEl) metaEl.textContent = meta;
             } catch (e) { /* ignore */ }
@@ -1529,7 +1545,7 @@ function buildLobbyPlaylistsPayload() {
  * a failed POST never blocks the game — the localStorage copy still works on
  * this device.
  */
-async function persistSetupToServer() {
+async function persistSetupToServer(opts) {
     // #1927: stamp the moment this device changed its own setup. loadStatus()
     // compares it against the age of the /api/status snapshot it holds and
     // skips the reconcile when the local pick is the newer of the two — without
@@ -1578,6 +1594,9 @@ async function persistSetupToServer() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
+                // #4210: only a finished wizard may replace the settings of a
+                // lobby that was opened outside this page.
+                ...(opts && opts.edited ? { setup_edited: true } : { setup_sync: true }),
                 game_options: buildGameOptionsPayload(),
                 // #2888: the playlists are part of the same wizard run. Without
                 // them the lobby kept the old pool while the home card showed
@@ -1651,6 +1670,7 @@ async function startGame() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 ...gameOptions,
+                from_admin_page: true,  // #4210: this lobby follows the saved setup
                 playlists: adminState.selectedPlaylists.map(p => p.path),
                 media_player: adminState.selectedMediaPlayer?.entityId,
                 language: adminState.selectedLanguage,
@@ -1785,6 +1805,7 @@ async function startGameplayInner(btn) {
     // #3223: postLobbyUpdate reads the answer, so a refused speaker is put
     // back and reported; it never throws, so the start is never blocked.
     await postLobbyUpdate({
+        setup_sync: true,  // #4210: a lobby opened by the API keeps its settings
         media_player: (adminState.selectedMediaPlayer || {}).entityId || null,
         tts: ttsConfig(),
         party_lights: partyLightsConfig(),

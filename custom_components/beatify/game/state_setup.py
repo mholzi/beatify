@@ -247,6 +247,7 @@ class GameSetupMixin(GameStateBase):
         self.game_id = secrets.token_urlsafe(8)
         self.reported_songs: set[str] = set()  # #2688
         self.rematched_from_game_id = None  # #2947: a new game has no predecessor
+        self.keeps_own_setup = False  # #4210: the start view decides
         self.admin_token = secrets.token_urlsafe(16)  # Issue #386: REST admin auth
         self._set_phase(GamePhase.LOBBY)
         self.playlists = playlists
@@ -541,6 +542,7 @@ class GameSetupMixin(GameStateBase):
             self.game_id = None
             self.reported_songs = set()  # #2688
             self.rematched_from_game_id = None  # #2947
+            self.keeps_own_setup = False  # #4210
             self._set_phase(GamePhase.LOBBY, notify=False)
             self.players = {}
             self.clear_all_sessions()
