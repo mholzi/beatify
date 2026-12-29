@@ -95,16 +95,42 @@ describe('#4165 — every joint winner gets a winner card on the TV', () => {
         expect(Number(podium.style['--winner-cols'])).toBe(4);
     });
 
-    it('adds no card for three joint winners or ties on lower places', () => {
+    it('adds no card for three joint winners or ties below third place', () => {
         expect(renderEnd(winners('A', 'B', 'C')).podium.cards).toHaveLength(0);
         const { podium, chips } = renderEnd([
             { rank: 1, name: 'A', score: 9 },
             { rank: 2, name: 'B', score: 5 },
-            { rank: 2, name: 'C', score: 5 },
-            { rank: 2, name: 'D', score: 5 },
+            { rank: 3, name: 'C', score: 4 },
+            { rank: 4, name: 'D', score: 3 },
         ]);
         expect(podium.cards).toHaveLength(0);
         expect(chips.innerHTML).toContain('>D<');
+    });
+
+    it('#4209: draws a third player tied for second as a second-place card', () => {
+        const { podium, chips } = renderEnd([
+            { rank: 1, name: 'Bartholomew', score: 205 },
+            { rank: 2, name: 'Host Harry', score: 0 },
+            { rank: 2, name: 'Maximiliane', score: 0 },
+            { rank: 2, name: 'Zoe', score: 0 },
+        ]);
+        expect(podium.cards).toHaveLength(1);
+        expect(podium.cards[0].markup).toContain('podium-place--second');
+        expect(podium.cards[0].markup).not.toContain('podium-place--first');
+        expect(podium.cards[0].markup).toContain('Zoe');
+        expect(Number(podium.style['--winner-cols'])).toBe(4);
+        expect(chips.innerHTML).not.toContain('Zoe');
+    });
+
+    it('#4209: draws a tie for third as a card without first or second styling', () => {
+        const { podium } = renderEnd([
+            { rank: 1, name: 'A', score: 9 },
+            { rank: 2, name: 'B', score: 5 },
+            { rank: 3, name: 'C', score: 4 },
+            { rank: 3, name: 'D', score: 4 },
+        ]);
+        expect(podium.cards).toHaveLength(1);
+        expect(podium.cards[0].markup).toContain('class="podium-place podium-3 podium-extra">');
     });
 
     it('gives the cards equal columns', () => {

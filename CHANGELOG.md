@@ -4,6 +4,9 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+### Fixed
+- **Shared second and third place on the TV** (#4209): every tied player now gets a podium card, like on the phone and the host screen, instead of a small chip.
+
 ## [5.1.5-rc13] - 2026-12-29
 
 Thirteenth candidate for 5.1.5: Beatify opens inside Home Assistant, four game fixes, smaller host and TV polish, and two playlist updates.

@@ -2910,12 +2910,26 @@ body.theme-dark .end-stage-layout .podium-place.podium-1 .podium-name {
     );
 }
 
-/* #4165: more than three joint winners — every one gets a winner card, all
-   equally wide. --winner-cols is set by renderEndView. */
+/* #4165, #4209: more top-three players than stands (a tie) — every one gets a
+   card, all equally wide. --winner-cols is set by renderEndView. */
 #dashboard-end .end-stage-layout .dashboard-podium:has(> .podium-extra) {
     grid-template-columns: repeat(var(--winner-cols, 4), minmax(0, 1fr));
 }
 /* Narrow columns: avatar and score shrink with the card instead of overlapping. */
+#dashboard-end .end-stage-layout .dashboard-podium:has(> .podium-extra) > .podium-place {
+    container-type: inline-size;
+}
+#dashboard-end .end-stage-layout .dashboard-podium:has(> .podium-extra) .podium-place .podium-avatar {
+    width: min(calc(6.6 * var(--u)), 100cqi); height: min(calc(6.6 * var(--u)), 100cqi);
+}
+#dashboard-end .end-stage-layout .dashboard-podium:has(> .podium-extra) .podium-place .podium-score {
+    font-size: min(calc(1.7 * var(--u)), 24cqi);
+}
+/* #4209: tied runners-up wrap and shrink their names like winners do (#4145). */
+#dashboard-end .end-stage-layout .dashboard-podium:has(> .podium-extra) .podium-place:not(.podium-place--first) .podium-name {
+    white-space: normal;
+    font-size: min(calc(2 * var(--u)), calc(145cqi / var(--word-len, 8)));
+}
 #dashboard-end .end-stage-layout .dashboard-podium:has(> .podium-extra) .podium-place--first .podium-avatar {
     width: min(calc(8.5 * var(--u)), 100cqi); height: min(calc(8.5 * var(--u)), 100cqi);
 }
