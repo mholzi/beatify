@@ -134,14 +134,19 @@ function updateCount() {
     var n = selectedLights.length;
 
     if (countEl) {
-        countEl.textContent = tr(
-            'admin.partyLights.selected', n + ' lights selected', { n: n });
+        countEl.textContent = n === 1
+            ? tr('admin.partyLights.selectedOne', '1 light selected')
+            : tr('admin.partyLights.selected', n + ' lights selected', { n: n });
     }
     if (previewBtn) previewBtn.disabled = n === 0;
     if (summary) {
-        summary.textContent = partyLightsEnabled && n > 0
-            ? tr('admin.partyLights.lights', n + ' lights', { n: n })
-            : tr('admin.partyLights.off', 'Off');
+        if (!partyLightsEnabled || n === 0) {
+            summary.textContent = tr('admin.partyLights.off', 'Off');
+        } else if (n === 1) {
+            summary.textContent = tr('admin.partyLights.lightsOne', '1 light');
+        } else {
+            summary.textContent = tr('admin.partyLights.lights', n + ' lights', { n: n });
+        }
     }
 }
 
