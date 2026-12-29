@@ -24,12 +24,22 @@ HACS = ROOT / "hacs.json"
 _MATRIX = re.compile(r"python-version:\s*\[([^\]]+)\]")
 
 
-def _matrices() -> list[list[str]]:
-    text = WORKFLOW.read_text(encoding="utf-8")
+def _matrices(text: str | None = None) -> list[list[str]]:
+    text = WORKFLOW.read_text(encoding="utf-8") if text is None else text
     return [
         [v.strip().strip('"').strip("'") for v in m.split(",")]
         for m in _MATRIX.findall(text)
     ]
+
+
+def _job_matrix(job: str) -> list[str]:
+    """Matrix of one job; lint runs on 3.14 only since ruff is version-independent."""
+    text = WORKFLOW.read_text(encoding="utf-8")
+    m = re.search(rf"^  {job}:\n(.*?)(?=^  [a-z][a-z-]*:\n|\Z)", text, re.S | re.M)
+    assert m, f"job {job} not found in test.yml"
+    found = _matrices(m.group(1))
+    assert found, f"job {job} has no python-version matrix"
+    return found[0]
 
 
 class TestCiPythonMatrix:
@@ -46,11 +56,12 @@ class TestCiPythonMatrix:
     def test_lower_bound_matches_the_declared_hacs_minimum(self):
         """3.12 may only be dropped once hacs.json stops claiming HA 2025.1.0."""
         minimum = json.loads(HACS.read_text(encoding="utf-8")).get("homeassistant")
-        versions = _matrices()[0]
         if minimum == "2025.1.0":
-            assert "3.12" in versions, (
-                "hacs.json still claims HA 2025.1.0, which runs on Python 3.12 — "
-                "keep it in the matrix or raise the declared minimum first"
-            )
+            for job in ("test", "typecheck"):
+                versions = _job_matrix(job)
+                assert "3.12" in versions, (
+                    f"hacs.json still claims HA 2025.1.0, which runs on Python 3.12 — "
+                    f"keep it in the {job} matrix or raise the declared minimum first"
+                )
         else:  # pragma: no cover - guard for a future bump
             pytest.skip(f"hacs.json minimum moved to {minimum}; revisit the floor")
