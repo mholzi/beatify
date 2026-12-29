@@ -452,6 +452,27 @@ class TestATrackThatStartsLate:
         assert speaker.state != "playing"
 
     @pytest.mark.asyncio
+    async def test_no_pause_is_wasted_before_a_late_start(self, caplog):
+        """#4241: the pause waits for the track, so one pause holds.
+
+        A pause sent to the still idle speaker did nothing, the track started
+        after it and only a second pause stopped it. The position is restored
+        too, now that there is a loaded track to seek in.
+        """
+        speaker = Speaker(resume_after=99.0, obeys_from=1, starts_after=1.0)
+        hass = _hass_for(speaker)
+        guard = _guard(hass)
+
+        with caplog.at_level("INFO"):
+            assert await guard.restore_on(ENTITY, {**QUEUE, "elapsed_time": 14})
+
+        assert speaker.pause_count == speaker.effective_pauses
+        assert ("media_player", "media_seek") in _services_called(hass)
+        assert "started playing again" not in caplog.text
+        assert "(paused)" in caplog.text
+        assert speaker.state != "playing"
+
+    @pytest.mark.asyncio
     async def test_the_pre_play_idle_is_not_accepted_as_a_settled_pause(self):
         """The guard alone, told the track never started.
 

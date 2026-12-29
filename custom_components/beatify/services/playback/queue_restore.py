@@ -177,15 +177,28 @@ class MaQueueRestorer:
             # the still-playing Beatify track would move the wrong song. Wait
             # for the speaker to report a position, bounded, then give up and
             # leave it playing from the start rather than hang the teardown.
-            started = await self._wait_for_playing(entity_id, leftover)
+            started = await self._wait_for_playing(
+                entity_id, leftover, MA_QUEUE_RESTORE_WAIT
+            )
+            # #4241: a speaker that is still not playing has nothing to pause
+            # yet. A pause sent now is a no-op, the track starts after it and
+            # only a second pause stops it. Wait for the late start instead,
+            # then pause (and seek) the loaded track. The leftover is gone by
+            # now, so whatever plays from here on is new.
+            state = self._hass.states.get(entity_id)
+            waited_out = False
+            if not started and state is not None and state.state != "playing":
+                started = await self._wait_for_playing(
+                    entity_id, None, MA_LATE_START_WATCH
+                )
+                state = self._hass.states.get(entity_id)
+                waited_out = not started and (
+                    state is None or state.state not in MA_ACTIVE_STATES
+                )
             if not started:
                 # #2691: this is NOT a cosmetic miss. The seek is skipped
-                # below, which was always right, but the pause that follows is
-                # then aimed at a player that is still idle from
-                # `advance_to_end`'s `media_stop` — where `media_pause` is a
-                # no-op and the reading that comes back is the state from
-                # BEFORE the `play_media`. The guard has to be told, or it
-                # confirms a silence nothing has disturbed yet.
+                # below, which was always right, and no pause was confirmed
+                # against the restored track. The closing log line says so.
                 _LOGGER.debug(
                     "Queue restore on %s: track loaded but never confirmed", entity_id
                 )
@@ -231,7 +244,12 @@ class MaQueueRestorer:
             # start Sonos playing again after the pause. Rather than guess
             # which call did it, `_pause_and_confirm` holds the silence instead
             # of measuring it once.
-            paused = await self.pause_and_confirm(entity_id, started=started)
+            #
+            # #4241: after a full late-start watch in silence there is nothing
+            # left to pause, and watching again would double the teardown.
+            paused = waited_out or await self.pause_and_confirm(
+                entity_id, started=started
+            )
         except (HomeAssistantError, ServiceNotFound) as err:
             _LOGGER.warning("Queue restore on %s failed: %s", entity_id, err)
             return False
@@ -470,14 +488,16 @@ class MaQueueRestorer:
         content_id = state.attributes.get("media_content_id") if state else None
         return content_id if isinstance(content_id, str) else None
 
-    async def _wait_for_playing(self, entity_id: str, leftover: str | None) -> bool:
-        """Poll until the speaker reports playback, at most MA_QUEUE_RESTORE_WAIT.
+    async def _wait_for_playing(
+        self, entity_id: str, leftover: str | None, timeout: float
+    ) -> bool:
+        """Poll until the speaker reports playback, at most ``timeout`` seconds.
 
         Playback of ``leftover`` (what was loaded before the restore) does not
         count: a pause sent then reaches Music Assistant with nothing loaded
         and it logs ``ERROR_PLAYBACK_NO_CONTENT`` (#4228).
         """
-        deadline = asyncio.get_event_loop().time() + MA_QUEUE_RESTORE_WAIT
+        deadline = asyncio.get_event_loop().time() + timeout
         while asyncio.get_event_loop().time() < deadline:
             state = self._hass.states.get(entity_id)
             if (

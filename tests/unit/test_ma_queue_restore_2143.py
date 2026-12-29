@@ -248,7 +248,8 @@ class TestQueueRestore:
 
         assert _calls_to(hass, "music_assistant", "play_media")
         assert _calls_to(hass, "media_player", "media_seek") == []
-        assert len(_calls_to(hass, "media_player", "media_pause")) == 1
+        # #4241: nothing ever played, so there is nothing to pause.
+        assert _calls_to(hass, "media_player", "media_pause") == []
 
 
 class TestSnapshotSurvivesASpeakerSwitch:
