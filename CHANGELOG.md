@@ -4,8 +4,17 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.5-rc14] - 2026-12-29
+
+Fourteenth candidate for 5.1.5: six fixes from the live test of rc13, for awards, the end screen, party lights and lobbies started from outside the admin page.
+
 ### Fixed
+- **Clutch Player and Comeback King count bonuses** (#4205): both awards now use the full round total, streak and other bonuses included, so "points in final 3" matches the score.
+- **End screen with party lights** (#4206): the light celebration runs in the background, so the TV goes straight to the end screen instead of showing "Starting…" for about 5 seconds.
+- **"1 light selected"** (#4207): the party lights picker and its summary use the singular form in all six languages.
+- **Artist challenge answer on the phone** (#4208): the answer wraps instead of being cut to "Adriano C…".
 - **Shared second and third place on the TV** (#4209): every tied player now gets a podium card, like on the phone and the host screen, instead of a small chip.
+- **Lobbies started by an automation** (#4210): a lobby created through the API or `beatify.start_game` keeps its playlists, round time and speaker when the host presses Start game on the admin page; the admin home card shows its real settings. Finishing the setup wizard still applies the new setup.
 
 ## [5.1.5-rc13] - 2026-12-29
 
