@@ -460,3 +460,32 @@ async def test_validate_media_player_reports_unavailable_speaker():
         )
     assert entity_id == "media_player.off"
     assert err is not None and err.status == 400
+
+
+class TestMaxRoundsClampHint:
+    """A round cap below the floor is raised, and the caller is told (#4256)."""
+
+    async def test_below_minimum_is_reported_and_logged(self, start_game_env, caplog):
+        view, hass, body = start_game_env
+        body["max_rounds"] = 6
+
+        with caplog.at_level(logging.WARNING):
+            resp = await view.post(make_start_game_request(hass, body))
+
+        assert resp.status == 200
+        assert json.loads(resp.body)["max_rounds_clamped_from"] == 6
+        assert "max_rounds=6 is below the minimum; raised to 10" in caplog.text
+
+    @pytest.mark.parametrize("max_rounds", [0, 10, 25])
+    async def test_accepted_value_adds_nothing(
+        self, start_game_env, caplog, max_rounds
+    ):
+        view, hass, body = start_game_env
+        body["max_rounds"] = max_rounds
+
+        with caplog.at_level(logging.WARNING):
+            resp = await view.post(make_start_game_request(hass, body))
+
+        assert resp.status == 200
+        assert "max_rounds_clamped_from" not in json.loads(resp.body)
+        assert "below the minimum" not in caplog.text

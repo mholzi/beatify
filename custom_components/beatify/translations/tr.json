@@ -32,7 +32,7 @@
     "services": {
         "start_game": {
             "name": "Oyunu başlat",
-            "description": "Son kaydedilen kurulumla (çalma listeleri, hoparlör, oyun ayarları) yeni bir Beatify lobisi açar. Devam eden bir oyuna dokunulmaz."
+            "description": "Son kaydedilen kurulumla (çalma listeleri, hoparlör, oyun ayarları) yeni bir Beatify lobisi açar. Devam eden bir oyuna dokunulmaz. Kayıtlı tur sınırı 10'un altındaysa 10'a yükseltilir."
         },
         "pause_game": {
             "name": "Oyunu duraklat",

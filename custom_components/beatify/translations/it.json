@@ -32,7 +32,7 @@
     "services": {
         "start_game": {
             "name": "Avvia partita",
-            "description": "Apre una nuova lobby Beatify con l'ultima configurazione salvata (playlist, altoparlante, impostazioni di gioco). Una partita in corso non viene toccata."
+            "description": "Apre una nuova lobby Beatify con l'ultima configurazione salvata (playlist, altoparlante, impostazioni di gioco). Una partita in corso non viene toccata. Un limite di round salvato inferiore a 10 viene portato a 10."
         },
         "pause_game": {
             "name": "Metti in pausa la partita",

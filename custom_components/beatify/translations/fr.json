@@ -32,7 +32,7 @@
     "services": {
         "start_game": {
             "name": "Démarrer une partie",
-            "description": "Ouvre un nouveau salon Beatify avec la dernière configuration enregistrée (playlists, enceinte, réglages). Une partie en cours n'est pas touchée."
+            "description": "Ouvre un nouveau salon Beatify avec la dernière configuration enregistrée (playlists, enceinte, réglages). Une partie en cours n'est pas touchée. Une limite de manches enregistrée inférieure à 10 est portée à 10."
         },
         "pause_game": {
             "name": "Mettre la partie en pause",

@@ -32,7 +32,7 @@
     "services": {
         "start_game": {
             "name": "Iniciar partida",
-            "description": "Abre una nueva sala de Beatify con la última configuración guardada (listas, altavoz, ajustes de juego). Una partida en curso no se toca."
+            "description": "Abre una nueva sala de Beatify con la última configuración guardada (listas, altavoz, ajustes de juego). Una partida en curso no se toca. Un límite de rondas guardado inferior a 10 se sube a 10."
         },
         "pause_game": {
             "name": "Pausar partida",
