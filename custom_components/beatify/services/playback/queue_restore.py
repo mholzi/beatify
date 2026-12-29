@@ -155,6 +155,12 @@ class MaQueueRestorer:
         """Replay one captured queue snapshot onto one speaker."""
         if not queue or not queue.get("uri"):
             return False
+        # #4228: the game's last song may still read `playing` here, its
+        # `media_stop` not yet settled. Remember it so it is not taken for the
+        # restored track. The same song as the queue's is nothing to tell apart.
+        leftover = self._content_id(entity_id)
+        if leftover == queue["uri"]:
+            leftover = None
         try:
             await self._hass.services.async_call(
                 "music_assistant",
@@ -171,7 +177,7 @@ class MaQueueRestorer:
             # the still-playing Beatify track would move the wrong song. Wait
             # for the speaker to report a position, bounded, then give up and
             # leave it playing from the start rather than hang the teardown.
-            started = await self._wait_for_playing(entity_id)
+            started = await self._wait_for_playing(entity_id, leftover)
             if not started:
                 # #2691: this is NOT a cosmetic miss. The seek is skipped
                 # below, which was always right, but the pause that follows is
@@ -458,12 +464,29 @@ class MaQueueRestorer:
             if state.state in MA_ACTIVE_STATES:
                 return QuietOutcome.RELAPSED
 
-    async def _wait_for_playing(self, entity_id: str) -> bool:
-        """Poll until the speaker reports playback, at most MA_QUEUE_RESTORE_WAIT."""
+    def _content_id(self, entity_id: str) -> str | None:
+        """What the speaker says it has loaded, or None."""
+        state = self._hass.states.get(entity_id)
+        content_id = state.attributes.get("media_content_id") if state else None
+        return content_id if isinstance(content_id, str) else None
+
+    async def _wait_for_playing(self, entity_id: str, leftover: str | None) -> bool:
+        """Poll until the speaker reports playback, at most MA_QUEUE_RESTORE_WAIT.
+
+        Playback of ``leftover`` (what was loaded before the restore) does not
+        count: a pause sent then reaches Music Assistant with nothing loaded
+        and it logs ``ERROR_PLAYBACK_NO_CONTENT`` (#4228).
+        """
         deadline = asyncio.get_event_loop().time() + MA_QUEUE_RESTORE_WAIT
         while asyncio.get_event_loop().time() < deadline:
             state = self._hass.states.get(entity_id)
-            if state is not None and state.state == "playing":
+            if (
+                state is not None
+                and state.state == "playing"
+                and (
+                    not leftover or state.attributes.get("media_content_id") != leftover
+                )
+            ):
                 return True
             await asyncio.sleep(MA_QUEUE_RESTORE_POLL)
         return False
