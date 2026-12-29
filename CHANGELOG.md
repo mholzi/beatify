@@ -4,6 +4,17 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.5-rc16] - 2026-12-29
+
+Sixteenth candidate for 5.1.5: five fixes from the live test of rc15, for the phone reveal, the TV end screen, the Speed Demon award and the end-of-game speaker restore.
+
+### Fixed
+- **Phone reveal stays in place** (#4237): a newly collected card no longer scrolls the whole reveal sideways ("OUND 10 OF 10"); only the card row scrolls.
+- **Speed Demon counts only scoring guesses** (#4238): like "Lightning fast", the award ignores guesses that scored 0 points, so a player who only guessed wrong cannot win it.
+- **TV podium stays out of the award row** (#4239): the rising podium stands no longer show behind the award cards at the start of the end screen.
+- **One decimal in the TV average lines** (#4240): whole values show as "8.0", matching the other lines.
+- **One pause holds after the game** (#4241): when Music Assistant starts the restored track late (for example while Spotify throttles), Beatify waits for it and pauses once, instead of letting it play until a second pause.
+
 ## [5.1.5-rc15] - 2026-12-29
 
 Fifteenth candidate for 5.1.5: seven fixes from the live test of rc14, for the TV reveal, the end screen and the end-of-game speaker restore.
