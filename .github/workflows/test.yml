@@ -40,12 +40,68 @@ jobs:
   # ==========================================================================
   # STAGE 1: LINT
   # ==========================================================================
+  # ==========================================================================
+  # STAGE 0: CHANGE SCOPE
+  # ==========================================================================
+  # Decides which expensive steps a PR needs. Jobs keep running (so required
+  # check names always report), but their heavy steps are skipped when:
+  #   release_only  - the PR only bumps the manifest version and CHANGELOG.md
+  #                   (release PRs from rc_zug): no mypy/pytest/vitest needed.
+  #   tests_changed - false when the PR touches no test code: the 10x burn-in
+  #                   loop is skipped (it still runs weekly on schedule).
+  # Pushes and the schedule always run everything.
+  scope:
+    name: Change scope
+    runs-on: ubuntu-latest
+    outputs:
+      release_only: ${{ steps.s.outputs.release_only }}
+      tests_changed: ${{ steps.s.outputs.tests_changed }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Classify changed files
+        id: s
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$EVENT" != "pull_request" ]; then
+            echo "release_only=false" >> "$GITHUB_OUTPUT"
+            echo "tests_changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          files=$(git diff --name-only "$BASE...$HEAD")
+          echo "Changed files:"; echo "$files"
+          manifest=custom_components/beatify/manifest.json
+          release_only=false
+          if [ -n "$files" ] && ! grep -qvxE "${manifest}|CHANGELOG\.md" <<<"$files"; then
+            # the manifest may only change its "version" line
+            if ! git diff -U0 "$BASE...$HEAD" -- "$manifest" | grep -E '^[+-] ' | grep -qv '"version"'; then
+              release_only=true
+            fi
+          fi
+          tests_changed=false
+          if grep -qE '^tests/|/__tests__/|\.test\.js$|conftest\.py$|^requirements_test\.txt$|^pyproject\.toml$|^package(-lock)?\.json$|^vitest\.config' <<<"$files"; then
+            tests_changed=true
+          fi
+          echo "release_only=$release_only" | tee -a "$GITHUB_OUTPUT"
+          echo "tests_changed=$tests_changed" | tee -a "$GITHUB_OUTPUT"
+
+  # ==========================================================================
+  # STAGE 1: LINT
+  # ==========================================================================
+  # ruff and the i18n key check give the same result on every Python version,
+  # so lint runs once, on the version Home Assistant uses today.
   lint:
     name: Lint (${{ matrix.python-version }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.12", "3.13", "3.14"]
+        python-version: ["3.14"]
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -92,6 +148,7 @@ jobs:
   typecheck:
     name: Type check (mypy, ${{ matrix.python-version }})
     runs-on: ubuntu-latest
+    needs: scope
     strategy:
       matrix:
         python-version: ["3.12", "3.13", "3.14"]
@@ -105,9 +162,11 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install mypy
+        if: needs.scope.outputs.release_only != 'true'
         run: pip install mypy==2.5.0
 
       - name: Run mypy
+        if: needs.scope.outputs.release_only != 'true'
         # Config + scoped file list both come from [tool.mypy] in pyproject.toml.
         run: mypy
         env:
@@ -122,6 +181,7 @@ jobs:
   frontend-build:
     name: Frontend build check
     runs-on: ubuntu-latest
+    needs: scope
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -160,6 +220,7 @@ jobs:
         run: npm run build:check
 
       - name: Run JS unit tests with coverage (vitest)
+        if: needs.scope.outputs.release_only != 'true'
         run: npm run test:coverage
 
   # ==========================================================================
@@ -203,7 +264,7 @@ jobs:
   test:
     name: Test (${{ matrix.python-version }})
     runs-on: ubuntu-latest
-    needs: lint
+    needs: [lint, scope]
     strategy:
       matrix:
         python-version: ["3.12", "3.13", "3.14"]
@@ -217,6 +278,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Cache pip dependencies
+        if: needs.scope.outputs.release_only != 'true'
         uses: actions/cache@v6
         with:
           path: ~/.cache/pip
@@ -225,21 +287,25 @@ jobs:
             ${{ runner.os }}-pip-
 
       - name: Install dependencies
+        if: needs.scope.outputs.release_only != 'true'
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements_test.txt
 
       - name: Run unit tests
+        if: needs.scope.outputs.release_only != 'true'
         run: pytest tests/unit/ -v --tb=short
         env:
           PYTHONPATH: ${{ github.workspace }}
 
       - name: Run integration tests
+        if: needs.scope.outputs.release_only != 'true'
         run: pytest tests/integration/ -v --tb=short
         env:
           PYTHONPATH: ${{ github.workspace }}
 
       - name: Run all tests with coverage
+        if: needs.scope.outputs.release_only != 'true'
         env:
           PYTHONPATH: ${{ github.workspace }}
         run: |
@@ -251,6 +317,7 @@ jobs:
             --cov-fail-under=68  # gate just below measured 69.86% (#1282); raise progressively as coverage grows
 
       - name: Upload coverage report
+        if: needs.scope.outputs.release_only != 'true'
         uses: actions/upload-artifact@v7
         with:
           name: coverage-report
@@ -258,6 +325,7 @@ jobs:
           retention-days: 7
 
       - name: Upload coverage to Codecov
+        if: needs.scope.outputs.release_only != 'true'
         uses: codecov/codecov-action@v7
         with:
           files: coverage.xml
@@ -270,12 +338,16 @@ jobs:
   burn-in:
     name: Burn-in (Flaky Detection)
     runs-on: ubuntu-latest
-    needs: test
+    needs: [test, scope]
     # Only run on PRs to main or scheduled
     if: github.event_name == 'pull_request' && github.base_ref == 'main' || github.event_name == 'schedule'
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+
+      - name: Burn-in skipped (no test changes)
+        if: needs.scope.outputs.tests_changed != 'true' || needs.scope.outputs.release_only == 'true'
+        run: echo "No test files changed in this PR; the 10x burn-in runs weekly on schedule and on PRs that change tests."
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -283,6 +355,7 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
 
       - name: Cache pip dependencies
+        if: needs.scope.outputs.tests_changed == 'true' && needs.scope.outputs.release_only != 'true'
         uses: actions/cache@v6
         with:
           path: ~/.cache/pip
@@ -291,11 +364,13 @@ jobs:
             ${{ runner.os }}-pip-
 
       - name: Install dependencies
+        if: needs.scope.outputs.tests_changed == 'true' && needs.scope.outputs.release_only != 'true'
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements_test.txt
 
       - name: Run burn-in loop (10 iterations)
+        if: needs.scope.outputs.tests_changed == 'true' && needs.scope.outputs.release_only != 'true'
         env:
           PYTHONPATH: ${{ github.workspace }}
         run: |
