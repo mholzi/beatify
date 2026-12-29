@@ -74,6 +74,12 @@ MA_PAUSE_CONFIRM_WAIT = 2.0
 MA_PAUSE_SETTLE_HOLD = 5.0
 MA_PAUSE_MAX_ATTEMPTS = 3
 MA_PAUSE_POLL = 0.25
+# #4250: how often an unmute is sent before giving up with a warning. A speaker
+# left muted is worse than the blip the mute hides.
+MA_UNMUTE_ATTEMPTS = 3
+# `MediaPlayerEntityFeature.VOLUME_MUTE`, spelled out to keep this module free of
+# the media_player component import.
+_FEATURE_VOLUME_MUTE = 8
 # #2707: the window used to be a round 12.0 that had nothing to do with what an
 # attempt costs. One attempt can spend a full MA_PAUSE_CONFIRM_WAIT waiting for
 # the speaker to go quiet plus a full MA_PAUSE_SETTLE_HOLD holding the silence,
@@ -155,6 +161,75 @@ class MaQueueRestorer:
         """Replay one captured queue snapshot onto one speaker."""
         if not queue or not queue.get("uri"):
             return False
+        # #4250: the restored track has to play before it can be paused
+        # (#4241), about 0.7s of the host's song out loud. Mute for the whole
+        # restore; `finally` hands the sound back whatever happens in between.
+        muted: list[str] = []
+        try:
+            await self._mute(entity_id, muted)
+            return await self._replay(entity_id, queue)
+        finally:
+            # Shielded: a cancelled teardown must still unmute.
+            await asyncio.shield(self._unmute(muted))
+
+    def _audible_speakers(self, entity_id: str) -> list[str]:
+        """The speakers to mute: the target and its group members (#4250).
+
+        Muting a sync leader leaves its members playing, so each one is muted
+        on its own. Left out: a speaker the host had muted already (it stays
+        muted), one that cannot mute, and a group player, whose mute MA applies
+        to every member including those the host had muted.
+        """
+        state = self._hass.states.get(entity_id)
+        if state is None:
+            return []
+        members = state.attributes.get("group_members")
+        candidates = [entity_id]
+        if isinstance(members, (list, tuple)):
+            candidates += [m for m in members if isinstance(m, str)]
+            if members and state.attributes.get("mass_player_type") == "group":
+                candidates = [c for c in candidates if c != entity_id]
+        audible = []
+        for candidate in dict.fromkeys(candidates):
+            member = (
+                state if candidate == entity_id else self._hass.states.get(candidate)
+            )
+            if member is None or member.attributes.get("is_volume_muted") is True:
+                continue
+            features = member.attributes.get("supported_features")
+            if isinstance(features, int) and not (features & _FEATURE_VOLUME_MUTE):
+                continue
+            audible.append(candidate)
+        return audible
+
+    async def _mute(self, entity_id: str, muted: list[str]) -> None:
+        """Mute every audible speaker, noting each in ``muted`` (#4250).
+
+        Noted BEFORE the command: one that timed out may still land, so it is
+        owed an unmute like any other.
+        """
+        for speaker in self._audible_speakers(entity_id):
+            muted.append(speaker)
+            await self._call_player(
+                "volume_mute", {"entity_id": speaker, "is_volume_muted": True}
+            )
+
+    async def _unmute(self, muted: list[str]) -> None:
+        """Give every speaker :meth:`_mute` touched its sound back (#4250)."""
+        for speaker in muted:
+            data = {"entity_id": speaker, "is_volume_muted": False}
+            for _ in range(MA_UNMUTE_ATTEMPTS):
+                if await self._call_player("volume_mute", data):
+                    break
+            else:
+                _LOGGER.warning(
+                    "Queue restore on %s: could not unmute the speaker, it may "
+                    "still be muted (#4250)",
+                    speaker,
+                )
+
+    async def _replay(self, entity_id: str, queue: dict[str, Any]) -> bool:
+        """Load the captured track, seek it and leave it paused."""
         # #4228: the game's last song may still read `playing` here, its
         # `media_stop` not yet settled. Remember it so it is not taken for the
         # restored track. The same song as the queue's is nothing to tell apart.
@@ -279,7 +354,7 @@ class MaQueueRestorer:
             return "quiet after the late-start watch, not a confirmed pause (#2691)"
         return "paused"
 
-    async def _call_player(self, service: str, data: dict[str, Any]) -> None:
+    async def _call_player(self, service: str, data: dict[str, Any]) -> bool:
         """Send a best-effort ``media_player`` command (#4030).
 
         Blocking on purpose: with ``blocking=False`` a refusal from Music
@@ -287,6 +362,9 @@ class MaQueueRestorer:
         reaches the caller and Home Assistant logs it as an ERROR with a
         traceback. Bounded, so a hanging player cannot stall the teardown.
         ``play_media`` stays non-blocking, MA hangs on it.
+
+        Returns:
+            True when the command was accepted.
         """
         try:
             async with asyncio.timeout(MA_PAUSE_CONFIRM_WAIT):
@@ -297,6 +375,8 @@ class MaQueueRestorer:
             _LOGGER.debug(
                 "Queue restore on %s: %s failed: %s", data["entity_id"], service, err
             )
+            return False
+        return True
 
     async def pause_and_confirm(self, entity_id: str, *, started: bool = True) -> bool:
         """Pause, read it back — and then keep looking (#2605).

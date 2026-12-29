@@ -16,8 +16,9 @@ async def test_refused_pause_and_seek_are_handled_by_the_restore(monkeypatch):
     monkeypatch.setattr(queue_restore, "MA_PAUSE_POLL", 0.0)
     core_errors: list[str] = []
     refused: list[str] = []
-    # First read: what is loaded before the restore (#4228); then the start.
-    states = iter(["idle", "playing"])
+    # First reads: who to mute (#4250), what is loaded before the restore
+    # (#4228); then the start.
+    states = iter(["idle", "idle", "playing"])
 
     async def _call(domain, service, data=None, *, blocking=False, **kwargs):
         if service not in ("media_pause", "media_seek"):
