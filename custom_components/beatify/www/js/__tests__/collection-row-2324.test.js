@@ -114,13 +114,20 @@ describe('#2324 collected row — what it draws', () => {
         expect(marked[0].title).toBe('«T3»');  // round 3 is the newest
     });
 
-    it('scrolls the freshly kept card into view', () => {
+    it('scrolls the row, and only the row, to the freshly kept card', () => {
         // A long row runs off the right edge of a phone, and the one card the
-        // player wants to see is the one that just appeared.
+        // player wants to see is the one that just appeared. #4237: it must not
+        // be scrollIntoView(), which drags the whole reveal sideways.
         const newCard = el(null);
-        els['collection-row'].children['.collection-card--new'] = newCard;
+        newCard.getBoundingClientRect = () => ({ left: 500, width: 100 });
+        const row = els['collection-row'];
+        row.children['.collection-card--new'] = newCard;
+        row.getBoundingClientRect = () => ({ left: 40, width: 300 });
+        row.scrollLeft = 20;
+        row.scrollTo = vi.fn();
         renderCollection({ collection: [kept(2004, 1), kept(1968, 3)] });
-        expect(newCard.scrolledIntoView).toMatchObject({ inline: 'center' });
+        expect(row.scrollTo).toHaveBeenCalledWith({ left: 380, behavior: 'auto' });
+        expect(newCard.scrolledIntoView).toBeFalsy();
     });
 
     it('escapes every field that comes from the catalogue', () => {
