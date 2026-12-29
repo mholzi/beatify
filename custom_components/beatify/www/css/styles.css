@@ -8268,16 +8268,19 @@ body.theme-dark .card-score {
    ============================================ */
 
 .reaction-bar {
+    /* #4249: a docked bar across the full width instead of a floating pill,
+       so it never lies over content; the views reserve its height below. */
     position: fixed;
     bottom: 0;  /* Default: at bottom for regular players */
     left: 0;
     right: 0;
     display: flex;
     justify-content: center;
-    padding: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
     padding-bottom: calc(var(--space-sm) + env(safe-area-inset-bottom));
+    background: var(--color-bg-primary);
+    border-top: 1px solid var(--color-border-neon);
     z-index: var(--z-reaction-bar);
-    pointer-events: none;  /* Allow clicks through the bar */
 }
 
 /* When admin control bar is visible, position reaction bar above it */
@@ -8285,16 +8288,19 @@ main:has(.admin-control-bar:not(.hidden)) .reaction-bar {
     bottom: 70px;
 }
 
-/* #4249: the bar floats over the bottom of the reveal, so the reveal reserves
-   its height. Without it the last card row (the collection, while the standings
-   have not arrived yet) could not be scrolled out from under the bar. The host
-   value also covers the control bar the reaction bar sits on. */
-main:has(.reaction-bar:not(.hidden)) #reveal-view .reveal-container {
-    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+/* #4249: content ends above the docked bar. Bar = 44px buttons + 2 x space-sm
+   + 1px border, plus 7px while the cooldown line shows = 68px, plus a gap of
+   space-md. Only while the bar is shown, and only in the views that show it
+   (the reveal for everyone, the round for players already done with it). The
+   host value also covers the control bar the reaction bar sits on. */
+main:has(.reaction-bar:not(.hidden)) #reveal-view .reveal-container,
+main:has(.reaction-bar:not(.hidden)) #game-view .game-container {
+    padding-bottom: calc(68px + var(--space-md) + env(safe-area-inset-bottom));
 }
 
-main:has(.admin-control-bar:not(.hidden)):has(.reaction-bar:not(.hidden)) #reveal-view .reveal-container {
-    padding-bottom: calc(170px + env(safe-area-inset-bottom));
+main:has(.admin-control-bar:not(.hidden)):has(.reaction-bar:not(.hidden)) #reveal-view .reveal-container,
+main:has(.admin-control-bar:not(.hidden)):has(.reaction-bar:not(.hidden)) #game-view .game-container {
+    padding-bottom: calc(138px + var(--space-md) + env(safe-area-inset-bottom));
 }
 
 .reaction-bar.hidden {
@@ -8306,17 +8312,13 @@ main:has(.admin-control-bar:not(.hidden)):has(.reaction-bar:not(.hidden)) #revea
     display: flex;
     flex-direction: column;
     gap: var(--space-xs);
-    padding: var(--space-sm) var(--space-md);
-    background: rgba(0, 0, 0, 0.6);
-    border-radius: var(--radius-lg);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    pointer-events: auto;  /* Restore clicks on container */
+    width: 100%;
+    max-width: 420px;
 }
 
 .reaction-bar-buttons {
     display: flex;
+    justify-content: space-between;
     gap: var(--space-sm);
 }
 
@@ -8354,10 +8356,11 @@ main:has(.admin-control-bar:not(.hidden)):has(.reaction-bar:not(.hidden)) #revea
 .reaction-btn {
     font-size: 1.5rem;
     padding: var(--space-sm);
+    flex: 1;
     min-width: 44px;
     min-height: 44px;
-    background: rgba(30, 30, 40, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: var(--color-dark-surface);
+    border: 1px solid var(--color-border-neon);
     border-radius: var(--radius-md);
     cursor: pointer;
     transition: transform var(--transition-fast), background var(--transition-fast);
