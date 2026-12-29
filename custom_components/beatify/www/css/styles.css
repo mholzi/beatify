@@ -5529,6 +5529,9 @@ body.theme-dark .movie-reveal-section {
     flex-direction: column;
     align-items: center;
     padding: var(--space-md);
+    /* #4223: one width for every card, whatever its value text says. The TV
+       grid ignores flex and fills its tracks. */
+    flex: 0 0 160px;
     min-width: 120px;
     max-width: 160px;
     background: var(--color-dark-surface);
