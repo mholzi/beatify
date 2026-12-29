@@ -238,6 +238,9 @@ ADMIN_ONLY_KEYS: frozenset[str] = frozenset(
     {
         # #648/#1366: the year answer, the fun facts and the library URI.
         "admin_song",
+        # #4210: speaker and playlist paths of a lobby opened outside the admin
+        # page, for the host's home card.
+        "own_setup",
         # #2646: what ending the round right now would cost — including the name
         # of the player Sudden Death would cut. That is the host's decision to
         # make, and putting "Tom is eliminated" on Tom's phone a moment before

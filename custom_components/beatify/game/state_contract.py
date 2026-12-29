@@ -82,6 +82,7 @@ if TYPE_CHECKING:
         game_id: str | None
         admin_token: str | None
         rematched_from_game_id: str | None
+        keeps_own_setup: bool
         _game_epoch: int
         phase: GamePhase
         reveal_started_at: int | None

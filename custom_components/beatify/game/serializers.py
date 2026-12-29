@@ -306,6 +306,16 @@ class GameStateSerializer:
         elif gs.phase == GamePhase.END:
             GameStateSerializer._add_end_state(gs, state)
 
+        # #4210: a lobby opened outside the admin page runs its own settings,
+        # so the home card needs them to show what Start will play.
+        if gs.phase.value == "LOBBY" and getattr(gs, "keeps_own_setup", False) is True:
+            state["own_setup"] = {
+                "playlists": list(gs.playlists or []),
+                "media_player": gs.media_player,
+                "provider": gs.provider,
+                "reveal_auto_advance": gs.reveal_auto_advance,
+            }
+
         return state
 
     @staticmethod
