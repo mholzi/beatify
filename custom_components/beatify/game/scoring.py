@@ -869,6 +869,9 @@ class ScoringService:
                 lost = p.round_score
                 p.round_score = 0
                 p.score -= lost
+                # #4238: a voided round no longer counts for Speed Demon.
+                if lost > 0 and p.submission_time is not None and p.submission_times:
+                    p.submission_times.pop()
                 # Keep round_scores list in sync with the
                 # actual zeroed score, not the pre-zeroed value.
                 if p.round_scores:
@@ -1202,7 +1205,12 @@ class ScoringService:
             player.best_streak = max(player.best_streak, player.streak)
             if player.bet_outcome == "won":
                 player.bets_won += 1
-            if player.submission_time is not None and round_start_time is not None:
+            # #4238: only a guess that scored counts for Speed Demon.
+            if (
+                player.round_score > 0
+                and player.submission_time is not None
+                and round_start_time is not None
+            ):
                 player.submission_times.append(
                     player.submission_time - round_start_time
                 )

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from tests.unit.test_finale_1725 import _make_game
 
 
@@ -101,3 +103,38 @@ def test_lightning_fast_skips_a_fast_miss():
 
     speed = [h for h in gs.highlights_tracker.to_dict() if h["type"] == "speed_record"]
     assert [h["player"] for h in speed] == ["Bob"]
+
+
+@pytest.mark.parametrize("closest_wins", [False, True])
+def test_speed_demon_counts_only_scoring_guesses(closest_wins):
+    """#4238 — instant misses (or Closest-Wins voided guesses) are not speed."""
+    gs = _make_game(["Alice", "Bob"])
+    gs.closest_wins_mode = closest_wins
+    # Alice is instant but worth 0 points; under Closest Wins she is merely
+    # second closest.
+    alice_guess = 1981 if closest_wins else 1900
+    for _ in range(3):
+        _submit(gs, "Alice", alice_guess)
+        _submit(gs, "Bob", 1980)
+        gs.round_start_time = 100.0
+        gs.get_player("Alice").submission_time = 101.0
+        gs.get_player("Bob").submission_time = 105.0
+        gs._score_round(1980)
+
+    assert gs.get_player("Alice").submission_times == []
+    awards = gs.calculate_superlatives()
+    speed = [a for a in awards if a["id"] == "speed_demon"]
+    assert [a["player_names"] for a in speed] == [["Bob"]]
+
+
+def test_no_speed_demon_without_a_scoring_guess():
+    gs = _make_game(["Alice", "Bob"])
+    for _ in range(3):
+        _submit(gs, "Alice", 1900)
+        _submit(gs, "Bob", 1900)
+        gs.round_start_time = 100.0
+        for name in ("Alice", "Bob"):
+            gs.get_player(name).submission_time = 101.0
+        gs._score_round(1980)
+
+    assert "speed_demon" not in [a["id"] for a in gs.calculate_superlatives()]
