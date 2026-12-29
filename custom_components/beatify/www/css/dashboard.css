@@ -1729,6 +1729,10 @@
     text-transform: uppercase;
     color: var(--color-text-white);
 }
+/* #4222: the middle and right slot are fixed. Auto-placement let a hidden
+   badge pull the round pill into the 1fr column, where it stretched. */
+.dashboard-chip-strip > .chip-round { grid-column: 2; grid-row: 1; }
+.dashboard-chip-strip > .chip-meter { grid-column: 3; grid-row: 1; }
 .chip-round strong {
     color: var(--color-accent-secondary);
     font-weight: 900;
