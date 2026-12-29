@@ -314,6 +314,17 @@ describe('#2702 TV ring', () => {
         expect(parts.label.getAttribute('data-i18n')).toBe('game.starting');
     });
 
+    it('#4206: does not say Starting on the last round', () => {
+        const parts = tvRing();
+        runTvCountdown(parts, {
+            reveal_auto_advance: 10, reveal_started_at: Date.now() - 11000, idle_halt: false,
+            last_round: true,
+        });
+        expect(parts.chip.classList.contains('is-waiting')).toBe(true);
+        expect(parts.label.getAttribute('data-i18n')).toBe('dashboard.autoAdvance');
+        expect(parts.label.textContent).not.toBe('Starting…');
+    });
+
     it('counts, and reads Auto-advance, while there is time left', () => {
         const parts = tvRing();
         runTvCountdown(parts, {

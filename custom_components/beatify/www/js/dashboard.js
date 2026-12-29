@@ -3142,8 +3142,9 @@
      * @param {Element} fgCircle - the drawn arc
      * @param {boolean} waiting - true once the countdown has run out
      * @param {number} circumference - the arc's full length in user units
+     * @param {boolean} [isFinal] - #4206: last round, nothing left to "start"
      */
-    function setRevealWaiting(chip, numEl, fgCircle, waiting, circumference) {
+    function setRevealWaiting(chip, numEl, fgCircle, waiting, circumference, isFinal) {
         if (!chip || !numEl || !fgCircle) return;
         var labelEl = chip.querySelector ? chip.querySelector('.chip-countdown-label') : null;
         if (waiting) {
@@ -3154,7 +3155,7 @@
             fgCircle.style.strokeDasharray = (circumference * 0.25) + ' ' + (circumference * 0.75);
             fgCircle.style.strokeDashoffset = '0';
             numEl.textContent = REVEAL_WAIT_GLYPH;
-            if (labelEl) {
+            if (labelEl && !isFinal) {
                 // Keep data-i18n in step so a mid-game language switch
                 // re-renders the label that is actually on screen (#2619).
                 labelEl.setAttribute('data-i18n', 'game.starting');
@@ -3213,7 +3214,7 @@
                     clearInterval(_countdownTick);
                     _countdownTick = null;
                 }
-                setRevealWaiting(chip, numEl, fgCircle, true, circumference);
+                setRevealWaiting(chip, numEl, fgCircle, true, circumference, !!data.last_round);
                 return;
             }
             var remaining = Math.ceil(remainingMs / 1000);
