@@ -17603,6 +17603,8 @@ body.theme-dark .your-result-stats .stat-value {
 #reveal-view .artist-guess-row {
     display: flex;
     align-items: center;
+    /* #4208: the pill moves to its own line before the answer is squeezed. */
+    flex-wrap: wrap;
     gap: 8px;
     padding: 9px var(--space-md) 9px var(--space-sm);
     border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -17614,20 +17616,22 @@ body.theme-dark .your-result-stats .stat-value {
     font-weight: 700;
     font-size: 14px;
     color: var(--color-text-white);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    /* #4208: the correct answer is never cut. The cap keeps a long name next
+       to the mic icon (14px glyph + 8px gap) instead of dropping below it. */
+    max-width: calc(100% - 30px);
+    overflow-wrap: anywhere;
     min-width: 0;
 }
 #reveal-view .artist-reveal-winner {
     margin-left: auto;
-    flex-shrink: 0;
+    /* #4208: a long winner name wraps inside the pill, not past the card. */
+    max-width: 100%;
+    overflow-wrap: anywhere;
     font-family: var(--font-body);
     font-size: 11px;
     font-weight: 700;
     padding: 3px 10px;
     border-radius: var(--radius-full);
-    white-space: nowrap;
 }
 #reveal-view .artist-reveal-winner.hidden { display: none; }
 #reveal-view .artist-reveal-winner.is-you,
