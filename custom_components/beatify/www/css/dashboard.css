@@ -2695,6 +2695,10 @@
     align-items: end;
     gap: calc(1.4 * var(--u)); width: 100%; max-width: calc(62 * var(--u));
     flex: 0 0 auto; margin: 0;
+    /* #4239: the stands rise from below their resting place (playPodiumBuild,
+       translateY(100%)) and showed through the translucent award cards. Cut at
+       the podium's floor; top and sides stay open for the glow and confetti. */
+    clip-path: inset(-100vh -100vw 0 -100vw);
 }
 /* #2130 (zweite Runde): der Gewinnername brach mitten im Wort und lief aus
    dem Podest heraus. Ursache war NICHT die Schriftgroesse, sondern dass

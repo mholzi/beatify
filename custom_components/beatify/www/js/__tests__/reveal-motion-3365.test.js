@@ -536,6 +536,14 @@ describe('#3365 podium', () => {
     });
 });
 
+describe('#4239 the rising stands stay above the award row', () => {
+    it('clips the TV podium at its floor and nowhere else', () => {
+        const css = readSource('../css/dashboard.css');
+        const rule = /\n\.end-stage-layout \.dashboard-podium \{([\s\S]*?)\n\}/.exec(css)[1];
+        expect(rule).toContain('clip-path: inset(-100vh -100vw 0 -100vw);');
+    });
+});
+
 describe('#3365 reveal confetti waits for the reel', () => {
     const body = () => {
         const text = src('renderRevealView');
