@@ -695,7 +695,7 @@ def _superlative_clutch_player(
     candidates = [
         (p, p.final_three_score)
         for p in players
-        if len(p.round_scores) >= MIN_ROUNDS_FOR_CLUTCH
+        if len(p.round_totals) >= MIN_ROUNDS_FOR_CLUTCH
     ]
     if not candidates:
         return None
@@ -748,10 +748,10 @@ def _superlative_comeback_king(
         return None
     candidates = []
     for p in players:
-        if len(p.round_scores) >= MIN_ROUNDS_FOR_COMEBACK:
-            mid = len(p.round_scores) // 2
-            first_half = sum(p.round_scores[:mid]) / mid
-            second_half = sum(p.round_scores[mid:]) / (len(p.round_scores) - mid)
+        if len(p.round_totals) >= MIN_ROUNDS_FOR_COMEBACK:
+            mid = len(p.round_totals) // 2
+            first_half = sum(p.round_totals[:mid]) / mid
+            second_half = sum(p.round_totals[mid:]) / (len(p.round_totals) - mid)
             improvement = second_half - first_half
             if improvement > MIN_COMEBACK_IMPROVEMENT:
                 candidates.append((p, round(improvement, 1)))
@@ -869,8 +869,7 @@ class ScoringService:
                 lost = p.round_score
                 p.round_score = 0
                 p.score -= lost
-                # Keep round_scores list in sync so superlatives
-                # (clutch/comeback) and hot-streak display use the
+                # Keep round_scores list in sync with the
                 # actual zeroed score, not the pre-zeroed value.
                 if p.round_scores:
                     p.round_scores[-1] = 0
@@ -924,7 +923,7 @@ class ScoringService:
                         p.best_streak = pre_round_streak
                     p.previous_streak = pre_round_streak
                     p.streak = 0
-                # #4177: the chart history loses the same voided points.
+                # #4177: the chart and point awards lose the same voided points.
                 if p.round_totals:
                     p.round_totals[-1] = p.round_total
 
