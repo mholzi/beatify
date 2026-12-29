@@ -4,6 +4,19 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.5-rc15] - 2026-12-29
+
+Fifteenth candidate for 5.1.5: seven fixes from the live test of rc14, for the TV reveal, the end screen and the end-of-game speaker restore.
+
+### Fixed
+- **Streak badge and score change together** (#4219): on the TV reveal the streak badge now appears with the new score instead of before the count-up.
+- **Same average on reveal and end screen** (#4220): the end screen compares against the all-time average from before this game was recorded, so it matches the last reveal ("4.9 below" on both).
+- **Compact round pill on the TV** (#4222): during a round the round pill stays in the middle of the header instead of stretching to about 700 px.
+- **Equal award cards on the phone** (#4223): all award cards on the phone end screen have the same width.
+- **Clearer share heading** (#4224): the phone end screen heading now names what is shared ("Your result card"); the button still says "Share".
+- **"Lightning fast" needs points** (#4226): the highlight only goes to a fast guess that scored.
+- **No pause on an empty speaker** (#4228): the end-of-game queue restore waits for the restored track before pausing, so Music Assistant no longer logs ERROR_PLAYBACK_NO_CONTENT.
+
 ## [5.1.5-rc14] - 2026-12-29
 
 Fourteenth candidate for 5.1.5: six fixes from the live test of rc13, for awards, the end screen, party lights and lobbies started from outside the admin page.
