@@ -351,11 +351,14 @@ class RoundScoringMixin(GameStateBase):
                             player.name, positions_gained, self.round
                         )
 
-        # Speed record (fastest submission this round)
+        # Speed record (fastest submission this round). #4226: only a guess that
+        # scored counts — a fast miss is not praised.
         timed = [
             (p, p.submission_time - self.round_start_time)
             for p in submitted_players
-            if p.submission_time is not None and self.round_start_time is not None
+            if p.round_score > 0
+            and p.submission_time is not None
+            and self.round_start_time is not None
         ]
         if timed:
             fastest_player, fastest_time = min(timed, key=lambda x: x[1])
