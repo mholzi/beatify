@@ -4282,22 +4282,23 @@
             }
         });
 
-        // #4165: a fourth, fifth... joint winner gets the same winner card as
-        // the three on the stands, as on the phone (#4135) and the admin page
-        // (#4144). Lower places without a stand stay chips.
-        var extraWinners = podium.rest.filter(function(p) { return p.rank === 1; });
+        // #4165, #4209: everyone who shares a place in the top three but has no
+        // stand gets a card like the three on the stands, as on the phone
+        // (#4135) and the admin page (#4144). Places 4+ stay chips.
+        var extraPlayers = podium.rest.filter(function(p) { return p.rank <= 3; });
+        var rankClasses = { 1: ' podium-place--first', 2: ' podium-place--second' };
         var podiumEl = document.querySelector && document.querySelector('#dashboard-end .dashboard-podium');
         if (podiumEl) {
             // A repeated END frame redraws the extra cards rather than adding to them.
             podiumEl.querySelectorAll('.podium-extra').forEach(function(card) { card.remove(); });
-            // One row up to six winners, two rows beyond that; fitEndScreen
+            // One row up to six cards, two rows beyond that; fitEndScreen
             // scales the podium if that gets too tall.
-            var cards = 3 + extraWinners.length;
+            var cards = 3 + extraPlayers.length;
             podiumEl.style.setProperty('--winner-cols', cards > 6 ? Math.ceil(cards / 2) : cards);
             var pts = utils.escapeHtml(utils.t('reveal.pointsShort') || 'PTS');
-            var extraHtml = extraWinners.map(function(p) {
+            var extraHtml = extraPlayers.map(function(p) {
                 var name = String(p.name);
-                return '<div class="podium-place podium-3 podium-extra podium-place--first">' +
+                return '<div class="podium-place podium-3 podium-extra' + (rankClasses[p.rank] || '') + '">' +
                     '<div class="podium-info">' +
                         '<div class="podium-crown" aria-hidden="true">👑</div>' +
                         '<div class="podium-avatar" aria-hidden="true" style="background:' + endAvatarGradient(name) + '">' +
@@ -4370,8 +4371,8 @@
         // included — `rank > 3` used to lose them.
         var container = document.getElementById('end-leaderboard');
         if (container) {
-            // #4165: joint winners have a card above, not a chip.
-            var rest = podium.rest.filter(function(p) { return !podiumEl || p.rank !== 1; });
+            // #4165, #4209: a tied top-three place has a card above, not a chip.
+            var rest = podium.rest.filter(function(p) { return !podiumEl || p.rank > 3; });
             var html = '';
             rest.forEach(function(entry) {
                 var classes = ['end-rest-chip'];
