@@ -371,6 +371,9 @@ class GameState(
         self.reveal_started_at: int | None = None
         # Issue #331: Party Lights service
         self._party_lights: PartyLightsProtocol | None = None
+        # #4206: the service running the END celebration, and its task.
+        self._celebrating_lights: PartyLightsProtocol | None = None
+        self._celebration_task: asyncio.Task | None = None
         # #2649: the last party-lights configuration, kept across a disable so
         # the host can switch them back on from their phone. None until the
         # lights are configured at all.

@@ -865,6 +865,15 @@ class EndGameView(BeatifyAdminView):
                         "Waiting for the end-game announcements failed: %s", err
                     )
 
+            # #4206: the celebration runs in the background now; end_game()
+            # below would restore the lights in the middle of it.
+            celebration = getattr(game_state, "wait_for_light_celebration", None)
+            if callable(celebration):
+                try:
+                    await celebration()
+                except Exception as err:  # noqa: BLE001 — teardown must run
+                    _LOGGER.warning("Waiting for the celebration failed: %s", err)
+
         # #3041: the speaker hand-back (volume + Music Assistant queue) runs in
         # the background. Inline it held `game_ended` and this response for
         # ~8 s while the game itself was over in 0.3 s — the TV sat on the

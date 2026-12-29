@@ -43,6 +43,7 @@ from .state_auto_advance import _SAMPLE_RESUME_GRACE
 from .state_contract import GameStateBase
 
 if TYPE_CHECKING:
+    from .protocols import PartyLightsProtocol
     from .state import GamePhase
 
 _LOGGER = logging.getLogger(__name__)
@@ -208,9 +209,11 @@ class MediaControlMixin(GameStateBase):
         # permanently losing the user's real original states. Carry the genuine
         # pre-party snapshot forward into the new instance so overlapping
         # entities still restore to their true original look.
-        inherited_states = (
-            self._party_lights.snapshot_saved_states() if self._party_lights else None
-        )
+        previous = self._party_lights or self._celebrating_lights
+        inherited_states = previous.snapshot_saved_states() if previous else None
+        # #4206: a celebration still running would paint over the new service.
+        if self._celebrating_lights:
+            await self._stop_celebrating_lights()
 
         self._party_lights = factory()
         await self._party_lights.start(
@@ -238,9 +241,46 @@ class MediaControlMixin(GameStateBase):
         the lights off at 10pm is a moment, not a decision to unconfigure them
         — and the phone needs the entity list to switch them back on.
         """
+        await self._stop_celebrating_lights()
         if self._party_lights:
             await self._party_lights.stop()
             self._party_lights = None
+
+    def _start_light_celebration(self) -> None:
+        """Run the END celebration in the background, then restore (#4206).
+
+        The service is detached right away, so the END state reports the lights
+        as off, as it did when the celebration was awaited.
+        """
+        lights = self._party_lights
+        if not lights:
+            return
+        self._party_lights = None
+        self._celebrating_lights = lights
+        task = asyncio.create_task(self._celebrate_and_restore(lights))
+        self._celebration_task = task
+        self._bg_tasks.add(task)
+        task.add_done_callback(self._bg_tasks.discard)
+
+    async def _celebrate_and_restore(self, lights: PartyLightsProtocol) -> None:
+        try:
+            await lights.celebrate()
+        except Exception:  # noqa: BLE001
+            _LOGGER.warning("Party Lights celebration failed")
+        # disable/configure may have stopped this service in the meantime.
+        if self._celebrating_lights is lights:
+            await self._stop_celebrating_lights()
+
+    async def _stop_celebrating_lights(self) -> None:
+        lights, self._celebrating_lights = self._celebrating_lights, None
+        if lights:
+            await lights.stop()
+
+    async def wait_for_light_celebration(self) -> None:
+        """Let a running celebration finish before a teardown cuts it (#4206)."""
+        task = self._celebration_task
+        if task and not task.done():
+            await asyncio.wait({task})
 
     async def _lights_set_phase(self, phase: GamePhase) -> None:
         """Set Party Lights phase color (fire-and-forget)."""

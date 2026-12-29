@@ -45,7 +45,7 @@ are unchanged.
   ``RoundManager``).
 * ``advance_to_end`` — the terminal transition (#321): cancel timers + the #1012
   auto-advance, flip the phase to END through ``_set_phase`` (clearing
-  ``reveal_started_at`` and notifying), celebrate + disable the party lights, and
+  ``reveal_started_at`` and notifying), start the party-light celebration, and
   announce the winner + podium.
 
 Why the cut stops here: ``_score_all_players``, ``_end_round_unlocked``,
@@ -484,13 +484,10 @@ class RevealTransitionMixin(GameStateBase):
         except Exception as err:  # noqa: BLE001 — must never break the podium
             _LOGGER.warning("advance_to_end: late-start watch failed: %s (#3638)", err)
 
-        # Issue #331: Celebrate with Party Lights, then stop (#553)
-        if self._party_lights:
-            try:
-                await self._party_lights.celebrate()
-            except Exception:  # noqa: BLE001
-                _LOGGER.warning("Party Lights celebration failed")
-            await self.disable_party_lights()
+        # Issue #331: Celebrate with Party Lights, then stop (#553).
+        # #4206: in the background — the caller broadcasts END only after this
+        # method returns, and the ~5 s rainbow held the TV on the last reveal.
+        self._start_light_celebration()
 
         # Issue #447: Announce winner via TTS
         await self.announce_winner()
