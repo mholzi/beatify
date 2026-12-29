@@ -85,3 +85,19 @@ def test_point_awards_count_bonuses():
     assert awards["clutch_player"]["value"] == gained
     first, second = alice.round_totals[:6], alice.round_totals[6:]
     assert awards["comeback_king"]["value"] == round((sum(second) - sum(first)) / 6, 1)
+
+
+def test_lightning_fast_skips_a_fast_miss():
+    """#4226 — a quick guess worth 0 points is not "lightning fast"."""
+    gs = _make_game(["Alice", "Bob"])
+    gs.round_start_time = 0.0
+    for name, taken, points in (("Alice", 1.0, 0), ("Bob", 3.0, 7)):
+        p = gs.get_player(name)
+        p.reset_round()
+        p.submitted, p.current_guess, p.years_off = True, 1980, 5
+        p.submission_time, p.round_score = taken, points
+
+    gs._record_round_highlights(1975)
+
+    speed = [h for h in gs.highlights_tracker.to_dict() if h["type"] == "speed_record"]
+    assert [h["player"] for h in speed] == ["Bob"]
