@@ -53,8 +53,8 @@ def test_title_artist_ties():
 
 def test_clutch_player_tie():
     players = [
-        _p("A", round_scores=[0] * 7 + [15, 15, 15]),
-        _p("B", round_scores=[1] * 7 + [15, 15, 15]),
+        _p("A", round_totals=[0] * 7 + [15, 15, 15]),
+        _p("B", round_totals=[1] * 7 + [15, 15, 15]),
     ]
     a = _award(players, "clutch_player")
     assert a["player_names"] == ["A", "B"]

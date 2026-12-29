@@ -64,3 +64,24 @@ def test_photo_finish_and_bet_win_use_the_round_total():
     by_type = {h["type"]: h for h in gs.highlights_tracker.to_dict()}
     assert by_type["photo_finish"]["description_params"]["players"] == "Alice, Bob"
     assert by_type["bet_win"]["description_params"]["points"] == "30"
+
+
+def test_point_awards_count_bonuses():
+    """#4205 — "pts in final 3" is what the player gained, streak bonus included."""
+    gs = _make_game(["Alice", "Bob"])
+    # Alice misses the first half, then scores six in a row (streak bonuses).
+    for n in range(12):
+        _play_round(gs, {"Alice": 1900 if n < 6 else 1980, "Bob": 1981})
+        if n == 8:
+            before = gs.get_player("Alice").score
+    alice = gs.get_player("Alice")
+    gained = alice.score - before
+    assert gained > sum(alice.round_scores[-3:])
+
+    gs.round = 12
+    awards = {a["id"]: a for a in gs.calculate_superlatives()}
+
+    assert awards["clutch_player"]["player_name"] == "Alice"
+    assert awards["clutch_player"]["value"] == gained
+    first, second = alice.round_totals[:6], alice.round_totals[6:]
+    assert awards["comeback_king"]["value"] == round((sum(second) - sum(first)) / 6, 1)

@@ -190,9 +190,9 @@ class PlayerSession:
     close_calls: int = 0  # Number of +/-1 year guesses (not exact)
     round_scores: list[int] = field(
         default_factory=list
-    )  # All round scores for final 3 calc
+    )  # Year/title accuracy points per round, without bonuses
     # #4177: per-round gains including every bonus, so they add up to ``score``.
-    # Separate from round_scores, which the superlatives read without bonuses.
+    # The point awards (clutch, comeback) read this list too (#4205).
     round_totals: list[int] = field(default_factory=list)
 
     # Title & Artist superlative tracking (#1180) - CUMULATIVE, NOT reset per round
@@ -446,5 +446,5 @@ class PlayerSession:
 
     @property
     def final_three_score(self) -> int:
-        """Sum of last 3 round scores (Story 15.2)."""
-        return sum(self.round_scores[-3:]) if len(self.round_scores) >= 3 else 0
+        """Points gained in the last 3 rounds, bonuses included (#4205)."""
+        return sum(self.round_totals[-3:]) if len(self.round_totals) >= 3 else 0
