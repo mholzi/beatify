@@ -8285,6 +8285,18 @@ main:has(.admin-control-bar:not(.hidden)) .reaction-bar {
     bottom: 70px;
 }
 
+/* #4249: the bar floats over the bottom of the reveal, so the reveal reserves
+   its height. Without it the last card row (the collection, while the standings
+   have not arrived yet) could not be scrolled out from under the bar. The host
+   value also covers the control bar the reaction bar sits on. */
+main:has(.reaction-bar:not(.hidden)) #reveal-view .reveal-container {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+}
+
+main:has(.admin-control-bar:not(.hidden)):has(.reaction-bar:not(.hidden)) #reveal-view .reveal-container {
+    padding-bottom: calc(170px + env(safe-area-inset-bottom));
+}
+
 .reaction-bar.hidden {
     display: none;
 }
