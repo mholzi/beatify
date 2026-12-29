@@ -904,6 +904,10 @@ The neon dark theme is built-in and looks stunning. Custom theming is on the roa
 
 ## What's New
 
+### v5.1.5 — Loose Ends 🏆
+- **A proper finish**: ties are shared on every screen and on the TV podium, awards count the points they promise, long titles fit the TV, and the emoji bar on the phone no longer covers your cards (#4135, #4144, #4145, #4159, #4205, #4187, #4249)
+- **Closer to Home Assistant**: a dashboard button, NFC tag or automation can open a lobby with your last setup, Beatify opens inside Home Assistant with your sign-in, and speakers switch and hand back cleanly (#4111, #4186, #4210, #4250)
+
 ### v5.1.4 — Nobody Left Hanging 🤝
 - **The TV keeps up**: song facts, chart positions, awards and cover hints show on the TV in the game's language, decimals included, and the end screen says what comes next (#4001, #4003, #3982, #3948, #3949, #3950, #4068)
 - **No one stuck**: a phone dropping off Wi-Fi no longer freezes the host, a host's phone dropping out no longer pauses the lobby, big parties over Nabu Casa get in, Sonos speakers in Music Assistant work as native players again, and the setup speaks Turkish (#3938, #4067, #3940, #4060, #4000)

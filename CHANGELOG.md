@@ -4,6 +4,18 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.5] - 2026-12-29
+
+The end of the game now looks as good as the rest of it.
+
+### 🏆 A proper finish
+
+Ties are shared on every screen: joint winners stand together on the TV podium, and the phone and host screens list tied places the same way. Awards count the points they promise, long titles and fun facts fit the TV, and the emoji bar on the phone no longer covers your cards. Thanks to **@ysfce** for five of these fixes.
+
+### 🏠 Closer to Home Assistant
+
+A dashboard button, an NFC tag or an automation can now open a lobby with your last setup. Beatify opens inside Home Assistant with your existing sign-in (thanks **@myTselectionPublic**). Switching speakers mid-game no longer leaves the old one playing, and after the game your speaker returns quietly to what it played before.
+
 ## [5.1.5-rc18] - 2026-12-29
 
 Eighteenth candidate for 5.1.5: two fixes from the live test of rc17, for the phone reaction bar and the service API.
