@@ -199,9 +199,10 @@ async def finalize_and_end(
         stats_service = handler.hass.data.get(DOMAIN, {}).get("stats")
         if stats_service:
             game_summary = game_state.finalize_game()
-            await stats_service.record_game(
+            comparison = await stats_service.record_game(
                 game_summary, difficulty=game_state.difficulty
             )
+            game_state.set_recorded_comparison(comparison)
             _LOGGER.debug("Game stats recorded")
 
         await game_state.advance_to_end()
