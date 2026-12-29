@@ -32,7 +32,7 @@
     "services": {
         "start_game": {
             "name": "Start game",
-            "description": "Opens a new Beatify lobby with the last saved setup (playlists, speaker, game settings). A game that is running is left alone."
+            "description": "Opens a new Beatify lobby with the last saved setup (playlists, speaker, game settings). A game that is running is left alone. A saved round limit below 10 is raised to 10."
         },
         "pause_game": {
             "name": "Pause game",

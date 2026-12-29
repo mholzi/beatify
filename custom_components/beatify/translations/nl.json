@@ -32,7 +32,7 @@
   "services": {
     "start_game": {
       "name": "Spel starten",
-      "description": "Opent een nieuwe Beatify-lobby met de laatst opgeslagen instellingen (afspeellijsten, speaker, spelinstellingen). Een lopend spel blijft ongemoeid."
+      "description": "Opent een nieuwe Beatify-lobby met de laatst opgeslagen instellingen (afspeellijsten, speaker, spelinstellingen). Een lopend spel blijft ongemoeid. Een opgeslagen rondelimiet onder de 10 wordt verhoogd naar 10."
     },
     "pause_game": {
       "name": "Spel pauzeren",

@@ -57,6 +57,7 @@ from custom_components.beatify.const import (
 )
 from custom_components.beatify.game.config import GameOptions
 from custom_components.beatify.game.playlist import (
+    MIN_ROUNDS,
     async_load_songs_from_paths,
 )
 from custom_components.beatify.game.serializers import _party_lights_state
@@ -685,6 +686,16 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
         result["admin_token"] = (
             game_state.admin_token
         )  # Issue #386: for REST admin auth
+
+        # #4256: PlaylistManager raises a round cap below the floor (#1475).
+        # Say so, or an automation author never learns why the game is longer.
+        if 0 < max_rounds < MIN_ROUNDS:
+            _LOGGER.warning(
+                "max_rounds=%d is below the minimum; raised to %d rounds",
+                max_rounds,
+                MIN_ROUNDS,
+            )
+            result["max_rounds_clamped_from"] = max_rounds
 
         # Record game start time for analytics (Story 19.1)
         stats_service = data.get("stats")

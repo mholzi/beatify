@@ -32,7 +32,7 @@
     "services": {
         "start_game": {
             "name": "Spiel starten",
-            "description": "Öffnet eine neue Beatify-Lobby mit dem zuletzt gespeicherten Setup (Playlists, Lautsprecher, Spieleinstellungen). Ein laufendes Spiel bleibt unberührt."
+            "description": "Öffnet eine neue Beatify-Lobby mit dem zuletzt gespeicherten Setup (Playlists, Lautsprecher, Spieleinstellungen). Ein laufendes Spiel bleibt unberührt. Ein gespeichertes Rundenlimit unter 10 wird auf 10 angehoben."
         },
         "pause_game": {
             "name": "Spiel pausieren",
