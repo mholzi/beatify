@@ -4463,10 +4463,78 @@ body.join-corner-open #dashboard-reveal {
     font-size: var(--font-size-lg);
     color: var(--color-text-neon-muted);
 }
+/* #4278: another page plays the sound. A state, not an error: calm cyan, two
+   answers, and after "Show without sound" only the pill bottom left. */
+.dashboard-sound-gate.busy {
+    cursor: default;
+    background: radial-gradient(circle at 50% 45%, rgba(0, 245, 255, 0.10), rgba(10, 10, 18, 0.84) 62%);
+}
+.dashboard-sound-gate-card.hidden { display: none; }
+.dashboard-sound-gate-card--busy { max-width: min(832px, 90vw); }
+.dashboard-sound-gate-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--font-size-base);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent-secondary);
+}
+.dashboard-sound-gate-eyebrow svg { width: 1.4em; height: 1.4em; }
+.dashboard-sound-gate-card--busy .dashboard-sound-gate-title { font-size: var(--font-size-3xl); }
+.dashboard-sound-gate-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-lg);
+}
+.dashboard-sound-gate-btn--ghost {
+    border: 1.5px solid var(--color-accent-primary);
+    background: transparent;
+    box-shadow: none;
+}
+.dashboard-sound-pill {
+    position: fixed;
+    left: var(--space-lg);
+    bottom: var(--space-lg);
+    z-index: 2147482000;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    max-width: calc(100% - 2 * var(--space-lg));
+    padding: var(--space-sm) var(--space-lg);
+    border: 1px solid var(--color-border-neon);
+    border-radius: var(--radius-full);
+    background: var(--color-surface-dark);
+    color: var(--color-text-white);
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    cursor: pointer;
+}
+.dashboard-sound-pill.hidden { display: none; }
+.dashboard-sound-pill svg {
+    flex: none;
+    width: 1.3em;
+    height: 1.3em;
+    color: var(--color-accent-secondary);
+}
+.dashboard-sound-pill small {
+    font-size: var(--font-size-base);
+    font-weight: 400;
+    color: var(--color-text-neon-muted);
+}
 @media (min-width: 1400px) {
     .dashboard-sound-gate-title { font-size: var(--font-size-year); }
     .dashboard-sound-gate-btn { font-size: var(--font-size-4xl); min-height: 72px; }
     .dashboard-sound-gate-hint { font-size: var(--font-size-2xl); }
+    .dashboard-sound-gate-eyebrow { font-size: var(--font-size-lg); }
+    .dashboard-sound-gate-card--busy .dashboard-sound-gate-title { font-size: calc(2 * var(--font-size-2xl)); }
+    .dashboard-sound-pill { font-size: var(--font-size-2xl); }
+    .dashboard-sound-pill small { font-size: var(--font-size-xl); }
 }
 
 /* #3604: a round 2+ start waits on the music service while the reveal stays

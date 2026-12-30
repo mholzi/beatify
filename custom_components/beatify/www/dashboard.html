@@ -844,13 +844,31 @@
          while the game plays on the TV screen and this page has not been
          switched on. While it shows, any click, tap or key press counts
          (#4278). The button takes the remote's first OK press (focus is moved
-         to it). -->
+         to it). If another page already plays, the second card shows instead,
+         and "Show without sound" leaves only the pill below. -->
     <div id="dashboard-sound-gate" class="dashboard-sound-gate hidden" role="dialog" aria-labelledby="dashboard-sound-gate-title">
-        <div class="dashboard-sound-gate-card">
+        <div id="dashboard-sound-prompt" class="dashboard-sound-gate-card">
             <p id="dashboard-sound-gate-title" class="dashboard-sound-gate-title" data-i18n="dashboard.soundGate.title">Music plays through this screen</p>
             <button id="dashboard-sound-gate-btn" type="button" class="dashboard-sound-gate-btn" data-i18n="dashboard.soundGate.button">Sound on</button>
             <p class="dashboard-sound-gate-hint" data-i18n="dashboard.soundGate.hint">Click anywhere or press any key</p>
         </div>
+        <div id="dashboard-sound-busy" class="dashboard-sound-gate-card dashboard-sound-gate-card--busy hidden">
+            <p class="dashboard-sound-gate-eyebrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="9" rx="1.5"/><path d="M9 20h10a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2h-1"/></svg>
+                <span data-i18n="dashboard.soundGate.busyEyebrow">Another screen</span>
+            </p>
+            <p id="dashboard-sound-busy-title" class="dashboard-sound-gate-title" data-i18n="dashboard.soundGate.busyTitle">Sound is playing on another screen</p>
+            <p class="dashboard-sound-gate-hint" data-i18n="dashboard.soundGate.busyHint">To play it here, close the other Beatify dashboard and press Try again.</p>
+            <div class="dashboard-sound-gate-row">
+                <button id="dashboard-sound-retry-btn" type="button" class="dashboard-sound-gate-btn" data-i18n="dashboard.soundGate.retry">Try again</button>
+                <button id="dashboard-sound-mute-btn" type="button" class="dashboard-sound-gate-btn dashboard-sound-gate-btn--ghost" data-i18n="dashboard.soundGate.watchMuted">Show without sound</button>
+            </div>
+        </div>
+    </div>
+    <div id="dashboard-sound-pill" class="dashboard-sound-pill hidden" role="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+        <span data-i18n="dashboard.soundGate.mutedPill">Sound plays on another screen</span>
+        <small data-i18n="dashboard.soundGate.mutedPillHint">Press OK to play here</small>
     </div>
 
     <!-- Reconnect indicator (#1578): hidden by default; dashboard.js reveals it

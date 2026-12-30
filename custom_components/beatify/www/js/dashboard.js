@@ -728,8 +728,7 @@
             var player = _ensureTvAudio();
             if (player) player.handle(data);
         } else if (data.type === 'playback_registered') {
-            _tvHoldsRole = !!data.active;
-            _syncSoundGate();
+            _onPlaybackRegistered(data);
         } else if (data.type === 'playback_released') {
             // Another TV page took over with its own "Sound on".
             _tvHoldsRole = false;
@@ -5026,6 +5025,9 @@
     // screen shows "Sound on" once; any click, tap or key press then switches
     // it on and also claims the role, which settles which screen plays when
     // several TV pages are open (the last one switched on).
+    // #4278: a second page is refused that claim without the host's login
+    // (#3939). It then says so, offers to show the game without sound, and
+    // keeps only a small pill; a tap or key press there tries again.
 
     var _browserAudioLib = window.BeatifyBrowserAudio || null;
     var _tvAudio = null;
@@ -5033,6 +5035,11 @@
     var _tvHoldsRole = false;    // the server plays the previews on this page
     var _tvTargetActive = false; // the running game plays on the TV screen
     var _tvClipWaiting = false;  // a clip arrived before the tap
+    var _tvHeldElsewhere = false; // the server refused the claim: another page plays
+    var _tvMuted = false;        // "Show without sound" (kept per tab)
+    var _tvPillRetry = false;    // a claim sent from the pill is unanswered
+    var _soundView = 'hidden';   // what soundGateView last said
+    var TV_MUTED_KEY = 'beatify_tv_muted';
 
     /**
      * Whether the "Sound on" prompt shows. Pure, so it is unit-tested.
@@ -5042,6 +5049,40 @@
         if (s.clipWaiting) return true;
         if (!s.targetActive) return false;
         return !s.soundOn || !s.holdsRole;
+    }
+
+    /**
+     * Which of the sound screens shows: none, the "Sound on" prompt, the
+     * "another screen" card or the pill. Pure, so it is unit-tested.
+     * @returns {'hidden'|'prompt'|'busy'|'pill'}
+     */
+    function soundGateView(s) {
+        if (!soundGateVisible(s)) return 'hidden';
+        if (s.muted) return 'pill';
+        return s.heldElsewhere ? 'busy' : 'prompt';
+    }
+
+    /** Remembered per tab, so a reload does not cover a kitchen screen again. */
+    function _setTvMuted(muted) {
+        _tvMuted = muted;
+        try {
+            if (muted) sessionStorage.setItem(TV_MUTED_KEY, '1');
+            else sessionStorage.removeItem(TV_MUTED_KEY);
+        } catch (e) { /* storage blocked: lasts until a reload */ }
+    }
+
+    function _readTvMuted() {
+        try { return sessionStorage.getItem(TV_MUTED_KEY) === '1'; } catch (e) { return false; }
+    }
+
+    /** The server's answer to this page's playback_register. */
+    function _onPlaybackRegistered(data) {
+        _tvHoldsRole = !!data.active;
+        _tvHeldElsewhere = !!data.held_elsewhere;
+        // Playing here, or a try from the pill was refused: back to the card.
+        if (_tvHoldsRole || (_tvHeldElsewhere && _tvPillRetry)) _setTvMuted(false);
+        _tvPillRetry = false;
+        _syncSoundGate();
     }
 
     function _sendFrame(frame) {
@@ -5077,24 +5118,62 @@
     function _syncSoundGate() {
         var gate = document.getElementById('dashboard-sound-gate');
         if (!gate) return;
-        var visible = soundGateVisible({
+        var view = soundGateView({
             targetActive: _tvTargetActive,
             soundOn: _tvSoundOn,
             holdsRole: _tvHoldsRole,
-            clipWaiting: _tvClipWaiting
+            clipWaiting: _tvClipWaiting,
+            heldElsewhere: _tvHeldElsewhere,
+            muted: _tvMuted
         });
-        var wasHidden = gate.classList.contains('hidden');
-        gate.classList.toggle('hidden', !visible);
-        if (!visible) _disarmSoundGestures();
-        // #4278: also re-arm a prompt that never went away. The server refuses
-        // a second TV page's claim, and the next click or key has to retry it.
-        if (visible && !_soundArmed) _armSoundGestures();
-        if (visible && wasHidden) {
-            // A remote has no pointer: the first OK press must hit the button.
-            var btn = document.getElementById('dashboard-sound-gate-btn');
-            if (btn && typeof btn.focus === 'function') {
-                try { btn.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
-            }
+        var changed = view !== _soundView;
+        _soundView = view;
+        var busy = view === 'busy';
+        gate.classList.toggle('hidden', view !== 'prompt' && !busy);
+        gate.classList.toggle('busy', busy);
+        document.getElementById('dashboard-sound-prompt').classList.toggle('hidden', busy);
+        document.getElementById('dashboard-sound-busy').classList.toggle('hidden', !busy);
+        document.getElementById('dashboard-sound-pill').classList.toggle('hidden', view !== 'pill');
+        gate.setAttribute('aria-labelledby',
+            busy ? 'dashboard-sound-busy-title' : 'dashboard-sound-gate-title');
+        // The busy card has two answers, so there "anywhere" is not one of them.
+        if (view === 'hidden' || busy) _disarmSoundGestures();
+        // #4278: also re-arm a prompt or pill that never went away, so the next
+        // click or key after an answered claim counts again.
+        else if (!_soundArmed) _armSoundGestures();
+        // A remote has no pointer: the first OK press must hit a button.
+        if (changed && view === 'prompt') _focusSoundButton('dashboard-sound-gate-btn');
+        if (changed && busy) _focusSoundButton('dashboard-sound-retry-btn');
+    }
+
+    function _focusSoundButton(id) {
+        var btn = document.getElementById(id);
+        if (btn && typeof btn.focus === 'function') {
+            try { btn.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+        }
+    }
+
+    function _showWithoutSound() {
+        _setTvMuted(true);
+        _syncSoundGate();
+    }
+
+    /** Remote and keyboard on the busy card: left/right, Escape, stray OK. */
+    function _onBusyKey(event) {
+        if (_soundView !== 'busy') return;
+        var retry = document.getElementById('dashboard-sound-retry-btn');
+        var mute = document.getElementById('dashboard-sound-mute-btn');
+        var onButton = event.target === retry || event.target === mute;
+        if (event.key === 'Escape') {
+            _showWithoutSound();
+        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault();
+            _focusSoundButton(event.target === retry
+                ? 'dashboard-sound-mute-btn' : 'dashboard-sound-retry-btn');
+        } else if (!onButton && (event.key === 'Enter' || event.key === ' ')) {
+            // A click on the backdrop took the focus away.
+            event.preventDefault();
+            _unlockTvSound();
         }
     }
 
@@ -5129,6 +5208,7 @@
             // OK/Enter on the focused button would also click it: once is enough.
             if (event.key === 'Enter' || event.key === ' ') event.preventDefault();
         }
+        if (_soundView === 'pill') _tvPillRetry = true;
         _unlockTvSound();
     }
 
@@ -5150,8 +5230,14 @@
     function _initSoundGate() {
         var btn = document.getElementById('dashboard-sound-gate-btn');
         if (!btn) return;
-        // Stays for a retry: a second TV page whose claim was refused keeps the prompt.
+        // Stays for a retry: a claim can go unanswered.
         btn.addEventListener('click', _unlockTvSound);
+        _tvMuted = _readTvMuted();
+        document.getElementById('dashboard-sound-retry-btn')
+            .addEventListener('click', _unlockTvSound);
+        document.getElementById('dashboard-sound-mute-btn')
+            .addEventListener('click', _showWithoutSound);
+        document.addEventListener('keydown', _onBusyKey);
     }
 
     // ============================================

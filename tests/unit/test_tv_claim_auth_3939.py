@@ -86,6 +86,7 @@ async def test_unauthenticated_claim_cannot_take_the_tv_role():
         "type": "playback_registered",
         "role": "tv",
         "active": False,
+        "held_elsewhere": True,
     }
 
 

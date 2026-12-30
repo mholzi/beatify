@@ -719,12 +719,14 @@ class BeatifyWebSocketHandler:
         reconnected) — that is every step of the real TV flow. Taking the role
         away from another *live* page needs the host's login, the same proof
         the ``phone`` role and ``admin_connect`` ask for; without it the claim
-        counts as a plain registration and the page stands by.
+        counts as a plain registration and the page stands by; the reply then
+        carries ``held_elsewhere`` so the page can say so (#4278).
         """
         role = data.get("role")
         if role not in BROWSER_ROLES:
             return
         claim = bool(data.get("claim"))
+        refused = False
         if (
             role == "tv"
             and claim
@@ -737,6 +739,7 @@ class BeatifyWebSocketHandler:
                 "the TV page that plays keeps the role"
             )
             claim = False
+            refused = True
         if role == "phone" and not (
             self.is_admin_socket(ws) or _is_ha_authenticated(self, data, ws)
         ):
@@ -758,13 +761,15 @@ class BeatifyWebSocketHandler:
             role,
             "registered" if self.browser_clients.holds(role, ws) else "standing by",
         )
-        await ws.send_json(
-            {
-                "type": "playback_registered",
-                "role": role,
-                "active": self.browser_clients.holds(role, ws),
-            }
-        )
+        reply = {
+            "type": "playback_registered",
+            "role": role,
+            "active": self.browser_clients.holds(role, ws),
+        }
+        if refused:
+            # #4278: lets the page say why, instead of asking for a tap again.
+            reply["held_elsewhere"] = True
+        await ws.send_json(reply)
         if claim and self.browser_clients.holds(role, ws):
             await self._start_running_clip_on(role)
 
