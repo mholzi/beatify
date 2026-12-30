@@ -4414,6 +4414,7 @@ body.join-corner-open #dashboard-reveal {
     inset: 0;
     z-index: 2147482000;
     display: grid;
+    cursor: pointer; /* #4278: anywhere counts; iOS needs it to send the click */
     place-items: center;
     padding: var(--space-lg);
     background: radial-gradient(circle at 50% 45%, rgba(255, 45, 106, 0.18), rgba(10, 10, 18, 0.82) 62%);

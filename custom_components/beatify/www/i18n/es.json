@@ -1052,7 +1052,7 @@
     "soundGate": {
       "title": "La música suena en esta pantalla",
       "button": "Activar sonido",
-      "hint": "Confírmalo una vez con el mando"
+      "hint": "Haz clic en cualquier parte o pulsa una tecla"
     },
     "lastGameWon": "La última vez: ganó {name} con {score} puntos",
     "lastGameTied": "La última vez: {names} empataron con {score} puntos"

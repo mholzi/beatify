@@ -839,15 +839,17 @@
         <button id="dashboard-wakelock-dismiss" type="button" class="dashboard-wakelock-dismiss" data-i18n-title="dashboard.wakeLockDismiss" title="Schließen" aria-label="Schließen">&times;</button>
     </div>
 
-    <!-- Play without a speaker: the one-time "Sound on" for this screen. A TV
-         only plays sound after one touch; dashboard.js shows this while the
-         game plays on the TV screen and this page has not been switched on.
-         The button takes the remote's first OK press (focus is moved to it). -->
+    <!-- Play without a speaker: the one-time "Sound on" for this screen. A
+         browser only plays sound after one gesture; dashboard.js shows this
+         while the game plays on the TV screen and this page has not been
+         switched on. While it shows, any click, tap or key press counts
+         (#4278). The button takes the remote's first OK press (focus is moved
+         to it). -->
     <div id="dashboard-sound-gate" class="dashboard-sound-gate hidden" role="dialog" aria-labelledby="dashboard-sound-gate-title">
         <div class="dashboard-sound-gate-card">
             <p id="dashboard-sound-gate-title" class="dashboard-sound-gate-title" data-i18n="dashboard.soundGate.title">Music plays through this screen</p>
             <button id="dashboard-sound-gate-btn" type="button" class="dashboard-sound-gate-btn" data-i18n="dashboard.soundGate.button">Sound on</button>
-            <p class="dashboard-sound-gate-hint" data-i18n="dashboard.soundGate.hint">Confirm once with the remote</p>
+            <p class="dashboard-sound-gate-hint" data-i18n="dashboard.soundGate.hint">Click anywhere or press any key</p>
         </div>
     </div>
 

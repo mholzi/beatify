@@ -1052,7 +1052,7 @@
     "soundGate": {
       "title": "La musica passa da questo schermo",
       "button": "Attiva audio",
-      "hint": "Conferma una volta con il telecomando"
+      "hint": "Clicca dove vuoi o premi un tasto"
     },
     "lastGameWon": "L’ultima volta: ha vinto {name} con {score} punti",
     "lastGameTied": "L’ultima volta: {names} a pari merito con {score} punti"

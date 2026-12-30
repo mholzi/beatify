@@ -1052,7 +1052,7 @@
     "soundGate": {
       "title": "Musik läuft über diesen Bildschirm",
       "button": "Ton an",
-      "hint": "Einmal mit der Fernbedienung bestätigen"
+      "hint": "Klick irgendwohin oder drück eine Taste"
     },
     "lastGameWon": "Letztes Mal: {name} mit {score} Punkten",
     "lastGameTied": "Letztes Mal: {names} gleichauf mit {score} Punkten"

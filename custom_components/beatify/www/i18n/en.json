@@ -1052,7 +1052,7 @@
     "soundGate": {
       "title": "Music plays through this screen",
       "button": "Sound on",
-      "hint": "Confirm once with the remote"
+      "hint": "Click anywhere or press any key"
     },
     "lastGameWon": "Last time: {name} won with {score} points",
     "lastGameTied": "Last time: {names} tied on {score} points"

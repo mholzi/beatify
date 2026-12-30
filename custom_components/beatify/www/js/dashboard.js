@@ -5022,10 +5022,10 @@
     // ============================================
     // When the host picks "TV screen" as the speaker, the server sends each
     // round's 30-second preview to one TV page, which plays it through
-    // browser-audio.js. A TV only plays sound after one touch, so the screen
-    // shows "Sound on" once; that tap also claims the role, which settles
-    // which screen plays when several TV pages are open (the last one
-    // switched on).
+    // browser-audio.js. A browser only plays sound after one gesture, so the
+    // screen shows "Sound on" once; any click, tap or key press then switches
+    // it on and also claims the role, which settles which screen plays when
+    // several TV pages are open (the last one switched on).
 
     var _browserAudioLib = window.BeatifyBrowserAudio || null;
     var _tvAudio = null;
@@ -5085,7 +5085,9 @@
         });
         var wasHidden = gate.classList.contains('hidden');
         gate.classList.toggle('hidden', !visible);
+        if (!visible) _disarmSoundGestures();
         if (visible && wasHidden) {
+            _armSoundGestures();
             // A remote has no pointer: the first OK press must hit the button.
             var btn = document.getElementById('dashboard-sound-gate-btn');
             if (btn && typeof btn.focus === 'function') {
@@ -5094,19 +5096,57 @@
         }
     }
 
+    // #4278: a laptop or HDMI screen has no remote, so while the prompt shows
+    // the whole page is the button. 'click' covers mouse, touch and the
+    // remote's OK; 'pointerdown' is left out because a finger touching down does
+    // not yet allow sound.
+    var SOUND_GESTURES = ['click', 'keydown'];
+    var _soundArmed = false;
+
+    function _armSoundGestures() {
+        _soundArmed = true;
+        SOUND_GESTURES.forEach(function(type) {
+            document.addEventListener(type, _onSoundGesture, true);
+        });
+    }
+
+    function _disarmSoundGestures() {
+        if (!_soundArmed) return;  // runs on every state: only undo what was done
+        _soundArmed = false;
+        SOUND_GESTURES.forEach(function(type) {
+            document.removeEventListener(type, _onSoundGesture, true);
+        });
+    }
+
+    function _onSoundGesture(event) {
+        // Escape is the one key a browser does not count as a gesture.
+        if (event.key === 'Escape') return;
+        var btn = document.getElementById('dashboard-sound-gate-btn');
+        if (btn && event.target === btn) {
+            if (event.type === 'click') return;  // the button's own listener
+            // OK/Enter on the focused button would also click it: once is enough.
+            if (event.key === 'Enter' || event.key === ' ') event.preventDefault();
+        }
+        _unlockTvSound();
+    }
+
+    function _unlockTvSound() {
+        _disarmSoundGestures();
+        var player = _ensureTvAudio();
+        if (player) player.unlock();  // inside the gesture: the browser allows sound now
+        _tvSoundOn = true;
+        _tvClipWaiting = false;
+        _registerForPlayback();
+        // The same trusted gesture is a good moment to keep the screen awake.
+        requestWakeLock();
+        _syncSoundGate();
+    }
+
     function _initSoundGate() {
         var btn = document.getElementById('dashboard-sound-gate-btn');
         if (!btn) return;
-        btn.addEventListener('click', function() {
-            var player = _ensureTvAudio();
-            if (player) player.unlock();  // inside the tap: the browser allows sound now
-            _tvSoundOn = true;
-            _tvClipWaiting = false;
-            _registerForPlayback();
-            // The same trusted tap is a good moment to keep the screen awake.
-            requestWakeLock();
-            _syncSoundGate();
-        });
+        // Stays for a retry: a second TV page whose claim was refused keeps the prompt.
+        btn.addEventListener('click', _unlockTvSound);
     }
 
     // ============================================
