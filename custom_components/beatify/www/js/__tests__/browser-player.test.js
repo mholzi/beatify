@@ -563,6 +563,41 @@ describe('dashboard: any gesture switches the sound on (#4278)', () => {
         expect(page.audio.unlock).toHaveBeenCalledTimes(2);
     });
 
+    it('a refused claim arms again and the next click claims once more', () => {
+        page.fire('click');
+        page.api.sync();   // playback_registered, active: false
+        expect(page.gate.classList.contains('hidden')).toBe(false);
+        expect(page.armed()).toBe(2);
+        page.fire('click');
+        expect(page.register).toHaveBeenCalledTimes(2);
+        page.api.sync();   // refused again
+        page.fire('keydown', { key: 'a' });
+        expect(page.register).toHaveBeenCalledTimes(3);
+    });
+
+    it('a refused claim from the button does not leave the page deaf', () => {
+        page.fire('click', { target: page.button });
+        page.api.sync();
+        page.fire('keydown', { key: 'a' });
+        expect(page.register).toHaveBeenCalledTimes(2);
+    });
+
+    it('a successful claim removes the listeners', () => {
+        page.fire('click');
+        page.api.set(true);   // playback_registered, active: true
+        page.api.sync();
+        expect(page.armed()).toBe(0);
+        page.fire('click');
+        expect(page.register).toHaveBeenCalledTimes(1);
+    });
+
+    it('repeated states do not stack listeners', () => {
+        page.api.sync();
+        page.api.sync();
+        page.fire('click');
+        expect(page.register).toHaveBeenCalledTimes(1);
+    });
+
     it('listens to nothing before the prompt shows', () => {
         page.api.set(true);
         page.fire('click');

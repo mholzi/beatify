@@ -5086,8 +5086,10 @@
         var wasHidden = gate.classList.contains('hidden');
         gate.classList.toggle('hidden', !visible);
         if (!visible) _disarmSoundGestures();
+        // #4278: also re-arm a prompt that never went away. The server refuses
+        // a second TV page's claim, and the next click or key has to retry it.
+        if (visible && !_soundArmed) _armSoundGestures();
         if (visible && wasHidden) {
-            _armSoundGestures();
             // A remote has no pointer: the first OK press must hit the button.
             var btn = document.getElementById('dashboard-sound-gate-btn');
             if (btn && typeof btn.focus === 'function') {
@@ -5131,7 +5133,6 @@
     }
 
     function _unlockTvSound() {
-        _disarmSoundGestures();
         var player = _ensureTvAudio();
         if (player) player.unlock();  // inside the gesture: the browser allows sound now
         _tvSoundOn = true;
@@ -5140,6 +5141,10 @@
         // The same trusted gesture is a good moment to keep the screen awake.
         requestWakeLock();
         _syncSoundGate();
+        // One claim per gesture: stay deaf until the server has answered (or
+        // the next state arrives). Arming here would let the click that a key
+        // press triggers on another button send a second claim.
+        _disarmSoundGestures();
     }
 
     function _initSoundGate() {
