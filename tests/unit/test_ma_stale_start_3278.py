@@ -24,6 +24,7 @@ from custom_components.beatify.services.playback.context import PlayerContext
 from custom_components.beatify.services.playback.music_assistant import (
     MusicAssistantStrategy,
 )
+from tests.conftest import hold_task
 
 ENTITY = "media_player.esszimmer"
 SKIPPED = "spotify:track:eSZiUGjU"  # "Bello e impossibile"
@@ -55,7 +56,7 @@ class _Harness:
         self.hass = MagicMock()
         self.hass.services.async_call = AsyncMock()
         self.tasks: list = []
-        self.hass.async_create_task = MagicMock(side_effect=self.tasks.append)
+        self.hass.async_create_task = MagicMock(side_effect=self._schedule)
         self.current = _state("idle", "")
         self.hass.states.get = MagicMock(side_effect=lambda _e: self.current)
         self.context = PlayerContext(
@@ -63,6 +64,10 @@ class _Harness:
         )
         self.strategy = MusicAssistantStrategy(self.context)
         self.subs: list = []
+
+    def _schedule(self, coro) -> None:
+        self.tasks.append(coro)
+        hold_task(coro)
 
     def track(self, _hass, _entities, cb):
         unsub = MagicMock()

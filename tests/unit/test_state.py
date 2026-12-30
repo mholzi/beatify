@@ -1497,6 +1497,7 @@ class TestResumeGame:
     async def test_resume_calls_play_without_args(self):
         """Regression test for #313: play() must be called with no args."""
         mock_media = AsyncMock()
+        mock_media.end_late_start_watch = MagicMock()
         self.state._media_player_service = mock_media
         self.state.current_song = {"title": "Test", "uri": "spotify:track:test"}
         await self.state.pause_game("admin_disconnected")
@@ -1517,6 +1518,7 @@ class TestResumeGame:
         instead just restore the PLAYING phase and leave the round waiting.
         """
         mock_media = AsyncMock()
+        mock_media.end_late_start_watch = MagicMock()
         self.state._media_player_service = mock_media
         self.state.current_song = {"title": "Test", "uri": "spotify:track:test"}
         # Simulate an intro-splash round awaiting confirmation.
@@ -1974,6 +1976,7 @@ class TestStartRoundGhostRoundGuard:
         state.platform = "music_assistant"
         media = AsyncMock()
         media.is_available = MagicMock(return_value=True)
+        media.set_game_first_start = MagicMock()
         state._media_player_service = media
         return state
 

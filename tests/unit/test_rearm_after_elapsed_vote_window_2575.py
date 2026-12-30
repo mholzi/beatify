@@ -13,7 +13,7 @@ only that it was awaited, so it could not see the missing re-arm.
 
 from __future__ import annotations
 
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
@@ -31,7 +31,7 @@ class TestRearmAfterElapsedVoteWindow:
         await state.pause_game("admin_disconnected")
 
         state._finalize_title_artist_window = AsyncMock()
-        state._schedule_song_end_auto_advance = AsyncMock()
+        state._schedule_song_end_auto_advance = MagicMock()
 
         await state.resume_game()
 
@@ -52,7 +52,7 @@ class TestRearmAfterElapsedVoteWindow:
             state.phase = GamePhase.END
 
         state._finalize_title_artist_window = AsyncMock(side_effect=_ends_the_game)
-        state._schedule_song_end_auto_advance = AsyncMock()
+        state._schedule_song_end_auto_advance = MagicMock()
 
         await state.resume_game()
 
