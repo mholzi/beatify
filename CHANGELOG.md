@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.6-rc4] - 2026-12-30
+
+Fourth candidate for 5.1.6: a second TV Dashboard now says why it has no sound.
+
+### Fixed
+- **Second TV Dashboard** (#4278): when another screen already plays the sound, the TV Dashboard shows "Sound is playing on another screen" with Try again and Show without sound, instead of a card that ignored clicks. After a refused try, the next click or key press tries again.
+
 ## [5.1.6-rc3] - 2026-12-30
 
 Third candidate for 5.1.6: the TV Dashboard turns its sound on with any click or key press.
