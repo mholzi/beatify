@@ -62,6 +62,7 @@ export const adminState = {
 
     // --- bonus / mode flags ---
     artistChallengeEnabled: true,       // Story 20.7
+    artistPenaltyEnabled: false,        // #4284: minus points for a wrong artist guess
     movieQuizEnabled: true,             // #947
     introModeEnabled: false,            // Issue #23
     closestWinsModeEnabled: false,      // Issue #442

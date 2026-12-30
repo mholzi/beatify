@@ -504,6 +504,8 @@ class GameState(
         self.sabotage_enabled: bool = False
         # #3881: refill the token every SABOTAGE_REFILL_EVERY_SONGS songs.
         self.sabotage_refill_enabled: bool = False
+        # #4284: minus points for a wrong artist guess.
+        self.artist_penalty_enabled: bool = False
 
         # Issue #42: Metadata update callback
         self._on_metadata_update: Callable[[dict[str, Any]], Awaitable[None]] | None = (

@@ -53,6 +53,10 @@ class PlayerSession:
 
     # Artist challenge bonus tracking (Story 20.4)
     artist_bonus: int = 0
+    # #4284: the wrong artist pick that costs points this round, and what was
+    # actually deducted (less than the penalty when the score ran out).
+    artist_wrong_pick: str | None = None
+    artist_penalty: int = 0
 
     # Artist guess tracking (Story 20.9)
     has_artist_guess: bool = False
@@ -286,6 +290,8 @@ class PlayerSession:
         self.streak_shield_used_this_round = False
         # Reset artist bonus (Story 20.4)
         self.artist_bonus = 0
+        self.artist_wrong_pick = None
+        self.artist_penalty = 0
         # Reset artist guess tracking (Story 20.9)
         self.has_artist_guess = False
         # Reset title & artist guess tracking (Issue #1180)
@@ -442,6 +448,7 @@ class PlayerSession:
             + self.artist_bonus
             + self.movie_bonus
             + self.intro_bonus
+            - self.artist_penalty
         )
 
     @property

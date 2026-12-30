@@ -297,6 +297,7 @@ let chosenMaxRounds = 0;
 let chosenLanguage = 'en';
 // Game-mode toggles (defaults match admin.js: artistChallenge on, movieQuiz on, intro off, closestWins off)
 let chosenArtistChallenge = true;
+let chosenArtistPenalty = false;    // #4284: minus points for a wrong artist guess
 let chosenMovieQuiz = true;
 let chosenIntroMode = false;
 let chosenClosestWins = false;
@@ -1504,7 +1505,7 @@ const GAME_MODES = [
         titleKey: 'admin.artistChallenge',
         titleFallback: 'Artist Challenge',
         hintKey: 'admin.artistChallengeHint',
-        hintFallback: 'After each round, players can guess the artist for bonus points. First correct guess earns +5 points.',
+        hintFallback: 'During each round, players can guess the artist. The first correct guess earns +5 points.',
         get: () => chosenArtistChallenge,
         set: (v) => { _setGameModeToggle('artist', v); },
     },
@@ -2014,10 +2015,14 @@ function _modeRowHtml(m, suddenDeathDisabled) {
         ? ` title="${escapeAttr(_t('admin.suddenDeathDisabledTooltip', 'Sudden Death needs at least {min} players.', minParams))}"`
         : '';
     const name = m.nameKey ? _t(m.nameKey, m.nameFallback) : _t(m.titleKey, m.titleFallback);
+    // #4284: the artist row carries the penalty sub-switch while it is on.
+    const penalty = m.key === 'artist' && on;
+    const lineKey = penalty && chosenArtistPenalty ? 'wizard.step4.modeLineArtistPenalty' : m.lineKey;
+    const lineFallback = penalty && chosenArtistPenalty ? '+5 for the artist, −2 if wrong' : m.lineFallback;
     const line = modeHintHtml(
         disabled,
         _t('admin.suddenDeathDisabledGate', 'Needs at least {min} players', minParams),
-        _t(m.lineKey, m.lineFallback, minParams),
+        _t(lineKey, lineFallback, minParams),
     )
         // Phrasing content: the line sits inside the name button.
         .replace('<div class="wiz-mode-hint', '<span class="wiz-mode-line')
@@ -2038,9 +2043,28 @@ function _modeRowHtml(m, suddenDeathDisabled) {
                 </button>
                 <div class="wiz-mode-hint" id="${descId}"${open ? '' : ' hidden'}>${_t(m.hintKey, m.hintFallback, minParams)}</div>
                 ${choices ? _sabotageChoicesHtml(name) : ''}
+                ${penalty ? artistPenaltyRowHtml(chosenArtistPenalty, _t) : ''}
             </div>
             ${tail}
         </div>`;
+}
+
+/**
+ * #4284: the sub-switch under the Artist Challenge row. Pure, for the tests.
+ *
+ * @param {boolean} on
+ * @param {Function} t - translate(key, fallback)
+ * @returns {string}
+ */
+export function artistPenaltyRowHtml(on, t) {
+    const name = t('admin.artistPenalty', 'Minus points for wrong guesses');
+    return `<div class="wiz-mode-sub">
+                    <div class="wiz-mode-sub-row">
+                        <span class="wiz-mode-sub-name">${name}</span>
+                        <button type="button" class="wiz-mode-switch wiz-mode-switch--sub${on ? ' on' : ''}" data-artist-penalty role="switch" aria-checked="${on}" aria-label="${escapeAttr(name)}"><span class="wiz-lvl-toggle"></span></button>
+                    </div>
+                    <span class="wiz-mode-line">${t('admin.artistPenaltyHint', 'A wrong artist guess costs 2 points, so guessing blind no longer pays. Scores never drop below 0.')}</span>
+                </div>`;
 }
 
 function _renderGameModes() {
@@ -2070,6 +2094,14 @@ function _renderGameModes() {
             else expandedModeHints.add(key);
             _renderGameModes();
             el.querySelector(`[data-mode="${key}"] .wiz-mode-name`)?.focus();
+        });
+        // #4284: the penalty switch is its own control, not the row's.
+        card.querySelector('.wiz-mode-sub')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!e.target.closest('[data-artist-penalty]')) return;
+            chosenArtistPenalty = !chosenArtistPenalty;
+            _renderGameModes();
+            el.querySelector('[data-artist-penalty]')?.focus();
         });
         // #3887: the Sabotage chips pick one of three; they never flip a switch.
         card.querySelectorAll('[data-sabotage-mode]').forEach((chip) => {
@@ -3023,6 +3055,7 @@ function _persistGameSettings() {
             maxRounds: chosenMaxRounds,  // #1475
             language: chosenLanguage,
             artistChallenge: chosenArtistChallenge,
+            artistPenalty: chosenArtistPenalty,           // #4284
             movieQuiz: chosenMovieQuiz,
             introMode: chosenIntroMode,
             closestWinsMode: chosenClosestWins,
@@ -3088,6 +3121,7 @@ export async function show(stepOverride) {
             if (typeof savedSettings.difficultyBetScaling === 'boolean') chosenBetScaling = savedSettings.difficultyBetScaling;
             if (typeof savedSettings.sabotage === 'boolean') chosenSabotage = savedSettings.sabotage;
             if (typeof savedSettings.sabotageRefill === 'boolean') chosenSabotageRefill = savedSettings.sabotageRefill;  // #3887
+            if (typeof savedSettings.artistPenalty === 'boolean') chosenArtistPenalty = savedSettings.artistPenalty;  // #4284
         }
 
         // #1354 + #815 + #822: resolve the game-language default from the
@@ -3140,6 +3174,7 @@ export async function show(stepOverride) {
             // selected chip.
             if (typeof s.revealAutoAdvance === 'number') chosenRevealAutoAdvance = normalizeRevealAutoAdvance(s.revealAutoAdvance);
             if (typeof s.artistChallenge === 'boolean') chosenArtistChallenge = s.artistChallenge;
+            if (typeof s.artistPenalty === 'boolean') chosenArtistPenalty = s.artistPenalty;  // #4284
             if (typeof s.movieQuiz === 'boolean') chosenMovieQuiz = s.movieQuiz;
             if (typeof s.introMode === 'boolean') chosenIntroMode = s.introMode;
             if (typeof s.closestWinsMode === 'boolean') chosenClosestWins = s.closestWinsMode;

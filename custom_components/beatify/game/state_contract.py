@@ -155,6 +155,7 @@ if TYPE_CHECKING:
         difficulty_bet_scaling_enabled: bool
         sabotage_enabled: bool
         sabotage_refill_enabled: bool
+        artist_penalty_enabled: bool
 
         # --- Methods and properties called across classes, by owner
         # GameState (state.py)

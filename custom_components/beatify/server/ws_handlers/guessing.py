@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, Any
 from aiohttp import web
 
 from custom_components.beatify.const import (
+    ARTIST_WRONG_PENALTY,
     CHALLENGE_BONUS_POINTS,
     ERR_ALREADY_SUBMITTED,
     ERR_CANNOT_SABOTAGE_SELF,
@@ -621,6 +622,16 @@ async def handle_artist_guess(
     result = game_state.submit_artist_guess(player.name, artist, guess_time)
     player.has_artist_guess = True
 
+    # #4284: a wrong guess costs points while the challenge is still open. Once
+    # someone has won it the tiles are locked, so a straggler pays nothing.
+    penalised = (
+        game_state.artist_penalty_enabled
+        and not result["correct"]
+        and result["winner"] is None
+    )
+    if penalised:
+        player.artist_wrong_pick = artist
+
     response: dict = {
         "type": "artist_guess_ack",
         "correct": result["correct"],
@@ -632,6 +643,8 @@ async def handle_artist_guess(
             response["bonus_points"] = CHALLENGE_BONUS_POINTS
         else:
             response["winner"] = result["winner"]
+    elif penalised:
+        response["penalty"] = ARTIST_WRONG_PENALTY
 
     await ws.send_json(response)
 

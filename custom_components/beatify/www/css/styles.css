@@ -19700,3 +19700,53 @@ main:has(.admin-control-bar:not(.hidden)) .reveal-song-hint {
         animation: none;
     }
 }
+
+/* #4284: minus points for a wrong artist guess. */
+.arc-tiles-pills { display: flex; gap: 6px; flex-shrink: 0; }
+.arc-tiles-minus,
+.tour-artist-minus {
+    background: rgba(255, 0, 64, 0.12);
+    color: var(--color-error-neon);
+    font-weight: 900;
+    font-size: var(--font-size-sm);
+    padding: 2px var(--space-sm);
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+}
+.arc-tiles-minus.hidden,
+.tour-artist-minus.hidden,
+.arc-tiles-penalty-hint.hidden { display: none; }
+.arc-tiles-penalty-hint {
+    margin: 0 0 var(--space-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-error-neon);
+    text-align: center;
+}
+.artist-result.is-penalty { color: var(--color-error-neon); }
+#reveal-view .artist-reveal-winner.is-penalty {
+    color: var(--color-error-neon);
+    background: rgba(255, 0, 64, 0.12);
+    border: 1px solid rgba(255, 0, 64, 0.4);
+}
+.breakdown-row .value--negative { color: var(--color-error-neon); }
+/* Wizard: the penalty switch inside the Artist Challenge row. */
+.wiz-mode-sub {
+    margin-top: var(--space-sm);
+    padding-left: var(--space-sm);
+    border-left: 2px solid var(--color-border-neon);
+}
+.wiz-mode-sub-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+.wiz-mode-sub-name { font-size: var(--font-size-sm); font-weight: 700; min-width: 0; }
+.wiz-mode-card.wiz-mode-row.on .wiz-mode-switch--sub:not(.on) .wiz-lvl-toggle {
+    background: var(--color-dark-surface-hover);
+    border-color: var(--color-border-neon);
+}
+.wiz-mode-card.wiz-mode-row.on .wiz-mode-switch--sub:not(.on) .wiz-lvl-toggle::after {
+    left: 2px;
+    background: var(--color-text-neon-muted);
+}

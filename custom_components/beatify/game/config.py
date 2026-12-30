@@ -94,6 +94,9 @@ class GameStateConfig:
     # holding one after every 7th song (max 1 held, no stacking). Default off =
     # the single token per game, unchanged. Ignored while sabotage is off.
     sabotage_refill_enabled: bool = False
+    # #4284: a wrong Artist Challenge guess costs ARTIST_WRONG_PENALTY points.
+    # Opt-in, default off. Only counts while the artist challenge runs.
+    artist_penalty_enabled: bool = False
     # Issue #1180: Title & Artist guessing mode. Owned by ChallengeManager;
     # listed here for reset symmetry. GameState exposes a delegation property,
     # and _apply_config skips manager-delegated names (see field_names()).
@@ -166,6 +169,8 @@ class GameOptions:
 
     # --- Challenges (owned by ChallengeManager) ------------------------
     artist_challenge_enabled: bool = True
+    #: #4284: wrong artist guesses cost points (scores never go below 0).
+    artist_penalty_enabled: bool = False
     movie_quiz_enabled: bool = True
     #: Issue #1180: Title & Artist guessing replaces the year guess.
     title_artist_mode: bool = False

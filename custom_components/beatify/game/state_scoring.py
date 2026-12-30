@@ -136,6 +136,16 @@ class RoundScoringMixin(GameStateBase):
                     err,
                 )
 
+        # #4284: last, so the floor at 0 sees the round's final score.
+        try:
+            ScoringService.apply_artist_penalty(all_players)
+        except (KeyError, AttributeError, TypeError, ValueError) as err:
+            _LOGGER.error(
+                "apply_artist_penalty failed in round %d: %s — round still ends",
+                self.round,
+                err,
+            )
+
         # Issue #120: Track round results for shareable result cards.
         # #1373: in title/artist mode with deferred near-miss scoring, the field
         # statuses aren't final until _finalize_title_artist_window — defer the

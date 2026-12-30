@@ -84,6 +84,7 @@ _PLAYER_VISIBLE_BASE = frozenset(
         # an answer — it says nothing about the song being played.
         "max_rounds",
         "intro_mode_enabled",
+        "artist_penalty_enabled",
         "closest_wins_mode",
         "rampup_order_enabled",
         "comeback_token_enabled",

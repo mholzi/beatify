@@ -197,6 +197,11 @@ class GameStateSerializer:
             "max_rounds": gs.max_rounds,
             # Issue #23: Intro mode (available in all phases)
             "intro_mode_enabled": gs.intro_mode_enabled,
+            # #4284: effective value, so phones and TV show the minus only when
+            # a wrong artist guess can actually cost something.
+            "artist_penalty_enabled": (
+                gs.artist_challenge_enabled and gs.artist_penalty_enabled
+            ),
             # Issue #442: Closest Wins mode
             "closest_wins_mode": gs.closest_wins_mode,
             # Issue #1726: Ramp-up (difficulty-arc) ordering
@@ -705,6 +710,13 @@ class GameStateSerializer:
             # Story 20.4: Add artist bonus if challenge is enabled
             if gs.artist_challenge_enabled:
                 player_data["artist_bonus"] = p.artist_bonus
+            # #4284: only with the penalty on. A voided round cost nobody
+            # anything, so it names no wrong pick either.
+            if gs.artist_challenge_enabled and gs.artist_penalty_enabled:
+                player_data["artist_penalty"] = p.artist_penalty
+                player_data["artist_wrong_pick"] = (
+                    None if gs.round_voided else p.artist_wrong_pick
+                )
             # Issue #28: Add movie bonus if quiz is enabled
             if gs.movie_quiz_enabled:
                 player_data["movie_bonus"] = p.movie_bonus
