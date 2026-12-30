@@ -1345,6 +1345,23 @@ Have a question? Check our [Discussions Q&A](https://github.com/mholzi/beatify/d
 
 <br>
 
+## Articles About Beatify
+
+People who tried Beatify and wrote or filmed something about it:
+
+- [Home Assistant Tips](https://homeassistanttips.nl/2026/12/29/beatify-home-assistant-muziekquiz-installeren/) (Dutch): setup guide and family test
+- [SmartHome Assistant](https://smarthome-assistant.info/beatify-musikquiz-home-assistant/) (German)
+- [Heimgeek](https://heimgeek.eu/home-assistant/beatify-musikquiz-home-assistant-2026/) (German)
+- [Alles Automatisch](https://alles-automatisch.de/videos/beatify-musikquiz-home-assistant) (German, video)
+- [Android Digital](https://www.android-digital.de/reviews/beatify-test-122388/) (German, review)
+- [WeAreSmart.it](https://wearesmart.it/homeassistant/beatify-home-assistant.html) (Italian)
+- [Home Assistant y Domótica Fácil](https://www.youtube.com/watch?v=8O2j_P_nY64) (Spanish, video)
+- [Pulcro.io](https://pulcro.io/blog/beatify-home-assistant-music-party-game/) (English)
+- [JPK.io: best multi-room audio for Home Assistant](https://jpk.io/speakers/best-multi-room-audio-home-assistant-2026/) (English)
+- Newsletters: [The Smart Home Newsletter](https://smarthomenewsletter.com/archives/2026-w45), [Vulpo Weekly](https://vulpo.app/weekly/2026-11-13), [Smarterkram](https://smarterkram.de/12598/smart-home-news-kw-44-2026/)
+
+Wrote about Beatify? Open an issue and it goes on this list.
+
 ## Contributing
 
 Contributions welcome! Whether it's a new playlist, a bug fix, or a translation — check our [**CONTRIBUTING.md**](CONTRIBUTING.md) for the full guide.
