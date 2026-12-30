@@ -1052,7 +1052,7 @@
     "soundGate": {
       "title": "Muziek speelt via dit scherm",
       "button": "Geluid aan",
-      "hint": "Bevestig één keer met de afstandsbediening"
+      "hint": "Klik ergens of druk op een toets"
     },
     "lastGameWon": "Vorige keer: {name} won met {score} punten",
     "lastGameTied": "Vorige keer: {names} gelijk met {score} punten"

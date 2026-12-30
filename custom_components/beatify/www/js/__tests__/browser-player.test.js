@@ -466,8 +466,108 @@ describe('dashboard "Sound on" prompt', () => {
         expect(locale('de').dashboard.soundGate).toEqual({
             title: 'Musik läuft über diesen Bildschirm',
             button: 'Ton an',
-            hint: 'Einmal mit der Fernbedienung bestätigen',
+            hint: 'Klick irgendwohin oder drück eine Taste',
         });
+    });
+});
+
+describe('dashboard: any gesture switches the sound on (#4278)', () => {
+    const SRC = readSource('dashboard.js');
+    const NAMES = [
+        'soundGateVisible', '_syncSoundGate', '_armSoundGestures', '_disarmSoundGestures',
+        '_onSoundGesture', '_unlockTvSound', '_initSoundGate',
+    ];
+    let page;
+
+    beforeEach(() => {
+        const listeners = new Map();   // type -> Set of handlers
+        const events = (map) => ({
+            addEventListener: (type, fn) => {
+                if (!map.has(type)) map.set(type, new Set());
+                map.get(type).add(fn);
+            },
+            removeEventListener: (type, fn) => map.get(type)?.delete(fn),
+        });
+        const buttonListeners = new Map();
+        const button = { ...events(buttonListeners), focus: vi.fn() };
+        const hidden = new Set(['hidden']);
+        const gate = {
+            classList: {
+                contains: (c) => hidden.has(c),
+                toggle: (c, on) => (on ? hidden.add(c) : hidden.delete(c)),
+            },
+        };
+        const audio = { unlock: vi.fn() };
+        const register = vi.fn();
+        const document = {
+            ...events(listeners),
+            getElementById: (id) => (id === 'dashboard-sound-gate' ? gate : button),
+        };
+        const api = evaluate(
+            [
+                "var SOUND_GESTURES = ['click', 'keydown'];",
+                'var _tvSoundOn = false, _tvHoldsRole = false, _tvTargetActive = true, _tvClipWaiting = false;',
+                'var _soundArmed = false;',
+                ...NAMES.map((n) => declaration(SRC, n, 'dashboard.js')),
+            ],
+            '({ init: _initSoundGate, sync: _syncSoundGate, set: function (role) { _tvHoldsRole = role; } })',
+            { document, _ensureTvAudio: () => audio, _registerForPlayback: register, requestWakeLock: vi.fn() },
+        );
+        api.init();
+        api.sync();   // the game plays on the TV: the prompt shows
+        const fire = (type, extra = {}) => {
+            const event = { type, target: {}, preventDefault: vi.fn(), ...extra };
+            [...(listeners.get(type) || [])].forEach((fn) => fn(event));
+            if (event.target === button) [...(buttonListeners.get(type) || [])].forEach((fn) => fn(event));
+            return event;
+        };
+        const armed = () => [...listeners.values()].reduce((n, set) => n + set.size, 0);
+        page = { api, button, audio, register, fire, armed, gate };
+    });
+
+    it.each([['click', {}], ['keydown', { key: 'a' }]])('a %s anywhere unlocks once', (type, extra) => {
+        page.fire(type, extra);
+        page.fire('click');
+        page.fire('keydown', { key: 'b' });
+        expect(page.audio.unlock).toHaveBeenCalledTimes(1);
+        expect(page.register).toHaveBeenCalledTimes(1);
+        expect(page.armed()).toBe(0);
+    });
+
+    it('a click on the button unlocks once', () => {
+        page.fire('click', { target: page.button });
+        expect(page.audio.unlock).toHaveBeenCalledTimes(1);
+        expect(page.armed()).toBe(0);
+    });
+
+    it('remote OK on the focused button unlocks once', () => {
+        const event = page.fire('keydown', { key: 'Enter', target: page.button });
+        expect(event.preventDefault).toHaveBeenCalled();
+        expect(page.audio.unlock).toHaveBeenCalledTimes(1);
+    });
+
+    it('Escape does not count: no browser allows sound for it', () => {
+        page.fire('keydown', { key: 'Escape' });
+        expect(page.audio.unlock).not.toHaveBeenCalled();
+        expect(page.armed()).toBe(2);
+    });
+
+    it('arms again when the prompt comes back', () => {
+        page.fire('click');
+        page.api.set(true);
+        page.api.sync();
+        expect(page.gate.classList.contains('hidden')).toBe(true);
+        page.api.set(false);   // another TV page took over
+        page.api.sync();
+        page.fire('keydown', { key: 'a' });
+        expect(page.audio.unlock).toHaveBeenCalledTimes(2);
+    });
+
+    it('listens to nothing before the prompt shows', () => {
+        page.api.set(true);
+        page.fire('click');
+        page.api.sync();
+        expect(page.armed()).toBe(0);
     });
 });
 
