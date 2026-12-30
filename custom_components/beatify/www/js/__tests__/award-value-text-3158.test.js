@@ -102,6 +102,24 @@ describe('BeatifyUtils.awardValueText (#3158)', () => {
         expect(text('it', 'eliminated', 2)).toBe('2 eliminati');
     });
 
+    it('uses the singular for exactly one movie song, intro bonus or point (#4270)', () => {
+        const expected = {
+            en: ['1 movie song', '1 intro bonus', '1 pt in final 3'],
+            de: ['1 Film-Song', '1 Intro-Bonus', '1 Pkt in letzten 3'],
+            es: ['1 canción de cine', '1 bono de intro', '1 pt en últimas 3'],
+            fr: ['1 chanson de film', "1 bonus d'intro", '1 pt sur les 3 dernières'],
+            it: ['1 canzone da film', '1 bonus intro', '1 punto negli ultimi 3'],
+            nl: ['1 filmnummer', '1 introbonus', '1 pt in laatste 3']
+        };
+        Object.entries(expected).forEach(([locale, row]) => {
+            expect([
+                text(locale, 'movie_bonus', 1),
+                text(locale, 'intro_bonuses', 1),
+                text(locale, 'points', 1)
+            ], locale).toEqual(row);
+        });
+    });
+
     it('leads the improvement with a plus sign in every locale', () => {
         expect(text('es', 'improvement', 4.5)).toBe('+4.5 pts por ronda');
         expect(text('fr', 'improvement', 4.5)).toBe('+4.5 pts par manche');
