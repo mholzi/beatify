@@ -16,6 +16,7 @@ from custom_components.beatify.const import (
     BROWSER_PREVIEW_SECONDS,
     ERR_GAME_NOT_STARTED,
     ERR_INTERNAL,
+    ERR_INVALID_ACTION,
     ERR_UNAUTHORIZED,
     LOBBY_DISCONNECT_GRACE_PERIOD,
     MAX_GUESS_LEN,
@@ -78,6 +79,89 @@ _WIRE_LOGGER = get_wire_logger()
 # loop. Truncating here — before the message is dispatched, classified, stored,
 # or re-broadcast — keeps any oversized payload from flowing through the backend.
 _GUESS_TEXT_FIELDS = ("title", "artist", "movie")
+
+# #4265: fields every handler reads as a string (``.strip()``, a dict lookup,
+# ``in frozenset``). A frame that carries one of them as a number, list or
+# object used to raise inside the handler and be logged with a full traceback
+# per frame, so one client could fill ``home-assistant.log``. They are checked
+# once, at the same ingest boundary as the #1581 length cap. ``null`` counts as
+# absent: every handler already treats a missing field.
+_STRING_FIELDS = (
+    "type",
+    "action",
+    "role",
+    "name",
+    "title",
+    "artist",
+    "movie",
+    "target",
+    "player_name",
+    "session_id",
+    "emoji",
+)
+
+
+def _invalid_frame_reason(parsed: object) -> str | None:
+    """Why ``parsed`` cannot be dispatched, or None when it can (#4265).
+
+    Drops string fields sent as ``null`` from the frame so the handlers see
+    them as missing.
+    """
+    if not isinstance(parsed, dict):
+        return f"frame is {type(parsed).__name__}, not an object"
+    for field in _STRING_FIELDS:
+        if field not in parsed:
+            continue
+        value = parsed[field]
+        if value is None:
+            del parsed[field]
+        elif not isinstance(value, str):
+            return f"field {field!r} is {type(value).__name__}, not a string"
+    return None
+
+
+# Clock for the frame budget; a module attribute so tests can step it.
+_clock = time.monotonic
+
+
+class _FrameBudget:
+    """Per-socket token bucket for incoming frames (#4265).
+
+    Normal play is far below the rate: a guess, a reaction, a heartbeat ping
+    every few seconds, a host tapping buttons. The burst covers a page that
+    sends its opening frames together and a reconnect that replays a few.
+
+    A frame over budget is dropped. A socket that keeps sending over budget is
+    abusive: ``abusive`` turns true after ``ABUSE_DROPS`` drops without the
+    bucket ever filling up again (filling up takes a pause of a few seconds,
+    so a real client that once tapped too fast starts over).
+    """
+
+    RATE = 20.0  # frames per second, refill
+    BURST = 40.0  # bucket size
+    ABUSE_DROPS = 60
+
+    def __init__(self, now: float) -> None:
+        self._tokens = self.BURST
+        self._last = now
+        self.drops = 0
+
+    def take(self, now: float) -> bool:
+        """Spend one token; False when the frame is over budget."""
+        self._tokens = min(self.BURST, self._tokens + (now - self._last) * self.RATE)
+        self._last = now
+        if self._tokens >= self.BURST:
+            self.drops = 0
+        if self._tokens >= 1.0:
+            self._tokens -= 1.0
+            return True
+        self.drops += 1
+        return False
+
+    @property
+    def abusive(self) -> bool:
+        """True once the socket has kept sending over budget."""
+        return self.drops >= self.ABUSE_DROPS
 
 
 # #3562: admin actions that start a round and therefore wait on the speaker.
@@ -382,8 +466,44 @@ class BeatifyWebSocketHandler:
             len(self.connections),
         )
 
+        # #4265: per-socket frame budget, and one WARNING per socket for frames
+        # it refuses; later ones go to DEBUG so a client cannot flood the log.
+        budget = _FrameBudget(_clock())
+        warned: set[str] = set()
+
+        def _warn_once(kind: str, fmt: str, *args: object) -> None:
+            if kind in warned:
+                _LOGGER.debug(fmt, *args)
+            else:
+                warned.add(kind)
+                _LOGGER.warning(fmt, *args)
+
         try:
             async for msg in ws:
+                if msg.type in (WSMsgType.TEXT, WSMsgType.BINARY) and not budget.take(
+                    _clock()
+                ):
+                    if budget.abusive:
+                        _LOGGER.warning(
+                            "Closing WebSocket from %s: kept sending over %d "
+                            "frames/s (%d frames dropped)",
+                            client_ip,
+                            int(budget.RATE),
+                            budget.drops,
+                        )
+                        await ws.close(
+                            code=WSCloseCode.POLICY_VIOLATION,
+                            message=b"Too many messages",
+                        )
+                        break
+                    _warn_once(
+                        "rate",
+                        "WebSocket from %s sends faster than %d frames/s; "
+                        "dropping frames over budget",
+                        client_ip,
+                        int(budget.RATE),
+                    )
+                    continue
                 if msg.type == WSMsgType.TEXT:
                     # #2336: parsing and dispatch used to share one `except`,
                     # and every handler failure was logged as "Failed to parse
@@ -401,7 +521,29 @@ class BeatifyWebSocketHandler:
                     try:
                         parsed = msg.json()
                     except (ValueError, TypeError) as err:
-                        _LOGGER.warning("Failed to parse WebSocket message: %s", err)
+                        _warn_once(
+                            "parse", "Failed to parse WebSocket message: %s", err
+                        )
+                        continue
+
+                    # #4265: refuse what no handler can read before anything
+                    # inspects it (``_is_round_start_action`` included).
+                    reason = _invalid_frame_reason(parsed)
+                    if reason is not None:
+                        _warn_once(
+                            "invalid",
+                            "Rejected WebSocket message from %s: %s",
+                            client_ip,
+                            reason,
+                        )
+                        with contextlib.suppress(Exception):
+                            await ws.send_json(
+                                {
+                                    "type": "error",
+                                    "code": ERR_INVALID_ACTION,
+                                    "message": "Invalid message",
+                                }
+                            )
                         continue
 
                     _WIRE_LOGGER.debug(
