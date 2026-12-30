@@ -4,6 +4,17 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.6-rc1] - 2026-12-30
+
+First candidate for 5.1.6: hardened sign-in and player connections, plus film titles in every language for the movie quiz.
+
+### Changed
+- **Movie quiz film choices in all languages** (#4262): 287 songs across five playlists now show their film choices in German, Spanish, French, Italian and Dutch, using the official local titles.
+
+### Security
+- **Hardened sign-in endpoints** (#4264): the sign-in callback and token refresh check their input locally and are rate limited per address, so a flood of bad requests can no longer get Home Assistant to block sign-ins for everyone.
+- **Hardened player connections** (#4265): malformed WebSocket messages are refused quietly at the door, and each connection has a message budget; a phone that keeps flooding is disconnected.
+
 ## [5.1.5] - 2026-12-29
 
 The end of the game now looks as good as the rest of it.
