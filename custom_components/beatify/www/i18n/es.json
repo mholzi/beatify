@@ -1052,7 +1052,14 @@
     "soundGate": {
       "title": "La música suena en esta pantalla",
       "button": "Activar sonido",
-      "hint": "Haz clic en cualquier parte o pulsa una tecla"
+      "hint": "Haz clic en cualquier parte o pulsa una tecla",
+      "busyEyebrow": "Otra pantalla",
+      "busyTitle": "El sonido está en otra pantalla",
+      "busyHint": "Para oírlo aquí, cierra el otro panel de Beatify y pulsa «Reintentar».",
+      "retry": "Reintentar",
+      "watchMuted": "Ver sin sonido",
+      "mutedPill": "El sonido suena en otra pantalla",
+      "mutedPillHint": "Pulsa OK para oírlo aquí"
     },
     "lastGameWon": "La última vez: ganó {name} con {score} puntos",
     "lastGameTied": "La última vez: {names} empataron con {score} puntos"

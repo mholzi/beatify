@@ -1052,7 +1052,14 @@
     "soundGate": {
       "title": "La musique passe par cet écran",
       "button": "Activer le son",
-      "hint": "Clique n’importe où ou appuie sur une touche"
+      "hint": "Clique n’importe où ou appuie sur une touche",
+      "busyEyebrow": "Autre écran",
+      "busyTitle": "Le son passe par un autre écran",
+      "busyHint": "Pour l’entendre ici, ferme l’autre tableau de bord Beatify et appuie sur « Réessayer ».",
+      "retry": "Réessayer",
+      "watchMuted": "Afficher sans le son",
+      "mutedPill": "Le son passe par un autre écran",
+      "mutedPillHint": "Appuie sur OK pour l’entendre ici"
     },
     "lastGameWon": "La dernière fois : {name} a gagné avec {score} points",
     "lastGameTied": "La dernière fois : {names} à égalité avec {score} points"

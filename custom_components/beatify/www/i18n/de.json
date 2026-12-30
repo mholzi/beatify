@@ -1052,7 +1052,14 @@
     "soundGate": {
       "title": "Musik läuft über diesen Bildschirm",
       "button": "Ton an",
-      "hint": "Klick irgendwohin oder drück eine Taste"
+      "hint": "Klick irgendwohin oder drück eine Taste",
+      "busyEyebrow": "Anderer Bildschirm",
+      "busyTitle": "Der Ton läuft auf einem anderen Bildschirm",
+      "busyHint": "Damit er hier läuft, schließ das andere Beatify-Dashboard und drück „Nochmal versuchen“.",
+      "retry": "Nochmal versuchen",
+      "watchMuted": "Ohne Ton anzeigen",
+      "mutedPill": "Ton läuft auf einem anderen Bildschirm",
+      "mutedPillHint": "OK drücken, um hier abzuspielen"
     },
     "lastGameWon": "Letztes Mal: {name} mit {score} Punkten",
     "lastGameTied": "Letztes Mal: {names} gleichauf mit {score} Punkten"

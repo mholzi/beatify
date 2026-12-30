@@ -27,6 +27,7 @@ Wire format, server -> page::
     {"type": "browser_audio", "action": "volume", "level": 0..1}
     {"type": "browser_audio", "action": "announce", "url": ...}
     {"type": "playback_registered", "role": ..., "active": bool}
+    # plus "held_elsewhere": true when a claim was refused (#3939, #4278)
     {"type": "playback_released", "role": ...}
 
 page -> server::

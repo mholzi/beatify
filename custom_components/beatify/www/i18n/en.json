@@ -1052,7 +1052,14 @@
     "soundGate": {
       "title": "Music plays through this screen",
       "button": "Sound on",
-      "hint": "Click anywhere or press any key"
+      "hint": "Click anywhere or press any key",
+      "busyEyebrow": "Another screen",
+      "busyTitle": "Sound is playing on another screen",
+      "busyHint": "To play it here, close the other Beatify dashboard and press Try again.",
+      "retry": "Try again",
+      "watchMuted": "Show without sound",
+      "mutedPill": "Sound plays on another screen",
+      "mutedPillHint": "Press OK to play here"
     },
     "lastGameWon": "Last time: {name} won with {score} points",
     "lastGameTied": "Last time: {names} tied on {score} points"

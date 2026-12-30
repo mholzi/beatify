@@ -1052,7 +1052,14 @@
     "soundGate": {
       "title": "Muziek speelt via dit scherm",
       "button": "Geluid aan",
-      "hint": "Klik ergens of druk op een toets"
+      "hint": "Klik ergens of druk op een toets",
+      "busyEyebrow": "Ander scherm",
+      "busyTitle": "Het geluid speelt op een ander scherm",
+      "busyHint": "Wil je het hier horen, sluit dan het andere Beatify-dashboard en druk op ‘Opnieuw proberen’.",
+      "retry": "Opnieuw proberen",
+      "watchMuted": "Zonder geluid tonen",
+      "mutedPill": "Geluid speelt op een ander scherm",
+      "mutedPillHint": "Druk op OK om het hier te horen"
     },
     "lastGameWon": "Vorige keer: {name} won met {score} punten",
     "lastGameTied": "Vorige keer: {names} gelijk met {score} punten"

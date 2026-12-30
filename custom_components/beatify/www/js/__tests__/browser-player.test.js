@@ -462,11 +462,21 @@ describe('dashboard "Sound on" prompt', () => {
             expect(gate.title, lang).toBeTruthy();
             expect(gate.button, lang).toBeTruthy();
             expect(gate.hint, lang).toBeTruthy();
+            for (const key of ['busyEyebrow', 'busyTitle', 'busyHint', 'retry', 'watchMuted', 'mutedPill', 'mutedPillHint']) {
+                expect(gate[key], `${lang} ${key}`).toBeTruthy();
+            }
         }
         expect(locale('de').dashboard.soundGate).toEqual({
             title: 'Musik läuft über diesen Bildschirm',
             button: 'Ton an',
             hint: 'Klick irgendwohin oder drück eine Taste',
+            busyEyebrow: 'Anderer Bildschirm',
+            busyTitle: 'Der Ton läuft auf einem anderen Bildschirm',
+            busyHint: 'Damit er hier läuft, schließ das andere Beatify-Dashboard und drück „Nochmal versuchen“.',
+            retry: 'Nochmal versuchen',
+            watchMuted: 'Ohne Ton anzeigen',
+            mutedPill: 'Ton läuft auf einem anderen Bildschirm',
+            mutedPillHint: 'OK drücken, um hier abzuspielen',
         });
     });
 });
@@ -474,55 +484,84 @@ describe('dashboard "Sound on" prompt', () => {
 describe('dashboard: any gesture switches the sound on (#4278)', () => {
     const SRC = readSource('dashboard.js');
     const NAMES = [
-        'soundGateVisible', '_syncSoundGate', '_armSoundGestures', '_disarmSoundGestures',
-        '_onSoundGesture', '_unlockTvSound', '_initSoundGate',
+        'soundGateVisible', 'soundGateView', '_setTvMuted', '_readTvMuted', '_onPlaybackRegistered',
+        '_syncSoundGate', '_focusSoundButton', '_showWithoutSound', '_onBusyKey',
+        '_armSoundGestures', '_disarmSoundGestures', '_onSoundGesture', '_unlockTvSound', '_initSoundGate',
     ];
     let page;
+    let storage;
 
-    beforeEach(() => {
-        const listeners = new Map();   // type -> Set of handlers
-        const events = (map) => ({
-            addEventListener: (type, fn) => {
-                if (!map.has(type)) map.set(type, new Set());
-                map.get(type).add(fn);
+    function load() {
+        const listeners = new Map();   // type -> Set of { fn, capture }
+        const elements = new Map();
+        let focused = null;
+        const element = (id) => {
+            const own = new Map();
+            const classes = new Set(['dashboard-sound-gate', 'dashboard-sound-pill', 'dashboard-sound-busy'].includes(id) ? ['hidden'] : []);
+            return {
+                own,
+                classList: {
+                    contains: (c) => classes.has(c),
+                    toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)),
+                },
+                setAttribute: vi.fn(),
+                addEventListener: (type, fn) => own.set(type, fn),
+                focus() { focused = id; },
+            };
+        };
+        const get = (id) => {
+            if (!elements.has(id)) elements.set(id, element(id));
+            return elements.get(id);
+        };
+        const document = {
+            getElementById: get,
+            addEventListener: (type, fn, capture) => {
+                if (!listeners.has(type)) listeners.set(type, new Map());
+                listeners.get(type).set(fn, !!capture);
             },
-            removeEventListener: (type, fn) => map.get(type)?.delete(fn),
-        });
-        const buttonListeners = new Map();
-        const button = { ...events(buttonListeners), focus: vi.fn() };
-        const hidden = new Set(['hidden']);
-        const gate = {
-            classList: {
-                contains: (c) => hidden.has(c),
-                toggle: (c, on) => (on ? hidden.add(c) : hidden.delete(c)),
-            },
+            removeEventListener: (type, fn) => listeners.get(type)?.delete(fn),
+        };
+        const sessionStorage = {
+            getItem: (k) => storage.get(k) ?? null,
+            setItem: (k, v) => storage.set(k, v),
+            removeItem: (k) => storage.delete(k),
         };
         const audio = { unlock: vi.fn() };
         const register = vi.fn();
-        const document = {
-            ...events(listeners),
-            getElementById: (id) => (id === 'dashboard-sound-gate' ? gate : button),
-        };
         const api = evaluate(
             [
                 "var SOUND_GESTURES = ['click', 'keydown'];",
+                "var TV_MUTED_KEY = 'beatify_tv_muted';",
                 'var _tvSoundOn = false, _tvHoldsRole = false, _tvTargetActive = true, _tvClipWaiting = false;',
+                "var _tvHeldElsewhere = false, _tvMuted = false, _tvPillRetry = false, _soundView = 'hidden';",
                 'var _soundArmed = false;',
                 ...NAMES.map((n) => declaration(SRC, n, 'dashboard.js')),
             ],
-            '({ init: _initSoundGate, sync: _syncSoundGate, set: function (role) { _tvHoldsRole = role; } })',
-            { document, _ensureTvAudio: () => audio, _registerForPlayback: register, requestWakeLock: vi.fn() },
+            '({ init: _initSoundGate, sync: _syncSoundGate, reply: _onPlaybackRegistered, '
+                + 'view: function () { return _soundView; }, set: function (role) { _tvHoldsRole = role; } })',
+            { document, sessionStorage, _ensureTvAudio: () => audio, _registerForPlayback: register, requestWakeLock: vi.fn() },
         );
         api.init();
         api.sync();   // the game plays on the TV: the prompt shows
+        const button = get('dashboard-sound-gate-btn');
         const fire = (type, extra = {}) => {
             const event = { type, target: {}, preventDefault: vi.fn(), ...extra };
-            [...(listeners.get(type) || [])].forEach((fn) => fn(event));
-            if (event.target === button) [...(buttonListeners.get(type) || [])].forEach((fn) => fn(event));
+            const all = [...(listeners.get(type) || [])];
+            all.filter(([, capture]) => capture).forEach(([fn]) => fn(event));
+            event.target.own?.get(type)?.(event);
+            all.filter(([, capture]) => !capture).forEach(([fn]) => fn(event));
             return event;
         };
-        const armed = () => [...listeners.values()].reduce((n, set) => n + set.size, 0);
-        page = { api, button, audio, register, fire, armed, gate };
+        // The "anywhere" listeners are the capturing ones.
+        const armed = () => [...listeners.values()]
+            .reduce((n, map) => n + [...map.values()].filter(Boolean).length, 0);
+        const shown = (id) => !get(id).classList.contains('hidden');
+        page = { api, button, audio, register, fire, armed, get, shown, gate: get('dashboard-sound-gate'), focused: () => focused };
+    }
+
+    beforeEach(() => {
+        storage = new Map();
+        load();
     });
 
     it.each([['click', {}], ['keydown', { key: 'a' }]])('a %s anywhere unlocks once', (type, extra) => {
@@ -603,6 +642,102 @@ describe('dashboard: any gesture switches the sound on (#4278)', () => {
         page.fire('click');
         page.api.sync();
         expect(page.armed()).toBe(0);
+    });
+
+    const REFUSED = { active: false, held_elsewhere: true };
+    const click = (id) => page.fire('click', { target: page.get(id) });
+    function refuse() {
+        page.fire('click');
+        page.api.reply(REFUSED);
+    }
+    function mute() {
+        refuse();
+        click('dashboard-sound-mute-btn');
+    }
+
+    it('a refused claim shows the other-screen card with "Try again" focused', () => {
+        refuse();
+        expect(page.api.view()).toBe('busy');
+        expect(page.shown('dashboard-sound-busy')).toBe(true);
+        expect(page.shown('dashboard-sound-prompt')).toBe(false);
+        expect(page.shown('dashboard-sound-pill')).toBe(false);
+        expect(page.focused()).toBe('dashboard-sound-retry-btn');
+        expect(page.armed()).toBe(0);
+    });
+
+    it('"Try again" claims again and success removes everything', () => {
+        refuse();
+        click('dashboard-sound-retry-btn');
+        expect(page.register).toHaveBeenCalledTimes(2);
+        page.api.reply({ active: true });
+        expect(page.api.view()).toBe('hidden');
+        expect(page.shown('dashboard-sound-gate')).toBe(false);
+        expect(page.shown('dashboard-sound-pill')).toBe(false);
+        expect(page.armed()).toBe(0);
+    });
+
+    it('left and right switch between the two buttons', () => {
+        refuse();
+        page.fire('keydown', { key: 'ArrowRight', target: page.get('dashboard-sound-retry-btn') });
+        expect(page.focused()).toBe('dashboard-sound-mute-btn');
+        page.fire('keydown', { key: 'ArrowLeft', target: page.get('dashboard-sound-mute-btn') });
+        expect(page.focused()).toBe('dashboard-sound-retry-btn');
+    });
+
+    it('OK after the focus got lost still tries again', () => {
+        refuse();
+        page.fire('keydown', { key: 'Enter' });
+        expect(page.register).toHaveBeenCalledTimes(2);
+    });
+
+    it.each([
+        ['the button', () => click('dashboard-sound-mute-btn')],
+        ['Escape', () => page.fire('keydown', { key: 'Escape' })],
+    ])('"Show without sound" by %s leaves only the pill', (_, act) => {
+        refuse();
+        act();
+        expect(page.shown('dashboard-sound-gate')).toBe(false);
+        expect(page.shown('dashboard-sound-pill')).toBe(true);
+        expect(page.register).toHaveBeenCalledTimes(1);
+        expect(page.armed()).toBe(2);
+    });
+
+    it.each([['click', {}], ['keydown', { key: 'Enter' }]])('a %s anywhere on the pill screen claims again', (type, extra) => {
+        mute();
+        page.fire(type, extra);
+        expect(page.register).toHaveBeenCalledTimes(2);
+        expect(page.api.view()).toBe('pill');   // until the server answers
+        page.api.reply(REFUSED);
+        expect(page.api.view()).toBe('busy');
+    });
+
+    it('a successful try from the pill removes it for good', () => {
+        mute();
+        page.fire('click');
+        page.api.reply({ active: true });
+        expect(page.api.view()).toBe('hidden');
+        expect(storage.size).toBe(0);
+    });
+
+    it('a refused claim after a reconnect does not cover a muted screen again', () => {
+        mute();
+        page.api.reply(REFUSED);
+        expect(page.api.view()).toBe('pill');
+    });
+
+    it('a reload stays muted', () => {
+        mute();
+        load();
+        page.api.reply({ active: false });
+        expect(page.api.view()).toBe('pill');
+    });
+
+    it('a reload that gets the free role asks for sound again', () => {
+        mute();
+        load();
+        page.api.reply({ active: true });
+        expect(page.api.view()).toBe('prompt');
+        expect(storage.size).toBe(0);
     });
 });
 

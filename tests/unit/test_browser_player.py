@@ -689,6 +689,30 @@ class TestWebSocketRegistration:
         first.send_json.assert_awaited_with({"type": "playback_released", "role": "tv"})
         assert handler.browser_clients.holds("tv", second)
 
+    async def test_a_refused_claim_says_the_sound_is_held_elsewhere_4278(self):
+        handler = self._handler()
+        first, second = _ws(), _ws()
+        await handler._handle_message(
+            first, {"type": "playback_register", "role": "tv"}
+        )
+        with patch(
+            "custom_components.beatify.server.websocket._is_ha_authenticated",
+            return_value=False,
+        ):
+            await handler._handle_message(
+                second, {"type": "playback_register", "role": "tv", "claim": True}
+            )
+        second.send_json.assert_awaited_with(
+            {
+                "type": "playback_registered",
+                "role": "tv",
+                "active": False,
+                "held_elsewhere": True,
+            }
+        )
+        # The rule of #3939 is unchanged: the first page keeps the role.
+        assert handler.browser_clients.holds("tv", first)
+
     async def test_the_phone_role_needs_the_host_login(self):
         handler = self._handler()
         stranger = _ws()
