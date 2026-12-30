@@ -1,6 +1,6 @@
 {
   "name": "Disney Hits Deutschland",
-  "version": "0.16",
+  "version": "0.17",
   "tags": [
     "disney",
     "movies",
@@ -44,6 +44,31 @@
         "Zoomania 2",
         "Zoomania",
         "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Zoomania 2",
+        "Zoomania",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Zootrópolis 2",
+        "Zootrópolis",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Zootopie 2",
+        "Zootopie",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Zootropolis 2",
+        "Zootropolis",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Zootropolis 2",
+        "Zootropolis",
+        "Vaiana"
       ]
     },
     {
@@ -75,6 +100,31 @@
       "movie_choices": [
         "Arielle, die Meerjungfrau",
         "Die Schöne und das Biest",
+        "Aladdin"
+      ],
+      "movie_choices_de": [
+        "Arielle, die Meerjungfrau",
+        "Die Schöne und das Biest",
+        "Aladdin"
+      ],
+      "movie_choices_es": [
+        "La sirenita",
+        "La bella y la bestia",
+        "Aladdín"
+      ],
+      "movie_choices_fr": [
+        "La Petite Sirène",
+        "La Belle et la Bête",
+        "Aladdin"
+      ],
+      "movie_choices_it": [
+        "La sirenetta",
+        "La bella e la bestia",
+        "Aladdin"
+      ],
+      "movie_choices_nl": [
+        "De kleine zeemeermin",
+        "Belle en het Beest",
         "Aladdin"
       ]
     },
@@ -108,6 +158,31 @@
         "Der König der Löwen",
         "Das Dschungelbuch",
         "Tarzan"
+      ],
+      "movie_choices_de": [
+        "Der König der Löwen",
+        "Das Dschungelbuch",
+        "Tarzan"
+      ],
+      "movie_choices_es": [
+        "El rey león",
+        "El libro de la selva",
+        "Tarzán"
+      ],
+      "movie_choices_fr": [
+        "Le Roi lion",
+        "Le Livre de la jungle",
+        "Tarzan"
+      ],
+      "movie_choices_it": [
+        "Il re leone",
+        "Il libro della giungla",
+        "Tarzan"
+      ],
+      "movie_choices_nl": [
+        "De Leeuwenkoning",
+        "Jungle Boek",
+        "Tarzan"
       ]
     },
     {
@@ -140,6 +215,31 @@
         "Lilo & Stitch",
         "Vaiana",
         "Das Dschungelbuch"
+      ],
+      "movie_choices_de": [
+        "Lilo & Stitch",
+        "Vaiana",
+        "Das Dschungelbuch"
+      ],
+      "movie_choices_es": [
+        "Lilo & Stitch",
+        "Vaiana",
+        "El libro de la selva"
+      ],
+      "movie_choices_fr": [
+        "Lilo et Stitch",
+        "Vaiana : La Légende du bout du monde",
+        "Le Livre de la jungle"
+      ],
+      "movie_choices_it": [
+        "Lilo & Stitch",
+        "Oceania",
+        "Il libro della giungla"
+      ],
+      "movie_choices_nl": [
+        "Lilo & Stitch",
+        "Vaiana",
+        "Jungle Boek"
       ]
     },
     {
@@ -172,6 +272,31 @@
         "Das Dschungelbuch",
         "Der König der Löwen",
         "Susi und Strolch"
+      ],
+      "movie_choices_de": [
+        "Das Dschungelbuch",
+        "Der König der Löwen",
+        "Susi und Strolch"
+      ],
+      "movie_choices_es": [
+        "El libro de la selva",
+        "El rey león",
+        "La dama y el vagabundo"
+      ],
+      "movie_choices_fr": [
+        "Le Livre de la jungle",
+        "Le Roi lion",
+        "La Belle et le Clochard"
+      ],
+      "movie_choices_it": [
+        "Il libro della giungla",
+        "Il re leone",
+        "Lilli e il vagabondo"
+      ],
+      "movie_choices_nl": [
+        "Jungle Boek",
+        "De Leeuwenkoning",
+        "Lady en de Vagebond"
       ]
     },
     {
@@ -201,6 +326,31 @@
       "fun_fact_it": "\"Breaking Free\" è il duetto culminante di High School Musical, cantato dai personaggi Troy e Gabriella.",
       "movie": "High School Musical",
       "movie_choices": [
+        "High School Musical",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_de": [
+        "High School Musical",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_es": [
+        "High School Musical",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_fr": [
+        "High School Musical : Premiers pas sur scène",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_it": [
+        "High School Musical",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_nl": [
         "High School Musical",
         "Camp Rock",
         "Hannah Montana"
@@ -236,6 +386,31 @@
         "Tarzan",
         "Der König der Löwen",
         "Das Dschungelbuch"
+      ],
+      "movie_choices_de": [
+        "Tarzan",
+        "Der König der Löwen",
+        "Das Dschungelbuch"
+      ],
+      "movie_choices_es": [
+        "Tarzán",
+        "El rey león",
+        "El libro de la selva"
+      ],
+      "movie_choices_fr": [
+        "Tarzan",
+        "Le Roi lion",
+        "Le Livre de la jungle"
+      ],
+      "movie_choices_it": [
+        "Tarzan",
+        "Il re leone",
+        "Il libro della giungla"
+      ],
+      "movie_choices_nl": [
+        "Tarzan",
+        "De Leeuwenkoning",
+        "Jungle Boek"
       ]
     },
     {
@@ -268,6 +443,31 @@
         "Vaiana",
         "Die Eiskönigin",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_de": [
+        "Vaiana",
+        "Die Eiskönigin",
+        "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Vaiana",
+        "Frozen: El reino del hielo",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "Vaiana : La Légende du bout du monde",
+        "La Reine des neiges",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Oceania",
+        "Frozen - Il regno di ghiaccio",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Vaiana",
+        "Frozen",
+        "Rapunzel"
       ]
     },
     {
@@ -297,6 +497,31 @@
       "fun_fact_it": "Questa canzone tedesca vede la partecipazione del cantante pop Wincent Weiss, che presta la voce a progetti di colonne sonore Disney.",
       "movie": "Lilo & Stitch",
       "movie_choices": [
+        "Lilo & Stitch",
+        "Vaiana",
+        "Encanto"
+      ],
+      "movie_choices_de": [
+        "Lilo & Stitch",
+        "Vaiana",
+        "Encanto"
+      ],
+      "movie_choices_es": [
+        "Lilo & Stitch",
+        "Vaiana",
+        "Encanto"
+      ],
+      "movie_choices_fr": [
+        "Lilo et Stitch",
+        "Vaiana : La Légende du bout du monde",
+        "Encanto : La Fantastique Famille Madrigal"
+      ],
+      "movie_choices_it": [
+        "Lilo & Stitch",
+        "Oceania",
+        "Encanto"
+      ],
+      "movie_choices_nl": [
         "Lilo & Stitch",
         "Vaiana",
         "Encanto"
@@ -332,6 +557,31 @@
         "Zoomania",
         "Vaiana",
         "Die Eiskönigin"
+      ],
+      "movie_choices_de": [
+        "Zoomania",
+        "Vaiana",
+        "Die Eiskönigin"
+      ],
+      "movie_choices_es": [
+        "Zootrópolis",
+        "Vaiana",
+        "Frozen: El reino del hielo"
+      ],
+      "movie_choices_fr": [
+        "Zootopie",
+        "Vaiana : La Légende du bout du monde",
+        "La Reine des neiges"
+      ],
+      "movie_choices_it": [
+        "Zootropolis",
+        "Oceania",
+        "Frozen - Il regno di ghiaccio"
+      ],
+      "movie_choices_nl": [
+        "Zootropolis",
+        "Vaiana",
+        "Frozen"
       ]
     },
     {
@@ -361,6 +611,31 @@
       "fun_fact_it": "\"Un Poco Loco\" è una canzone energica da Coco della Pixar, eseguita nella scena del concorso di talenti in piazza del film.",
       "movie": "Coco",
       "movie_choices": [
+        "Coco",
+        "Encanto",
+        "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Coco",
+        "Encanto",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Coco",
+        "Encanto",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Coco",
+        "Encanto : La Fantastique Famille Madrigal",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Coco",
+        "Encanto",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
         "Coco",
         "Encanto",
         "Vaiana"
@@ -396,6 +671,31 @@
         "Die Eiskönigin",
         "Vaiana",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Vaiana",
+        "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Frozen: El reino del hielo",
+        "Vaiana",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Frozen - Il regno di ghiaccio",
+        "Oceania",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Frozen",
+        "Vaiana",
+        "Rapunzel"
       ]
     },
     {
@@ -425,6 +725,31 @@
       "fun_fact_it": "\"Das Farbenspiel des Winds\" è la versione tedesca di \"Colors of the Wind\" da Pocahontas, vincitrice dell'Oscar.",
       "movie": "Pocahontas",
       "movie_choices": [
+        "Pocahontas",
+        "Mulan",
+        "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Pocahontas",
+        "Mulan",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Pocahontas",
+        "Mulan",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Pocahontas : Une légende indienne",
+        "Mulan",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Pocahontas",
+        "Mulan",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
         "Pocahontas",
         "Mulan",
         "Vaiana"
@@ -460,6 +785,31 @@
         "Elio",
         "Oben",
         "Coco"
+      ],
+      "movie_choices_de": [
+        "Elio",
+        "Oben",
+        "Coco"
+      ],
+      "movie_choices_es": [
+        "Elio",
+        "Up",
+        "Coco"
+      ],
+      "movie_choices_fr": [
+        "Elio",
+        "Là-haut",
+        "Coco"
+      ],
+      "movie_choices_it": [
+        "Elio",
+        "Up",
+        "Coco"
+      ],
+      "movie_choices_nl": [
+        "Elio",
+        "Up",
+        "Coco"
       ]
     },
     {
@@ -492,6 +842,31 @@
         "Schneewittchen",
         "Wish",
         "Die Eiskönigin"
+      ],
+      "movie_choices_de": [
+        "Schneewittchen",
+        "Wish",
+        "Die Eiskönigin"
+      ],
+      "movie_choices_es": [
+        "Snow White",
+        "Wish: el poder de los deseos",
+        "Frozen: El reino del hielo"
+      ],
+      "movie_choices_fr": [
+        "Blanche-Neige",
+        "Wish : Asha et la Bonne Étoile",
+        "La Reine des neiges"
+      ],
+      "movie_choices_it": [
+        "Biancaneve",
+        "Wish",
+        "Frozen - Il regno di ghiaccio"
+      ],
+      "movie_choices_nl": [
+        "Snow White",
+        "Wish",
+        "Frozen"
       ]
     },
     {
@@ -523,6 +898,31 @@
       "movie_choices": [
         "Fluch der Karibik",
         "Die Schöne und das Biest",
+        "Aladdin"
+      ],
+      "movie_choices_de": [
+        "Fluch der Karibik",
+        "Die Schöne und das Biest",
+        "Aladdin"
+      ],
+      "movie_choices_es": [
+        "Piratas del Caribe: La maldición de la Perla Negra",
+        "La bella y la bestia",
+        "Aladdín"
+      ],
+      "movie_choices_fr": [
+        "Pirates des Caraïbes : La Malédiction du Black Pearl",
+        "La Belle et la Bête",
+        "Aladdin"
+      ],
+      "movie_choices_it": [
+        "La maledizione della prima luna",
+        "La bella e la bestia",
+        "Aladdin"
+      ],
+      "movie_choices_nl": [
+        "Pirates of the Caribbean: The Curse of the Black Pearl",
+        "Belle en het Beest",
         "Aladdin"
       ]
     },
@@ -556,6 +956,31 @@
         "Der König der Löwen",
         "Das Dschungelbuch",
         "Tarzan"
+      ],
+      "movie_choices_de": [
+        "Der König der Löwen",
+        "Das Dschungelbuch",
+        "Tarzan"
+      ],
+      "movie_choices_es": [
+        "El rey león",
+        "El libro de la selva",
+        "Tarzán"
+      ],
+      "movie_choices_fr": [
+        "Le Roi lion",
+        "Le Livre de la jungle",
+        "Tarzan"
+      ],
+      "movie_choices_it": [
+        "Il re leone",
+        "Il libro della giungla",
+        "Tarzan"
+      ],
+      "movie_choices_nl": [
+        "De Leeuwenkoning",
+        "Jungle Boek",
+        "Tarzan"
       ]
     },
     {
@@ -588,6 +1013,31 @@
         "Vaiana",
         "Die Eiskönigin",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_de": [
+        "Vaiana",
+        "Die Eiskönigin",
+        "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Vaiana",
+        "Frozen: El reino del hielo",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "Vaiana : La Légende du bout du monde",
+        "La Reine des neiges",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Oceania",
+        "Frozen - Il regno di ghiaccio",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Vaiana",
+        "Frozen",
+        "Rapunzel"
       ]
     },
     {
@@ -619,6 +1069,31 @@
       "movie_choices": [
         "Rapunzel – Neu verföhnt",
         "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Rapunzel – Neu verföhnt",
+        "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Enredados",
+        "Frozen: El reino del hielo",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Raiponce",
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Rapunzel - L'intreccio della torre",
+        "Frozen - Il regno di ghiaccio",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Rapunzel",
+        "Frozen",
         "Vaiana"
       ]
     },
@@ -652,6 +1127,31 @@
         "Elemental",
         "Oben",
         "Coco"
+      ],
+      "movie_choices_de": [
+        "Elemental",
+        "Oben",
+        "Coco"
+      ],
+      "movie_choices_es": [
+        "Elemental",
+        "Up",
+        "Coco"
+      ],
+      "movie_choices_fr": [
+        "Élémentaire",
+        "Là-haut",
+        "Coco"
+      ],
+      "movie_choices_it": [
+        "Elemental",
+        "Up",
+        "Coco"
+      ],
+      "movie_choices_nl": [
+        "Elemental",
+        "Up",
+        "Coco"
       ]
     },
     {
@@ -683,6 +1183,31 @@
       "movie_choices": [
         "Der König der Löwen",
         "Das Dschungelbuch",
+        "Tarzan"
+      ],
+      "movie_choices_de": [
+        "Der König der Löwen",
+        "Das Dschungelbuch",
+        "Tarzan"
+      ],
+      "movie_choices_es": [
+        "El rey león",
+        "El libro de la selva",
+        "Tarzán"
+      ],
+      "movie_choices_fr": [
+        "Le Roi lion",
+        "Le Livre de la jungle",
+        "Tarzan"
+      ],
+      "movie_choices_it": [
+        "Il re leone",
+        "Il libro della giungla",
+        "Tarzan"
+      ],
+      "movie_choices_nl": [
+        "De Leeuwenkoning",
+        "Jungle Boek",
         "Tarzan"
       ]
     },
@@ -716,6 +1241,31 @@
         "Cars",
         "Toy Story",
         "Oben"
+      ],
+      "movie_choices_de": [
+        "Cars",
+        "Toy Story",
+        "Oben"
+      ],
+      "movie_choices_es": [
+        "Cars",
+        "Toy Story",
+        "Up"
+      ],
+      "movie_choices_fr": [
+        "Cars",
+        "Toy Story",
+        "Là-haut"
+      ],
+      "movie_choices_it": [
+        "Cars - Motori ruggenti",
+        "Toy Story",
+        "Up"
+      ],
+      "movie_choices_nl": [
+        "Cars",
+        "Toy Story",
+        "Up"
       ]
     },
     {
@@ -745,6 +1295,31 @@
       "fun_fact_it": "\"Red\" viene da Descendants: The Rise of Red, il quarto film della saga Descendants della Disney.",
       "movie": "Descendants: The Rise of Red",
       "movie_choices": [
+        "Descendants: The Rise of Red",
+        "High School Musical",
+        "Camp Rock"
+      ],
+      "movie_choices_de": [
+        "Descendants: The Rise of Red",
+        "High School Musical",
+        "Camp Rock"
+      ],
+      "movie_choices_es": [
+        "Descendants: The Rise of Red",
+        "High School Musical",
+        "Camp Rock"
+      ],
+      "movie_choices_fr": [
+        "Descendants : L'Ascension de Red",
+        "High School Musical : Premiers pas sur scène",
+        "Camp Rock"
+      ],
+      "movie_choices_it": [
+        "Descendants: L'ascesa di Red",
+        "High School Musical",
+        "Camp Rock"
+      ],
+      "movie_choices_nl": [
         "Descendants: The Rise of Red",
         "High School Musical",
         "Camp Rock"
@@ -780,6 +1355,31 @@
         "Encanto",
         "Coco",
         "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Encanto : La Fantastique Famille Madrigal",
+        "Coco",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Encanto",
+        "Coco",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
       ]
     },
     {
@@ -811,6 +1411,31 @@
       "movie_choices": [
         "Der König der Löwen",
         "Das Dschungelbuch",
+        "Tarzan"
+      ],
+      "movie_choices_de": [
+        "Der König der Löwen",
+        "Das Dschungelbuch",
+        "Tarzan"
+      ],
+      "movie_choices_es": [
+        "El rey león",
+        "El libro de la selva",
+        "Tarzán"
+      ],
+      "movie_choices_fr": [
+        "Le Roi lion",
+        "Le Livre de la jungle",
+        "Tarzan"
+      ],
+      "movie_choices_it": [
+        "Il re leone",
+        "Il libro della giungla",
+        "Tarzan"
+      ],
+      "movie_choices_nl": [
+        "De Leeuwenkoning",
+        "Jungle Boek",
         "Tarzan"
       ]
     },
@@ -844,6 +1469,31 @@
         "Tarzan",
         "Der König der Löwen",
         "Das Dschungelbuch"
+      ],
+      "movie_choices_de": [
+        "Tarzan",
+        "Der König der Löwen",
+        "Das Dschungelbuch"
+      ],
+      "movie_choices_es": [
+        "Tarzán",
+        "El rey león",
+        "El libro de la selva"
+      ],
+      "movie_choices_fr": [
+        "Tarzan",
+        "Le Roi lion",
+        "Le Livre de la jungle"
+      ],
+      "movie_choices_it": [
+        "Tarzan",
+        "Il re leone",
+        "Il libro della giungla"
+      ],
+      "movie_choices_nl": [
+        "Tarzan",
+        "De Leeuwenkoning",
+        "Jungle Boek"
       ]
     },
     {
@@ -876,6 +1526,31 @@
         "Vaiana 2",
         "Vaiana",
         "Die Eiskönigin 2"
+      ],
+      "movie_choices_de": [
+        "Vaiana 2",
+        "Vaiana",
+        "Die Eiskönigin 2"
+      ],
+      "movie_choices_es": [
+        "Vaiana 2",
+        "Vaiana",
+        "Frozen II"
+      ],
+      "movie_choices_fr": [
+        "Vaiana 2",
+        "Vaiana : La Légende du bout du monde",
+        "La Reine des neiges 2"
+      ],
+      "movie_choices_it": [
+        "Oceania 2",
+        "Oceania",
+        "Frozen II - Il segreto di Arendelle"
+      ],
+      "movie_choices_nl": [
+        "Vaiana 2",
+        "Vaiana",
+        "Frozen II"
       ]
     },
     {
@@ -908,6 +1583,31 @@
         "Die Eiskönigin",
         "Vaiana",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Vaiana",
+        "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Frozen: El reino del hielo",
+        "Vaiana",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Frozen - Il regno di ghiaccio",
+        "Oceania",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Frozen",
+        "Vaiana",
+        "Rapunzel"
       ]
     },
     {
@@ -940,6 +1640,31 @@
         "Tarzan",
         "Der König der Löwen",
         "Das Dschungelbuch"
+      ],
+      "movie_choices_de": [
+        "Tarzan",
+        "Der König der Löwen",
+        "Das Dschungelbuch"
+      ],
+      "movie_choices_es": [
+        "Tarzán",
+        "El rey león",
+        "El libro de la selva"
+      ],
+      "movie_choices_fr": [
+        "Tarzan",
+        "Le Roi lion",
+        "Le Livre de la jungle"
+      ],
+      "movie_choices_it": [
+        "Tarzan",
+        "Il re leone",
+        "Il libro della giungla"
+      ],
+      "movie_choices_nl": [
+        "Tarzan",
+        "De Leeuwenkoning",
+        "Jungle Boek"
       ]
     },
     {
@@ -969,6 +1694,31 @@
       "fun_fact_it": "\"All I Want\" di Olivia Rodrigo è una canzone della serie Disney+ High School Musical: The Musical: The Series.",
       "movie": "High School Musical",
       "movie_choices": [
+        "High School Musical",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_de": [
+        "High School Musical",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_es": [
+        "High School Musical",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_fr": [
+        "High School Musical : Premiers pas sur scène",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_it": [
+        "High School Musical",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_nl": [
         "High School Musical",
         "Camp Rock",
         "Hannah Montana"
@@ -1004,6 +1754,31 @@
         "Die Eiskönigin 2",
         "Die Eiskönigin",
         "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin 2",
+        "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Frozen II",
+        "Frozen: El reino del hielo",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges 2",
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Frozen II - Il segreto di Arendelle",
+        "Frozen - Il regno di ghiaccio",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Frozen II",
+        "Frozen",
+        "Vaiana"
       ]
     },
     {
@@ -1036,6 +1811,31 @@
         "Die Eiskönigin",
         "Vaiana",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Vaiana",
+        "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Frozen: El reino del hielo",
+        "Vaiana",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Frozen - Il regno di ghiaccio",
+        "Oceania",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Frozen",
+        "Vaiana",
+        "Rapunzel"
       ]
     },
     {
@@ -1068,6 +1868,31 @@
         "Bärenbrüder",
         "Tarzan",
         "Der König der Löwen"
+      ],
+      "movie_choices_de": [
+        "Bärenbrüder",
+        "Tarzan",
+        "Der König der Löwen"
+      ],
+      "movie_choices_es": [
+        "Hermano oso",
+        "Tarzán",
+        "El rey león"
+      ],
+      "movie_choices_fr": [
+        "Frère des ours",
+        "Tarzan",
+        "Le Roi lion"
+      ],
+      "movie_choices_it": [
+        "Koda, fratello orso",
+        "Tarzan",
+        "Il re leone"
+      ],
+      "movie_choices_nl": [
+        "Brother Bear",
+        "Tarzan",
+        "De Leeuwenkoning"
       ]
     },
     {
@@ -1100,6 +1925,31 @@
         "Vaiana",
         "Die Eiskönigin",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_de": [
+        "Vaiana",
+        "Die Eiskönigin",
+        "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Vaiana",
+        "Frozen: El reino del hielo",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "Vaiana : La Légende du bout du monde",
+        "La Reine des neiges",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Oceania",
+        "Frozen - Il regno di ghiaccio",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Vaiana",
+        "Frozen",
+        "Rapunzel"
       ]
     },
     {
@@ -1131,6 +1981,31 @@
       "movie_choices": [
         "Rapunzel – Neu verföhnt",
         "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Rapunzel – Neu verföhnt",
+        "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Enredados",
+        "Frozen: El reino del hielo",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Raiponce",
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Rapunzel - L'intreccio della torre",
+        "Frozen - Il regno di ghiaccio",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Rapunzel",
+        "Frozen",
         "Vaiana"
       ]
     },
@@ -1164,6 +2039,31 @@
         "Aladdin",
         "Die Schöne und das Biest",
         "Arielle, die Meerjungfrau"
+      ],
+      "movie_choices_de": [
+        "Aladdin",
+        "Die Schöne und das Biest",
+        "Arielle, die Meerjungfrau"
+      ],
+      "movie_choices_es": [
+        "Aladdín",
+        "La bella y la bestia",
+        "La sirenita"
+      ],
+      "movie_choices_fr": [
+        "Aladdin",
+        "La Belle et la Bête",
+        "La Petite Sirène"
+      ],
+      "movie_choices_it": [
+        "Aladdin",
+        "La bella e la bestia",
+        "La sirenetta"
+      ],
+      "movie_choices_nl": [
+        "Aladdin",
+        "Belle en het Beest",
+        "De kleine zeemeermin"
       ]
     },
     {
@@ -1196,6 +2096,31 @@
         "Arielle, die Meerjungfrau",
         "Die Schöne und das Biest",
         "Aladdin"
+      ],
+      "movie_choices_de": [
+        "Arielle, die Meerjungfrau",
+        "Die Schöne und das Biest",
+        "Aladdin"
+      ],
+      "movie_choices_es": [
+        "La sirenita",
+        "La bella y la bestia",
+        "Aladdín"
+      ],
+      "movie_choices_fr": [
+        "La Petite Sirène",
+        "La Belle et la Bête",
+        "Aladdin"
+      ],
+      "movie_choices_it": [
+        "La sirenetta",
+        "La bella e la bestia",
+        "Aladdin"
+      ],
+      "movie_choices_nl": [
+        "De kleine zeemeermin",
+        "Belle en het Beest",
+        "Aladdin"
       ]
     },
     {
@@ -1225,6 +2150,31 @@
       "fun_fact_it": "\"The Climb\" di Miley Cyrus è una canzone chiave del film Disney Hannah Montana: The Movie.",
       "movie": "Hannah Montana",
       "movie_choices": [
+        "Hannah Montana",
+        "High School Musical",
+        "Camp Rock"
+      ],
+      "movie_choices_de": [
+        "Hannah Montana",
+        "High School Musical",
+        "Camp Rock"
+      ],
+      "movie_choices_es": [
+        "Hannah Montana",
+        "High School Musical",
+        "Camp Rock"
+      ],
+      "movie_choices_fr": [
+        "Hannah Montana",
+        "High School Musical : Premiers pas sur scène",
+        "Camp Rock"
+      ],
+      "movie_choices_it": [
+        "Hannah Montana",
+        "High School Musical",
+        "Camp Rock"
+      ],
+      "movie_choices_nl": [
         "Hannah Montana",
         "High School Musical",
         "Camp Rock"
@@ -1260,6 +2210,31 @@
         "Der König der Löwen",
         "Tarzan",
         "Das Dschungelbuch"
+      ],
+      "movie_choices_de": [
+        "Der König der Löwen",
+        "Tarzan",
+        "Das Dschungelbuch"
+      ],
+      "movie_choices_es": [
+        "El rey león",
+        "Tarzán",
+        "El libro de la selva"
+      ],
+      "movie_choices_fr": [
+        "Le Roi lion",
+        "Tarzan",
+        "Le Livre de la jungle"
+      ],
+      "movie_choices_it": [
+        "Il re leone",
+        "Tarzan",
+        "Il libro della giungla"
+      ],
+      "movie_choices_nl": [
+        "De Leeuwenkoning",
+        "Tarzan",
+        "Jungle Boek"
       ]
     },
     {
@@ -1289,6 +2264,31 @@
       "fun_fact_it": "\"Familie Madrigal\" è la versione tedesca di \"The Family Madrigal\", il numero d'apertura di Encanto.",
       "movie": "Encanto",
       "movie_choices": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Encanto : La Fantastique Famille Madrigal",
+        "Coco",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Encanto",
+        "Coco",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
         "Encanto",
         "Coco",
         "Vaiana"
@@ -1324,6 +2324,31 @@
         "Vaiana",
         "Die Eiskönigin",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_de": [
+        "Vaiana",
+        "Die Eiskönigin",
+        "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Vaiana",
+        "Frozen: El reino del hielo",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "Vaiana : La Légende du bout du monde",
+        "La Reine des neiges",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Oceania",
+        "Frozen - Il regno di ghiaccio",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Vaiana",
+        "Frozen",
+        "Rapunzel"
       ]
     },
     {
@@ -1355,6 +2380,31 @@
       "movie_choices": [
         "Die Schöne und das Biest",
         "Arielle, die Meerjungfrau",
+        "Aladdin"
+      ],
+      "movie_choices_de": [
+        "Die Schöne und das Biest",
+        "Arielle, die Meerjungfrau",
+        "Aladdin"
+      ],
+      "movie_choices_es": [
+        "La bella y la bestia",
+        "La sirenita",
+        "Aladdín"
+      ],
+      "movie_choices_fr": [
+        "La Belle et la Bête",
+        "La Petite Sirène",
+        "Aladdin"
+      ],
+      "movie_choices_it": [
+        "La bella e la bestia",
+        "La sirenetta",
+        "Aladdin"
+      ],
+      "movie_choices_nl": [
+        "Belle en het Beest",
+        "De kleine zeemeermin",
         "Aladdin"
       ]
     },
@@ -1388,6 +2438,31 @@
         "Vaiana 2",
         "Vaiana",
         "Die Eiskönigin 2"
+      ],
+      "movie_choices_de": [
+        "Vaiana 2",
+        "Vaiana",
+        "Die Eiskönigin 2"
+      ],
+      "movie_choices_es": [
+        "Vaiana 2",
+        "Vaiana",
+        "Frozen II"
+      ],
+      "movie_choices_fr": [
+        "Vaiana 2",
+        "Vaiana : La Légende du bout du monde",
+        "La Reine des neiges 2"
+      ],
+      "movie_choices_it": [
+        "Oceania 2",
+        "Oceania",
+        "Frozen II - Il segreto di Arendelle"
+      ],
+      "movie_choices_nl": [
+        "Vaiana 2",
+        "Vaiana",
+        "Frozen II"
       ]
     },
     {
@@ -1420,6 +2495,31 @@
         "Die Eiskönigin",
         "Vaiana",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Vaiana",
+        "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Frozen: El reino del hielo",
+        "Vaiana",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Frozen - Il regno di ghiaccio",
+        "Oceania",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Frozen",
+        "Vaiana",
+        "Rapunzel"
       ]
     },
     {
@@ -1452,6 +2552,31 @@
         "Küss den Frosch",
         "Arielle, die Meerjungfrau",
         "Die Schöne und das Biest"
+      ],
+      "movie_choices_de": [
+        "Küss den Frosch",
+        "Arielle, die Meerjungfrau",
+        "Die Schöne und das Biest"
+      ],
+      "movie_choices_es": [
+        "Tiana y el sapo",
+        "La sirenita",
+        "La bella y la bestia"
+      ],
+      "movie_choices_fr": [
+        "La Princesse et la Grenouille",
+        "La Petite Sirène",
+        "La Belle et la Bête"
+      ],
+      "movie_choices_it": [
+        "La principessa e il ranocchio",
+        "La sirenetta",
+        "La bella e la bestia"
+      ],
+      "movie_choices_nl": [
+        "De prinses en de kikker",
+        "De kleine zeemeermin",
+        "Belle en het Beest"
       ]
     },
     {
@@ -1483,6 +2608,31 @@
       "movie_choices": [
         "Mufasa: Der König der Löwen",
         "Der König der Löwen",
+        "Vaiana 2"
+      ],
+      "movie_choices_de": [
+        "Mufasa: Der König der Löwen",
+        "Der König der Löwen",
+        "Vaiana 2"
+      ],
+      "movie_choices_es": [
+        "Mufasa: el rey león",
+        "El rey león",
+        "Vaiana 2"
+      ],
+      "movie_choices_fr": [
+        "Mufasa : Le Roi lion",
+        "Le Roi lion",
+        "Vaiana 2"
+      ],
+      "movie_choices_it": [
+        "Mufasa - Il re leone",
+        "Il re leone",
+        "Oceania 2"
+      ],
+      "movie_choices_nl": [
+        "Mufasa: The Lion King",
+        "De Leeuwenkoning",
         "Vaiana 2"
       ]
     },
@@ -1516,6 +2666,31 @@
         "Küss den Frosch",
         "Arielle, die Meerjungfrau",
         "Die Schöne und das Biest"
+      ],
+      "movie_choices_de": [
+        "Küss den Frosch",
+        "Arielle, die Meerjungfrau",
+        "Die Schöne und das Biest"
+      ],
+      "movie_choices_es": [
+        "Tiana y el sapo",
+        "La sirenita",
+        "La bella y la bestia"
+      ],
+      "movie_choices_fr": [
+        "La Princesse et la Grenouille",
+        "La Petite Sirène",
+        "La Belle et la Bête"
+      ],
+      "movie_choices_it": [
+        "La principessa e il ranocchio",
+        "La sirenetta",
+        "La bella e la bestia"
+      ],
+      "movie_choices_nl": [
+        "De prinses en de kikker",
+        "De kleine zeemeermin",
+        "Belle en het Beest"
       ]
     },
     {
@@ -1548,6 +2723,31 @@
         "Merida – Legende der Highlands",
         "Rapunzel – Neu verföhnt",
         "Die Eiskönigin"
+      ],
+      "movie_choices_de": [
+        "Merida – Legende der Highlands",
+        "Rapunzel – Neu verföhnt",
+        "Die Eiskönigin"
+      ],
+      "movie_choices_es": [
+        "Brave",
+        "Enredados",
+        "Frozen: El reino del hielo"
+      ],
+      "movie_choices_fr": [
+        "Rebelle",
+        "Raiponce",
+        "La Reine des neiges"
+      ],
+      "movie_choices_it": [
+        "Ribelle - The Brave",
+        "Rapunzel - L'intreccio della torre",
+        "Frozen - Il regno di ghiaccio"
+      ],
+      "movie_choices_nl": [
+        "Brave",
+        "Rapunzel",
+        "Frozen"
       ]
     },
     {
@@ -1580,6 +2780,31 @@
         "Mary Poppins",
         "Susi und Strolch",
         "Das Dschungelbuch"
+      ],
+      "movie_choices_de": [
+        "Mary Poppins",
+        "Susi und Strolch",
+        "Das Dschungelbuch"
+      ],
+      "movie_choices_es": [
+        "Mary Poppins",
+        "La dama y el vagabundo",
+        "El libro de la selva"
+      ],
+      "movie_choices_fr": [
+        "Mary Poppins",
+        "La Belle et le Clochard",
+        "Le Livre de la jungle"
+      ],
+      "movie_choices_it": [
+        "Mary Poppins",
+        "Lilli e il vagabondo",
+        "Il libro della giungla"
+      ],
+      "movie_choices_nl": [
+        "Mary Poppins",
+        "Lady en de Vagebond",
+        "Jungle Boek"
       ]
     },
     {
@@ -1612,6 +2837,31 @@
         "Tarzan",
         "Der König der Löwen",
         "Das Dschungelbuch"
+      ],
+      "movie_choices_de": [
+        "Tarzan",
+        "Der König der Löwen",
+        "Das Dschungelbuch"
+      ],
+      "movie_choices_es": [
+        "Tarzán",
+        "El rey león",
+        "El libro de la selva"
+      ],
+      "movie_choices_fr": [
+        "Tarzan",
+        "Le Roi lion",
+        "Le Livre de la jungle"
+      ],
+      "movie_choices_it": [
+        "Tarzan",
+        "Il re leone",
+        "Il libro della giungla"
+      ],
+      "movie_choices_nl": [
+        "Tarzan",
+        "De Leeuwenkoning",
+        "Jungle Boek"
       ]
     },
     {
@@ -1641,6 +2891,31 @@
       "fun_fact_it": "\"Oruguitas\" è la commovente canzone in spagnolo di Encanto, sui bruchi che diventano farfalle.",
       "movie": "Encanto",
       "movie_choices": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Encanto : La Fantastique Famille Madrigal",
+        "Coco",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Encanto",
+        "Coco",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
         "Encanto",
         "Coco",
         "Vaiana"
@@ -1675,6 +2950,31 @@
       "movie_choices": [
         "Rapunzel – Neu verföhnt",
         "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Rapunzel – Neu verföhnt",
+        "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Enredados",
+        "Frozen: El reino del hielo",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Raiponce",
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Rapunzel - L'intreccio della torre",
+        "Frozen - Il regno di ghiaccio",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Rapunzel",
+        "Frozen",
         "Vaiana"
       ]
     },
@@ -1734,6 +3034,31 @@
         "Die Eiskönigin",
         "Vaiana",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Vaiana",
+        "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Frozen: El reino del hielo",
+        "Vaiana",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Frozen - Il regno di ghiaccio",
+        "Oceania",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Frozen",
+        "Vaiana",
+        "Rapunzel"
       ]
     },
     {
@@ -1766,6 +3091,31 @@
         "Rot",
         "Alles steht Kopf",
         "Coco"
+      ],
+      "movie_choices_de": [
+        "Rot",
+        "Alles steht Kopf",
+        "Coco"
+      ],
+      "movie_choices_es": [
+        "Red",
+        "Del revés",
+        "Coco"
+      ],
+      "movie_choices_fr": [
+        "Alerte rouge",
+        "Vice-versa",
+        "Coco"
+      ],
+      "movie_choices_it": [
+        "Red",
+        "Inside Out",
+        "Coco"
+      ],
+      "movie_choices_nl": [
+        "Turning Red",
+        "Binnenstebuiten",
+        "Coco"
       ]
     },
     {
@@ -1795,6 +3145,31 @@
       "fun_fact_it": "\"Druck\" è la versione tedesca di \"Surface Pressure\" da Encanto, la canzone di Luisa sulla pressione e la forza.",
       "movie": "Encanto",
       "movie_choices": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Encanto : La Fantastique Famille Madrigal",
+        "Coco",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Encanto",
+        "Coco",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
         "Encanto",
         "Coco",
         "Vaiana"
@@ -1830,6 +3205,31 @@
         "Toy Story",
         "Cars",
         "Oben"
+      ],
+      "movie_choices_de": [
+        "Toy Story",
+        "Cars",
+        "Oben"
+      ],
+      "movie_choices_es": [
+        "Toy Story",
+        "Cars",
+        "Up"
+      ],
+      "movie_choices_fr": [
+        "Toy Story",
+        "Cars",
+        "Là-haut"
+      ],
+      "movie_choices_it": [
+        "Toy Story",
+        "Cars - Motori ruggenti",
+        "Up"
+      ],
+      "movie_choices_nl": [
+        "Toy Story",
+        "Cars",
+        "Up"
       ]
     },
     {
@@ -1862,6 +3262,31 @@
         "Cinderella",
         "Dornröschen",
         "Schneewittchen"
+      ],
+      "movie_choices_de": [
+        "Cinderella",
+        "Dornröschen",
+        "Schneewittchen"
+      ],
+      "movie_choices_es": [
+        "La Cenicienta",
+        "La bella durmiente",
+        "Snow White"
+      ],
+      "movie_choices_fr": [
+        "Cendrillon",
+        "La Belle au bois dormant",
+        "Blanche-Neige"
+      ],
+      "movie_choices_it": [
+        "Cenerentola",
+        "La bella addormentata nel bosco",
+        "Biancaneve"
+      ],
+      "movie_choices_nl": [
+        "Assepoester",
+        "Doornroosje",
+        "Snow White"
       ]
     },
     {
@@ -1894,6 +3319,31 @@
         "Vaiana",
         "Die Eiskönigin",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_de": [
+        "Vaiana",
+        "Die Eiskönigin",
+        "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Vaiana",
+        "Frozen: El reino del hielo",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "Vaiana : La Légende du bout du monde",
+        "La Reine des neiges",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Oceania",
+        "Frozen - Il regno di ghiaccio",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Vaiana",
+        "Frozen",
+        "Rapunzel"
       ]
     },
     {
@@ -1925,6 +3375,31 @@
       "movie_choices": [
         "Rapunzel – Neu verföhnt",
         "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Rapunzel – Neu verföhnt",
+        "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Enredados",
+        "Frozen: El reino del hielo",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Raiponce",
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Rapunzel - L'intreccio della torre",
+        "Frozen - Il regno di ghiaccio",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Rapunzel",
+        "Frozen",
         "Vaiana"
       ]
     },
@@ -1958,6 +3433,31 @@
         "Toy Story",
         "Cars",
         "Oben"
+      ],
+      "movie_choices_de": [
+        "Toy Story",
+        "Cars",
+        "Oben"
+      ],
+      "movie_choices_es": [
+        "Toy Story",
+        "Cars",
+        "Up"
+      ],
+      "movie_choices_fr": [
+        "Toy Story",
+        "Cars",
+        "Là-haut"
+      ],
+      "movie_choices_it": [
+        "Toy Story",
+        "Cars - Motori ruggenti",
+        "Up"
+      ],
+      "movie_choices_nl": [
+        "Toy Story",
+        "Cars",
+        "Up"
       ]
     },
     {
@@ -1990,6 +3490,31 @@
         "Die Eiskönigin",
         "Vaiana",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Vaiana",
+        "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Frozen: El reino del hielo",
+        "Vaiana",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Frozen - Il regno di ghiaccio",
+        "Oceania",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Frozen",
+        "Vaiana",
+        "Rapunzel"
       ]
     },
     {
@@ -2019,6 +3544,31 @@
       "fun_fact_it": "\"We Don't Talk About Bruno\" da Encanto è arrivata in cima alle classifiche ed è diventata uno dei più grandi successi musicali della Disney.",
       "movie": "Encanto",
       "movie_choices": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Encanto : La Fantastique Famille Madrigal",
+        "Coco",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Encanto",
+        "Coco",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
         "Encanto",
         "Coco",
         "Vaiana"
@@ -2111,6 +3661,31 @@
         "Die Eiskönigin 2",
         "Die Eiskönigin",
         "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin 2",
+        "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Frozen II",
+        "Frozen: El reino del hielo",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges 2",
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Frozen II - Il segreto di Arendelle",
+        "Frozen - Il regno di ghiaccio",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Frozen II",
+        "Frozen",
+        "Vaiana"
       ]
     },
     {
@@ -2143,6 +3718,31 @@
         "Tarzan",
         "Der König der Löwen",
         "Das Dschungelbuch"
+      ],
+      "movie_choices_de": [
+        "Tarzan",
+        "Der König der Löwen",
+        "Das Dschungelbuch"
+      ],
+      "movie_choices_es": [
+        "Tarzán",
+        "El rey león",
+        "El libro de la selva"
+      ],
+      "movie_choices_fr": [
+        "Tarzan",
+        "Le Roi lion",
+        "Le Livre de la jungle"
+      ],
+      "movie_choices_it": [
+        "Tarzan",
+        "Il re leone",
+        "Il libro della giungla"
+      ],
+      "movie_choices_nl": [
+        "Tarzan",
+        "De Leeuwenkoning",
+        "Jungle Boek"
       ]
     },
     {
@@ -2175,6 +3775,31 @@
         "Der König der Löwen",
         "Das Dschungelbuch",
         "Tarzan"
+      ],
+      "movie_choices_de": [
+        "Der König der Löwen",
+        "Das Dschungelbuch",
+        "Tarzan"
+      ],
+      "movie_choices_es": [
+        "El rey león",
+        "El libro de la selva",
+        "Tarzán"
+      ],
+      "movie_choices_fr": [
+        "Le Roi lion",
+        "Le Livre de la jungle",
+        "Tarzan"
+      ],
+      "movie_choices_it": [
+        "Il re leone",
+        "Il libro della giungla",
+        "Tarzan"
+      ],
+      "movie_choices_nl": [
+        "De Leeuwenkoning",
+        "Jungle Boek",
+        "Tarzan"
       ]
     },
     {
@@ -2204,6 +3829,31 @@
       "fun_fact_it": "\"Die Welt ist meine Familia\" è la versione tedesca di \"El Mundo Es Mi Familia\" da Coco della Pixar.",
       "movie": "Coco",
       "movie_choices": [
+        "Coco",
+        "Encanto",
+        "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Coco",
+        "Encanto",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Coco",
+        "Encanto",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Coco",
+        "Encanto : La Fantastique Famille Madrigal",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Coco",
+        "Encanto",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
         "Coco",
         "Encanto",
         "Vaiana"
@@ -2239,6 +3889,31 @@
         "Hannah Montana",
         "High School Musical",
         "Camp Rock"
+      ],
+      "movie_choices_de": [
+        "Hannah Montana",
+        "High School Musical",
+        "Camp Rock"
+      ],
+      "movie_choices_es": [
+        "Hannah Montana",
+        "High School Musical",
+        "Camp Rock"
+      ],
+      "movie_choices_fr": [
+        "Hannah Montana",
+        "High School Musical : Premiers pas sur scène",
+        "Camp Rock"
+      ],
+      "movie_choices_it": [
+        "Hannah Montana",
+        "High School Musical",
+        "Camp Rock"
+      ],
+      "movie_choices_nl": [
+        "Hannah Montana",
+        "High School Musical",
+        "Camp Rock"
       ]
     },
     {
@@ -2271,6 +3946,31 @@
         "Mufasa: Der König der Löwen",
         "Der König der Löwen",
         "Vaiana 2"
+      ],
+      "movie_choices_de": [
+        "Mufasa: Der König der Löwen",
+        "Der König der Löwen",
+        "Vaiana 2"
+      ],
+      "movie_choices_es": [
+        "Mufasa: el rey león",
+        "El rey león",
+        "Vaiana 2"
+      ],
+      "movie_choices_fr": [
+        "Mufasa : Le Roi lion",
+        "Le Roi lion",
+        "Vaiana 2"
+      ],
+      "movie_choices_it": [
+        "Mufasa - Il re leone",
+        "Il re leone",
+        "Oceania 2"
+      ],
+      "movie_choices_nl": [
+        "Mufasa: The Lion King",
+        "De Leeuwenkoning",
+        "Vaiana 2"
       ]
     },
     {
@@ -2300,6 +4000,31 @@
       "fun_fact_it": "\"Was das nächste Ufer bringt\" è la versione tedesca di \"Just Around the Riverbend\" da Pocahontas.",
       "movie": "Pocahontas",
       "movie_choices": [
+        "Pocahontas",
+        "Mulan",
+        "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Pocahontas",
+        "Mulan",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Pocahontas",
+        "Mulan",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Pocahontas : Une légende indienne",
+        "Mulan",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Pocahontas",
+        "Mulan",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
         "Pocahontas",
         "Mulan",
         "Vaiana"
@@ -2335,6 +4060,31 @@
         "Aladdin",
         "Die Schöne und das Biest",
         "Arielle, die Meerjungfrau"
+      ],
+      "movie_choices_de": [
+        "Aladdin",
+        "Die Schöne und das Biest",
+        "Arielle, die Meerjungfrau"
+      ],
+      "movie_choices_es": [
+        "Aladdín",
+        "La bella y la bestia",
+        "La sirenita"
+      ],
+      "movie_choices_fr": [
+        "Aladdin",
+        "La Belle et la Bête",
+        "La Petite Sirène"
+      ],
+      "movie_choices_it": [
+        "Aladdin",
+        "La bella e la bestia",
+        "La sirenetta"
+      ],
+      "movie_choices_nl": [
+        "Aladdin",
+        "Belle en het Beest",
+        "De kleine zeemeermin"
       ]
     },
     {
@@ -2367,6 +4117,31 @@
         "Wish",
         "Die Eiskönigin",
         "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Wish",
+        "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Wish: el poder de los deseos",
+        "Frozen: El reino del hielo",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Wish : Asha et la Bonne Étoile",
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Wish",
+        "Frozen - Il regno di ghiaccio",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Wish",
+        "Frozen",
+        "Vaiana"
       ]
     },
     {
@@ -2396,6 +4171,31 @@
       "fun_fact_it": "\"Wer bin ich?\" è la versione tedesca di \"Reflection\", la canzone sull'identità di Mulan nel film Mulan.",
       "movie": "Mulan",
       "movie_choices": [
+        "Mulan",
+        "Pocahontas",
+        "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Mulan",
+        "Pocahontas",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Mulan",
+        "Pocahontas",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Mulan",
+        "Pocahontas : Une légende indienne",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Mulan",
+        "Pocahontas",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
         "Mulan",
         "Pocahontas",
         "Vaiana"
@@ -2431,6 +4231,31 @@
         "Die Schöne und das Biest",
         "Arielle, die Meerjungfrau",
         "Aladdin"
+      ],
+      "movie_choices_de": [
+        "Die Schöne und das Biest",
+        "Arielle, die Meerjungfrau",
+        "Aladdin"
+      ],
+      "movie_choices_es": [
+        "La bella y la bestia",
+        "La sirenita",
+        "Aladdín"
+      ],
+      "movie_choices_fr": [
+        "La Belle et la Bête",
+        "La Petite Sirène",
+        "Aladdin"
+      ],
+      "movie_choices_it": [
+        "La bella e la bestia",
+        "La sirenetta",
+        "Aladdin"
+      ],
+      "movie_choices_nl": [
+        "Belle en het Beest",
+        "De kleine zeemeermin",
+        "Aladdin"
       ]
     },
     {
@@ -2463,6 +4288,31 @@
         "Das Dschungelbuch",
         "Der König der Löwen",
         "Susi und Strolch"
+      ],
+      "movie_choices_de": [
+        "Das Dschungelbuch",
+        "Der König der Löwen",
+        "Susi und Strolch"
+      ],
+      "movie_choices_es": [
+        "El libro de la selva",
+        "El rey león",
+        "La dama y el vagabundo"
+      ],
+      "movie_choices_fr": [
+        "Le Livre de la jungle",
+        "Le Roi lion",
+        "La Belle et le Clochard"
+      ],
+      "movie_choices_it": [
+        "Il libro della giungla",
+        "Il re leone",
+        "Lilli e il vagabondo"
+      ],
+      "movie_choices_nl": [
+        "Jungle Boek",
+        "De Leeuwenkoning",
+        "Lady en de Vagebond"
       ]
     },
     {
@@ -2492,6 +4342,31 @@
       "fun_fact_it": "\"Sei ein Mann\" è la versione tedesca di \"I'll Make a Man Out of You\", la canzone dell'addestramento da Mulan.",
       "movie": "Mulan",
       "movie_choices": [
+        "Mulan",
+        "Pocahontas",
+        "Hercules"
+      ],
+      "movie_choices_de": [
+        "Mulan",
+        "Pocahontas",
+        "Hercules"
+      ],
+      "movie_choices_es": [
+        "Mulan",
+        "Pocahontas",
+        "Hércules"
+      ],
+      "movie_choices_fr": [
+        "Mulan",
+        "Pocahontas : Une légende indienne",
+        "Hercule"
+      ],
+      "movie_choices_it": [
+        "Mulan",
+        "Pocahontas",
+        "Hercules"
+      ],
+      "movie_choices_nl": [
         "Mulan",
         "Pocahontas",
         "Hercules"
@@ -2527,6 +4402,31 @@
         "Oben",
         "Coco",
         "Alles steht Kopf"
+      ],
+      "movie_choices_de": [
+        "Oben",
+        "Coco",
+        "Alles steht Kopf"
+      ],
+      "movie_choices_es": [
+        "Up",
+        "Coco",
+        "Del revés"
+      ],
+      "movie_choices_fr": [
+        "Là-haut",
+        "Coco",
+        "Vice-versa"
+      ],
+      "movie_choices_it": [
+        "Up",
+        "Coco",
+        "Inside Out"
+      ],
+      "movie_choices_nl": [
+        "Up",
+        "Coco",
+        "Binnenstebuiten"
       ]
     },
     {
@@ -2556,6 +4456,31 @@
       "fun_fact_it": "\"Colombia, Mi Encanto\" di Carlos Vives è una festosa canzone in spagnolo da Encanto.",
       "movie": "Encanto",
       "movie_choices": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Encanto",
+        "Coco",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Encanto : La Fantastique Famille Madrigal",
+        "Coco",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Encanto",
+        "Coco",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
         "Encanto",
         "Coco",
         "Vaiana"
@@ -2591,6 +4516,31 @@
         "Arielle, die Meerjungfrau",
         "Die Schöne und das Biest",
         "Aladdin"
+      ],
+      "movie_choices_de": [
+        "Arielle, die Meerjungfrau",
+        "Die Schöne und das Biest",
+        "Aladdin"
+      ],
+      "movie_choices_es": [
+        "La sirenita",
+        "La bella y la bestia",
+        "Aladdín"
+      ],
+      "movie_choices_fr": [
+        "La Petite Sirène",
+        "La Belle et la Bête",
+        "Aladdin"
+      ],
+      "movie_choices_it": [
+        "La sirenetta",
+        "La bella e la bestia",
+        "Aladdin"
+      ],
+      "movie_choices_nl": [
+        "De kleine zeemeermin",
+        "Belle en het Beest",
+        "Aladdin"
       ]
     },
     {
@@ -2623,6 +4573,31 @@
         "Die Eiskönigin",
         "Vaiana",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin",
+        "Vaiana",
+        "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Frozen: El reino del hielo",
+        "Vaiana",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Frozen - Il regno di ghiaccio",
+        "Oceania",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Frozen",
+        "Vaiana",
+        "Rapunzel"
       ]
     },
     {
@@ -2654,6 +4629,31 @@
       "movie_choices": [
         "Die Eiskönigin 2",
         "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin 2",
+        "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Frozen II",
+        "Frozen: El reino del hielo",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges 2",
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Frozen II - Il segreto di Arendelle",
+        "Frozen - Il regno di ghiaccio",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Frozen II",
+        "Frozen",
         "Vaiana"
       ]
     },
@@ -2687,6 +4687,31 @@
         "Küss den Frosch",
         "Arielle, die Meerjungfrau",
         "Die Schöne und das Biest"
+      ],
+      "movie_choices_de": [
+        "Küss den Frosch",
+        "Arielle, die Meerjungfrau",
+        "Die Schöne und das Biest"
+      ],
+      "movie_choices_es": [
+        "Tiana y el sapo",
+        "La sirenita",
+        "La bella y la bestia"
+      ],
+      "movie_choices_fr": [
+        "La Princesse et la Grenouille",
+        "La Petite Sirène",
+        "La Belle et la Bête"
+      ],
+      "movie_choices_it": [
+        "La principessa e il ranocchio",
+        "La sirenetta",
+        "La bella e la bestia"
+      ],
+      "movie_choices_nl": [
+        "De prinses en de kikker",
+        "De kleine zeemeermin",
+        "Belle en het Beest"
       ]
     },
     {
@@ -2718,6 +4743,31 @@
       "movie_choices": [
         "Elemental",
         "Oben",
+        "Coco"
+      ],
+      "movie_choices_de": [
+        "Elemental",
+        "Oben",
+        "Coco"
+      ],
+      "movie_choices_es": [
+        "Elemental",
+        "Up",
+        "Coco"
+      ],
+      "movie_choices_fr": [
+        "Élémentaire",
+        "Là-haut",
+        "Coco"
+      ],
+      "movie_choices_it": [
+        "Elemental",
+        "Up",
+        "Coco"
+      ],
+      "movie_choices_nl": [
+        "Elemental",
+        "Up",
         "Coco"
       ]
     },
@@ -2751,6 +4801,31 @@
         "Pinocchio",
         "Cinderella",
         "Dumbo"
+      ],
+      "movie_choices_de": [
+        "Pinocchio",
+        "Cinderella",
+        "Dumbo"
+      ],
+      "movie_choices_es": [
+        "Pinocho",
+        "La Cenicienta",
+        "Dumbo"
+      ],
+      "movie_choices_fr": [
+        "Pinocchio",
+        "Cendrillon",
+        "Dumbo"
+      ],
+      "movie_choices_it": [
+        "Pinocchio",
+        "Cenerentola",
+        "Dumbo - L'elefante volante"
+      ],
+      "movie_choices_nl": [
+        "Pinokkio",
+        "Assepoester",
+        "Dombo"
       ]
     },
     {
@@ -2783,6 +4858,31 @@
         "Rapunzel – Neu verföhnt",
         "Die Eiskönigin",
         "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Rapunzel – Neu verföhnt",
+        "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Enredados",
+        "Frozen: El reino del hielo",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Raiponce",
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Rapunzel - L'intreccio della torre",
+        "Frozen - Il regno di ghiaccio",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Rapunzel",
+        "Frozen",
+        "Vaiana"
       ]
     },
     {
@@ -2812,6 +4912,31 @@
       "fun_fact_it": "\"This Is Me\" è il duetto della consacrazione dal film Disney Channel Camp Rock, con Demi Lovato e Joe Jonas.",
       "movie": "Camp Rock",
       "movie_choices": [
+        "Camp Rock",
+        "High School Musical",
+        "Hannah Montana"
+      ],
+      "movie_choices_de": [
+        "Camp Rock",
+        "High School Musical",
+        "Hannah Montana"
+      ],
+      "movie_choices_es": [
+        "Camp Rock",
+        "High School Musical",
+        "Hannah Montana"
+      ],
+      "movie_choices_fr": [
+        "Camp Rock",
+        "High School Musical : Premiers pas sur scène",
+        "Hannah Montana"
+      ],
+      "movie_choices_it": [
+        "Camp Rock",
+        "High School Musical",
+        "Hannah Montana"
+      ],
+      "movie_choices_nl": [
         "Camp Rock",
         "High School Musical",
         "Hannah Montana"
@@ -2847,6 +4972,31 @@
         "Vaiana",
         "Die Eiskönigin",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_de": [
+        "Vaiana",
+        "Die Eiskönigin",
+        "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Vaiana",
+        "Frozen: El reino del hielo",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "Vaiana : La Légende du bout du monde",
+        "La Reine des neiges",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Oceania",
+        "Frozen - Il regno di ghiaccio",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Vaiana",
+        "Frozen",
+        "Rapunzel"
       ]
     },
     {
@@ -2879,6 +5029,31 @@
         "Aladdin",
         "Die Schöne und das Biest",
         "Arielle, die Meerjungfrau"
+      ],
+      "movie_choices_de": [
+        "Aladdin",
+        "Die Schöne und das Biest",
+        "Arielle, die Meerjungfrau"
+      ],
+      "movie_choices_es": [
+        "Aladdín",
+        "La bella y la bestia",
+        "La sirenita"
+      ],
+      "movie_choices_fr": [
+        "Aladdin",
+        "La Belle et la Bête",
+        "La Petite Sirène"
+      ],
+      "movie_choices_it": [
+        "Aladdin",
+        "La bella e la bestia",
+        "La sirenetta"
+      ],
+      "movie_choices_nl": [
+        "Aladdin",
+        "Belle en het Beest",
+        "De kleine zeemeermin"
       ]
     },
     {
@@ -2908,6 +5083,31 @@
       "fun_fact_it": "\"We're All in This Together\" è il numero finale ad alta energia di High School Musical.",
       "movie": "High School Musical",
       "movie_choices": [
+        "High School Musical",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_de": [
+        "High School Musical",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_es": [
+        "High School Musical",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_fr": [
+        "High School Musical : Premiers pas sur scène",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_it": [
+        "High School Musical",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_nl": [
         "High School Musical",
         "Camp Rock",
         "Hannah Montana"
@@ -2943,6 +5143,31 @@
         "Vaiana",
         "Die Eiskönigin",
         "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_de": [
+        "Vaiana",
+        "Die Eiskönigin",
+        "Rapunzel – Neu verföhnt"
+      ],
+      "movie_choices_es": [
+        "Vaiana",
+        "Frozen: El reino del hielo",
+        "Enredados"
+      ],
+      "movie_choices_fr": [
+        "Vaiana : La Légende du bout du monde",
+        "La Reine des neiges",
+        "Raiponce"
+      ],
+      "movie_choices_it": [
+        "Oceania",
+        "Frozen - Il regno di ghiaccio",
+        "Rapunzel - L'intreccio della torre"
+      ],
+      "movie_choices_nl": [
+        "Vaiana",
+        "Frozen",
+        "Rapunzel"
       ]
     },
     {
@@ -2974,6 +5199,31 @@
       "movie_choices": [
         "Die Eiskönigin 2",
         "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Die Eiskönigin 2",
+        "Die Eiskönigin",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Frozen II",
+        "Frozen: El reino del hielo",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "La Reine des neiges 2",
+        "La Reine des neiges",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Frozen II - Il segreto di Arendelle",
+        "Frozen - Il regno di ghiaccio",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Frozen II",
+        "Frozen",
         "Vaiana"
       ]
     },
@@ -3007,6 +5257,31 @@
         "Hercules",
         "Mulan",
         "Der König der Löwen"
+      ],
+      "movie_choices_de": [
+        "Hercules",
+        "Mulan",
+        "Der König der Löwen"
+      ],
+      "movie_choices_es": [
+        "Hércules",
+        "Mulan",
+        "El rey león"
+      ],
+      "movie_choices_fr": [
+        "Hercule",
+        "Mulan",
+        "Le Roi lion"
+      ],
+      "movie_choices_it": [
+        "Hercules",
+        "Mulan",
+        "Il re leone"
+      ],
+      "movie_choices_nl": [
+        "Hercules",
+        "Mulan",
+        "De Leeuwenkoning"
       ]
     },
     {
@@ -3039,6 +5314,31 @@
         "Die Schöne und das Biest",
         "Arielle, die Meerjungfrau",
         "Aladdin"
+      ],
+      "movie_choices_de": [
+        "Die Schöne und das Biest",
+        "Arielle, die Meerjungfrau",
+        "Aladdin"
+      ],
+      "movie_choices_es": [
+        "La bella y la bestia",
+        "La sirenita",
+        "Aladdín"
+      ],
+      "movie_choices_fr": [
+        "La Belle et la Bête",
+        "La Petite Sirène",
+        "Aladdin"
+      ],
+      "movie_choices_it": [
+        "La bella e la bestia",
+        "La sirenetta",
+        "Aladdin"
+      ],
+      "movie_choices_nl": [
+        "Belle en het Beest",
+        "De kleine zeemeermin",
+        "Aladdin"
       ]
     },
     {
@@ -3068,6 +5368,31 @@
       "fun_fact_it": "\"Start of Something New\" è il primo duetto tra Troy e Gabriella in High School Musical.",
       "movie": "High School Musical",
       "movie_choices": [
+        "High School Musical",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_de": [
+        "High School Musical",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_es": [
+        "High School Musical",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_fr": [
+        "High School Musical : Premiers pas sur scène",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_it": [
+        "High School Musical",
+        "Camp Rock",
+        "Hannah Montana"
+      ],
+      "movie_choices_nl": [
         "High School Musical",
         "Camp Rock",
         "Hannah Montana"
@@ -3103,6 +5428,31 @@
         "Mulan",
         "Pocahontas",
         "Vaiana"
+      ],
+      "movie_choices_de": [
+        "Mulan",
+        "Pocahontas",
+        "Vaiana"
+      ],
+      "movie_choices_es": [
+        "Mulan",
+        "Pocahontas",
+        "Vaiana"
+      ],
+      "movie_choices_fr": [
+        "Mulan",
+        "Pocahontas : Une légende indienne",
+        "Vaiana : La Légende du bout du monde"
+      ],
+      "movie_choices_it": [
+        "Mulan",
+        "Pocahontas",
+        "Oceania"
+      ],
+      "movie_choices_nl": [
+        "Mulan",
+        "Pocahontas",
+        "Vaiana"
       ]
     },
     {
@@ -3132,6 +5482,31 @@
       "fun_fact_it": "\"Zero to Hero\" è il vivace numero delle Muse che racconta l'ascesa alla fama di Hercules in Hercules.",
       "movie": "Hercules",
       "movie_choices": [
+        "Hercules",
+        "Aladdin",
+        "Mulan"
+      ],
+      "movie_choices_de": [
+        "Hercules",
+        "Aladdin",
+        "Mulan"
+      ],
+      "movie_choices_es": [
+        "Hércules",
+        "Aladdín",
+        "Mulan"
+      ],
+      "movie_choices_fr": [
+        "Hercule",
+        "Aladdin",
+        "Mulan"
+      ],
+      "movie_choices_it": [
+        "Hercules",
+        "Aladdin",
+        "Mulan"
+      ],
+      "movie_choices_nl": [
         "Hercules",
         "Aladdin",
         "Mulan"

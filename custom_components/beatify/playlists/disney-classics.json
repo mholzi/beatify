@@ -1,6 +1,6 @@
 {
   "name": "Disney Classics",
-  "version": "1.14",
+  "version": "1.15",
   "tags": [
     "disney",
     "movies",
@@ -654,6 +654,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=nExOFS6ZjeU",
       "movie": "Mulan",
       "movie_choices": [
+        "Mulan",
+        "Hercules",
+        "Tarzan"
+      ],
+      "movie_choices_de": [
+        "Mulan",
+        "Hercules",
+        "Tarzan"
+      ],
+      "movie_choices_es": [
+        "Mulan",
+        "Hércules",
+        "Tarzán"
+      ],
+      "movie_choices_fr": [
+        "Mulan",
+        "Hercule",
+        "Tarzan"
+      ],
+      "movie_choices_it": [
+        "Mulan",
+        "Hercules",
+        "Tarzan"
+      ],
+      "movie_choices_nl": [
         "Mulan",
         "Hercules",
         "Tarzan"
@@ -2081,6 +2106,31 @@
       "uri_youtube_music": "https://music.youtube.com/watch?v=44LambNZgd4",
       "movie": "Hercules",
       "movie_choices": [
+        "Hercules",
+        "Mulan",
+        "Tarzan"
+      ],
+      "movie_choices_de": [
+        "Hercules",
+        "Mulan",
+        "Tarzan"
+      ],
+      "movie_choices_es": [
+        "Hércules",
+        "Mulan",
+        "Tarzán"
+      ],
+      "movie_choices_fr": [
+        "Hercule",
+        "Mulan",
+        "Tarzan"
+      ],
+      "movie_choices_it": [
+        "Hercules",
+        "Mulan",
+        "Tarzan"
+      ],
+      "movie_choices_nl": [
         "Hercules",
         "Mulan",
         "Tarzan"
@@ -5108,6 +5158,31 @@
         "Peter Pan",
         "Pinocchio",
         "Cinderella"
+      ],
+      "movie_choices_de": [
+        "Peter Pan",
+        "Pinocchio",
+        "Cinderella"
+      ],
+      "movie_choices_es": [
+        "Peter Pan",
+        "Pinocho",
+        "La Cenicienta"
+      ],
+      "movie_choices_fr": [
+        "Peter Pan",
+        "Pinocchio",
+        "Cendrillon"
+      ],
+      "movie_choices_it": [
+        "Peter Pan",
+        "Pinocchio",
+        "Cenerentola"
+      ],
+      "movie_choices_nl": [
+        "Peter Pan",
+        "Pinokkio",
+        "Assepoester"
       ],
       "uri_tidal": "tidal://track/109095717",
       "uri_deezer": "deezer://track/106122128",

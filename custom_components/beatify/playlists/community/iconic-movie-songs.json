@@ -1,6 +1,6 @@
 {
   "name": "ICONIC movie songs 🎬",
-  "version": "0.19",
+  "version": "0.20",
   "tags": [
     "movies",
     "soundtracks",
@@ -116,6 +116,31 @@
         "The Breakfast Club",
         "Girls Just Want to Have Fun",
         "Shrek 2"
+      ],
+      "movie_choices_de": [
+        "The Breakfast Club",
+        "Girls Just Want to Have Fun",
+        "Shrek 2"
+      ],
+      "movie_choices_es": [
+        "El club de los cinco",
+        "Girls Just Want to Have Fun",
+        "Shrek 2"
+      ],
+      "movie_choices_fr": [
+        "Breakfast Club",
+        "School Girls",
+        "Shrek 2"
+      ],
+      "movie_choices_it": [
+        "Breakfast Club",
+        "Voglia di ballare",
+        "Shrek 2"
+      ],
+      "movie_choices_nl": [
+        "The Breakfast Club",
+        "Girls Just Want to Have Fun",
+        "Shrek 2"
       ]
     },
     {
@@ -218,6 +243,31 @@
       },
       "movie": "Dirty Dancing",
       "movie_choices": [
+        "Dirty Dancing",
+        "Titanic",
+        "Hairspray"
+      ],
+      "movie_choices_de": [
+        "Dirty Dancing",
+        "Titanic",
+        "Hairspray"
+      ],
+      "movie_choices_es": [
+        "Dirty Dancing",
+        "Titanic",
+        "Hairspray"
+      ],
+      "movie_choices_fr": [
+        "Dirty Dancing",
+        "Titanic",
+        "Hairspray"
+      ],
+      "movie_choices_it": [
+        "Dirty Dancing (Balli proibiti)",
+        "Titanic",
+        "Hairspray - Grasso è bello"
+      ],
+      "movie_choices_nl": [
         "Dirty Dancing",
         "Titanic",
         "Hairspray"
@@ -1691,6 +1741,31 @@
         "Spider-Man 2",
         "Pinocchio",
         "Mulan"
+      ],
+      "movie_choices_de": [
+        "Spider-Man 2",
+        "Pinocchio",
+        "Mulan"
+      ],
+      "movie_choices_es": [
+        "Spider-Man 2",
+        "Pinocho",
+        "Mulan"
+      ],
+      "movie_choices_fr": [
+        "Spider-Man 2",
+        "Pinocchio",
+        "Mulan"
+      ],
+      "movie_choices_it": [
+        "Spider-Man 2",
+        "Pinocchio",
+        "Mulan"
+      ],
+      "movie_choices_nl": [
+        "Spider-Man 2",
+        "Pinokkio",
+        "Mulan"
       ]
     },
     {
@@ -2381,6 +2456,31 @@
         "The Greatest Showman",
         "Grease",
         "Pitch Perfect"
+      ],
+      "movie_choices_de": [
+        "The Greatest Showman",
+        "Grease",
+        "Pitch Perfect"
+      ],
+      "movie_choices_es": [
+        "El gran showman",
+        "Grease",
+        "Dando la nota"
+      ],
+      "movie_choices_fr": [
+        "The Greatest Showman",
+        "Grease",
+        "The Hit Girls"
+      ],
+      "movie_choices_it": [
+        "The Greatest Showman",
+        "Grease (Brillantina)",
+        "Voices"
+      ],
+      "movie_choices_nl": [
+        "The Greatest Showman",
+        "Grease",
+        "Pitch Perfect"
       ]
     },
     {
@@ -2483,6 +2583,31 @@
       },
       "movie": "Full House",
       "movie_choices": [
+        "Full House",
+        "Toy Story",
+        "The Breakfast Club"
+      ],
+      "movie_choices_de": [
+        "Full House",
+        "Toy Story",
+        "The Breakfast Club"
+      ],
+      "movie_choices_es": [
+        "Padres forzosos",
+        "Toy Story",
+        "El club de los cinco"
+      ],
+      "movie_choices_fr": [
+        "La Fête à la maison",
+        "Toy Story",
+        "Breakfast Club"
+      ],
+      "movie_choices_it": [
+        "Gli amici di papà",
+        "Toy Story",
+        "Breakfast Club"
+      ],
+      "movie_choices_nl": [
         "Full House",
         "Toy Story",
         "The Breakfast Club"
@@ -3111,6 +3236,31 @@
         "Mamma Mia!",
         "Girls Just Want to Have Fun",
         "The Greatest Showman"
+      ],
+      "movie_choices_de": [
+        "Mamma Mia!",
+        "Girls Just Want to Have Fun",
+        "The Greatest Showman"
+      ],
+      "movie_choices_es": [
+        "Mamma Mia!",
+        "Girls Just Want to Have Fun",
+        "El gran showman"
+      ],
+      "movie_choices_fr": [
+        "Mamma Mia!",
+        "School Girls",
+        "The Greatest Showman"
+      ],
+      "movie_choices_it": [
+        "Mamma Mia!",
+        "Voglia di ballare",
+        "The Greatest Showman"
+      ],
+      "movie_choices_nl": [
+        "Mamma Mia!",
+        "Girls Just Want to Have Fun",
+        "The Greatest Showman"
       ]
     },
     {
@@ -3213,6 +3363,31 @@
       },
       "movie": "Mamma Mia!",
       "movie_choices": [
+        "Mamma Mia!",
+        "Spider-Man 2",
+        "Mary Poppins"
+      ],
+      "movie_choices_de": [
+        "Mamma Mia!",
+        "Spider-Man 2",
+        "Mary Poppins"
+      ],
+      "movie_choices_es": [
+        "Mamma Mia!",
+        "Spider-Man 2",
+        "Mary Poppins"
+      ],
+      "movie_choices_fr": [
+        "Mamma Mia!",
+        "Spider-Man 2",
+        "Mary Poppins"
+      ],
+      "movie_choices_it": [
+        "Mamma Mia!",
+        "Spider-Man 2",
+        "Mary Poppins"
+      ],
+      "movie_choices_nl": [
         "Mamma Mia!",
         "Spider-Man 2",
         "Mary Poppins"
@@ -3321,6 +3496,31 @@
         "Mamma Mia!",
         "Girls Just Want to Have Fun",
         "Friends"
+      ],
+      "movie_choices_de": [
+        "Mamma Mia!",
+        "Girls Just Want to Have Fun",
+        "Friends"
+      ],
+      "movie_choices_es": [
+        "Mamma Mia!",
+        "Girls Just Want to Have Fun",
+        "Friends"
+      ],
+      "movie_choices_fr": [
+        "Mamma Mia!",
+        "School Girls",
+        "Friends"
+      ],
+      "movie_choices_it": [
+        "Mamma Mia!",
+        "Voglia di ballare",
+        "Friends"
+      ],
+      "movie_choices_nl": [
+        "Mamma Mia!",
+        "Girls Just Want to Have Fun",
+        "Friends"
       ]
     },
     {
@@ -3423,6 +3623,31 @@
       },
       "movie": "Mary Poppins",
       "movie_choices": [
+        "Mary Poppins",
+        "Mamma Mia!",
+        "Jailhouse Rock"
+      ],
+      "movie_choices_de": [
+        "Mary Poppins",
+        "Mamma Mia!",
+        "Jailhouse Rock"
+      ],
+      "movie_choices_es": [
+        "Mary Poppins",
+        "Mamma Mia!",
+        "El rock de la cárcel"
+      ],
+      "movie_choices_fr": [
+        "Mary Poppins",
+        "Mamma Mia!",
+        "Le Rock du bagne"
+      ],
+      "movie_choices_it": [
+        "Mary Poppins",
+        "Mamma Mia!",
+        "Il delinquente del rock and roll"
+      ],
+      "movie_choices_nl": [
         "Mary Poppins",
         "Mamma Mia!",
         "Jailhouse Rock"
@@ -3921,6 +4146,31 @@
         "Mamma Mia! Here We Go Again",
         "Pitch Perfect",
         "Thriller"
+      ],
+      "movie_choices_de": [
+        "Mamma Mia! Here We Go Again",
+        "Pitch Perfect",
+        "Thriller"
+      ],
+      "movie_choices_es": [
+        "Mamma Mia! Una y otra vez",
+        "Dando la nota",
+        "Thriller"
+      ],
+      "movie_choices_fr": [
+        "Mamma Mia! Here We Go Again",
+        "The Hit Girls",
+        "Thriller"
+      ],
+      "movie_choices_it": [
+        "Mamma Mia! Ci risiamo",
+        "Voices",
+        "Thriller"
+      ],
+      "movie_choices_nl": [
+        "Mamma Mia! Here We Go Again",
+        "Pitch Perfect",
+        "Thriller"
       ]
     },
     {
@@ -4156,6 +4406,31 @@
         "Pitch Perfect",
         "Annie",
         "Mary Poppins"
+      ],
+      "movie_choices_de": [
+        "Pitch Perfect",
+        "Annie",
+        "Mary Poppins"
+      ],
+      "movie_choices_es": [
+        "Dando la nota",
+        "Annie",
+        "Mary Poppins"
+      ],
+      "movie_choices_fr": [
+        "The Hit Girls",
+        "Annie",
+        "Mary Poppins"
+      ],
+      "movie_choices_it": [
+        "Voices",
+        "Annie",
+        "Mary Poppins"
+      ],
+      "movie_choices_nl": [
+        "Pitch Perfect",
+        "Annie",
+        "Mary Poppins"
       ]
     },
     {
@@ -4323,6 +4598,31 @@
       },
       "movie": "Mulan",
       "movie_choices": [
+        "Mulan",
+        "Walking on Sunshine",
+        "Annie"
+      ],
+      "movie_choices_de": [
+        "Mulan",
+        "Walking on Sunshine",
+        "Annie"
+      ],
+      "movie_choices_es": [
+        "Mulan",
+        "Walking on Sunshine",
+        "Annie"
+      ],
+      "movie_choices_fr": [
+        "Mulan",
+        "Je t'aime à l'italienne",
+        "Annie"
+      ],
+      "movie_choices_it": [
+        "Mulan",
+        "Walking on Sunshine",
+        "Annie"
+      ],
+      "movie_choices_nl": [
         "Mulan",
         "Walking on Sunshine",
         "Annie"
