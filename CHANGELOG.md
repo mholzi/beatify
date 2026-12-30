@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.6-rc3] - 2026-12-30
+
+Third candidate for 5.1.6: the TV Dashboard turns its sound on with any click or key press.
+
+### Fixed
+- **TV sound without a remote** (#4278): while the "Sound on" card shows, any click, tap or key press on the TV Dashboard turns the sound on, so a laptop on HDMI works without a TV remote. The hint now says so in all six languages.
+
 ## [5.1.6-rc2] - 2026-12-30
 
 Second candidate for 5.1.6: award cards on the end screen now use the singular for a count of one.
