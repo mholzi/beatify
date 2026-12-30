@@ -4,6 +4,9 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+### Fixed
+- **Singular on end-screen awards** (#4270): a count of one now reads "1 movie song", "1 intro bonus" and "1 pt in final 3" instead of the plural, in all six languages.
+
 ## [5.1.6-rc1] - 2026-12-30
 
 First candidate for 5.1.6: hardened sign-in and player connections, plus film titles in every language for the movie quiz.
