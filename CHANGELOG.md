@@ -4,6 +4,10 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.6-rc2] - 2026-12-30
+
+Second candidate for 5.1.6: award cards on the end screen now use the singular for a count of one.
+
 ### Fixed
 - **Singular on end-screen awards** (#4270): a count of one now reads "1 movie song", "1 intro bonus" and "1 pt in final 3" instead of the plural, in all six languages.
 
