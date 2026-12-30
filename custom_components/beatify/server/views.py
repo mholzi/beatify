@@ -392,7 +392,40 @@ async def _exchange_with_ha(
         return 502, None, str(err)
 
 
-class BeatifyAuthCallbackView(HomeAssistantView):
+# #4264: both auth views are unauthenticated and relay to HA's /auth/token
+# over loopback, where HA attributes every failed attempt to 127.0.0.1 (and,
+# with ``http.login_attempts_threshold`` set, can ban loopback for every
+# Beatify login). So obviously bogus input is rejected here without a relay,
+# and each relayed call is counted against the caller's remote address.
+#
+# HA mints authorization codes as ``uuid4().hex`` (32 hex chars) and refresh
+# tokens as ``token_hex(64)`` (128 hex chars). The checks below are much
+# looser than that (URL-safe characters, generous length caps) so a future HA
+# format change cannot lock anyone out; they only stop junk and oversized
+# values from reaching HA.
+_AUTH_CODE_MAX_LEN = 256
+_REFRESH_TOKEN_MAX_LEN = 512
+_AUTH_TOKEN_CHARS = frozenset(
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
+)
+
+
+def _is_plausible_auth_token(value: str, *, max_len: int) -> bool:
+    """True if ``value`` could be an HA auth code / refresh token."""
+    return 0 < len(value) <= max_len and all(c in _AUTH_TOKEN_CHARS for c in value)
+
+
+def _rate_limit_key(request: web.Request) -> str:
+    """Bucket key for the auth views: the remote address the request came from.
+
+    Behind Nabu Casa or a reverse proxy every client shares this address,
+    which is why the limits on the auth views are sized for a whole household
+    behind one address rather than for a single browser.
+    """
+    return request.remote or "unknown"
+
+
+class BeatifyAuthCallbackView(RateLimitMixin, HomeAssistantView):
     """OAuth ``redirect_uri`` target — server-side code exchange.
 
     Replaces the rc11–rc14 frontend POST exchange path. The browser
@@ -410,9 +443,18 @@ class BeatifyAuthCallbackView(HomeAssistantView):
     name = "beatify:auth_callback"
     requires_auth = False  # this *is* the auth entry point
 
+    # #4264: a real sign-in hits this view once (the redirect back from
+    # /auth/authorize). 20 relayed exchanges per minute per remote address
+    # leaves room for several HA users signing in at once through one Nabu
+    # Casa / proxy address, and still stops a script from hammering HA's
+    # token endpoint from loopback.
+    RATE_LIMIT_REQUESTS = 20
+    RATE_LIMIT_WINDOW = 60  # seconds
+
     def __init__(self, hass: HomeAssistant) -> None:
         """Initialize the callback view."""
         self.hass = hass
+        self._init_rate_limits()
 
     def _redirect_to_admin(
         self,
@@ -436,6 +478,23 @@ class BeatifyAuthCallbackView(HomeAssistantView):
         state = request.query.get("state", "")
         if not code:
             return self._redirect_to_admin(request, error="missing_code")
+        if not _is_plausible_auth_token(code, max_len=_AUTH_CODE_MAX_LEN):
+            # #4264: junk never reaches HA's /auth/token.
+            return self._redirect_to_admin(request, error="invalid_code")
+
+        # #4264: counted only once the request would be relayed, so a bare
+        # or malformed hit cannot use up a shared address's budget.
+        client_key = _rate_limit_key(request)
+        if not self._check_rate_limit(client_key):
+            _LOGGER.warning("Auth callback rate limit hit for %s", client_key)
+            return web.Response(
+                status=429,
+                text="Too many sign-in attempts. Please wait a minute and try again.",
+                headers={
+                    "Retry-After": str(self._retry_after(client_key)),
+                    "Cache-Control": "no-store",
+                },
+            )
 
         origin = _origin_from_request(request)
         # rc18: ha-auth.js's redirect_uri is /beatify/auth/callback again
@@ -475,7 +534,7 @@ class BeatifyAuthCallbackView(HomeAssistantView):
         return response
 
 
-class BeatifyAuthRefreshView(HomeAssistantView):
+class BeatifyAuthRefreshView(RateLimitMixin, HomeAssistantView):
     """Silent refresh endpoint — keeps the frontend off ``/auth/token``.
 
     Reads the HttpOnly ``beatify_refresh`` cookie, posts the refresh
@@ -490,9 +549,20 @@ class BeatifyAuthRefreshView(HomeAssistantView):
     name = "beatify:auth_refresh"
     requires_auth = False
 
+    # #4264: a signed-in page calls this once on load and again when its
+    # access token is about to expire (~30 min); ha-auth.js coalesces
+    # concurrent calls. Requests without a refresh cookie (every guest on
+    # player.html) are answered locally and never counted. 60 relayed
+    # refreshes per minute per remote address covers a host with admin, TV
+    # and phone pages open behind one Nabu Casa / proxy address, reloading
+    # freely, while still capping a loop of bogus cookies.
+    RATE_LIMIT_REQUESTS = 60
+    RATE_LIMIT_WINDOW = 60  # seconds
+
     def __init__(self, hass: HomeAssistant) -> None:
         """Initialize the refresh view."""
         self.hass = hass
+        self._init_rate_limits()
 
     async def get(self, request: web.Request) -> web.Response:
         """Refresh the access token using the HttpOnly refresh cookie."""
@@ -500,6 +570,22 @@ class BeatifyAuthRefreshView(HomeAssistantView):
         if not refresh_token:
             response = web.json_response({"error": "no_refresh_token"}, status=401)
             _clear_session_cookies(response)
+            return response
+        if not _is_plausible_auth_token(refresh_token, max_len=_REFRESH_TOKEN_MAX_LEN):
+            # #4264: a cookie HA could never have issued is cleared locally
+            # instead of being relayed to /auth/token.
+            response = web.json_response({"error": "invalid_refresh_token"}, status=401)
+            _clear_session_cookies(response)
+            return response
+
+        # #4264: counted only once the request would be relayed. The cookie
+        # is kept on a 429; the session is still valid, just throttled.
+        client_key = _rate_limit_key(request)
+        if not self._check_rate_limit(client_key):
+            _LOGGER.warning("Auth refresh rate limit hit for %s", client_key)
+            response = _json_error("Too many requests", 429, code="RATE_LIMITED")
+            response.headers["Retry-After"] = str(self._retry_after(client_key))
+            response.headers["Cache-Control"] = "no-store"
             return response
 
         origin = _origin_from_request(request)
