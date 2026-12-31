@@ -364,6 +364,7 @@ class PlayerSession:
 
         # Reset score and streaks
         self.score = 0
+        self.previous_rank = None
         self.streak = 0
         self.best_streak = 0
         self.rounds_played = 0
