@@ -4,6 +4,22 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.7-rc1] - 2026-12-31
+
+First candidate for 5.1.7: a lobby that follows your choices and tidier screens after a rematch.
+
+### Fixed
+- **My Music in an open lobby** (#4300): switching an open lobby to My Music plays your library instead of the service the lobby started with.
+- **Lobby option checks** (#4313): lobby changes are validated like a game start, including whether the speaker can play the chosen service.
+- **Rank arrows after a rematch** (#4305): a new game starts without the previous game's rank arrows.
+- **Screen-reader timer** (#4309): the countdown cue is cleared at the start of every round.
+- **TV leaderboard names** (#4303): long player names truncate with an ellipsis.
+- **Phone Top Guesses** (#4306): the "You" badge stays visible next to long names.
+- **TV closing chart heading** (#4304): the heading uses the muted neon colour.
+- **Artist Challenge penalty switch** (#4307): the minus-points option sits on its own line in the setup wizard.
+- **Song titles** (#4308): a dangling dash before a bracketed qualifier is removed.
+
+### Playlists
 - Added 108 tracks to Greatest Hits of All Time (#4311)
 
 ## [5.1.6] - 2026-12-31
