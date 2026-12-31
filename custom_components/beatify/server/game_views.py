@@ -549,88 +549,7 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
         # round transition, and the persisted output settings re-applied.
         # See game/state_lifecycle.py for why this must run from start_round.
         if provider == PROVIDER_MA_LIBRARY and not playlist_paths:
-
-            async def _regen_library_songs(gs: Any) -> None:
-                fresh_songs, regen_err = await _generate_library_songs(
-                    self.hass, {}, title_artist_mode=bool(gs.title_artist_mode)
-                )
-                if regen_err is None and fresh_songs and gs.replace_songs(fresh_songs):
-                    _LOGGER.info(
-                        "Library game: songs regenerated at gameplay start "
-                        "(%d songs, current settings)",
-                        len(fresh_songs),
-                    )
-                # Re-apply the persisted output settings SERVER-SIDE. The
-                # client push proved unreliable on the force-reset path
-                # (localStorage wipe + reload + token reset races); the Store
-                # holds the last-known values and this hook runs on every
-                # start path, so whatever was last saved always wins.
-
-                out = await async_load_game_output_settings(self.hass)
-                if out:
-                    mp = out.get("media_player")
-                    if (
-                        isinstance(mp, str)
-                        and mp
-                        and (self.hass.states.get(mp) or is_browser_target(mp))
-                    ):
-                        # #3153: a stored speaker that cannot play this game's
-                        # provider is skipped, not applied.
-                        mp, _mp_platform, mp_err = await _validate_media_player(
-                            self.hass, mp, gs.provider
-                        )
-                        if mp_err is not None:
-                            _LOGGER.warning(
-                                "Pre-start: stored media_player %s rejected", mp
-                            )
-                            mp = None
-                    if isinstance(mp, str) and mp:
-                        if gs.media_player != mp:
-                            gs.media_player = mp
-                            # #2693: the speaker and its platform are one fact.
-                            # This hook used to move only the entity_id, so a
-                            # stored Sonos speaker kept the platform of the one
-                            # it replaced. `build_strategy` dispatches on the
-                            # platform (#2636) and the factory now derives it
-                            # per entity, so playback is safe either way — but
-                            # `start_round` and the pre-warm still read
-                            # `gs.platform` to decide whether to run the
-                            # non-MA responsiveness probe. Keep the pair honest.
-                            gs.platform = resolve_entity_platform(self.hass, mp)
-                            # #2143: same release-instead-of-null as the lobby
-                            # switch below. This path runs pre-start, so there
-                            # is usually nothing captured yet — but a force-
-                            # reset can land here mid-game.
-                            gs.release_media_player_service()
-                            _cp = getattr(gs, "_cancel_prewarm", None)
-                            if callable(_cp):
-                                with contextlib.suppress(Exception):
-                                    _cp()
-                            _LOGGER.info(
-                                "Pre-start: media_player -> %s (platform %s)",
-                                mp,
-                                gs.platform,
-                            )
-                    if "tts" in out:
-                        with contextlib.suppress(Exception):
-                            applied = await _apply_tts_config(gs, out["tts"])
-                            _LOGGER.info(
-                                "Pre-start: tts %s",
-                                "configured" if applied else "disabled",
-                            )
-                    if "party_lights" in out:
-                        with contextlib.suppress(Exception):
-                            applied = await _apply_party_lights_config(
-                                gs, out["party_lights"]
-                            )
-                            _LOGGER.info(
-                                "Pre-start: party lights %s",
-                                "configured" if applied else "disabled",
-                            )
-
-            game_state.pre_start_hook = _regen_library_songs
-            # Kept for the whole session so a rematch can re-arm it (#3710).
-            game_state.library_regen_hook = _regen_library_songs
+            _arm_library_regen(self.hass, game_state)
 
         # #4210: only the admin page marks its creates. Anyone else (REST
         # client, automation, ``beatify.start_game``) chose these settings, and
@@ -1682,14 +1601,46 @@ class UpdateLobbyView(BeatifyAdminView):
                     "; ".join(load_warnings) or "no warnings",
                 )
 
+        library_err: web.Response | None = None
         if game_state.phase == GamePhase.LOBBY and (
             patched_options is not None or swap_paths
         ):
             if patched_options is None:
                 patched_options, changed_options = GameOptions.patched(game_state, {})
+            # #4300: a lobby created for a streaming service holds songs
+            # without a library URI. Switched to My Music, the rebuild came out
+            # empty and the lobby silently kept the old service, so the game
+            # started on a provider the host had just replaced. Draw the songs
+            # from the library pool instead, as start-game does.
+            from_pool = False
+            if patched_options.provider == PROVIDER_MA_LIBRARY != game_state.provider:
+                pool = swap_songs if swap_songs is not None else game_state.songs
+                library_songs = [s for s in pool if s.get("uri_ma_library")]
+                if library_songs:
+                    if swap_songs is not None:
+                        swap_songs = library_songs
+                else:
+                    fresh, library_err = await _generate_library_songs(
+                        self.hass,
+                        {},
+                        title_artist_mode=bool(patched_options.title_artist_mode),
+                    )
+                    if library_err is None:
+                        swap_paths, swap_songs, from_pool = [], fresh, True
+                    else:
+                        # The service stays, the other options still apply;
+                        # the reason is answered below.
+                        patched_options = replace(
+                            patched_options, provider=game_state.provider
+                        )
+                        changed_options = [
+                            name for name in changed_options if name != "provider"
+                        ]
             if (changed_options or swap_paths) and game_state.apply_lobby_options(
                 patched_options, songs=swap_songs, playlists=swap_paths
             ):
+                if from_pool:
+                    _arm_library_regen(self.hass, game_state)
                 if changed_options:
                     updated.extend(changed_options)
                     _LOGGER.info(
@@ -1757,8 +1708,92 @@ class UpdateLobbyView(BeatifyAdminView):
             return _speaker_rejected_response(
                 self.hass, speaker_err, game_state, updated
             )
+        if library_err is not None:
+            return library_err
 
         return web.json_response({"updated": bool(updated), "fields": updated})
+
+
+def _arm_library_regen(hass: HomeAssistant, game_state: Any) -> None:
+    """Draw a library game's songs again when its first round starts."""
+
+    async def _regen_library_songs(gs: Any) -> None:
+        fresh_songs, regen_err = await _generate_library_songs(
+            hass, {}, title_artist_mode=bool(gs.title_artist_mode)
+        )
+        if regen_err is None and fresh_songs and gs.replace_songs(fresh_songs):
+            _LOGGER.info(
+                "Library game: songs regenerated at gameplay start "
+                "(%d songs, current settings)",
+                len(fresh_songs),
+            )
+        # Re-apply the persisted output settings SERVER-SIDE. The
+        # client push proved unreliable on the force-reset path
+        # (localStorage wipe + reload + token reset races); the Store
+        # holds the last-known values and this hook runs on every
+        # start path, so whatever was last saved always wins.
+
+        out = await async_load_game_output_settings(hass)
+        if out:
+            mp = out.get("media_player")
+            if (
+                isinstance(mp, str)
+                and mp
+                and (hass.states.get(mp) or is_browser_target(mp))
+            ):
+                # #3153: a stored speaker that cannot play this game's
+                # provider is skipped, not applied.
+                mp, _mp_platform, mp_err = await _validate_media_player(
+                    hass, mp, gs.provider
+                )
+                if mp_err is not None:
+                    _LOGGER.warning("Pre-start: stored media_player %s rejected", mp)
+                    mp = None
+            if isinstance(mp, str) and mp:
+                if gs.media_player != mp:
+                    gs.media_player = mp
+                    # #2693: the speaker and its platform are one fact.
+                    # This hook used to move only the entity_id, so a
+                    # stored Sonos speaker kept the platform of the one
+                    # it replaced. `build_strategy` dispatches on the
+                    # platform (#2636) and the factory now derives it
+                    # per entity, so playback is safe either way — but
+                    # `start_round` and the pre-warm still read
+                    # `gs.platform` to decide whether to run the
+                    # non-MA responsiveness probe. Keep the pair honest.
+                    gs.platform = resolve_entity_platform(hass, mp)
+                    # #2143: same release-instead-of-null as the lobby
+                    # switch below. This path runs pre-start, so there
+                    # is usually nothing captured yet — but a force-
+                    # reset can land here mid-game.
+                    gs.release_media_player_service()
+                    _cp = getattr(gs, "_cancel_prewarm", None)
+                    if callable(_cp):
+                        with contextlib.suppress(Exception):
+                            _cp()
+                    _LOGGER.info(
+                        "Pre-start: media_player -> %s (platform %s)",
+                        mp,
+                        gs.platform,
+                    )
+            if "tts" in out:
+                with contextlib.suppress(Exception):
+                    applied = await _apply_tts_config(gs, out["tts"])
+                    _LOGGER.info(
+                        "Pre-start: tts %s",
+                        "configured" if applied else "disabled",
+                    )
+            if "party_lights" in out:
+                with contextlib.suppress(Exception):
+                    applied = await _apply_party_lights_config(gs, out["party_lights"])
+                    _LOGGER.info(
+                        "Pre-start: party lights %s",
+                        "configured" if applied else "disabled",
+                    )
+
+    game_state.pre_start_hook = _regen_library_songs
+    # Kept for the whole session so a rematch can re-arm it (#3710).
+    game_state.library_regen_hook = _regen_library_songs
 
 
 def _speaker_rejected_response(
