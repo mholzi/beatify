@@ -11,7 +11,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 // timer.js only imports { state } from player-utils — keep the mock tiny.
 vi.mock('../player-utils.js', () => ({ state: {} }));
 
-let timerEl, timerNeon, fgCircle, floatEl, floatNum;
+let timerEl, timerNeon, fgCircle, floatEl, floatNum, announcer;
 function makeClassList() {
     return {
         _set: new Set(),
@@ -30,10 +30,12 @@ function installDom() {
     };
     floatEl = { classList: makeClassList() };
     floatNum = { textContent: '' };
+    announcer = { textContent: '' };
     global.window = {};
     global.document = {
         getElementById: (id) => {
             if (id === 'timer') return timerEl;
+            if (id === 'timer-announcer') return announcer;
             if (id === 'timer-neon') return timerNeon;
             if (id === 'timer-float') return floatEl;
             if (id === 'timer-float-num') return floatNum;
@@ -51,6 +53,21 @@ const { startCountdown, stopCountdown } = await import('../player-game/timer.js'
 describe('#1663 item 4 — depleting ring', () => {
     beforeEach(() => { vi.useFakeTimers(); installDom(); });
     afterEach(() => { stopCountdown(); vi.useRealTimers(); });
+
+    it('clears the previous round’s screen-reader cue before a rematch (#4309)', () => {
+        startCountdown(Date.now() + 10000, 10);
+        vi.advanceTimersByTime(5000);
+        expect(announcer.textContent).toBe('5 seconds remaining');
+
+        stopCountdown();
+        startCountdown(Date.now() + 60000, 60);
+        vi.advanceTimersByTime(1000);
+        expect(timerEl.textContent).toBe(59);
+        expect(announcer.textContent).toBe('');
+
+        vi.advanceTimersByTime(49000);
+        expect(announcer.textContent).toBe('10 seconds remaining');
+    });
 
     it('starts full at the fresh countdown start', () => {
         startCountdown(Date.now() + 30000, 30);
