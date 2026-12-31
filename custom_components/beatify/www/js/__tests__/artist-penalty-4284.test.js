@@ -142,6 +142,19 @@ describe('#4284 totals, settings and strings', () => {
         expect(colour('.wiz-mode-sub-name')).toBe('var(--color-text-white)');
     });
 
+    it('places the penalty sub-row on its own wrapped row after the main switch (#4307)', () => {
+        const wizard = readSource('wizard.js');
+        const row = wizard.slice(wizard.indexOf('function _modeRowHtml('), wizard.indexOf('function _renderGameModes()'));
+        expect(row.indexOf('${tail}')).toBeGreaterThan(-1);
+        expect(row.indexOf('artistPenaltyRowHtml(')).toBeGreaterThan(row.indexOf('${tail}'));
+        const css = readSource('../css/styles.css').replace(/\/\*[\s\S]*?\*\//g, '');
+        const rowRule = css.match(/\n\.wiz-mode-card\.wiz-mode-row\s*\{([^}]*)\}/)[1];
+        const subRule = css.match(/\n\.wiz-mode-sub\s*\{([^}]*)\}/)[1];
+        expect(rowRule).toMatch(/flex-wrap:\s*wrap\s*;/);
+        expect(subRule).toMatch(/flex:\s*0\s+0\s+100%\s*;/);
+        expect(subRule).toMatch(/min-width:\s*0\s*;/);
+    });
+
     it('ships every string in all six locales', () => {
         for (const lang of LANGS) {
             const d = locale(lang);

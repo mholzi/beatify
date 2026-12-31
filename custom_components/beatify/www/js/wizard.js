@@ -2043,9 +2043,9 @@ function _modeRowHtml(m, suddenDeathDisabled) {
                 </button>
                 <div class="wiz-mode-hint" id="${descId}"${open ? '' : ' hidden'}>${_t(m.hintKey, m.hintFallback, minParams)}</div>
                 ${choices ? _sabotageChoicesHtml(name) : ''}
-                ${penalty ? artistPenaltyRowHtml(chosenArtistPenalty, _t) : ''}
             </div>
             ${tail}
+            ${penalty ? artistPenaltyRowHtml(chosenArtistPenalty, _t) : ''}
         </div>`;
 }
 

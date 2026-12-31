@@ -11668,6 +11668,7 @@ body.home-mode .home-view {
 }
 .wiz-mode-card.wiz-mode-row {
     align-items: center;
+    flex-wrap: wrap;
     padding: var(--space-xs) 0;
     background: transparent;
     border: 0;
@@ -19751,9 +19752,10 @@ main:has(.admin-control-bar:not(.hidden)) .reveal-song-hint {
     border: 1px solid rgba(255, 0, 64, 0.4);
 }
 .breakdown-row .value--negative { color: var(--color-error-neon); }
-/* Wizard: the penalty switch inside the Artist Challenge row. */
+/* Wizard: the penalty switch on its own row under Artist Challenge (#4307). */
 .wiz-mode-sub {
-    margin-top: var(--space-sm);
+    flex: 0 0 100%;
+    min-width: 0;
     padding-left: var(--space-sm);
     border-left: 2px solid var(--color-border-neon);
 }
