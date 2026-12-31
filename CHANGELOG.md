@@ -4,6 +4,18 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.6] - 2026-12-31
+
+A sturdier party and a fairer Artist Challenge.
+
+### 🎤 Minus points for wrong artist guesses
+
+A new Artist Challenge option, off by default: a wrong guess costs 2 points, scores never drop below 0, and nobody pays once the artist is found. Thanks to **@dekiesel** for the idea.
+
+### 📺 TV sound with any key, full names on the closing chart
+
+The TV Dashboard turns its sound on with any click or key, so a laptop on HDMI works without a remote. Round time keeps your choice after a rematch, and the closing chart shows full names. Thanks to **@olgru** for reporting. Sign-in and player connections shrug off bad requests, and the movie quiz shows film titles in five more languages.
+
 ## [5.1.6-rc6] - 2026-12-31
 
 Sixth candidate for 5.1.6: small fixes from the rc5 live test and a round timer that keeps its setting.
