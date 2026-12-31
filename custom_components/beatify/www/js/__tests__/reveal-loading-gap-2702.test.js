@@ -233,6 +233,34 @@ describe('#2702 beat two: who got it right', () => {
         expect(dom.elements['reveal-whogot'].classList.contains('hidden')).toBe(true);
         expect(dom.elements['reveal-whogot-list'].innerHTML).toBe('');
     });
+
+    it('#4306: renders the You badge outside the truncating name text', async () => {
+        const { state } = await import('../player-utils.js');
+        const prev = state.playerName;
+        state.playerName = 'Maximiliane Berg';
+        try {
+            renderRoundWinners({
+                players: [
+                    { name: 'Maximiliane Berg', round_score: 100, guess: 1996 },
+                ],
+            });
+        } finally {
+            state.playerName = prev;
+        }
+        const html = dom.elements['reveal-whogot-list'].innerHTML;
+        expect(html).toMatch(
+            /<span class="whogot-name"><span class="whogot-name-text">Maximiliane Berg<\/span><span class="whogot-you">[^<]+<\/span><\/span>/
+        );
+        const css = readSource('../css/styles.css');
+        const block = (sel) => {
+            const m = css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*\\{([^}]*)\\}'));
+            return m ? m[1] : '';
+        };
+        expect(block('#reveal-view .whogot-name-text')).toMatch(/min-width:\s*0/);
+        expect(block('#reveal-view .whogot-name-text')).toMatch(/text-overflow:\s*ellipsis/);
+        expect(block('#reveal-view .whogot-you')).toMatch(/flex-shrink:\s*0/);
+        expect(block('#reveal-view .whogot-you')).toMatch(/white-space:\s*nowrap/);
+    });
 });
 
 describe('#2702 beat three: the phone standings', () => {

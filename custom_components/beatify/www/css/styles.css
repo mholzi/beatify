@@ -13009,8 +13009,14 @@ body.is-ingame .player-header { display: none; }
 #reveal-view .whogot-name {
     flex: 1;
     min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
     font-weight: 700;
     color: var(--color-text-white);
+}
+#reveal-view .whogot-name-text {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -13020,6 +13026,8 @@ body.is-ingame .player-header { display: none; }
     font-weight: 800;
     letter-spacing: 0.08em;
     color: var(--color-accent-primary);
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 #reveal-view .whogot-guess {
     font-size: 13px;
