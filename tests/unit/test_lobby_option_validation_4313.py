@@ -90,7 +90,9 @@ class TestGameOptionsValidation:
     def test_apply_lobby_options_rejects_out_of_range_round_duration(self):
         state = _lobby()
         with pytest.raises(ValueError, match="Round duration must be between"):
-            state.apply_lobby_options(GameOptions(round_duration=ROUND_DURATION_MIN - 1))
+            state.apply_lobby_options(
+                GameOptions(round_duration=ROUND_DURATION_MIN - 1)
+            )
         assert state.chosen_round_duration == 30
 
     def test_normalized_coerces_provider_difficulty_reveal_and_max_rounds(self):
@@ -176,9 +178,7 @@ class TestUpdateLobbyValidation:
     @pytest.mark.asyncio
     async def test_negative_max_rounds_clamped_to_zero(self):
         state = _lobby(max_rounds=10)
-        status, body = await _update_lobby(
-            state, {"game_options": {"max_rounds": -5}}
-        )
+        status, body = await _update_lobby(state, {"game_options": {"max_rounds": -5}})
         assert status == 200
         assert state.max_rounds == 0
         assert "max_rounds" in body["fields"]

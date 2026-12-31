@@ -1566,9 +1566,7 @@ class UpdateLobbyView(BeatifyAdminView):
                 else None
             )
             speaker_name = (
-                current_state.name
-                if current_state
-                else (game_state.media_player or "")
+                current_state.name if current_state else (game_state.media_player or "")
             )
             provider_err = _check_speaker_platform(
                 game_state.platform,
