@@ -904,6 +904,10 @@ The neon dark theme is built-in and looks stunning. Custom theming is on the roa
 
 ## What's New
 
+### v5.1.6 — Safe and Sound 🎤
+- **Minus points for wrong artist guesses**: a new Artist Challenge option, off by default, takes 2 points for a wrong guess without ever dropping a score below 0 (#4284, #4295, #4296)
+- **A TV that just works**: any click or key turns the TV sound on, round time keeps your choice after a rematch, the closing chart shows full names, sign-in and connections shrug off bad requests, and the movie quiz shows film titles in five more languages (#4278, #4291, #4287, #4264, #4265, #4270)
+
 ### v5.1.5 — Loose Ends 🏆
 - **A proper finish**: ties are shared on every screen and on the TV podium, awards count the points they promise, long titles fit the TV, and the emoji bar on the phone no longer covers your cards (#4135, #4144, #4145, #4159, #4205, #4187, #4249)
 - **Closer to Home Assistant**: a dashboard button, NFC tag or automation can open a lobby with your last setup, Beatify opens inside Home Assistant with your sign-in, and speakers switch and hand back cleanly (#4111, #4186, #4210, #4250)
