@@ -15,6 +15,58 @@ var pendingArtistGuess = null;
 var winningArtist = null;
 var ARTIST_DEBOUNCE_MS = 300;
 var lastArtistGuessTime = 0;
+// #4284: what this round's own wrong guess cost (0 = nothing), and the game
+// the broadcasts belong to.
+var ownPenalty = 0;
+var penaltyOn = false;
+var currentGameId = null;
+var SEEN_KEY = 'beatify_artist_penalty_seen';
+var PENALTY_POINTS = 2;  // const.py ARTIST_WRONG_PENALTY
+
+function firstGuessDone() {
+    try {
+        return localStorage.getItem(SEEN_KEY) === String(currentGameId);
+    } catch (e) {
+        return false;
+    }
+}
+
+function rememberFirstGuess() {
+    try {
+        localStorage.setItem(SEEN_KEY, String(currentGameId));
+    } catch (e) { /* private mode: the line simply stays */ }
+}
+
+function toggleHidden(id, hidden) {
+    var el = document.getElementById(id);
+    if (el) el.classList.toggle('hidden', hidden);
+}
+
+/**
+ * #4284: show or hide every minus-point hint from the state broadcast. The
+ * explaining line goes away after this player's first guess of the game, the
+ * red pill stays.
+ * @param {Object} data - state payload
+ */
+export function applyArtistPenaltySetting(data) {
+    if (!data || data.artist_penalty_enabled === undefined) return;
+    penaltyOn = data.artist_penalty_enabled === true;
+    if (data.game_id) currentGameId = data.game_id;
+
+    toggleHidden('artist-penalty-pill', !penaltyOn);
+    toggleHidden('artist-penalty-hint', !penaltyOn || firstGuessDone());
+    toggleHidden('tour-artist-minus', !penaltyOn);
+
+    var tourHint = document.getElementById('tour-artist-hint');
+    if (tourHint) {
+        var key = penaltyOn ? 'onboarding.artistHintPenalty' : 'onboarding.artistHint';
+        // Only rewrite when it changes: the markup is translated already.
+        if (tourHint.getAttribute('data-i18n') !== key) {
+            tourHint.setAttribute('data-i18n', key);
+            tourHint.textContent = utils.t(key);
+        }
+    }
+}
 
 // ============================================
 // Artist Challenge (Story 20.5)
@@ -75,7 +127,8 @@ export function renderArtistChallenge(artistChallenge, phase) {
             resultEl.textContent = (utils.t('artistChallenge.youGotIt') || 'You got it! +{points} points')
                 .replace('{points}', bonusPoints);
             resultEl.className = 'artist-result is-winner';
-        } else {
+        } else if (!ownPenalty) {
+            // #4284: a paid-for wrong guess keeps saying what it cost.
             var msg = (utils.t('artistChallenge.someoneBeatYou') || '{winner} got it first!')
                 .replace('{winner}', artistChallenge.winner);
             resultEl.textContent = msg;
@@ -127,6 +180,11 @@ function handleArtistGuess(artist) {
  * @param {Object} data - Ack response from server
  */
 export function handleArtistGuessAck(data) {
+    if (penaltyOn) {
+        rememberFirstGuess();
+        toggleHidden('artist-penalty-hint', true);
+    }
+
     var btn = pendingArtistGuess
         ? document.querySelector('.artist-option-btn[data-artist="' + CSS.escape(pendingArtistGuess) + '"]')
         : null;
@@ -165,7 +223,14 @@ export function handleArtistGuessAck(data) {
             btn.classList.add('is-wrong', 'is-selected');
         }
         disableAllArtistButtons();
-        showArtistResult(utils.t('artistChallenge.wrongGuess') || 'Wrong guess!', false);
+        if (data.penalty) {
+            ownPenalty = data.penalty;
+            showArtistResult(utils.t('artistChallenge.wrongGuessPenalty', { points: data.penalty }), false);
+            var resultEl = document.getElementById('artist-result');
+            if (resultEl) resultEl.classList.add('is-penalty');
+        } else {
+            showArtistResult(utils.t('artistChallenge.wrongGuess') || 'Wrong guess!', false);
+        }
         artistChallengeComplete = true;
     }
 
@@ -203,6 +268,7 @@ export function resetArtistChallengeState() {
     artistChallengeComplete = false;
     pendingArtistGuess = null;
     winningArtist = null;
+    ownPenalty = 0;
 
     var container = document.getElementById('artist-challenge-container');
     if (container) container.classList.add('hidden');
@@ -221,8 +287,9 @@ export function resetArtistChallengeState() {
  * Render artist challenge reveal section (Story 20.6)
  * @param {Object} artistChallenge - Artist challenge data with correct_artist and winner
  * @param {string} currentPlayerName - Current player's name for comparison
+ * @param {Object} [player] - own REVEAL entry (#4284: the wrong pick)
  */
-export function renderArtistReveal(artistChallenge, currentPlayerName) {
+export function renderArtistReveal(artistChallenge, currentPlayerName, player) {
     var section = document.getElementById('artist-reveal-section');
     if (!section) return;
 
@@ -234,11 +301,32 @@ export function renderArtistReveal(artistChallenge, currentPlayerName) {
     section.classList.remove('hidden');
 
     var nameEl = document.getElementById('artist-reveal-name');
+    var winnerEl = document.getElementById('artist-reveal-winner');
+
+    // #4284: a wrong guess that counted takes the row: the right artist is
+    // already in the song strip above, so it says what was picked and cost.
+    var wrongPick = player && player.artist_wrong_pick;
+    if (wrongPick) {
+        if (nameEl) {
+            var parts = utils.t('artistChallenge.youPicked', { artist: '\u0000' }).split('\u0000');
+            nameEl.textContent = parts[0] || '';
+            var struck = document.createElement('s');
+            struck.textContent = wrongPick;
+            nameEl.appendChild(struck);
+            if (parts[1]) nameEl.appendChild(document.createTextNode(parts[1]));
+        }
+        if (winnerEl) {
+            var cost = player.artist_penalty || 0;
+            winnerEl.textContent = cost ? '−' + cost : '';
+            winnerEl.className = 'artist-reveal-winner is-penalty' + (cost ? '' : ' hidden');
+        }
+        return;
+    }
+
     if (nameEl) {
         nameEl.textContent = artistChallenge.correct_artist;
     }
 
-    var winnerEl = document.getElementById('artist-reveal-winner');
     if (winnerEl) {
         if (artistChallenge.winner) {
             winnerEl.classList.remove('hidden');

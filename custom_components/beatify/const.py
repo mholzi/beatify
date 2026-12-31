@@ -145,6 +145,8 @@ STREAK_MILESTONES: dict[int, int] = {3: 5, 5: 10, 10: 20, 15: 30, 20: 50, 25: 80
 # to pay tiered [5, 3, 1] by speed rank, but that let one fast phone sweep every
 # round in larger groups, so it was unified DOWN to match the artist challenge.
 CHALLENGE_BONUS_POINTS = 5
+# #4284: what a wrong artist guess costs when the host opted in.
+ARTIST_WRONG_PENALTY = 2
 
 # Title & Artist guessing mode (Issue #1180)
 # Full-credit points for an exact or fuzzy match per field.

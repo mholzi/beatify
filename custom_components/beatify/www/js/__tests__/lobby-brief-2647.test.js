@@ -109,6 +109,7 @@ const NOT_IN_SENTENCE = {
     reveal_auto_advance: 'host pacing, nothing a player can act on',
     artist_challenge_enabled: 'defaults ON and is not in the state payload — see the PR',
     movie_quiz_enabled: 'defaults ON and is not in the state payload — see the PR',
+    artist_penalty_enabled: 'told where it applies: the minus pill and line on the artist card (#4284)',
     sabotage_refill_enabled: 'read inside the sabotage clause, which picks the refill wording (#3891)',
 };
 

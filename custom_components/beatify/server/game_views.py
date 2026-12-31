@@ -300,6 +300,7 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
         artist_challenge_enabled = body.get(
             "artist_challenge_enabled", True
         )  # Story 20.7
+        artist_penalty_enabled = bool(body.get("artist_penalty_enabled", False))
         movie_quiz_enabled = body.get("movie_quiz_enabled", True)  # Issue #28
         intro_mode_enabled = body.get("intro_mode_enabled", False)  # Issue #23
         closest_wins_mode = body.get("closest_wins_mode", False)  # Issue #442
@@ -518,6 +519,7 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
             provider=provider,
             platform=platform,
             artist_challenge_enabled=artist_challenge_enabled,  # Story 20.7
+            artist_penalty_enabled=artist_penalty_enabled,  # #4284
             movie_quiz_enabled=movie_quiz_enabled,  # Issue #28
             intro_mode_enabled=intro_mode_enabled,  # Issue #23
             closest_wins_mode=closest_wins_mode,  # Issue #442

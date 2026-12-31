@@ -46,6 +46,7 @@ import {
     renderPausedAdminActions, syncVolumeFromState,
     showIntroSplashModal, hideIntroSplashModal
 } from './player-game.js';
+import { applyArtistPenaltySetting } from './player-game/artist-challenge.js';  // #4284
 
 import { closeRoundSettings } from './round-settings.js';
 import { updateRevealView, setupRevealSheets, setupRevealReportBtn, setupTitleArtistVoting, stopRevealCountdown, startRevealStaging, setSongStartHint } from './player-reveal.js';
@@ -1091,6 +1092,7 @@ function handleServerMessage(data) {
         // at the reveal, TV only during the round. Remember it here, where every
         // state frame passes, rather than making each consumer guess.
         state.currentPhase = data.phase;
+        applyArtistPenaltySetting(data);  // #4284
 
         // Apply language from game state (Story 12.4, 16.3)
         if (data.language) {

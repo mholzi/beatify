@@ -433,6 +433,7 @@ export function applyStoredGameSettings(adminState, s) {
     if (s.difficulty) adminState.selectedDifficulty = s.difficulty;
     if (s.provider) adminState.selectedProvider = s.provider;
     if (typeof s.artistChallenge === 'boolean') adminState.artistChallengeEnabled = s.artistChallenge;
+    if (typeof s.artistPenalty === 'boolean') adminState.artistPenaltyEnabled = s.artistPenalty;  // #4284
     if (typeof s.movieQuiz === 'boolean') adminState.movieQuizEnabled = s.movieQuiz;
     if (typeof s.introMode === 'boolean') adminState.introModeEnabled = s.introMode;
     if (typeof s.closestWinsMode === 'boolean') adminState.closestWinsModeEnabled = s.closestWinsMode;

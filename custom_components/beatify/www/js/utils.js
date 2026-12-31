@@ -1147,6 +1147,10 @@ window.BeatifyUtils = (function() {
                 was_stolen_by: p.was_stolen_by,
                 // #2578: sitzt dieses Stechen aus — nicht dasselbe wie eliminated.
                 playoff_spectator: p.playoff_spectator,
+                // #4284: artist badges on the TV standings, penalty games only.
+                artist_bonus: p.artist_bonus,
+                artist_penalty: p.artist_penalty,
+                artist_wrong_pick: p.artist_wrong_pick,
                 // #3000: taken out by the host (#2746). Without it the host's
                 // leaderboard never showed the badge or "Bring back".
                 sat_out_by_host: p.sat_out_by_host
@@ -1568,7 +1572,7 @@ window.BeatifyUtils = (function() {
         if (!player) return 0;
         return (player.round_score || 0) + (player.streak_bonus || 0) +
             (player.artist_bonus || 0) + (player.movie_bonus || 0) +
-            (player.intro_bonus || 0);
+            (player.intro_bonus || 0) - (player.artist_penalty || 0);
     }
 
     /**

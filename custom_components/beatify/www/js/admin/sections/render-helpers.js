@@ -264,7 +264,7 @@ export function renderAdminResultCards(players, closestWinsMode, correctYear, ti
             '<div class="card-name">' + escapeHtml(p.name) + betIndicator + closestBadge + '</div>' +
             '<div class="card-guess">' + guessDisplay + '</div>' +
             '<div class="card-accuracy">' + yearsOffDisplay + '</div>' +
-            '<div class="card-score">+' + roundScore + artistBadge + '</div>' +
+            '<div class="card-score">' + (roundScore < 0 ? '' : '+') + roundScore + artistBadge + '</div>' +
         '</div>';
     });
 

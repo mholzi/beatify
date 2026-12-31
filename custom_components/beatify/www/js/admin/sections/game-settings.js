@@ -92,6 +92,14 @@ export function sabotageModeFromFlags(enabled, refill) {
     return refill ? 'refill' : 'once';
 }
 
+/** #4284: the penalty sub-switch follows the Artist Challenge toggle. */
+export function syncArtistPenaltyUI() {
+    const toggle = document.getElementById('artist-penalty-toggle');
+    if (toggle) toggle.checked = !!adminState.artistPenaltyEnabled;
+    const group = document.getElementById('artist-penalty-group');
+    if (group) group.classList.toggle('hidden', !adminState.artistChallengeEnabled);
+}
+
 /** Mark the Sabotage chip that matches adminState. */
 export function syncSabotageChips() {
     const mode = sabotageModeFromFlags(adminState.sabotageEnabled, adminState.sabotageRefillEnabled);
@@ -229,7 +237,14 @@ export function setupGameSettings(opts = {}) {
     // Artist Challenge toggle
     document.getElementById('artist-challenge-toggle')?.addEventListener('change', function() {
         adminState.artistChallengeEnabled = this.checked;
+        syncArtistPenaltyUI();
         updateGameSettingsSummary();
+        saveGameSettings();
+    });
+
+    // #4284: minus points for wrong artist guesses
+    document.getElementById('artist-penalty-toggle')?.addEventListener('change', function() {
+        adminState.artistPenaltyEnabled = this.checked;
         saveGameSettings();
     });
 
@@ -409,6 +424,12 @@ export async function loadSavedSettings() {
                 if (toggle) toggle.checked = settings.artistChallenge;
             }
 
+            // #4284: minus points for wrong artist guesses
+            if (typeof settings.artistPenalty === 'boolean') {
+                adminState.artistPenaltyEnabled = settings.artistPenalty;
+            }
+            syncArtistPenaltyUI();
+
             // Apply movie quiz bonus (#947)
             if (typeof settings.movieQuiz === 'boolean') {
                 adminState.movieQuizEnabled = settings.movieQuiz;
@@ -524,6 +545,7 @@ export function saveGameSettings(lobbyPatch = {}) {
             revealAutoAdvance: adminState.revealAutoAdvance,  // #1012
             difficulty: adminState.selectedDifficulty,
             artistChallenge: adminState.artistChallengeEnabled,
+            artistPenalty: adminState.artistPenaltyEnabled,  // #4284
             movieQuiz: adminState.movieQuizEnabled,  // #947
             introMode: adminState.introModeEnabled,  // Issue #23
             closestWinsMode: adminState.closestWinsModeEnabled,  // Issue #442

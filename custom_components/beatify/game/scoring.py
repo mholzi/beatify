@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, Any
 from .types import RoundAnalytics, _get_decade_label
 
 from custom_components.beatify.const import (
+    ARTIST_WRONG_PENALTY,
     DIFFICULTY_DEFAULT,
     DIFFICULTY_EASY,
     DIFFICULTY_HARD,
@@ -929,6 +930,23 @@ class ScoringService:
                 # #4177: the chart and point awards lose the same voided points.
                 if p.round_totals:
                     p.round_totals[-1] = p.round_total
+
+    @staticmethod
+    def apply_artist_penalty(players: list[PlayerSession]) -> None:
+        """Deduct the wrong-artist-guess penalty (#4284).
+
+        Runs after every other score change of the round (Finale x2,
+        Closest-Wins), so the floor at 0 holds against the final score.
+        Only players with a recorded ``artist_wrong_pick`` pay; the handler
+        records one only when the host opted in.
+        """
+        for p in players:
+            if p.out_of_play or p.artist_wrong_pick is None:
+                continue
+            p.artist_penalty = min(ARTIST_WRONG_PENALTY, max(0, p.score))
+            p.score -= p.artist_penalty
+            if p.round_totals:
+                p.round_totals[-1] = p.round_total
 
     @staticmethod
     def calculate_superlatives(

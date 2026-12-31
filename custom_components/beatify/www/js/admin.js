@@ -1496,6 +1496,7 @@ function buildGameOptionsPayload() {
         difficulty: adminState.selectedDifficulty,  // Story 14.1
         provider: adminState.selectedProvider,  // Story 17.2
         artist_challenge_enabled: bonusFlags.artist_challenge_enabled,  // Story 20.7 (#1180: suppressed in TA mode)
+        artist_penalty_enabled: !!adminState.artistPenaltyEnabled,  // #4284 (only counts with the challenge)
         movie_quiz_enabled: bonusFlags.movie_quiz_enabled,  // #947 (#1180: suppressed in TA mode)
         intro_mode_enabled: bonusFlags.intro_mode_enabled,  // Issue #23 (#1180: suppressed in TA mode)
         closest_wins_mode: bonusFlags.closest_wins_mode,  // Issue #442 (#1180: suppressed in TA mode)

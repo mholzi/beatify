@@ -503,7 +503,7 @@ export function updateRevealView(data) {
         betWinMultiplier: data.bet_win_multiplier,
     };
 
-    renderArtistReveal(data.artist_challenge || null, state.playerName);
+    renderArtistReveal(data.artist_challenge || null, state.playerName, currentPlayer);
     renderMovieReveal(data.movie_challenge || null, state.playerName);
     renderTitleArtistReveal(data.title_artist_challenge || null, currentPlayer);
 
@@ -2115,6 +2115,16 @@ export function renderRevealStandings(data) {
 
 // ---------- Points breakdown sheet ----------
 
+/** #4284: the red line for a wrong artist guess. */
+function artistPenaltyBreakdownRow(player) {
+    return {
+        emoji: '🎤',
+        label: utils.t('reveal.breakdown.artistPenalty'),
+        value: '−' + player.artist_penalty,
+        kind: 'negative'
+    };
+}
+
 /**
  * Populate the points-breakdown sheet based on the last-rendered player data.
  */
@@ -2125,15 +2135,26 @@ function renderPointsBreakdown() {
     var player = ctx ? ctx.player : null;
 
     if (!player || player.missed_round) {
+        // #4284: no year guess, but a wrong artist guess still costs.
+        var penaltyRow = '';
+        if (player && player.artist_penalty > 0) {
+            var row = artistPenaltyBreakdownRow(player);
+            penaltyRow = '<div class="breakdown-list"><div class="breakdown-row">' +
+                '<span class="label"><span class="emoji" aria-hidden="true">' + row.emoji + '</span>' +
+                '<span>' + escapeHtml(row.label) + '</span></span>' +
+                '<span class="value value--' + row.kind + '">' + row.value + '</span></div></div>';
+        }
+        var missedTotal = player ? computeTotalPoints(player) : 0;
         el.innerHTML =
             '<div class="breakdown-empty">' +
                 '<div class="breakdown-empty-icon" aria-hidden="true">⏰</div>' +
                 '<div class="breakdown-empty-text">' +
                     escapeHtml(utils.t('reveal.breakdown.noSubmission') || utils.t('reveal.noSubmission') || 'No guess submitted') +
                 '</div>' +
+                penaltyRow +
                 '<div class="breakdown-total breakdown-total--zero">' +
                     '<span class="label">' + escapeHtml(utils.t('reveal.breakdown.total') || 'Total this round') + '</span>' +
-                    '<span class="value">+0</span>' +
+                    '<span class="value">' + (penaltyRow ? formatRoundPoints(missedTotal) : '+0') + '</span>' +
                 '</div>' +
             '</div>';
         return;
@@ -2184,6 +2205,10 @@ function renderPointsBreakdown() {
             value: '+' + player.artist_bonus,
             kind: 'positive'
         });
+    }
+
+    if (player.artist_penalty > 0) {
+        rows.push(artistPenaltyBreakdownRow(player));
     }
 
     if (player.movie_bonus && player.movie_bonus > 0) {

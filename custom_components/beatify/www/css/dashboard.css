@@ -4622,3 +4622,18 @@ body.join-corner-open #dashboard-reveal {
 #dashboard-reveal .reveal-lowerthird :is(.dashboard-ta-sep, .dashboard-ta-artist) {
     font-size: clamp(18px, 2.1vw, 40px);
 }
+
+/* #4284: artist result chips, wrong guesses in red. */
+#dashboard-reveal .reveal-ac-result--lost { color: var(--color-error-neon); background: rgba(255, 0, 64, 0.12); border: 1px solid rgba(255, 0, 64, 0.4); }
+.artist-badge {
+    display: inline-block;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
+    padding: 2px 12px;
+    border-radius: 999px;
+    margin-left: var(--space-xs);
+    white-space: nowrap;
+    vertical-align: middle;
+}
+.artist-badge--plus { color: var(--color-text-white); background: rgba(139, 92, 246, 0.25); border: 1px solid rgba(139, 92, 246, 0.6); }
+.artist-badge--minus { color: var(--color-error-neon); background: rgba(255, 0, 64, 0.12); border: 1px solid rgba(255, 0, 64, 0.4); }

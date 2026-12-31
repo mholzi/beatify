@@ -2229,9 +2229,18 @@
                 utils.t('steal.stolenBy', { name: entry.was_stolen_by.join(', ') }) || 'stolen') + '</span>';
         }
 
+        // #4284: artist result per row, same slot. artist_penalty is only in
+        // the payload when the host turned minus points on.
+        var artistBadge = '';
+        if (entry.artist_wrong_pick) {
+            artistBadge = '<span class="artist-badge artist-badge--minus">🎤 −2</span>';
+        } else if (entry.artist_penalty !== undefined && entry.artist_bonus > 0) {
+            artistBadge = '<span class="artist-badge artist-badge--plus">🎤 +' + entry.artist_bonus + '</span>';
+        }
+
         return '<div class="leaderboard-entry ' + rankClass + ' ' + animationClass + ' ' + disconnectedClass + ' ' + eliminatedClass + '">' +
             '<span class="entry-rank">#' + entry.rank + '</span>' +
-            '<span class="entry-name">' + skullPrefix + utils.escapeHtml(entry.name) + awayBadge + (opts.betBadge || '') + finalistBadge + sabotageBadge + stealBadge + '</span>' +
+            '<span class="entry-name">' + skullPrefix + utils.escapeHtml(entry.name) + awayBadge + (opts.betBadge || '') + finalistBadge + sabotageBadge + stealBadge + artistBadge + '</span>' +
             '<span class="entry-meta">' +
                 streakIndicator +
                 changeIndicator +
@@ -2368,7 +2377,7 @@
         renderDashboardTitleArtist(data);
 
         // Year mode: the guess-the-artist mini-game result (🎤 who got it).
-        renderDashboardArtistChallenge(taMode ? null : data.artist_challenge);
+        renderDashboardArtistChallenge(taMode ? null : data.artist_challenge, players);
 
         // #2720: the movie-quiz result (🎬 who named the film). Not gated on
         // Title & Artist mode the way the artist challenge is — the movie quiz
@@ -3002,8 +3011,9 @@
      * mini-game). Shows "🎤 The artist: <name>" + who got it (winner +bonus,
      * or a muted "nobody guessed"). Hidden when the challenge isn't active.
      * @param {Object|null} ac - data.artist_challenge { correct_artist, winner, bonus_points }
+     * @param {Array} [players] - REVEAL players (#4284: who guessed wrong)
      */
-    function renderDashboardArtistChallenge(ac) {
+    function renderDashboardArtistChallenge(ac, players) {
         var el = document.getElementById('reveal-artist-challenge');
         if (!el) return;
         if (!ac || !ac.correct_artist) {
@@ -3020,6 +3030,13 @@
         } else {
             resultHtml = '<span class="reveal-ac-result reveal-ac-result--none">' +
                 utils.escapeHtml(utils.t('artistChallenge.noWinner', 'Nobody guessed it')) + '</span>';
+        }
+        // #4284: a count, not names, so twelve players do not burst the chip.
+        // The names are badged in the standings.
+        var wrong = (players || []).filter(function(p) { return p && p.artist_wrong_pick; }).length;
+        if (wrong) {
+            resultHtml += '<span class="reveal-ac-result reveal-ac-result--lost">' +
+                utils.escapeHtml(utils.t('artistChallenge.wrongCount', { count: wrong, points: 2 })) + '</span>';
         }
         el.innerHTML =
             '<span class="reveal-ac-ic" aria-hidden="true">🎤</span>' +
@@ -3414,7 +3431,7 @@
             html += '<div class="top-guess-entry">' +
                 '<span class="top-guess-rank">#' + ranks[index] + '</span>' +
                 '<span class="top-guess-name">' + utils.escapeHtml(player.name) + yearDisplay + '</span>' +
-                '<span class="top-guess-points">+' + utils.computeTotalPoints(player) + betBadge + '</span>' +
+                '<span class="top-guess-points">' + (utils.computeTotalPoints(player) < 0 ? '' : '+') + utils.computeTotalPoints(player) + betBadge + '</span>' +
             '</div>';
         });
 

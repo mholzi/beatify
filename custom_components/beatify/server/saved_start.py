@@ -22,6 +22,7 @@ from custom_components.beatify.const import (
 #: payload key -> (saved settings key, the admin page's default)
 _FLAGS: dict[str, tuple[str, bool]] = {
     "artist_challenge_enabled": ("artistChallenge", True),
+    "artist_penalty_enabled": ("artistPenalty", False),
     "movie_quiz_enabled": ("movieQuiz", True),
     "intro_mode_enabled": ("introMode", False),
     "closest_wins_mode": ("closestWinsMode", False),

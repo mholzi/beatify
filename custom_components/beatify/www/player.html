@@ -285,6 +285,7 @@
                             <span class="tour-artist-mic">🎤</span>
                             <span class="tour-artist-who" data-i18n="artistChallenge.whoSings">Who sings this song?</span>
                             <span class="tour-artist-bonus">+5</span>
+                            <span id="tour-artist-minus" class="tour-artist-minus hidden">−2</span>
                         </div>
                         <div class="tour-artist-grid" aria-hidden="true">
                             <div class="tour-artist-option">Madonna</div>
@@ -292,7 +293,7 @@
                             <div class="tour-artist-option">Duran Duran</div>
                             <div class="tour-artist-option">Billy Idol</div>
                         </div>
-                        <p class="tour-hint" data-i18n="onboarding.artistHint">+5 bonus points.</p>
+                        <p id="tour-artist-hint" class="tour-hint" data-i18n="onboarding.artistHint">+5 bonus points.</p>
                     </div>
                 </section>
 
@@ -665,8 +666,12 @@
                             <span aria-hidden="true">🎤</span>
                             <span data-i18n="artistChallenge.whoSings">Who sings this song?</span>
                         </span>
-                        <span class="arc-tiles-bonus">+5</span>
+                        <span class="arc-tiles-pills">
+                            <span class="arc-tiles-bonus">+5</span>
+                            <span id="artist-penalty-pill" class="arc-tiles-minus hidden">−2</span>
+                        </span>
                     </div>
+                    <p id="artist-penalty-hint" class="arc-tiles-penalty-hint hidden" data-i18n="artistChallenge.penaltyHint">Wrong costs 2 points</p>
                     <div id="artist-options" class="artist-options-grid arc-tiles-grid">
                         <!-- Dynamically populated by JS -->
                     </div>

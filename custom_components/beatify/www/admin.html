@@ -607,7 +607,21 @@
                             <span class="toggle-switch-compact"></span>
                         </label>
                     </div>
-                    <p class="setting-hint" data-i18n="admin.artistChallengeHint">After each round, players can guess the artist for bonus points. First correct guess earns +5 points.</p>
+                    <p class="setting-hint" data-i18n="admin.artistChallengeHint">During each round, players can guess the artist. The first correct guess earns +5 points.</p>
+                    <!-- #4284: minus points for a wrong guess, only shown while the challenge is on -->
+                    <div id="artist-penalty-group" class="ta-race-setting">
+                        <div class="setting-row">
+                            <span class="setting-label">
+                                <span class="setting-icon" aria-hidden="true">➖</span>
+                                <span data-i18n="admin.artistPenalty">Minus points for wrong guesses</span>
+                            </span>
+                            <label class="toggle-compact">
+                                <input type="checkbox" id="artist-penalty-toggle">
+                                <span class="toggle-switch-compact"></span>
+                            </label>
+                        </div>
+                        <p class="setting-hint" data-i18n="admin.artistPenaltyHint">A wrong artist guess costs 2 points, so guessing blind no longer pays. Scores never drop below 0.</p>
+                    </div>
                 </div>
 
                 <!-- Movie Quiz Bonus - Inline toggle (#947) -->
