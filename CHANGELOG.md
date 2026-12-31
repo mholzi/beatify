@@ -4,6 +4,16 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.6-rc6] - 2026-12-31
+
+Sixth candidate for 5.1.6: small fixes from the rc5 live test and a round timer that keeps its setting.
+
+### Fixed
+- **Player names on the closing chart** (#4287): the TV's "The game turned in round N" chart keeps full player names next to the line ends, also long ones.
+- **Round time keeps your choice** (#4291): after a rematch or a change in the lobby, a game on a real speaker no longer falls back to 30 seconds. The 30-second limit for "TV screen" and "This phone" stays.
+- **Readable minus-points switch** (#4295): the "Minus points for wrong guesses" label in the setup wizard is readable again.
+- **Negative round totals in red** (#4296): a round that costs points shows its total in red on phone, TV and host page; zero stays neutral.
+
 ## [5.1.6-rc5] - 2026-12-31
 
 Fifth candidate for 5.1.6: the Artist Challenge can now cost points for a wrong guess.
