@@ -3428,10 +3428,13 @@
                 betBadge = '<span class="' + badgeClass + '">BET</span>';
             }
 
+            var total = utils.computeTotalPoints(player);
+            var toneCls = total > 0 ? '' : (total < 0 ? ' is-negative' : ' is-zero');
+
             html += '<div class="top-guess-entry">' +
                 '<span class="top-guess-rank">#' + ranks[index] + '</span>' +
                 '<span class="top-guess-name">' + utils.escapeHtml(player.name) + yearDisplay + '</span>' +
-                '<span class="top-guess-points">' + (utils.computeTotalPoints(player) < 0 ? '' : '+') + utils.computeTotalPoints(player) + betBadge + '</span>' +
+                '<span class="top-guess-points' + toneCls + '">' + (total < 0 ? '' : '+') + total + betBadge + '</span>' +
             '</div>';
         });
 

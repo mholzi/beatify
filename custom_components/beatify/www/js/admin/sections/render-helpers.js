@@ -246,6 +246,7 @@ export function renderAdminResultCards(players, closestWinsMode, correctYear, ti
         var roundScore = computeTotalPoints(p);
         var scoreClass = isMissed ? 'is-score-zero' : roundScore >= 10 ? 'is-score-high' : roundScore >= 1 ? 'is-score-medium' : 'is-score-zero';
         var isClosest = closestWinsMode && !isMissed && bestDiff !== null && yearsOff === bestDiff;
+        var toneCls = roundScore > 0 ? '' : (roundScore < 0 ? ' is-negative' : ' is-zero');
         var closestClass = isClosest ? ' is-closest-winner' : '';
         var guessDisplay = isMissed ? '—' : (p.guess || 'n/a');
         if (titleArtist) {
@@ -264,7 +265,7 @@ export function renderAdminResultCards(players, closestWinsMode, correctYear, ti
             '<div class="card-name">' + escapeHtml(p.name) + betIndicator + closestBadge + '</div>' +
             '<div class="card-guess">' + guessDisplay + '</div>' +
             '<div class="card-accuracy">' + yearsOffDisplay + '</div>' +
-            '<div class="card-score">' + (roundScore < 0 ? '' : '+') + roundScore + artistBadge + '</div>' +
+            '<div class="card-score' + toneCls + '">' + (roundScore < 0 ? '' : '+') + roundScore + artistBadge + '</div>' +
         '</div>';
     });
 

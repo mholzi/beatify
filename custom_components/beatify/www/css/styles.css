@@ -5894,6 +5894,9 @@ body.theme-dark .movie-reveal-section {
 .dotaxis-score--zero {
     color: rgba(255, 255, 255, 0.35);
 }
+.dotaxis-score--neg {
+    color: var(--color-error-neon);
+}
 .dotaxis-legend {
     display: flex;
     flex-wrap: wrap;
@@ -7574,6 +7577,10 @@ body.theme-dark .result-card.is-score-high .card-accuracy {
 body.theme-dark .card-score {
     color: var(--color-success-neon);
 }
+
+/* #4296: round total below / at zero */
+.result-card .card-score.is-negative { color: var(--color-error-neon); }
+.result-card .card-score.is-zero { color: var(--color-text-neon-muted); }
 
 /* ============================================
    Admin Control Bar (Story 6.1)
@@ -10075,6 +10082,8 @@ body.device-tier-low .reveal-skip-hint {
     color: #1db954;
     font-size: 1.1rem;
 }
+.admin-personal-score.is-negative { color: var(--color-error-neon); }
+.admin-personal-score.is-zero { color: var(--color-text-neon-muted); }
 
 /* Admin read-only challenge options */
 .artist-option--readonly {
@@ -13408,6 +13417,7 @@ body.is-ingame .player-header { display: none; }
     text-shadow: 0 0 16px rgba(0, 245, 255, 0.5);
 }
 .breakdown-total--zero .value { color: var(--color-text-light); text-shadow: none; }
+.breakdown-total--negative .value { color: var(--color-error-neon); text-shadow: none; }
 .breakdown-empty {
     text-align: center;
     padding: var(--space-md) 0;
@@ -17377,6 +17387,9 @@ body.theme-dark .your-result-stats .stat-value {
     text-shadow: 0 0 16px rgba(57, 255, 20, 0.5);
     font-size: 32px;
 }
+/* #4296: a round that cost points is not a gain; zero stays neutral. */
+#reveal-view .score-row-pts.is-negative { color: var(--color-error-neon); text-shadow: none; }
+#reveal-view .score-row-pts.is-zero { color: var(--color-text-neon-muted); text-shadow: none; }
 
 /* --- Title & Artist vote cards float as glass chips --- */
 #reveal-view .ta-vote-card,
@@ -17593,6 +17606,7 @@ body.theme-dark .your-result-stats .stat-value {
     color: var(--color-success-neon);
 }
 #reveal-view .rstand-delta--zero { color: var(--color-text-neon-muted); }
+#reveal-view .rstand-delta--negative { color: var(--color-error-neon); }
 
 /* ==========================================================================
    Reveal artist-result + fun-fact (design-shotgun B: inline artist chip +
