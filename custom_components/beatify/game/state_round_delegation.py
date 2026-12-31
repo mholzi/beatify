@@ -136,6 +136,11 @@ class RoundManagerDelegationMixin(GameStateBase):
         self._round_manager.round_duration = value
 
     @property
+    def chosen_round_duration(self) -> float:
+        """The host's uncapped timer (#4291) — delegated to RoundManager."""
+        return self._round_manager.chosen_round_duration
+
+    @property
     def song_stopped(self) -> bool:
         """Song stopped flag — delegated to RoundManager."""
         return self._round_manager.song_stopped
