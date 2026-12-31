@@ -2157,6 +2157,8 @@
     color: var(--color-text-white);
 }
 .leaderboard-entry .entry-name {
+    display: block;
+    min-width: 0;
     font-family: var(--font-body);
     font-weight: 700;
     font-size: 30px;
