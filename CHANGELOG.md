@@ -4,6 +4,8 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+- Added 108 tracks to Greatest Hits of All Time (#4311)
+
 ## [5.1.6] - 2026-12-31
 
 A sturdier party and a fairer Artist Challenge.
