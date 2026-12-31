@@ -134,6 +134,14 @@ describe('#4284 totals, settings and strings', () => {
         expect(html(true, t)).toContain('aria-checked="true"');
     });
 
+    it('gives the wizard sub-label the colour of the other option names (#4295)', () => {
+        const css = readSource('../css/styles.css').replace(/\/\*[\s\S]*?\*\//g, '');
+        const colour = (selector) =>
+            css.match(new RegExp(`\\n\\${selector}\\s*\\{([^}]*)\\}`))[1].match(/(?:^|;|\s)color:\s*([^;]+);/)?.[1];
+        expect(colour('.wiz-mode-sub-name')).toBe(colour('.wiz-mode-title'));
+        expect(colour('.wiz-mode-sub-name')).toBe('var(--color-text-white)');
+    });
+
     it('ships every string in all six locales', () => {
         for (const lang of LANGS) {
             const d = locale(lang);
