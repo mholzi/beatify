@@ -4088,6 +4088,34 @@
     }
 
     /**
+     * Where the closing chart's lines have to stop so that the player names
+     * behind them still fit into the 1000-wide viewBox (#4287).
+     *
+     * An estimate per character, not a measurement: the chart is built while
+     * the overlay is still display:none, where SVG text measures as zero. The
+     * factors are em widths of a bold sans, rounded up.
+     *
+     * @param {Array<string>} names - the labels printed at the line ends
+     * @returns {number} x of the line ends, never beyond the old 900
+     */
+    function closingChartLineEnd(names) {
+        var widest = 0;
+        names.forEach(function(name) {
+            var em = 0;
+            Array.from(String(name)).forEach(function(c) {
+                if (c.codePointAt(0) > 0x2e7f) em += 1.3;          // CJK, emoji
+                else if (/[MWmw@%]/.test(c)) em += 1;
+                else if (/[ !'()[\]|.,:;Iijl]/.test(c)) em += 0.36;
+                else if (c !== c.toLowerCase()) em += 0.78;        // capitals
+                else em += 0.62;
+            });
+            widest = Math.max(widest, em);
+        });
+        // viewBox width - gap to the line end - label (30px font) - outline
+        return Math.min(900, Math.floor(1000 - 18 - widest * 30 - 6));
+    }
+
+    /**
      * Draw the two cumulative lines plus the marker on the round in question.
      * Hand-built SVG: the dashboard carries no chart library and this needs
      * two polylines, not a dependency.
@@ -4100,7 +4128,8 @@
 
         var NS = 'http://www.w3.org/2000/svg';
         var W = 1000, H = 380;
-        var LEFT = 70, RIGHT = 900, TOP = 40, BOTTOM = 300;
+        var LEFT = 70, TOP = 40, BOTTOM = 300;
+        var RIGHT = closingChartLineEnd([moment.winner.name, moment.loser.name]);
         var rounds = moment.winner.cum.length - 1;
 
         var peak = 0;
@@ -4128,7 +4157,9 @@
         // Round ticks: the decisive one always, plus the first and the last
         // where they do not crowd it. In a game decided in the second-to-last
         // round, "14" and "15" would otherwise be printed on top of each other.
-        var gap = Math.max(2, Math.round(rounds * 0.08));
+        // The last term only bites when long names have shortened the axis.
+        var gap = Math.max(2, Math.round(rounds * 0.08),
+            Math.ceil(40 * rounds / (RIGHT - LEFT)));
         var ticks = [moment.round];
         [1, rounds].forEach(function(r) {
             if (ticks.indexOf(r) === -1 && Math.abs(r - moment.round) >= gap) ticks.push(r);
