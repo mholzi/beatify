@@ -1322,8 +1322,8 @@ function renderPlayerDotAxis(allGuesses, correctYear, currentPlayerName, players
         var glowCls = (g.years_off === 0) ? ' dotaxis-dot--correct' : '';
         var row = (players || []).find(function(pl) { return pl.name === g.name; });
         var score = computeTotalPoints(row || g);
-        var scoreCls = score > 0 ? 'dotaxis-score--pos' : 'dotaxis-score--zero';
-        var scoreText = score > 0 ? '+' + score : '+0';
+        var scoreCls = score > 0 ? 'dotaxis-score--pos' : (score < 0 ? 'dotaxis-score--neg' : 'dotaxis-score--zero');
+        var scoreText = score < 0 ? String(score) : '+' + score;
         // #1663 item 3: fold the accuracy WORD into the dot's accessible label so
         // a screen-reader user hears "Anna — 1985 (Close!) (+8)" rather than a
         // bare colour cue.
@@ -1847,6 +1847,11 @@ function renderScoreRow(player, data) {
     // #3379: while the points count up, a repeated frame moves where they land.
     if (utils.setCountedText) utils.setCountedText(ptsEl, formatRoundPoints(total));
     else ptsEl.textContent = formatRoundPoints(total);
+    // #4296: a loss reads red like the artist pill, zero is neutral.
+    if (ptsEl.classList) {
+        ptsEl.classList.toggle('is-negative', total < 0);
+        ptsEl.classList.toggle('is-zero', total === 0);
+    }
 
     if (subEl) {
         if (!player || player.missed_round) {
@@ -2062,7 +2067,7 @@ export function renderRevealStandings(data) {
         // Round delta = the round's contribution to the total, matching the
         // "You earned" score-row (base + streak + artist + movie + intro).
         var delta = computeTotalPoints(p);
-        var deltaCls = delta > 0 ? '' : ' rstand-delta--zero';
+        var deltaCls = delta > 0 ? '' : (delta < 0 ? ' rstand-delta--negative' : ' rstand-delta--zero');
         var deltaTxt = (delta >= 0 ? '+' : '') + delta;
 
         // #2702: only the podium and your own row survive on the phone, so the
@@ -2152,7 +2157,7 @@ function renderPointsBreakdown() {
                     escapeHtml(utils.t('reveal.breakdown.noSubmission') || utils.t('reveal.noSubmission') || 'No guess submitted') +
                 '</div>' +
                 penaltyRow +
-                '<div class="breakdown-total breakdown-total--zero">' +
+                '<div class="breakdown-total breakdown-total--' + (missedTotal < 0 ? 'negative' : 'zero') + '">' +
                     '<span class="label">' + escapeHtml(utils.t('reveal.breakdown.total') || 'Total this round') + '</span>' +
                     '<span class="value">' + (penaltyRow ? formatRoundPoints(missedTotal) : '+0') + '</span>' +
                 '</div>' +
@@ -2259,7 +2264,8 @@ function renderPointsBreakdown() {
     });
     listHtml += '</div>';
 
-    listHtml += '<div class="breakdown-total">' +
+    var totalCls = total > 0 ? '' : (total < 0 ? ' breakdown-total--negative' : ' breakdown-total--zero');
+    listHtml += '<div class="breakdown-total' + totalCls + '">' +
         '<span class="label">' + escapeHtml(utils.t('reveal.breakdown.total') || 'Total this round') + '</span>' +
         '<span class="value">' + (total >= 0 ? '+' : '') + total + '</span>' +
     '</div>';

@@ -3766,7 +3766,12 @@ function showAdminRevealView(data) {
                             data.title_artist_mode ? data.title_artist_challenge : null);
                     }
                 }
-                if (scoreEl) scoreEl.textContent = '+' + utils.computeTotalPoints(adminPlayer);
+                if (scoreEl) {
+                    var myTotal = utils.computeTotalPoints(adminPlayer);
+                    scoreEl.textContent = (myTotal < 0 ? '' : '+') + myTotal;
+                    scoreEl.classList.toggle('is-negative', myTotal < 0);
+                    scoreEl.classList.toggle('is-zero', myTotal === 0);
+                }
                 personalEl.classList.remove('hidden');
             } else {
                 personalEl.classList.add('hidden');

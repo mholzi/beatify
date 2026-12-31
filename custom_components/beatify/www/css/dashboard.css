@@ -3351,6 +3351,9 @@ body.theme-dark .end-stage-layout .podium-place.podium-1 .podium-name {
 #dashboard-reveal .reveal-results .top-guess-name { font-weight: 700; color: #fff; }
 #dashboard-reveal .reveal-results .top-guess-year { color: var(--color-text-neon-muted, #b3b3c2); font-weight: 500; margin-left: 6px; font-variant-numeric: tabular-nums; }
 #dashboard-reveal .reveal-results .top-guess-points { color: var(--color-success-neon, #39ff14); font-weight: 800; font-variant-numeric: tabular-nums; }
+/* #4296: round total below / at zero */
+#dashboard-reveal .reveal-results .top-guess-points.is-negative { color: var(--color-error-neon); }
+#dashboard-reveal .reveal-results .top-guess-points.is-zero { color: var(--color-text-neon-muted); }
 #dashboard-reveal .reveal-results .dashboard-fun-fact { margin-top: 14px; font-size: 18px; color: var(--color-text-neon-muted, #b3b3c2); display: flex; gap: 8px; max-width: none; min-height: 0; }
 #dashboard-reveal .reveal-results .dashboard-fun-fact.hidden { display: none; }
 /* #2822: a long fun fact grew the results card past its grid row and ran into
