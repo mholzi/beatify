@@ -4,6 +4,13 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.6-rc5] - 2026-12-31
+
+Fifth candidate for 5.1.6: the Artist Challenge can now cost points for a wrong guess.
+
+### Added
+- **Minus points in the Artist Challenge** (#4284): a new host option, off by default. A wrong artist guess costs 2 points, a score never drops below 0, and no one pays once the challenge is won. Phones show -2 next to +5 and explain the rule before the first guess; the TV shows the -2 on the artist chip and in the standings.
+
 ## [5.1.6-rc4] - 2026-12-30
 
 Fourth candidate for 5.1.6: a second TV Dashboard now says why it has no sound.
