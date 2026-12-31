@@ -38,8 +38,8 @@ _LEADING_ARTICLE_RE = re.compile(r"^(?:the|a|an)\s+")
 # A trailing bracketed qualifier, e.g. "(Remastered)" / "[feat. X]" / "[Movie
 # Version]". Applied repeatedly so stacked qualifiers ("X (A) [B]") all go.
 _PARENTHETICAL_RE = re.compile(r"\s*(?:\([^)]*\)|\[[^\]]*\])\s*$")
-# A trailing dash-suffix, e.g. " - 2009 Remaster".
-_DASH_SUFFIX_RE = re.compile(r"\s+-\s+.*$")
+# A trailing dash-suffix, e.g. " - 2009 Remaster", or a dangling " -".
+_DASH_SUFFIX_RE = re.compile(r"\s+-(?:\s+.*|\s*)$")
 # A featured-artist segment, e.g. "feat. X" / "ft. X" (matches to end).
 _FEAT_RE = re.compile(r"\s+(?:feat\.?|ft\.?)\s+.*$", re.IGNORECASE)
 # Anything that is not a word character or whitespace (punctuation).
