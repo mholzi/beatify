@@ -37,9 +37,6 @@ from custom_components.beatify.game.start_gameplay import (
 from custom_components.beatify.const import (
     DEFAULT_ROUND_DURATION,
     DIFFICULTY_DEFAULT,
-    DIFFICULTY_EASY,
-    DIFFICULTY_HARD,
-    DIFFICULTY_NORMAL,
     DOMAIN,
     ERR_GAME_ALREADY_STARTED,
     ERR_INTERNAL,
@@ -50,12 +47,15 @@ from custom_components.beatify.const import (
     MIN_PLAYERS,
     PROVIDER_DEFAULT,
     PROVIDER_MA_LIBRARY,
-    REVEAL_AUTO_ADVANCE_OPTIONS,
-    ROUND_DURATION_MAX,
-    ROUND_DURATION_MIN,
     SAMPLE_DURATION_OPTIONS,
 )
-from custom_components.beatify.game.config import GameOptions
+from custom_components.beatify.game.config import (
+    GameOptions,
+    OptionValidationError,
+    VALID_DIFFICULTIES,
+    normalize_reveal_auto_advance,
+    validate_provider,
+)
 from custom_components.beatify.game.playlist import (
     MIN_ROUNDS,
     async_load_songs_from_paths,
@@ -65,7 +65,6 @@ from custom_components.beatify.game.state import GamePhase
 from custom_components.beatify.game.state_setup import NoPlayableSongsError
 from custom_components.beatify.providers import (
     PLATFORM_BROWSER,
-    PROVIDERS_BY_ID,
     get_provider,
 )
 from custom_components.beatify.server.ws_handlers._helpers import finalize_and_end
@@ -95,57 +94,20 @@ if TYPE_CHECKING:
 _LOGGER = logging.getLogger(__name__)
 
 
-def normalize_reveal_auto_advance(value: Any) -> int:
-    """Coerce the client's REVEAL auto-advance to a delay the game can run.
-
-    #1012: 0 means off — the host advances manually, or the round ends when the
-    song does. Anything else must be one of ``REVEAL_AUTO_ADVANCE_OPTIONS``.
-
-    #2626: the allowed delays used to be a literal tuple inside the create-game
-    handler while ``wizard.js`` and ``admin.html`` each kept their own chip
-    list, and a value that fell through this check was replaced by 0 in
-    silence. A chip added to either UI list therefore looked selected while the
-    game ran with auto-advance off, and the host found out at the first reveal.
-    The list now lives in ``const.py``; both chip groups are rendered from the
-    JS mirror of it (``www/js/game-constants.js``), and a rejection is logged
-    rather than swallowed.
-
-    Returns 0 for a missing, unparseable or unsupported value — a party must
-    not fail to start over this setting.
-    """
-    try:
-        seconds = int(value)
-    except (ValueError, TypeError):
-        seconds = 0
-    if seconds not in REVEAL_AUTO_ADVANCE_OPTIONS:
-        if seconds != 0:
-            _LOGGER.warning(
-                "Ignoring unsupported reveal_auto_advance=%r (allowed: %s) — "
-                "auto-advance is off for this game",
-                value,
-                ", ".join(str(v) for v in REVEAL_AUTO_ADVANCE_OPTIONS),
-            )
-        return 0
-    return seconds
-
-
 def _validate_provider(provider: str) -> str:
-    """Coerce unknown providers to PROVIDER_DEFAULT.
+    """Coerce unknown providers to PROVIDER_DEFAULT."""
+    return validate_provider(provider)
 
-    Single source of truth for which providers the wizard may select. #808
-    surfaced the cost of forgetting to update this list: PROVIDER_APPLE_MUSIC
-    was missing, so wizard selections of "apple_music" silently became
-    "spotify". Pre-#805 the cascade walked all six URI fields anyway so the
-    wrong provider was a near-invisible bug. After #805 the cascade only
-    walks the user-selected provider's fields — Apple-Music users were
-    getting Spotify-only candidates, all of which fail on MA without a
-    Spotify provider configured.
-    """
-    #: #2713: the list is the registry. It was written out here twice before —
-    #: once as this tuple and once as the validation blocks below — and both
-    #: omissions this docstring records (apple_music in #808, ma_library, then
-    #: ytmusic_free in #2426) were a provider missing from a hand-kept copy.
-    return provider if provider in PROVIDERS_BY_ID else PROVIDER_DEFAULT
+
+def _option_error_response(err: OptionValidationError) -> web.Response:
+    """Convert a :class:`OptionValidationError` to the standard 400 response."""
+    return _json_error(
+        err.message,
+        400,
+        code="INVALID_REQUEST",
+        message_key=err.message_key,
+        details=err.details or None,
+    )
 
 
 def _validate_sample_duration(
@@ -345,8 +307,7 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
         reveal_auto_advance = normalize_reveal_auto_advance(reveal_auto_advance)
 
         # Validate difficulty (Story 14.1)
-        valid_difficulties = (DIFFICULTY_EASY, DIFFICULTY_NORMAL, DIFFICULTY_HARD)
-        if difficulty not in valid_difficulties:
+        if difficulty not in VALID_DIFFICULTIES:
             difficulty = DIFFICULTY_DEFAULT
 
         # Validate provider (Story 17.6 + #808). See _validate_provider for
@@ -362,17 +323,6 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
         if round_duration is not None:
             try:
                 round_duration = int(round_duration)
-                if not (ROUND_DURATION_MIN <= round_duration <= ROUND_DURATION_MAX):
-                    return _json_error(
-                        f"Round duration must be between {ROUND_DURATION_MIN} and {ROUND_DURATION_MAX} seconds",
-                        400,
-                        code="INVALID_REQUEST",
-                        message_key="ROUND_DURATION_RANGE",
-                        details={
-                            "min": ROUND_DURATION_MIN,
-                            "max": ROUND_DURATION_MAX,
-                        },
-                    )
             except (ValueError, TypeError):
                 return _json_error(
                     "Invalid round duration value",
@@ -380,6 +330,9 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
                     code="INVALID_REQUEST",
                     message_key="ROUND_DURATION_INVALID",
                 )
+            for opt_err in GameOptions(round_duration=round_duration).validate():
+                if opt_err.message_key == "ROUND_DURATION_RANGE":
+                    return _option_error_response(opt_err)
 
         # #3152: how long the song plays, separately from the answer time.
         # Missing, null and 0 all mean "the whole round".
@@ -1522,6 +1475,33 @@ class UpdateLobbyView(BeatifyAdminView):
                 return web.json_response({"updated": False, "kept": True})
 
         updated: list[str] = []
+        # #4313: patch & validate lobby game_options before checking the
+        # speaker so compatibility is verified against the NEW provider rather
+        # than the old one.
+        raw_game_options = body.get("game_options")
+        patched_options: GameOptions | None = None
+        changed_options: list[str] = []
+        if game_state.phase == GamePhase.LOBBY and isinstance(raw_game_options, dict):
+            # #3152: null means "the whole round" here as it does at create.
+            # GameOptions.patched skips a value of the wrong type, which would
+            # read a null as "leave the sample as it is".
+            if (
+                "sample_duration" in raw_game_options
+                and raw_game_options["sample_duration"] is None
+            ):
+                raw_game_options = {**raw_game_options, "sample_duration": 0}
+            patched_options, changed_options = GameOptions.patched(
+                game_state, raw_game_options
+            )
+            option_errors = patched_options.validate()
+            if option_errors:
+                return _option_error_response(option_errors[0])
+
+        target_provider = (
+            patched_options.provider
+            if patched_options is not None
+            else game_state.provider
+        )
         # #4110: the admin sends speaker, TTS and party lights with every
         # settings change, so their names in ``updated`` do not mean that
         # anything on the screens is different. Of the three a lobby frame
@@ -1534,10 +1514,67 @@ class UpdateLobbyView(BeatifyAdminView):
         speaker_err: web.Response | None = None
         media_player = body.get("media_player")
         if isinstance(media_player, str) and media_player:
-            # #3153: the same speaker checks as starting a game.
+            # #3153 / #4313: the same speaker checks as starting a game,
+            # evaluated against the target provider (after option patching).
             media_player, platform, speaker_err = await _validate_media_player(
-                self.hass, media_player, game_state.provider
+                self.hass, media_player, target_provider
             )
+            if (
+                speaker_err is not None
+                and patched_options is not None
+                and "provider" in changed_options
+                and game_state.platform
+                and game_state.platform != "unknown"
+            ):
+                # Retained speaker must stay compatible with the provider (#4313).
+                # Keep #3223 partial-apply semantics for the other fields by
+                # reverting only the provider change when the retained speaker
+                # cannot play it.
+                current_state = (
+                    self.hass.states.get(game_state.media_player)
+                    if game_state.media_player
+                    else None
+                )
+                speaker_name = (
+                    current_state.name
+                    if current_state
+                    else (game_state.media_player or "")
+                )
+                if (
+                    _check_speaker_platform(
+                        game_state.platform,
+                        patched_options.provider,
+                        speaker_name=speaker_name,
+                    )
+                    is not None
+                ):
+                    patched_options = replace(
+                        patched_options, provider=game_state.provider
+                    )
+                    changed_options = [
+                        name for name in changed_options if name != "provider"
+                    ]
+        elif (
+            patched_options is not None
+            and "provider" in changed_options
+            and game_state.platform
+            and game_state.platform != "unknown"
+        ):
+            current_state = (
+                self.hass.states.get(game_state.media_player)
+                if game_state.media_player
+                else None
+            )
+            speaker_name = (
+                current_state.name if current_state else (game_state.media_player or "")
+            )
+            provider_err = _check_speaker_platform(
+                game_state.platform,
+                patched_options.provider,
+                speaker_name=speaker_name,
+            )
+            if provider_err is not None:
+                return provider_err
         if speaker_err is None and isinstance(media_player, str) and media_player:
             # #4151: the admin sends the speaker with every settings change, so
             # an unchanged one keeps its service.
@@ -1645,36 +1682,19 @@ class UpdateLobbyView(BeatifyAdminView):
                     "; ".join(load_warnings) or "no warnings",
                 )
 
-        game_options = body.get("game_options")
         if game_state.phase == GamePhase.LOBBY and (
-            isinstance(game_options, dict) or swap_paths
+            patched_options is not None or swap_paths
         ):
-            # #3152: null means "the whole round" here as it does at create.
-            # GameOptions.patched skips a value of the wrong type, which would
-            # read a null as "leave the sample as it is".
-            if (
-                isinstance(game_options, dict)
-                and "sample_duration" in game_options
-                and game_options["sample_duration"] is None
+            if patched_options is None:
+                patched_options, changed_options = GameOptions.patched(game_state, {})
+            if (changed_options or swap_paths) and game_state.apply_lobby_options(
+                patched_options, songs=swap_songs, playlists=swap_paths
             ):
-                game_options = {**game_options, "sample_duration": 0}
-            patched, changed = GameOptions.patched(
-                game_state, game_options if isinstance(game_options, dict) else {}
-            )
-            if "sample_duration" in changed or "round_duration" in changed:
-                _, sample_err = _validate_sample_duration(
-                    patched.sample_duration, patched.round_duration
-                )
-                if sample_err is not None:
-                    return sample_err
-            if (changed or swap_paths) and game_state.apply_lobby_options(
-                patched, songs=swap_songs, playlists=swap_paths
-            ):
-                if changed:
-                    updated.extend(changed)
+                if changed_options:
+                    updated.extend(changed_options)
                     _LOGGER.info(
                         "Lobby updated: game options -> %s (total_rounds now %s)",
-                        ", ".join(changed),
+                        ", ".join(changed_options),
                         game_state.total_rounds,
                     )
                 if swap_paths:
@@ -1691,7 +1711,7 @@ class UpdateLobbyView(BeatifyAdminView):
                     "Lobby playlists not changed: %s yield no playable songs "
                     "for provider %s",
                     ", ".join(swap_paths),
-                    patched.provider,
+                    patched_options.provider,
                 )
 
         # #3056: the host switched the language chip in an open lobby. Only the
