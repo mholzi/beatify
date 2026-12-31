@@ -19741,7 +19741,7 @@ main:has(.admin-control-bar:not(.hidden)) .reveal-song-hint {
     justify-content: space-between;
     gap: var(--space-sm);
 }
-.wiz-mode-sub-name { font-size: var(--font-size-sm); font-weight: 700; min-width: 0; }
+.wiz-mode-sub-name { font-size: var(--font-size-sm); font-weight: 700; color: var(--color-text-white); min-width: 0; }
 .wiz-mode-card.wiz-mode-row.on .wiz-mode-switch--sub:not(.on) .wiz-lvl-toggle {
     background: var(--color-dark-surface-hover);
     border-color: var(--color-border-neon);
