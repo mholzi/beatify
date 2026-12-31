@@ -218,7 +218,11 @@ class GameOptions:
         dict: whatever the admin configured is read back by field name, so a
         newly added field is carried over without touching the rematch.
         """
-        return cls(**{name: getattr(state, name) for name in cls.field_names()})
+        options = {name: getattr(state, name) for name in cls.field_names()}
+        # #4291: ``state.round_duration`` is capped on a browser target; the
+        # options are written back, so they must carry the host's own choice.
+        options["round_duration"] = state.chosen_round_duration
+        return cls(**options)
 
     @classmethod
     def patched(cls, state: Any, body: dict[str, Any]) -> tuple[GameOptions, list[str]]:

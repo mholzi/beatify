@@ -1667,9 +1667,13 @@ class GameState(
         self._pending_round_settings = {}
         notice: dict[str, Any] = {}
         timer = pending.get("round_duration")
-        if timer is not None and timer != self.round_duration:
+        if timer is not None:
+            # #4291: store the pick even when a browser target's cap hides it,
+            # and announce it only when the running timer actually changes.
+            running = self.round_duration
             self.round_duration = timer
-            notice["round_duration"] = timer
+            if self.round_duration != running:
+                notice["round_duration"] = timer
         difficulty = pending.get("difficulty")
         if difficulty is not None and difficulty != self.difficulty:
             self.difficulty = difficulty

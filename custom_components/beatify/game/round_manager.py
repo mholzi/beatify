@@ -155,6 +155,15 @@ class RoundManager:
         self._round_duration = value
 
     @property
+    def chosen_round_duration(self) -> float:
+        """The host's timer without the speaker cap (#4291).
+
+        Anything that writes the timer back (rematch, lobby patch) must read
+        this one, or a browser target's 30 seconds replace the host's choice.
+        """
+        return self._round_duration
+
+    @property
     def visible_round(self) -> int:
         """Round number the screens show (#4027).
 
