@@ -1915,8 +1915,9 @@ export function renderRoundWinners(data) {
         html +=
             '<div class="whogot-row' + (isMe ? ' whogot-row--you' : '') + '">' +
                 '<span class="whogot-rank num">' + ranks[i] + '</span>' +
-                '<span class="whogot-name">' + escapeHtml(p.name || '?') +
-                    (isMe ? ' <span class="whogot-you">' + escapeHtml(youLabel) + '</span>' : '') +
+                '<span class="whogot-name">' +
+                    '<span class="whogot-name-text">' + escapeHtml(p.name || '?') + '</span>' +
+                    (isMe ? '<span class="whogot-you">' + escapeHtml(youLabel) + '</span>' : '') +
                 '</span>' +
                 (guess ? '<span class="whogot-guess num">' + escapeHtml(guess) + '</span>' : '') +
                 '<span class="whogot-pts num">+' + computeTotalPoints(p) + '</span>' +
