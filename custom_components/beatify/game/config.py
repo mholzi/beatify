@@ -17,13 +17,86 @@ is one field here instead of four parallel edits.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, fields, replace
+import logging
 from typing import Any
 
 from custom_components.beatify.const import (
     DEFAULT_ROUND_DURATION,
     DIFFICULTY_DEFAULT,
+    DIFFICULTY_EASY,
+    DIFFICULTY_HARD,
+    DIFFICULTY_NORMAL,
     PROVIDER_DEFAULT,
+    REVEAL_AUTO_ADVANCE_OPTIONS,
+    ROUND_DURATION_MAX,
+    ROUND_DURATION_MIN,
+    SAMPLE_DURATION_OPTIONS,
 )
+from custom_components.beatify.providers import PROVIDERS_BY_ID
+
+_LOGGER = logging.getLogger(__name__)
+
+VALID_DIFFICULTIES: tuple[str, ...] = (
+    DIFFICULTY_EASY,
+    DIFFICULTY_NORMAL,
+    DIFFICULTY_HARD,
+)
+
+
+@dataclass(frozen=True)
+class OptionValidationError:
+    """Structured error returned by :meth:`GameOptions.validate`."""
+
+    message: str
+    message_key: str
+    details: dict[str, Any] = field(default_factory=dict)
+
+
+def normalize_reveal_auto_advance(value: Any) -> int:
+    """Coerce the client's REVEAL auto-advance to a delay the game can run.
+
+    #1012: 0 means off — the host advances manually, or the round ends when the
+    song does. Anything else must be one of ``REVEAL_AUTO_ADVANCE_OPTIONS``.
+
+    Returns 0 for a missing, unparseable or unsupported value — a party must
+    not fail to start over this setting.
+    """
+    try:
+        seconds = int(value)
+    except (ValueError, TypeError):
+        seconds = 0
+    if seconds not in REVEAL_AUTO_ADVANCE_OPTIONS:
+        if seconds != 0:
+            _LOGGER.warning(
+                "Ignoring unsupported reveal_auto_advance=%r (allowed: %s) — "
+                "auto-advance is off for this game",
+                value,
+                ", ".join(str(v) for v in REVEAL_AUTO_ADVANCE_OPTIONS),
+            )
+        return 0
+    return seconds
+
+
+def validate_provider(provider: str) -> str:
+    """Coerce unknown providers to ``PROVIDER_DEFAULT``.
+
+    Single source of truth for which providers the wizard may select (#808,
+    #2713): derived directly from the provider registry.
+    """
+    return provider if provider in PROVIDERS_BY_ID else PROVIDER_DEFAULT
+
+
+def _normalize_option_value(name: str, value: Any) -> Any:
+    """Normalize a single option value using the same rules as game start."""
+    if name == "reveal_auto_advance":
+        return normalize_reveal_auto_advance(value)
+    if name == "difficulty":
+        return value if value in VALID_DIFFICULTIES else DIFFICULTY_DEFAULT
+    if name == "provider":
+        return validate_provider(value)
+    if name == "max_rounds":
+        return max(0, value)
+    return value
 
 
 @dataclass
@@ -266,12 +339,70 @@ class GameOptions:
             elif expected is str:
                 if not isinstance(value, str):
                     continue
+            value = _normalize_option_value(name, value)
             if value == getattr(current, name):
                 continue
             changes[name] = value
         if not changes:
             return current, []
         return replace(current, **changes), sorted(changes)
+
+    def normalized(self) -> GameOptions:
+        """Return a copy with coerced fields normalized like game start."""
+        updates: dict[str, Any] = {}
+        for name in ("reveal_auto_advance", "difficulty", "provider", "max_rounds"):
+            current = getattr(self, name)
+            coerced = _normalize_option_value(name, current)
+            if coerced != current:
+                updates[name] = coerced
+        return replace(self, **updates) if updates else self
+
+    def validate(self) -> list[OptionValidationError]:
+        """Validate option values and cross-field constraints.
+
+        Returns an empty list when all options are valid; otherwise returns
+        structured errors that both the HTTP views and ``GameState`` methods
+        can report consistently (#4313).
+        """
+        errors: list[OptionValidationError] = []
+        if not (ROUND_DURATION_MIN <= self.round_duration <= ROUND_DURATION_MAX):
+            errors.append(
+                OptionValidationError(
+                    message=(
+                        f"Round duration must be between {ROUND_DURATION_MIN} "
+                        f"and {ROUND_DURATION_MAX} seconds"
+                    ),
+                    message_key="ROUND_DURATION_RANGE",
+                    details={
+                        "min": ROUND_DURATION_MIN,
+                        "max": ROUND_DURATION_MAX,
+                    },
+                )
+            )
+        if self.sample_duration:
+            if self.sample_duration not in SAMPLE_DURATION_OPTIONS:
+                opts = ", ".join(str(s) for s in SAMPLE_DURATION_OPTIONS)
+                errors.append(
+                    OptionValidationError(
+                        message=f"Song sample length must be one of {opts} seconds",
+                        message_key="SAMPLE_DURATION_INVALID",
+                        details={"options": opts},
+                    )
+                )
+            elif self.sample_duration >= self.round_duration:
+                errors.append(
+                    OptionValidationError(
+                        message=(
+                            "Song sample length must be shorter than the round duration"
+                        ),
+                        message_key="SAMPLE_DURATION_TOO_LONG",
+                        details={
+                            "sample": self.sample_duration,
+                            "round": int(self.round_duration),
+                        },
+                    )
+                )
+        return errors
 
     def apply_to(self, state: Any) -> None:
         """Write every option onto a ``GameState``.

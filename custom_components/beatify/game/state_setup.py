@@ -92,9 +92,6 @@ from typing import Any
 
 from custom_components.beatify.const import (
     PROVIDER_MA_LIBRARY,
-    ROUND_DURATION_MAX,
-    ROUND_DURATION_MIN,
-    SAMPLE_DURATION_OPTIONS,
 )
 
 from .config import REMATCH_CARRYOVER_ATTRS, GameOptions
@@ -180,24 +177,10 @@ class GameSetupMixin(GameStateBase):
         if option_overrides:
             opts = replace(opts, **option_overrides)
 
-        # Validate round duration (Story 13.1)
-        if not (ROUND_DURATION_MIN <= opts.round_duration <= ROUND_DURATION_MAX):
-            raise ValueError(
-                f"Round duration must be between {ROUND_DURATION_MIN} "
-                f"and {ROUND_DURATION_MAX} seconds"
-            )
-
-        # #3152: the song sample is one of the offered steps and shorter than
-        # the round. The HTTP layer answers this with its own error; this is
-        # the backstop for every other caller.
-        if opts.sample_duration and (
-            opts.sample_duration not in SAMPLE_DURATION_OPTIONS
-            or opts.sample_duration >= opts.round_duration
-        ):
-            raise ValueError(
-                "Song sample length must be one of "
-                f"{SAMPLE_DURATION_OPTIONS} and shorter than the round duration"
-            )
+        opts = opts.normalized()
+        errors = opts.validate()
+        if errors:
+            raise ValueError(errors[0].message)
 
         # #1378: validate BEFORE mutating any state. Building the
         # PlaylistManager and running the #709 no-playable-songs check first —
@@ -851,6 +834,11 @@ class GameSetupMixin(GameStateBase):
 
         if self.phase != GamePhase.LOBBY or not self.game_id:
             return False
+
+        options = options.normalized()
+        errors = options.validate()
+        if errors:
+            raise ValueError(errors[0].message)
 
         # The manager carries ramp-up ordering (#1726) and the round cap
         # (#1475), so those two only take effect through a rebuild. Built
