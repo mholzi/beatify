@@ -28,6 +28,11 @@ const findClosingMoment = evaluate(
     'findClosingMoment',
 );
 
+const closingChartLineEnd = evaluate(
+    declaration(DASHBOARD, 'closingChartLineEnd', 'dashboard.js'),
+    'closingChartLineEnd',
+);
+
 /** A leaderboard entry carrying a per-round delta series. */
 function player(rank, name, rounds) {
     return { rank, name, score: rounds.reduce((a, b) => a + b, 0), round_totals: rounds };
@@ -167,5 +172,39 @@ describe('#3859 — a tie is not an overtake', () => {
             player(2, 'Ben', [20, 10, 10, 0, 5]),
         ]);
         expect(moment.round).toBe(4);
+    });
+});
+
+describe('#4287 — room for the names at the line ends', () => {
+    // Label start (line end + 18) plus a generous width must stay in the viewBox.
+    const fits = (name, emPerChar) =>
+        closingChartLineEnd([name]) + 18 + name.length * emPerChar * 30 <= 1000;
+
+    it('keeps the old line end when the names are tiny', () => {
+        expect(closingChartLineEnd(['Al', 'Bo'])).toBe(900);
+    });
+
+    it('reserves room for the name from the issue', () => {
+        expect(closingChartLineEnd(['QA-Two', 'QA-One'])).toBeLessThan(900);
+        expect(fits('QA-Two', 0.62)).toBe(true);
+    });
+
+    it('goes by the widest label, in either order', () => {
+        const long = 'Maximiliane-Sophie';
+        expect(closingChartLineEnd([long, 'Al'])).toBe(closingChartLineEnd(['Al', long]));
+        expect(closingChartLineEnd([long, 'Al'])).toBe(closingChartLineEnd([long]));
+    });
+
+    it('fits a name of the maximum length, even all wide capitals', () => {
+        const name = 'W'.repeat(20);
+        expect(fits(name, 0.98)).toBe(true);
+        // The axis still has a usable length left of the labels (LEFT = 70).
+        expect(closingChartLineEnd([name])).toBeGreaterThan(300);
+    });
+
+    it('is what the chart actually uses', () => {
+        expect(DASHBOARD).toContain(
+            'var RIGHT = closingChartLineEnd([moment.winner.name, moment.loser.name]);',
+        );
     });
 });
