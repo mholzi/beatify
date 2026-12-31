@@ -153,6 +153,23 @@ class TestLeaderboardRankChange:
         assert lb["Carol"]["rank"] == 3
         assert lb["Carol"]["rank_change"] == -2  # 1 -> 3
 
+    def test_rematch_clears_previous_rank_so_arrows_reset(self):
+        """Regression #4305: rematch starts with rank_change == 0 for everyone."""
+        _add(self.state, "Alice", score=100)
+        _add(self.state, "Bob", score=50)
+        _add(self.state, "Carol", score=10)
+
+        self.state._store_previous_ranks()
+        self.state.rematch_game()
+
+        lb = {e["name"]: e for e in self.state.get_leaderboard()}
+        assert {name: e["rank_change"] for name, e in lb.items()} == {
+            "Alice": 0,
+            "Bob": 0,
+            "Carol": 0,
+        }
+        assert all(p.previous_rank is None for p in self.state.players.values())
+
 
 # ---------------------------------------------------------------------------
 # get_leaderboard — payload shape & deterministic tie-break ordering
