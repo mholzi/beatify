@@ -368,6 +368,9 @@ export function stopCountdown() {
     // the next round starts clean (no stale deadline, no lingering ghost-ring).
     _cancelEase();
     activeDeadline = null;
+    // A new round may not announce its first milestone for another 50 seconds.
+    var announcer = document.getElementById('timer-announcer');
+    if (announcer) announcer.textContent = '';
     // #1663 item 4: reset the depleting-ring state so the next round starts full.
     roundTotalSeconds = null;
     var timerNeonStop = document.getElementById('timer-neon');
