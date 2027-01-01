@@ -214,6 +214,30 @@ describe('#4341: long names on the TV', () => {
         expect(el.textContent).toBe('Maximiliane-Charlotte, Lena, Oliver');
     });
 
+    it('shortens a clipped name so the comma follows it (#4345)', () => {
+        const clipped = () => {
+            const node = element();
+            // a 10-letter box: anything longer overflows
+            Object.defineProperty(node, 'clientWidth', { get: () => Math.min(node.textContent.length, 10) });
+            Object.defineProperty(node, 'scrollWidth', { get: () => node.textContent.length });
+            return node;
+        };
+        const { renderSongWaitNames: render } = evaluate(
+            declaration(src, 'renderSongWaitNames'),
+            '{ renderSongWaitNames }',
+            { document: { createElement: clipped } },
+        );
+        const el = element();
+        render(el, ['Wilhelmine Sonnenschein', 'Lena']);
+        expect(el.children.map((box) => box.children[0].textContent)).toEqual(['Wilhelmin\u2026', 'Lena']);
+    });
+
+    it('wraps the suffix under a long name instead of squeezing it (#4345)', () => {
+        const css = readFileSync(new URL('../../css/dashboard.css', import.meta.url), 'utf8');
+        expect(css).toMatch(/leaderboard-entry--thinking \.entry-name \{[^}]*flex-wrap: wrap;/);
+        expect(css).toMatch(/\.entry-name > \.entry-name-text \{[^}]*max-width: 100%;/);
+    });
+
     it('ellipsises the name, not the "thinking" suffix', () => {
         expect(src).toContain('<span class="entry-name-text">');
         const css = readFileSync(new URL('../../css/dashboard.css', import.meta.url), 'utf8');

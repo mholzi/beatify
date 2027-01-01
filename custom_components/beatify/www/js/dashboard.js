@@ -2113,6 +2113,17 @@
             }
             el.appendChild(box);
         });
+        // #4345: a CSS ellipsis cuts at a whole letter but keeps the box at
+        // full width, which left a hole before the comma. Shorten the text
+        // itself so the box closes up around it.
+        Array.prototype.forEach.call(el.children, function(box) {
+            var name = box.children[0];
+            var letters = Array.from(name.textContent);
+            while (name.scrollWidth > name.clientWidth && letters.length > 1) {
+                letters.pop();
+                name.textContent = letters.join('').trim() + '\u2026';
+            }
+        });
     }
 
     /**
