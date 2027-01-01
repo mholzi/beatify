@@ -19,7 +19,8 @@ import {
     timerUnavailable,
 } from '../game-constants.js';
 import { activeSampleDuration, normalizeRoundDuration, roundTimerLabel } from '../admin/util.js';
-import { locale } from './helpers/js-source.js';
+import { readFileSync } from 'node:fs';
+import { declaration, evaluate, locale, readSource } from './helpers/js-source.js';
 import { translator } from './helpers/mini-dom.js';
 
 global.window = global.window || {};
@@ -186,5 +187,38 @@ describe('admin page', () => {
         expect(activeSampleDuration({ currentGame: game }, 0)).toBe(0);
         const seconds = { song_timer: false, round_duration: 45, sample_duration: 10 };
         expect(activeSampleDuration({ currentGame: seconds }, 0)).toBe(10);
+    });
+});
+
+describe('#4341: long names on the TV', () => {
+    const src = readSource('dashboard.js');
+    const element = () => ({
+        children: [],
+        className: '',
+        own: '',
+        appendChild(c) { this.children.push(c); },
+        set textContent(v) { this.own = v; this.children = []; },
+        get textContent() { return this.own + this.children.map((c) => c.textContent).join(''); },
+    });
+    const { renderSongWaitNames } = evaluate(
+        declaration(src, 'renderSongWaitNames'),
+        '{ renderSongWaitNames }',
+        { document: { createElement: element } },
+    );
+
+    it('gives every waiting name its own box', () => {
+        const el = element();
+        renderSongWaitNames(el, ['Maximiliane-Charlotte', 'Lena', 'Oliver']);
+        expect(el.children.map((box) => box.children[0].textContent))
+            .toEqual(['Maximiliane-Charlotte', 'Lena', 'Oliver']);
+        expect(el.textContent).toBe('Maximiliane-Charlotte, Lena, Oliver');
+    });
+
+    it('ellipsises the name, not the "thinking" suffix', () => {
+        expect(src).toContain('<span class="entry-name-text">');
+        const css = readFileSync(new URL('../../css/dashboard.css', import.meta.url), 'utf8');
+        expect(css).toMatch(/\.entry-name > \* \{\s*flex: none;/);
+        expect(css).toMatch(/\.entry-name > \.entry-name-text \{[^}]*text-overflow: ellipsis;/);
+        expect(css).toMatch(/\.dashboard-song-wait__name \{[^}]*text-overflow: ellipsis;/);
     });
 });

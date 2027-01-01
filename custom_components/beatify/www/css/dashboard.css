@@ -4677,16 +4677,67 @@ body.join-corner-open #dashboard-reveal {
     line-height: 1;
     letter-spacing: -0.02em;
     color: var(--color-accent-secondary);
-    text-shadow: 0 0 60px rgba(0, 245, 255, 0.55), 0 0 20px rgba(0, 245, 255, 0.35);
+    /* a filter, not text-shadow: the clipped name boxes would cut the glow into rectangles */
+    filter: drop-shadow(0 0 20px rgba(0, 245, 255, 0.45));
     text-align: center;
+    /* #4341: at most two names per line, so up to three names need two lines. */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-self: stretch;
+    min-width: 0;
+}
+.dashboard-song-wait__item {
+    display: flex;
+    min-width: 0;
+    max-width: 50%;
+}
+/* several names: smaller, so each keeps enough letters */
+.dashboard-song-wait__item:not(:only-child) {
+    font-size: 0.56em;
+}
+.dashboard-song-wait__item:only-child {
     max-width: 100%;
+}
+/* one long name breaks onto a second line instead of being cut */
+.dashboard-song-wait__item:only-child .dashboard-song-wait__name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.dashboard-song-wait__name {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    /* room for descenders inside the clipped box */
+    line-height: 1.2;
+}
+.dashboard-song-wait__sep {
+    flex: none;
+    white-space: pre;
+    line-height: 1.2;
 }
 .leaderboard-entry.leaderboard-entry--thinking {
     border-style: dashed;
     border-color: rgba(0, 245, 255, 0.45);
+}
+/* #4341: the name gives way, "· thinking" and the badges stay whole. */
+.leaderboard-entry.leaderboard-entry--thinking .entry-name {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25em;
+}
+.leaderboard-entry--thinking .entry-name > * {
+    flex: none;
+}
+.leaderboard-entry--thinking .entry-name > .entry-name-text {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 .entry-thinking {
     font-size: 0.5em;

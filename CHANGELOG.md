@@ -5,6 +5,7 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 ## [Unreleased]
 
 ### Fixed
+- **Waiting names on the TV in a "♪ Song" round** (#4341): every waiting player's name is shown, each shortened on its own if needed, and "· thinking" in the leaderboard is no longer cut off.
 - **"♪ Song" round with autoplay** (#4340): when Music Assistant goes on with similar tracks ("Don't stop the music"), the round now ends as soon as the speaker leaves the song, and the unrelated track is stopped. The same applies to "advance at song end" on the reveal.
 
 ## [5.1.7-rc2] - 2027-01-01
