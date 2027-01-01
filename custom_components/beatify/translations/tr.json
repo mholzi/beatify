@@ -112,5 +112,29 @@
         "action_refused": {
             "message": "Beatify işlemi reddetti: {message}"
         }
+    },
+    "entity": {
+        "sensor": {
+            "current_round": {
+                "name": "Geçerli tur"
+            },
+            "leader": {
+                "name": "Lider"
+            },
+            "top_score": {
+                "name": "En yüksek puan"
+            },
+            "player_count": {
+                "name": "Oyuncu sayısı"
+            },
+            "current_song": {
+                "name": "Geçerli şarkı"
+            }
+        },
+        "binary_sensor": {
+            "game_active": {
+                "name": "Oyun etkin"
+            }
+        }
     }
 }

@@ -11,6 +11,8 @@ Covers:
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from unittest.mock import MagicMock
 
 from tests.conftest import make_game_state, make_player
@@ -25,8 +27,11 @@ from custom_components.beatify.const import DOMAIN  # noqa: E402
 from custom_components.beatify.device import build_device_info  # noqa: E402
 from custom_components.beatify.game.state import GamePhase  # noqa: E402
 from custom_components.beatify.sensor import (  # noqa: E402
+    BeatifyCurrentRoundSensor,
     BeatifyCurrentSongSensor,
     BeatifyLeaderSensor,
+    BeatifyPlayerCountSensor,
+    BeatifyTopScoreSensor,
 )
 
 
@@ -146,3 +151,36 @@ def test_game_active_leader_none_when_no_players():
     game.players = {}
     sensor = BeatifyGameActiveSensor(game, "e", _device_info())
     assert sensor.extra_state_attributes["leader"] is None
+
+
+# ---------------------------------------------------------------------------
+# #4334 — translated names, unchanged entity IDs and unique IDs
+# ---------------------------------------------------------------------------
+
+
+def test_entity_names_are_translated_and_ids_stay_fixed():
+    component = Path(__file__).resolve().parents[2] / "custom_components" / "beatify"
+    game = make_game_state()
+    info = _device_info()
+    entities = [
+        cls(game, "entry123", info)
+        for cls in (
+            BeatifyCurrentRoundSensor,
+            BeatifyLeaderSensor,
+            BeatifyTopScoreSensor,
+            BeatifyPlayerCountSensor,
+            BeatifyCurrentSongSensor,
+            BeatifyGameActiveSensor,
+        )
+    ]
+    files = sorted((component / "translations").glob("*.json"))
+    assert files
+
+    for entity in entities:
+        platform = "binary_sensor" if entity is entities[-1] else "sensor"
+        key = entity._attr_translation_key
+        assert entity._attr_unique_id == f"entry123_{key}"
+        assert entity.entity_id == f"{platform}.beatify_{key}"
+        for path in files:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            assert data["entity"][platform][key]["name"], path.name

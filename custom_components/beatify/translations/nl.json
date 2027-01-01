@@ -112,5 +112,29 @@
     "action_refused": {
       "message": "Beatify heeft de actie geweigerd: {message}"
     }
+  },
+  "entity": {
+    "sensor": {
+      "current_round": {
+        "name": "Huidige ronde"
+      },
+      "leader": {
+        "name": "Leider"
+      },
+      "top_score": {
+        "name": "Topscore"
+      },
+      "player_count": {
+        "name": "Aantal spelers"
+      },
+      "current_song": {
+        "name": "Huidig nummer"
+      }
+    },
+    "binary_sensor": {
+      "game_active": {
+        "name": "Spel actief"
+      }
+    }
   }
 }
