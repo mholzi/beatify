@@ -311,6 +311,8 @@ class RevealTransitionMixin(GameStateBase):
                     self._round_manager.round,
                     elapsed,
                 )
+                # #4340: a queue with autoplay is already on the next track.
+                await self._stop_unrelated_track()
                 return
 
     async def force_end_round_if_overdue(self) -> bool:
