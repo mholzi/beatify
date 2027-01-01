@@ -539,6 +539,8 @@
                          reads as a failure. -->
                     <!-- #2586: one round long, after the host changed the settings. -->
                     <span id="round-settings-notice" class="arc-chip arc-chip--notice hidden"></span>
+                    <!-- #4299: the "♪ Song" timer — said once, to whoever is still guessing. -->
+                    <span id="song-timer-chip" class="arc-chip arc-chip--song hidden" data-i18n="game.noRushChip">No rush · the round waits for you</span>
                     <span id="song-stopped-chip" class="arc-chip arc-chip--stopped hidden">
                         <span aria-hidden="true">⏹</span>
                         <span data-i18n="game.songStoppedChip">Song stopped — keep guessing</span>
@@ -1452,6 +1454,8 @@
             <div>
                 <div class="round-settings-label" data-i18n="admin.roundSettingsTime">Time per round</div>
                 <div id="round-settings-timer" class="round-settings-chips"></div>
+                <!-- #4299 / #4294: what "♪ Song" does, or why chips are greyed out. -->
+                <p id="round-settings-timer-hint" class="round-settings-hint hidden"></p>
             </div>
             <div id="round-settings-difficulty-block">
                 <div class="round-settings-label" data-i18n="admin.difficulty">Difficulty</div>

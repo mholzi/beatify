@@ -185,6 +185,34 @@ describe('startCountdown / stopCountdown', () => {
         expect(els['timer-float'].classList.contains('hidden')).toBe(true);
     });
 
+    // #4299: the "♪ Song" timer shows a note, never drains, never turns red.
+    it('shows ♪ without warning colours on the song timer', () => {
+        startCountdown(Date.now() + 5_000, 5, { song: true });
+        expect(els.timer.textContent).toBe('♪');
+        expect(els['timer-neon'].classList.contains('timer-neon--song')).toBe(true);
+        vi.advanceTimersByTime(3000);
+        expect(els.timer.textContent).toBe('♪');
+        expect(els.timer.classList.contains('timer--warning')).toBe(false);
+        expect(els.timer.classList.contains('timer--critical')).toBe(false);
+        expect(els['timer-neon'].classList.contains('timer-neon--warn')).toBe(false);
+    });
+
+    it('switches back to seconds when the next round has a seconds timer (#4299)', () => {
+        startCountdown(Date.now() + 360_000, 360, { song: true });
+        startCountdown(Date.now() + 30_000, 30);
+        expect(els.timer.textContent).toBe(30);
+        expect(els['timer-neon'].classList.contains('timer-neon--song')).toBe(false);
+    });
+
+    it('still nudges the server once the song round\'s stall guard passes (#4299)', () => {
+        const sent = [];
+        utilsMod.state.ws = { readyState: WebSocket.OPEN, send: (m) => sent.push(JSON.parse(m)) };
+        startCountdown(Date.now() + 1000, 1, { song: true });
+        vi.advanceTimersByTime(1000);
+        expect(sent.filter((m) => m.type === 'round_timeout')).toHaveLength(1);
+        expect(els.timer.textContent).toBe('♪');
+    });
+
     it('is a no-op (no throw) when the timer node is absent', () => {
         delete els.timer;
         expect(() => startCountdown(Date.now() + 5000)).not.toThrow();

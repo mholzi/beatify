@@ -87,7 +87,8 @@
         "betScaling": "the bet pays out by difficulty",
         "intro": "some rounds play the intro only",
         "rampup": "the songs run easiest to hardest",
-        "titleArtistRace": "you race for title and artist, and the first right guess wins"
+        "titleArtistRace": "you race for title and artist, and the first right guess wins",
+        "durationSong": "every song plays to the end and the round waits for everyone"
       }
     },
     "qrLibraryMissing": "QR code library not loaded"
@@ -176,7 +177,9 @@
     "pausedHintHost": "The host is picking it back up in a moment",
     "pausedGuessesSaved": "Your guesses are saved",
     "satOut": "sat out",
-    "returnedLine": "{name} is back in"
+    "returnedLine": "{name} is back in",
+    "noRushChip": "No rush · the round waits for you",
+    "timerSongAria": "No timer: the song plays to the end"
   },
   "steal": {
     "button": "Steal Answer",
@@ -975,7 +978,11 @@
     },
     "titleArtistRaceMode": "Live race (buzzer)",
     "titleArtistRaceModeHint": "Unlimited guesses, shown live to everyone. The first to name the title or the artist wins those 10 points. The round ends when both are found or time runs out.",
-    "statusLoadFailed": "Failed to load status"
+    "statusLoadFailed": "Failed to load status",
+    "timerSong": "Song",
+    "timerSongAria": "Whole song: the round ends once everyone has answered",
+    "timerSongHint": "Song: the song plays to the end, the round ends once everyone has answered.",
+    "timerPreviewCap": "TV screen and This phone play 30-second previews, so a round lasts at most 30 s."
   },
   "analyticsDashboard": {
     "title": "Beatify Analytics",
@@ -1065,7 +1072,11 @@
       "mutedPillHint": "Press OK to play here"
     },
     "lastGameWon": "Last time: {name} won with {score} points",
-    "lastGameTied": "Last time: {names} tied on {score} points"
+    "lastGameTied": "Last time: {names} tied on {score} points",
+    "wholeSong": "Whole song",
+    "waitingFor": "Waiting for",
+    "songWaitingCount": "{count} players",
+    "thinking": "thinking"
   },
   "launcher": {
     "openEmbedded": "Open in Home Assistant",
@@ -1525,7 +1536,8 @@
       "modeLineTiebreaker": "a tie plays one more song",
       "modeLineComeback": "steal for the trailing third",
       "modeLineBetScaling": "bets pay more on Hard",
-      "modeLineSabotage": "one token per player"
+      "modeLineSabotage": "one token per player",
+      "timerSongHint": "The song plays to the end. The round ends once everyone has answered."
     },
     "done": {
       "badge": "READY TO PLAY",

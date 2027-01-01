@@ -24,14 +24,18 @@
 
 import { adminState } from '../state.js';
 import { STORAGE_GAME_SETTINGS } from '../constants.js';
-import { normalizeRoundDuration, tr } from '../util.js';
+import { normalizeRoundDuration, roundTimerLabel, tr } from '../util.js';
 // #2625/#2626: the auto-advance chips and the difficulty hint are BUILT from
 // the shared mirror of const.py instead of being typed out in admin.html.
 import {
     REVEAL_AUTO_ADVANCE_OPTIONS,
     autoAdvanceChipLabel,
     difficultyHint,
+    effectiveRoundTimer,
+    isPreviewSpeaker,
+    isSongTimer,
     normalizeRevealAutoAdvance,
+    timerUnavailable,
 } from '../../game-constants.js';
 import { renderPlaylists } from './playlists.js';
 import { postLobbyUpdate } from './media-players.js';  // #3223
@@ -58,6 +62,28 @@ import {
  * @param {string} groupSelector  selector matching every chip in the group
  * @param {(chip: Element) => boolean} isActive  true for the chip to mark selected
  */
+/**
+ * The Timer chips follow the speaker (#4294) and the pick (#4299).
+ *
+ * "TV screen" / "This phone" play 30-second previews, so 45, 60 and "♪ Song"
+ * are disabled with the reason underneath, and a longer pick falls back to 30
+ * (the server caps the round the same way). "♪ Song" gets its own hint line.
+ * Safe to call any time; it only touches the Timer setting group.
+ */
+export function syncTimerChips() {
+    const preview = isPreviewSpeaker((adminState.selectedMediaPlayer || {}).entityId);
+    const effective = effectiveRoundTimer(adminState.selectedDuration, preview);
+    if (effective !== adminState.selectedDuration) adminState.selectedDuration = effective;
+    document.querySelectorAll('.chip[data-duration]').forEach((chip) => {
+        chip.disabled = timerUnavailable(parseInt(chip.dataset.duration, 10), preview);
+    });
+    selectChip('.chip[data-duration]', (c) => parseInt(c.dataset.duration, 10) === adminState.selectedDuration);
+    const song = !preview && isSongTimer(adminState.selectedDuration);
+    document.getElementById('timer-hint')?.classList.toggle('hidden', song || preview);
+    document.getElementById('timer-song-hint')?.classList.toggle('hidden', !song);
+    document.getElementById('timer-preview-hint')?.classList.toggle('hidden', !preview);
+}
+
 export function selectChip(groupSelector, isActive) {
     document.querySelectorAll(groupSelector).forEach((chip) => {
         const active = isActive(chip);
@@ -200,12 +226,16 @@ export function setupGameSettings(opts = {}) {
         });
     });
 
+    // #4294: a speaker switch can put 45, 60 and "♪ Song" out of reach.
+    document.addEventListener?.('beatify:speaker-changed', syncTimerChips);
+
     // Timer chips
     document.querySelectorAll('.chip[data-duration]').forEach(chip => {
         chip.addEventListener('click', function() {
             const duration = parseInt(this.dataset.duration, 10);
             selectChip('.chip[data-duration]', (c) => c === this);
             adminState.selectedDuration = duration;
+            syncTimerChips();  // #4299
             updateGameSettingsSummary();
             saveGameSettings();
         });
@@ -400,6 +430,7 @@ export async function loadSavedSettings() {
                 adminState.selectedDuration = storedDuration;
                 selectChip('.chip[data-duration]', (c) => parseInt(c.dataset.duration, 10) === storedDuration);
             }
+            syncTimerChips();  // #4299, #4294
 
             // Apply reveal auto-advance (#1012). #2626: normalize first — a blob
             // written by an older build (or another device) can hold a value
@@ -621,7 +652,7 @@ export function updateGameSettingsSummary() {
     // regardless of TA/year rounds), so its icon shows unconditionally.
     const sabotageIcon = adminState.sabotageEnabled ? ' • 💣' : '';
 
-    summary.textContent = `${difficultyLabels[adminState.selectedDifficulty] || 'Normal'} • ${adminState.selectedDuration}s • ${String(adminState.selectedLanguage || 'en').toUpperCase()}${taIcon}${artistIcon}${movieIcon}${introIcon}${closestIcon}${rampupIcon}${finaleDoubleIcon}${finaleTbIcon}${comebackIcon}${betScalingIcon}${sabotageIcon}`;
+    summary.textContent = `${difficultyLabels[adminState.selectedDifficulty] || 'Normal'} • ${roundTimerLabel(adminState.selectedDuration)} • ${String(adminState.selectedLanguage || 'en').toUpperCase()}${taIcon}${artistIcon}${movieIcon}${introIcon}${closestIcon}${rampupIcon}${finaleDoubleIcon}${finaleTbIcon}${comebackIcon}${betScalingIcon}${sabotageIcon}`;
 }
 
 /**

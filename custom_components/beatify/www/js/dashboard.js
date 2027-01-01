@@ -1868,7 +1868,12 @@
         // confirm). Hold the timer full instead of counting it down to a
         // critical-red 0 while no music plays. stopCountdown() also forgets
         // the tracked deadline, so the frame that clears the flag restarts it.
-        if (data.intro_splash_pending) {
+        var songTimer = renderSongTimer(data, players);
+        if (songTimer) {
+            // #4299: no countdown on the "♪ Song" timer; the round ends when
+            // everyone has answered or the song ends.
+            stopCountdown();
+        } else if (data.intro_splash_pending) {
             stopCountdown();
             showRestingTimer(data.round_duration);
         } else if (data.deadline && data.deadline !== lastCountdownDeadline) {
@@ -1883,7 +1888,7 @@
         }
 
         // Render leaderboard with submission indicators and bet badges
-        renderLeaderboard(data.leaderboard || [], players, 'dashboard-leaderboard', true, true);
+        renderLeaderboard(data.leaderboard || [], players, 'dashboard-leaderboard', true, true, songTimer);
         renderGhostLeague(data.ghost_league, 'ghost-league-playing');
 
         // Update round statistics (Story 16.4)
@@ -2039,6 +2044,46 @@
 
         updateCountdown();
         countdownInterval = setInterval(updateCountdown, 1000);
+    }
+
+    /**
+     * #4299: the "♪ Song" timer on the TV. Shows the "♪ Whole song" badge and,
+     * in place of the big seconds number, who the round is still waiting for:
+     * one name, two or three names, from four on a count. The album ring stays
+     * full, nothing drains. Returns whether the song timer is in force, so the
+     * caller skips the countdown and the leaderboard marks who is thinking.
+     *
+     * @param {Object} data - PLAYING state
+     * @param {Array} players - `data.players`
+     * @returns {boolean}
+     */
+    function renderSongTimer(data, players) {
+        var on = data.song_timer === true;
+        var badge = document.getElementById('dashboard-song-badge');
+        if (badge) badge.classList.toggle('hidden', !on);
+        var timerEl = document.getElementById('dashboard-timer');
+        if (timerEl) {
+            if (on) timerEl.classList.add('hidden');
+            else timerEl.classList.remove('hidden');
+        }
+        var wait = document.getElementById('dashboard-song-wait');
+        var label = '';
+        // #3557: a race has no "answered" state, so nobody is waited for.
+        if (on && !data.title_artist_race_mode && utils.songWaitingNames && utils.songWaitLabel) {
+            label = utils.songWaitLabel(utils.songWaitingNames(players));
+        }
+        if (wait) {
+            wait.classList.toggle('hidden', !on || !label);
+            var namesEl = document.getElementById('dashboard-song-wait-names');
+            if (namesEl) namesEl.textContent = label;
+        }
+        if (on) {
+            var ringFill = document.getElementById('dashboard-album-ring-fill');
+            if (ringFill) ringFill.style.strokeDashoffset = '0';
+            var timeStatEl = document.getElementById('dashboard-time-remaining');
+            if (timeStatEl) timeStatEl.textContent = '♪';
+        }
+        return on;
     }
 
     /**
@@ -2238,9 +2283,15 @@
             artistBadge = '<span class="artist-badge artist-badge--plus">🎤 +' + entry.artist_bonus + '</span>';
         }
 
-        return '<div class="leaderboard-entry ' + rankClass + ' ' + animationClass + ' ' + disconnectedClass + ' ' + eliminatedClass + '">' +
+        // #4299: "♪ Song" timer — the row of a player still answering.
+        var thinkingClass = opts.thinking ? 'leaderboard-entry--thinking' : '';
+        var thinkingTag = opts.thinking
+            ? '<span class="entry-thinking">· ' + utils.escapeHtml(utils.t('dashboard.thinking', 'thinking')) + '</span>'
+            : '';
+
+        return '<div class="leaderboard-entry ' + rankClass + ' ' + animationClass + ' ' + disconnectedClass + ' ' + eliminatedClass + (thinkingClass ? ' ' + thinkingClass : '') + '">' +
             '<span class="entry-rank">#' + entry.rank + '</span>' +
-            '<span class="entry-name">' + skullPrefix + utils.escapeHtml(entry.name) + awayBadge + (opts.betBadge || '') + finalistBadge + sabotageBadge + stealBadge + artistBadge + '</span>' +
+            '<span class="entry-name">' + skullPrefix + utils.escapeHtml(entry.name) + thinkingTag + awayBadge + (opts.betBadge || '') + finalistBadge + sabotageBadge + stealBadge + artistBadge + '</span>' +
             '<span class="entry-meta">' +
                 streakIndicator +
                 changeIndicator +
@@ -2250,18 +2301,23 @@
         '</div>';
     }
 
-    function renderLeaderboard(leaderboard, players, containerId, showSubmitted, showBet) {
+    function renderLeaderboard(leaderboard, players, containerId, showSubmitted, showBet, songTimer) {
         var container = document.getElementById(containerId);
         if (!container) return;
 
         // Build player submission and bet maps
         var submissionMap = {};
         var betMap = {};
+        // #4299: on the "♪ Song" timer, who the round is still waiting for.
+        var thinkingMap = {};
         if (players) {
             players.forEach(function(p) {
                 submissionMap[p.name] = p.submitted;
                 betMap[p.name] = p.bet;
             });
+            if (songTimer && utils.songWaitingNames) {
+                utils.songWaitingNames(players).forEach(function(name) { thinkingMap[name] = true; });
+            }
         }
 
         // #1705: build keyed rows and diff them into the DOM instead of blowing
@@ -2284,7 +2340,8 @@
                 key: String(entry.name),
                 html: buildLeaderboardRowHtml(entry, leaderboard, {
                     betBadge: betBadge,
-                    submittedIndicator: submittedIndicator
+                    submittedIndicator: submittedIndicator,
+                    thinking: showSubmitted && thinkingMap[entry.name] === true
                 })
             };
         });

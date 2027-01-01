@@ -87,7 +87,8 @@
         "betScaling": "la mise paie selon la difficulté",
         "intro": "certaines manches ne jouent que l'intro",
         "rampup": "les morceaux vont du plus facile au plus difficile",
-        "titleArtistRace": "vous faites la course au titre et à l'artiste, la première bonne réponse gagne"
+        "titleArtistRace": "vous faites la course au titre et à l'artiste, la première bonne réponse gagne",
+        "durationSong": "chaque morceau passe jusqu’au bout et la manche attend tout le monde"
       }
     },
     "qrLibraryMissing": "Bibliothèque de codes QR non chargée"
@@ -176,7 +177,9 @@
     "pausedHintHost": "L'hôte reprend dans un instant",
     "pausedGuessesSaved": "Vos réponses sont enregistrées",
     "satOut": "en pause",
-    "returnedLine": "{name} est de retour"
+    "returnedLine": "{name} est de retour",
+    "noRushChip": "Pas de stress · la manche t’attend",
+    "timerSongAria": "Pas de minuteur : le morceau passe jusqu’au bout"
   },
   "steal": {
     "button": "Voler une réponse",
@@ -975,7 +978,11 @@
     },
     "titleArtistRaceMode": "Course en direct",
     "titleArtistRaceModeHint": "Essais illimités, tout le monde voit les propositions en direct. Le premier qui trouve le titre ou l'artiste remporte ces 10 points. La manche s'arrête quand les deux sont trouvés ou que le temps est écoulé.",
-    "statusLoadFailed": "Impossible de charger l’état"
+    "statusLoadFailed": "Impossible de charger l’état",
+    "timerSong": "Chanson",
+    "timerSongAria": "Chanson entière : la manche se termine quand tout le monde a répondu",
+    "timerSongHint": "Chanson : le morceau passe jusqu’au bout, la manche se termine quand tout le monde a répondu.",
+    "timerPreviewCap": "Écran TV et Ce téléphone jouent des extraits de 30 secondes, une manche dure donc au plus 30 s."
   },
   "analyticsDashboard": {
     "title": "Statistiques Beatify",
@@ -1065,7 +1072,11 @@
       "mutedPillHint": "Appuie sur OK pour l’entendre ici"
     },
     "lastGameWon": "La dernière fois : {name} a gagné avec {score} points",
-    "lastGameTied": "La dernière fois : {names} à égalité avec {score} points"
+    "lastGameTied": "La dernière fois : {names} à égalité avec {score} points",
+    "wholeSong": "Chanson entière",
+    "waitingFor": "On attend",
+    "songWaitingCount": "{count} joueurs",
+    "thinking": "réfléchit"
   },
   "launcher": {
     "openEmbedded": "Ouvrir dans Home Assistant",
@@ -1525,7 +1536,8 @@
       "modeLineTiebreaker": "une égalité joue une chanson de plus",
       "modeLineComeback": "vol pour le dernier tiers",
       "modeLineBetScaling": "les mises paient plus en Difficile",
-      "modeLineSabotage": "un jeton par joueur"
+      "modeLineSabotage": "un jeton par joueur",
+      "timerSongHint": "Le morceau passe jusqu’au bout. La manche se termine quand tout le monde a répondu."
     },
     "done": {
       "badge": "PRÊT À JOUER",

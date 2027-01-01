@@ -845,7 +845,7 @@ class GameState(
                         player,
                         correct_year=correct_year,
                         round_start_time=self.round_start_time,
-                        round_duration=self.round_duration,
+                        round_duration=self.scoring_round_duration,
                         difficulty=self.difficulty,
                     )
                 # #3001: a guest the host sat out (#2746) did not guess. Say so
@@ -860,7 +860,7 @@ class GameState(
                     player,
                     correct_year=correct_year,  # type: ignore[arg-type]
                     round_start_time=self.round_start_time,
-                    round_duration=self.round_duration,
+                    round_duration=self.scoring_round_duration,
                     difficulty=self.difficulty,
                     artist_challenge=self.artist_challenge,
                     movie_challenge=self.movie_challenge,
@@ -1647,8 +1647,11 @@ class GameState(
         if self.last_round:
             return None
         return {
+            # #4299: 0 is the "♪ Song" timer.
             "round_duration": int(
-                self._pending_round_settings.get("round_duration", self.round_duration)
+                self._pending_round_settings.get(
+                    "round_duration", self.visible_round_duration
+                )
             ),
             "difficulty": self._pending_round_settings.get(
                 "difficulty", self.difficulty
@@ -1670,10 +1673,11 @@ class GameState(
         if timer is not None:
             # #4291: store the pick even when a browser target's cap hides it,
             # and announce it only when the running timer actually changes.
-            running = self.round_duration
+            # #4299: compared as the screens show it, so 0 ("♪ Song") counts.
+            running = self.visible_round_duration
             self.round_duration = timer
-            if self.round_duration != running:
-                notice["round_duration"] = timer
+            if self.visible_round_duration != running:
+                notice["round_duration"] = self.visible_round_duration
         difficulty = pending.get("difficulty")
         if difficulty is not None and difficulty != self.difficulty:
             self.difficulty = difficulty

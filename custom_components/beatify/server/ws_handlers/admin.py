@@ -25,6 +25,7 @@ from custom_components.beatify.const import (
     HOST_PAUSE_REASONS,
     MAX_REMATCH_PLAYLISTS,
     MIN_PLAYERS,
+    ROUND_DURATION_SONG,
     ROUND_TIMER_OPTIONS,
     STALE_NEXT_ROUND_WINDOW_SECONDS,
     VOID_ROUND_REASONS,
@@ -547,7 +548,11 @@ async def admin_set_round_settings(
     timer = data.get("timer")
     difficulty = data.get("difficulty")
     # ``type() is int``: True and 30.0 are not values the chips send.
-    timer_ok = timer is None or (type(timer) is int and timer in ROUND_TIMER_OPTIONS)
+    # #4299: ROUND_DURATION_SONG (0) is the "♪ Song" chip.
+    timer_ok = timer is None or (
+        type(timer) is int
+        and (timer in ROUND_TIMER_OPTIONS or timer == ROUND_DURATION_SONG)
+    )
     # Title & Artist does not score by year, so there it has no difficulty.
     difficulty_ok = difficulty is None or (
         isinstance(difficulty, str)

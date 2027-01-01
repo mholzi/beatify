@@ -36,6 +36,18 @@ ROUND_DURATION_MAX = 60  # seconds (Story 13.1)
 # #2586: what the host can switch the round timer to between two rounds.
 # www/js/game-constants.js mirrors the tuple for the chips.
 ROUND_TIMER_OPTIONS: tuple[int, ...] = (30, 45, 60)  # seconds
+# #4299: the "♪ Song" round timer. Stored in ``round_duration`` like a number of
+# seconds, so every place that carries the timer (presets, rematch, lobby patch,
+# saved start, snapshots) carries this one unchanged. There is no countdown: the
+# round ends once everyone has answered, or when the song ends, or after
+# ``SONG_ROUND_CAP_SECONDS`` when the song end cannot be detected (the same
+# stall guard the reveal's "advance at song end" uses). The speed bonus is
+# computed as if the round lasted ``SONG_ROUND_SPEED_REFERENCE_SECONDS``.
+# A browser target (30-second preview, #4291/#4294) runs it as a 30 s round.
+# www/js/game-constants.js mirrors the value.
+ROUND_DURATION_SONG = 0
+SONG_ROUND_CAP_SECONDS = 360
+SONG_ROUND_SPEED_REFERENCE_SECONDS = 60
 # #3152: how long the song plays in a round, separately from how long the
 # players have to answer. 0 means "the whole round" (the behaviour before the
 # setting existed); otherwise one of these, and strictly shorter than the

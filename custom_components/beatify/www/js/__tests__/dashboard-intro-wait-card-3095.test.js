@@ -88,6 +88,7 @@ beforeEach(() => {
         stopRevealStaging: noop,
         setSongStartHint: noop,  // #3604
         renderJoinCorner: noop,
+        renderSongTimer: () => false,  // #4299
         renderLeaderboard: noop,
         renderGhostLeague: noop,
         renderSuddenDeathFinalBanner: noop,

@@ -14,10 +14,9 @@ from custom_components.beatify.const import (
     DEFAULT_ROUND_DURATION,
     DIFFICULTY_DEFAULT,
     PROVIDER_DEFAULT,
-    ROUND_DURATION_MAX,
-    ROUND_DURATION_MIN,
     SAMPLE_DURATION_OPTIONS,
 )
+from custom_components.beatify.game.config import is_valid_round_duration
 
 #: payload key -> (saved settings key, the admin page's default)
 _FLAGS: dict[str, tuple[str, bool]] = {
@@ -71,9 +70,8 @@ def start_body_from_setup(
         body["title_artist_race_mode"] = False
 
     duration = _number(settings.get("duration"))
-    if duration is not None and (
-        ROUND_DURATION_MIN <= round(duration) <= ROUND_DURATION_MAX
-    ):
+    # #4299: 0 is the "♪ Song" timer, a valid pick like the seconds.
+    if duration is not None and is_valid_round_duration(round(duration)):
         body["round_duration"] = round(duration)
     sample = _number(settings.get("sampleDuration"))
     body["sample_duration"] = (

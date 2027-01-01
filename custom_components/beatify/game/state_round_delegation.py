@@ -141,6 +141,21 @@ class RoundManagerDelegationMixin(GameStateBase):
         return self._round_manager.chosen_round_duration
 
     @property
+    def song_timer(self) -> bool:
+        """The "♪ Song" round timer is in force (#4299) — delegated to RoundManager."""
+        return self._round_manager.song_timer
+
+    @property
+    def visible_round_duration(self) -> int:
+        """Timer the screens show, 0 = "♪ Song" (#4299) — delegated."""
+        return self._round_manager.visible_round_duration
+
+    @property
+    def scoring_round_duration(self) -> float:
+        """Speed-bonus reference length (#4299) — delegated to RoundManager."""
+        return self._round_manager.scoring_round_duration
+
+    @property
     def song_stopped(self) -> bool:
         """Song stopped flag — delegated to RoundManager."""
         return self._round_manager.song_stopped

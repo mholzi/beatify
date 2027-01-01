@@ -332,6 +332,14 @@ class RevealAutoAdvanceMixin(GameStateBase):
                             "the round) — advancing after the normal reveal "
                             "dwell (#3850, #3867)"
                         )
+                # #4299: a "♪ Song" round that ended with its song is
+                # already silent; that silence is not this reveal's song end.
+                if (
+                    finished
+                    and getattr(self._round_manager, "song_ended_in_round", False)
+                    and elapsed < min(hard_cap, _SILENT_ROUND_DWELL)
+                ):
+                    finished = False
                 if finished or elapsed >= hard_cap:
                     break
             # Clear the handle before advancing so start_round's own

@@ -329,6 +329,15 @@ export function updateGameView(data) {
         settingsNotice.classList.toggle('hidden', !settingsNoticeText);
     }
 
+    // #4299: "No rush" while this player still guesses on the "♪ Song" timer.
+    var songChip = document.getElementById('song-timer-chip');
+    if (songChip) {
+        var meSong = findMe(data.players);
+        var showSong = data.song_timer === true && !(meSong && meSong.submitted);
+        if (showSong) songChip.textContent = utils.t('game.noRushChip') || 'No rush · the round waits for you';
+        songChip.classList.toggle('hidden', !showSong);
+    }
+
     // Issue #1727: surface the active bet payout on the bet toggle. The server
     // sends the live multiplier (3x flat when difficulty bet scaling is off,
     // 2/3/5x per difficulty when on) so players see what a bet is worth.
@@ -553,6 +562,7 @@ function syncArcChipRow() {
         'intro-badge',
         'last-round-banner',
         'round-settings-notice',  // #2586
+        'song-timer-chip',  // #4299
         'song-stopped-chip'  // #2554
     ];
     var anyVisible = childIds.some(function(id) {

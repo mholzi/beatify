@@ -66,7 +66,7 @@ function world() {
         _persistGameSettings() {},
     };
     for (const n of ['_renderCoreMode', '_renderRaceToggle', '_renderDifficulty', '_renderChipGroup',
-        '_renderSampleDuration', '_renderRounds', '_renderLanguagePicker', '_renderGameModes',
+        '_renderTimer', '_renderSampleDuration', '_renderRounds', '_renderLanguagePicker', '_renderGameModes',
         '_renderPlayStyles', '_renderMoreSummary', '_wireMoreSheet']) scope[n] = stub(n);
     const names = Object.keys(scope);
     const body = `'use strict';

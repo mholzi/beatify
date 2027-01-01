@@ -19,8 +19,11 @@
 
 import {
     DIFFICULTY_LABELS,
+    ROUND_DURATION_SONG,
     ROUND_TIMER_OPTIONS,
     difficultyHint,
+    isSongTimer,
+    timerUnavailable,
 } from './game-constants.js';
 import { tr as _t } from './translate.js';  // #3582: `_t(key, fallback, params)`, as difficultyHint wants it
 
@@ -34,9 +37,30 @@ function _difficultyLabel(level) {
  * difficulty to name, so it reads `⏱ 45s`.
  */
 export function roundSettingsRowText(settings, titleArtistMode) {
-    var timer = '⏱ ' + settings.round_duration + 's';
+    // #4299: 0 is the "♪ Song" timer.
+    var timer = isSongTimer(settings.round_duration)
+        ? '♪ ' + _t('admin.timerSong', 'Song')
+        : '⏱ ' + settings.round_duration + 's';
     if (titleArtistMode) return timer;
     return timer + ' · ' + _difficultyLabel(settings.difficulty);
+}
+
+/**
+ * The line under the timer chips (#4299, #4294): on a preview speaker why the
+ * longer chips are greyed out, otherwise what "♪ Song" does when it is picked.
+ *
+ * @param {number} roundDuration - the next round's timer, 0 = "♪ Song"
+ * @param {boolean} previewSpeaker - "TV screen" / "This phone" plays the music
+ * @returns {string} '' when there is nothing to say
+ */
+export function roundSettingsTimerHint(roundDuration, previewSpeaker) {
+    if (previewSpeaker) {
+        return _t('admin.timerPreviewCap', 'TV screen and This phone play 30-second previews, so a round lasts at most 30 s.');
+    }
+    if (isSongTimer(roundDuration)) {
+        return _t('admin.timerSongHint', 'Song: the song plays to the end, the round ends once everyone has answered.');
+    }
+    return '';
 }
 
 /** The action a chip tap sends. */
@@ -187,8 +211,10 @@ export function setupRoundSettings(opts) {
     if (backdrop) backdrop.addEventListener('click', closeRoundSettings);
 
     var timerGroup = doc.getElementById('round-settings-timer');
-    ROUND_TIMER_OPTIONS.forEach(function (seconds) {
-        var chip = _chip(doc, seconds + 's', function () {
+    // #4299: "♪ Song" after the seconds.
+    ROUND_TIMER_OPTIONS.concat([ROUND_DURATION_SONG]).forEach(function (seconds) {
+        var label = isSongTimer(seconds) ? '♪ ' + _t('admin.timerSong', 'Song') : seconds + 's';
+        var chip = _chip(doc, label, function () {
             opts.send(roundSettingsAction('timer', seconds));
         });
         chip.dataset.value = String(seconds);
@@ -237,9 +263,21 @@ export function renderRoundSettings(data, visible) {
     doc.getElementById('round-settings-row-text').textContent =
         roundSettingsRowText(settings, titleArtist);
 
+    // #4294: "TV screen" / "This phone" run at most 30 s, so the longer chips
+    // and "♪ Song" are greyed out there; the server caps the round anyway.
+    var preview = !!data.browser_playback;
     doc.querySelectorAll('#round-settings-timer .round-settings-chip').forEach(function (chip) {
+        var seconds = parseInt(chip.dataset.value, 10);
         _paintChip(chip, chip.dataset.value === String(settings.round_duration));
+        chip.disabled = timerUnavailable(seconds, preview);
+        if (isSongTimer(seconds)) chip.textContent = '♪ ' + _t('admin.timerSong', 'Song');
     });
+    var timerHint = doc.getElementById('round-settings-timer-hint');
+    if (timerHint) {
+        var timerHintText = roundSettingsTimerHint(settings.round_duration, preview);
+        timerHint.textContent = timerHintText;
+        timerHint.classList.toggle('hidden', !timerHintText);
+    }
     doc.querySelectorAll('#round-settings-difficulty .round-settings-chip').forEach(function (chip) {
         _paintChip(chip, chip.dataset.value === settings.difficulty);
         chip.textContent = _difficultyLabel(chip.dataset.value);
