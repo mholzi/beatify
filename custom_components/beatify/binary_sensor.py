@@ -40,7 +40,7 @@ class BeatifyGameActiveSensor(BinarySensorEntity):
 
     _attr_should_poll = False
     _attr_has_entity_name = True
-    _attr_name = "Beatify game active"
+    _attr_translation_key = "game_active"
     _attr_icon = "mdi:gamepad-variant"
 
     def __init__(
@@ -48,6 +48,8 @@ class BeatifyGameActiveSensor(BinarySensorEntity):
     ) -> None:
         self._game_state = game_state
         self._attr_unique_id = f"{entry_id}_game_active"
+        # #4334: keep the entity ID independent of the translated name.
+        self.entity_id = "binary_sensor.beatify_game_active"
         # #1402 B6: share the single Beatify device with the sensor platform.
         self._attr_device_info = device_info
 

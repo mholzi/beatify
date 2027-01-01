@@ -56,6 +56,9 @@ class BeatifySensorBase(SensorEntity):
     ) -> None:
         self._game_state = game_state
         self._attr_unique_id = f"{entry_id}_{self._sensor_key}"
+        # #4334: names are translated, which would make Home Assistant derive the
+        # entity ID of a new install from the system language. Keep it fixed.
+        self.entity_id = f"sensor.beatify_{self._sensor_key}"
         # #1402 B6: attach every entity to a single Beatify device so the six
         # sensors don't float without a device in the registry.
         self._attr_device_info = device_info
@@ -81,7 +84,7 @@ class BeatifySensorBase(SensorEntity):
 class BeatifyCurrentRoundSensor(BeatifySensorBase):
     """Sensor for the current round number."""
 
-    _attr_name = "Beatify current round"
+    _attr_translation_key = "current_round"
     _attr_icon = "mdi:numeric"
     _sensor_key = "current_round"
 
@@ -100,7 +103,7 @@ class BeatifyCurrentRoundSensor(BeatifySensorBase):
 class BeatifyLeaderSensor(BeatifySensorBase):
     """Sensor for the current game leader."""
 
-    _attr_name = "Beatify leader"
+    _attr_translation_key = "leader"
     _attr_icon = "mdi:trophy"
     _sensor_key = "leader"
 
@@ -125,7 +128,7 @@ class BeatifyLeaderSensor(BeatifySensorBase):
 class BeatifyTopScoreSensor(BeatifySensorBase):
     """Sensor for the top score."""
 
-    _attr_name = "Beatify top score"
+    _attr_translation_key = "top_score"
     _attr_icon = "mdi:star"
     _sensor_key = "top_score"
 
@@ -140,7 +143,7 @@ class BeatifyTopScoreSensor(BeatifySensorBase):
 class BeatifyPlayerCountSensor(BeatifySensorBase):
     """Sensor for the player count."""
 
-    _attr_name = "Beatify player count"
+    _attr_translation_key = "player_count"
     _attr_icon = "mdi:account-group"
     _sensor_key = "player_count"
 
@@ -162,7 +165,7 @@ class BeatifyCurrentSongSensor(BeatifySensorBase):
     Holds last played song between rounds/games.
     """
 
-    _attr_name = "Beatify current song"
+    _attr_translation_key = "current_song"
     _attr_icon = "mdi:music-note"
     _sensor_key = "current_song"
 

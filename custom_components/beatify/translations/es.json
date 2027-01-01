@@ -112,5 +112,29 @@
         "action_refused": {
             "message": "Beatify ha rechazado la acción: {message}"
         }
+    },
+    "entity": {
+        "sensor": {
+            "current_round": {
+                "name": "Ronda actual"
+            },
+            "leader": {
+                "name": "Líder"
+            },
+            "top_score": {
+                "name": "Puntuación máxima"
+            },
+            "player_count": {
+                "name": "Número de jugadores"
+            },
+            "current_song": {
+                "name": "Canción actual"
+            }
+        },
+        "binary_sensor": {
+            "game_active": {
+                "name": "Partida activa"
+            }
+        }
     }
 }
