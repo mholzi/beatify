@@ -175,8 +175,34 @@ class RevealAutoAdvanceMixin(GameStateBase):
             return True
         return False
 
+    def _speaker_left_round_track(self) -> bool:
+        """True once the speaker plays another track than the round's (#4340)."""
+        service = getattr(self, "_media_player_service", None)
+        check = getattr(service, "has_left_track", None)
+        if check is None:
+            return False
+        try:
+            return check() is True
+        except Exception:  # noqa: BLE001 — a poll error must not stall
+            _LOGGER.debug("track check raised; assuming same track", exc_info=True)
+            return False
+
+    async def _stop_unrelated_track(self) -> None:
+        """Silence a speaker that has moved on to another track (#4340)."""
+        if not self._speaker_left_round_track():
+            return
+        _LOGGER.info("The speaker moved on to another track — stopping it (#4340)")
+        try:
+            await self._media_player_service.stop()
+        except Exception as err:  # noqa: BLE001 — a stop error must not raise
+            _LOGGER.warning("Stopping the unrelated track failed: %s", err)
+
     def _song_finished(self) -> bool:
         """True once the round's song is no longer playing (#1012).
+
+        #4340: "no longer playing" also covers a speaker that is still
+        ``playing``, but another track: a queue with autoplay ("Don't stop the
+        music") goes straight on and never drops out of "playing".
 
         The song keeps playing through REVEAL; when the track ends the
         media player drops out of "playing", which is the song-end
@@ -254,26 +280,29 @@ class RevealAutoAdvanceMixin(GameStateBase):
         # playing" while an announcement is in flight and through the resume
         # window that follows it; the resume watchdog is kicking the device
         # during precisely that window.
-        if pstate not in ("playing", "buffering"):
-            busy_fn = getattr(self, "announcement_busy_seconds", None)
-            if callable(busy_fn):
-                try:
-                    if busy_fn() > 0:
-                        _LOGGER.debug(
-                            "song-finished poll: announcement in flight — "
-                            "treating as still playing"
-                        )
-                        return False
-                    until = getattr(self, "_announce_busy_until", 0.0)
-                    if until and (time.monotonic() - until) < _ANNOUNCE_RESUME_GRACE:
-                        _LOGGER.debug(
-                            "song-finished poll: within the post-announcement "
-                            "resume window — treating as still playing"
-                        )
-                        return False
-                except Exception:  # noqa: BLE001
-                    pass
-        return pstate not in ("playing", "buffering")
+        active = pstate in ("playing", "buffering")
+        if active and not self._speaker_left_round_track():
+            return False
+        # Stopped, or playing something else: both can be an announcement.
+        busy_fn = getattr(self, "announcement_busy_seconds", None)
+        if callable(busy_fn):
+            try:
+                if busy_fn() > 0:
+                    _LOGGER.debug(
+                        "song-finished poll: announcement in flight — "
+                        "treating as still playing"
+                    )
+                    return False
+                until = getattr(self, "_announce_busy_until", 0.0)
+                if until and (time.monotonic() - until) < _ANNOUNCE_RESUME_GRACE:
+                    _LOGGER.debug(
+                        "song-finished poll: within the post-announcement "
+                        "resume window — treating as still playing"
+                    )
+                    return False
+            except Exception:  # noqa: BLE001
+                pass
+        return True
 
     async def _auto_advance_broadcast(self) -> None:
         """Push the post-advance state to the clients (#2544/#2613).
@@ -320,6 +349,8 @@ class RevealAutoAdvanceMixin(GameStateBase):
                 if self.phase != GamePhase.REVEAL:
                     return  # advanced / paused / ended elsewhere
                 finished = self._song_finished()
+                if finished:
+                    await self._stop_unrelated_track()
                 # #3850: idle is only "song finished" if the speaker played
                 # this round; a silent round keeps the normal reveal dwell.
                 if finished and not self._note_audio_seen():

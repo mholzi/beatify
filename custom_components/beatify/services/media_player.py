@@ -43,6 +43,7 @@ from .playback import (
     uri_match_tokens,
 )
 from .playback.base import PLAYBACK_TIMEOUT, ROUND_START_HARD_DEADLINE
+from .playback.track_watch import TrackWatch
 from .speaker_promises import SpeakerPromises
 from .speaker_shortlist import find_duplicates
 
@@ -286,6 +287,9 @@ class MediaPlayerService:
         # #4336: (uri, entity_picture) as the speaker showed it before the
         # latest start, i.e. the cover that does not belong to that song.
         self._art_before_start: tuple[str, str | None] | None = None
+
+        # #4340: the round's track as this speaker reports it.
+        self._track_watch = TrackWatch()
 
         # #2636: everything platform-specific now lives behind one interface.
         # The context is the speaker; the strategy is the platform; the
@@ -596,9 +600,14 @@ class MediaPlayerService:
                 before.attributes.get("entity_picture") if before else None,
             )
 
+        self._track_watch.start(song, uri)
         try:
             async with asyncio.timeout(ROUND_START_HARD_DEADLINE) as guard:
-                return await self._strategy.play(song)
+                started = await self._strategy.play(song)
+            if started:
+                # #4340: remember the track now, while it is surely the one.
+                self.has_left_track()
+            return started
         except (TimeoutError, asyncio.TimeoutError):
             if guard.expired():
                 # #3562: a game must never wait on a start without a deadline.
@@ -912,6 +921,7 @@ class MediaPlayerService:
         # #3278: tell the Music Assistant stale-start guard the room is meant
         # to be silent now, so a correction it makes is silenced again.
         self._context.audio_wanted = False
+        self._track_watch.hold_position()
         try:
             await self._hass.services.async_call(
                 "media_player",
@@ -939,6 +949,7 @@ class MediaPlayerService:
 
         """
         self._context.audio_wanted = True
+        self._track_watch.hold_position()
         try:
             await self._hass.services.async_call(
                 "media_player",
@@ -1189,6 +1200,13 @@ class MediaPlayerService:
         """
         state = self._context.state()
         return state.state if state else None
+
+    def has_left_track(self) -> bool:
+        """True once the speaker plays something other than the last song
+        Beatify started on it (#4340). The other half of the song-end signal:
+        a queue with autoplay never stops "playing".
+        """
+        return self._track_watch.left_track(self._context.state())
 
     async def verify_responsive(self) -> tuple[bool, str]:
         """
