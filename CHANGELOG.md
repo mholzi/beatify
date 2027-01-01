@@ -4,16 +4,22 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
-- Added 96 tracks to the new playlist Latin Night: Merengue, Bachata & Ballads (#4329).
+## [5.1.7-rc2] - 2027-01-01
 
-### Fixed
-
-- **Album art on Alexa speakers** (#4336): the cover of the previous song is no longer shown for the current one. Beatify waits for the speaker to report a new cover and shows the placeholder if none arrives.
-- **Preview speakers cap the timer** (#4294): with TV screen or This phone, rounds last at most 30 seconds; 45, 60 and "♪ Song" are greyed out with the reason, and a longer choice falls back to 30.
+Second candidate for 5.1.7: play the whole song, clearer speaker limits, and the right cover on Alexa.
 
 ### Added
-
 - **"♪ Song" round timer** (#4299): a new "Time to guess" choice next to the seconds, in the setup wizard, on the admin page and under "Change for the next round". The song plays to the end and the round ends once everyone has answered, or when the song ends; the host can still end it early. Phones show a ♪ instead of a countdown, the TV shows who is still thinking. The speed bonus counts as in a 60-second round, sabotage rolls Freeze or Bet instead of Timer cut, and an intro round stays a normal 15-second countdown round.
+- **Translated sensor names** (#4334): the five Beatify sensors and the "game active" binary sensor are named in your Home Assistant language. Existing installs keep their entity IDs; new installs get `sensor.beatify_*` instead of `sensor.beatify_beatify_*`. Thanks to **@the-cyberspace**.
+
+### Fixed
+- **Album art on Alexa speakers** (#4336): the cover of the previous song is no longer shown for the current one. Beatify waits for the speaker to report a new cover and shows the placeholder if none arrives.
+- **Preview speakers cap the timer** (#4294): with TV screen or This phone, rounds last at most 30 seconds; 45, 60 and "♪ Song" are greyed out with the reason, and a longer choice falls back to 30.
+- **Year-limit test after New Year** (#4331): the test reads the highest allowed year from the game instead of a fixed 2026.
+
+### Playlists
+- New playlist Latin Night: Merengue, Bachata & Ballads with 96 tracks (#4329)
+- Amor De Papel (Sentidos Opuestos) now shows 1998 (#4332)
 
 ## [5.1.7-rc1] - 2026-12-31
 
