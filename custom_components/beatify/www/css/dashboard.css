@@ -3630,6 +3630,23 @@ body.join-corner-open .playing-right-section .dashboard-leaderboard {
         gap: 40px;
     }
 }
+/* #4345: beside the corner a row is under 500 px here, and the fixed gaps,
+   paddings and side-by-side streak/rank change left the name about five
+   letters. Tighten them so the name keeps the room. */
+@media (min-width: 1200px) and (max-width: 1599px) {
+    body.join-corner-open .playing-right-section .dashboard-leaderboard .leaderboard-entry {
+        grid-template-columns: 52px minmax(0, 1fr) auto auto;
+        gap: var(--space-sm);
+        padding: 0 14px;
+    }
+    body.join-corner-open .playing-right-section .dashboard-leaderboard .entry-meta {
+        flex-direction: column;
+        gap: 2px;
+    }
+    body.join-corner-open .playing-right-section .dashboard-leaderboard .entry-change {
+        min-width: 40px;
+    }
+}
 /* The plot ends a half dot plus the gap short of the panel. */
 body.join-corner-open #dashboard-reveal {
     --guess-axis-inset-right: calc(clamp(16px, 2.2vw, 40px) + 308px);
@@ -4724,11 +4741,15 @@ body.join-corner-open #dashboard-reveal {
     border-style: dashed;
     border-color: rgba(0, 245, 255, 0.45);
 }
-/* #4341: the name gives way, "· thinking" and the badges stay whole. */
+/* #4341: the name gives way, "· thinking" and the badges stay whole.
+   #4345: a long name gets the whole first line, the suffix and badges wrap
+   under it instead of squeezing it to a few letters. */
 .leaderboard-entry.leaderboard-entry--thinking .entry-name {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.25em;
+    column-gap: 0.25em;
+    line-height: 1.15;
 }
 .leaderboard-entry--thinking .entry-name > * {
     flex: none;
@@ -4736,6 +4757,7 @@ body.join-corner-open #dashboard-reveal {
 .leaderboard-entry--thinking .entry-name > .entry-name-text {
     flex: 0 1 auto;
     min-width: 0;
+    max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
 }

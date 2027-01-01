@@ -4,6 +4,9 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+### Fixed
+- **Long names on the TV** (#4345): in a "♪ Song" round at 1280x800, "· thinking" now moves under a long name instead of squeezing it to a few letters, and the "Waiting for" line no longer leaves a gap before the comma.
+
 ## [5.1.7] - 2027-01-01
 
 Guess at your own pace, and a lobby that follows your choices.
