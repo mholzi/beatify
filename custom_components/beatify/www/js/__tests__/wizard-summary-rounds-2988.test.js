@@ -57,6 +57,8 @@ describe('the summary mode line carries the round count (#2988)', () => {
             _playlistName: (p) => p,
             chosenTitleArtistMode: titleArtist,
             chosenTitleArtistRaceMode: race,  // #3557
+            chosenTitleOnly: false,  // #4293
+            chosenTitleChoice: false,  // #4325
             chosenDifficulty: 'normal',
             chosenDuration: 45,
             chosenMaxRounds: maxRounds,

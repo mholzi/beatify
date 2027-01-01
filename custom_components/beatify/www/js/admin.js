@@ -1505,6 +1505,10 @@ function buildGameOptionsPayload() {
         // #3557: sent explicitly either way, so a lobby patch can switch the
         // race off again; it only counts under Title & Artist.
         title_artist_race_mode: !!(adminState.titleArtistModeEnabled && adminState.titleArtistRaceModeEnabled),
+        title_only_mode: !!(adminState.titleArtistModeEnabled && adminState.titleOnlyModeEnabled),  // #4293
+        // #4325: tiles and the live race exclude each other.
+        title_artist_choice_mode: !!(adminState.titleArtistModeEnabled && adminState.titleArtistChoiceModeEnabled
+            && !adminState.titleArtistRaceModeEnabled),
         rampup_order_enabled: adminState.rampupOrderEnabled,  // Issue #1726
         finale_double_enabled: adminState.finaleDoubleEnabled,  // Issue #1725
         finale_tiebreaker_enabled: adminState.finaleTiebreakerEnabled,  // Issue #1725

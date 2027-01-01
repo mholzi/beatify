@@ -88,7 +88,9 @@
         "intro": "sommige rondes spelen alleen de intro",
         "rampup": "de nummers gaan van makkelijk naar moeilijk",
         "titleArtistRace": "jullie racen om titel en artiest, de eerste goede gok wint",
-        "durationSong": "elk nummer speelt tot het einde en de ronde wacht op iedereen"
+        "durationSong": "elk nummer speelt tot het einde en de ronde wacht op iedereen",
+        "titleOnly": "je raadt de songtitel in plaats van het jaar",
+        "titleOnlyRace": "jullie racen om de songtitel en het eerste goede antwoord wint"
       }
     },
     "qrLibraryMissing": "QR-codebibliotheek niet geladen"
@@ -982,7 +984,16 @@
     "timerSong": "Nummer",
     "timerSongAria": "Heel nummer: de ronde eindigt zodra iedereen heeft geantwoord",
     "timerSongHint": "Nummer: het nummer speelt tot het einde, de ronde eindigt zodra iedereen heeft geantwoord.",
-    "timerPreviewCap": "Tv-scherm en Deze telefoon spelen fragmenten van 30 seconden, dus een ronde duurt daar hooguit 30 s."
+    "timerPreviewCap": "Tv-scherm en Deze telefoon spelen fragmenten van 30 seconden, dus een ronde duurt daar hooguit 30 s.",
+    "playersEnter": "Wat vullen spelers in?",
+    "enterBoth": "Titel + Artiest",
+    "enterTitleOnly": "Alleen titel",
+    "enterType": "Typen",
+    "enterChoose": "Kiezen",
+    "titleOnlyAutoHint": "Alle nummers zijn van één artiest, dus alleen de titel wordt gevraagd.",
+    "chooseBlockedByRace": "Kiezen gaat niet samen met de live race.",
+    "raceBlockedByChoose": "De live race gaat niet samen met Kiezen.",
+    "titleOnlyRaceHint": "Onbeperkt raden, live zichtbaar voor iedereen. Wie als eerste de titel noemt, wint 10 punten."
   },
   "analyticsDashboard": {
     "title": "Beatify Analytics",
@@ -1537,7 +1548,10 @@
       "modeLineComeback": "steal voor het achterste derde",
       "modeLineBetScaling": "inzetten betalen meer op Moeilijk",
       "modeLineSabotage": "één token per speler",
-      "timerSongHint": "Het nummer speelt tot het einde. De ronde eindigt zodra iedereen heeft geantwoord."
+      "timerSongHint": "Het nummer speelt tot het einde. De ronde eindigt zodra iedereen heeft geantwoord.",
+      "taChoiceScoring": "Titel 10 · Artiest 5",
+      "titleOnlyScoring": "Titel 10 · Deels 5",
+      "titleOnlyTileScoring": "Titel 10"
     },
     "done": {
       "badge": "KLAAR OM TE SPELEN",

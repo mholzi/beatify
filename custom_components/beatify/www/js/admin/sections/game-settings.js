@@ -363,6 +363,23 @@ export function setupGameSettings(opts = {}) {
         saveGameSettings();
     });
 
+    // #4293 / #4325: "What do players enter?"
+    document.querySelectorAll('.chip[data-ta-only]').forEach(chip => {
+        chip.addEventListener('click', function() {
+            adminState.titleOnlyModeEnabled = this.dataset.taOnly === 'title';
+            _dropTitleOnlyAuto();
+            syncTitleArtistModeUI();
+            saveGameSettings();
+        });
+    });
+    document.querySelectorAll('.chip[data-ta-input]').forEach(chip => {
+        chip.addEventListener('click', function() {
+            adminState.titleArtistChoiceModeEnabled = this.dataset.taInput === 'choose';
+            syncTitleArtistModeUI();
+            saveGameSettings();
+        });
+    });
+
     // Provider chips (Music Service)
     document.querySelectorAll('.chip[data-provider]').forEach(chip => {
         chip.addEventListener('click', function() {
@@ -540,6 +557,15 @@ export async function loadSavedSettings() {
             }
             syncTitleArtistModeUI();
 
+            // #4293 / #4325: what players enter
+            if (typeof settings.titleOnlyMode === 'boolean') {
+                adminState.titleOnlyModeEnabled = settings.titleOnlyMode;
+            }
+            if (typeof settings.titleArtistChoiceMode === 'boolean') {
+                adminState.titleArtistChoiceModeEnabled = settings.titleArtistChoiceMode;
+            }
+            syncTitleArtistModeUI();
+
             // Apply provider
             if (settings.provider) {
                 adminState.selectedProvider = settings.provider;
@@ -582,6 +608,8 @@ export function saveGameSettings(lobbyPatch = {}) {
             closestWinsMode: adminState.closestWinsModeEnabled,  // Issue #442
             titleArtistMode: adminState.titleArtistModeEnabled,  // #1180
             titleArtistRaceMode: adminState.titleArtistRaceModeEnabled,  // #3557
+            titleOnlyMode: adminState.titleOnlyModeEnabled,  // #4293
+            titleArtistChoiceMode: adminState.titleArtistChoiceModeEnabled,  // #4325
             rampupOrder: adminState.rampupOrderEnabled,  // Issue #1726
             finaleDouble: adminState.finaleDoubleEnabled,  // Issue #1725
             finaleTiebreaker: adminState.finaleTiebreakerEnabled,  // Issue #1725
@@ -655,6 +683,37 @@ export function updateGameSettingsSummary() {
     summary.textContent = `${difficultyLabels[adminState.selectedDifficulty] || 'Normal'} • ${roundTimerLabel(adminState.selectedDuration)} • ${String(adminState.selectedLanguage || 'en').toUpperCase()}${taIcon}${artistIcon}${movieIcon}${introIcon}${closestIcon}${rampupIcon}${finaleDoubleIcon}${finaleTbIcon}${comebackIcon}${betScalingIcon}${sabotageIcon}`;
 }
 
+/** #4293: a pick made here is the host's own, not the playlist's. */
+function _dropTitleOnlyAuto() {
+    try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_GAME_SETTINGS) || '{}') || {};
+        s.titleOnlyAuto = false;
+        localStorage.setItem(STORAGE_GAME_SETTINGS, JSON.stringify(s));
+    } catch (e) { /* private mode */ }
+}
+
+/** #4293 / #4325: chips of "What do players enter?", race and tiles exclusive. */
+function _syncPlayersEnterUI() {
+    const race = !!adminState.titleArtistRaceModeEnabled;
+    if (race) adminState.titleArtistChoiceModeEnabled = false;
+    const only = !!adminState.titleOnlyModeEnabled;
+    const choice = !!adminState.titleArtistChoiceModeEnabled;
+    const mark = (chip, on) => {
+        chip.classList.toggle('chip--active', on);
+        chip.setAttribute('aria-pressed', String(on));
+    };
+    document.querySelectorAll('.chip[data-ta-only]').forEach(
+        (c) => mark(c, (c.dataset.taOnly === 'title') === only));
+    document.querySelectorAll('.chip[data-ta-input]').forEach((c) => {
+        mark(c, (c.dataset.taInput === 'choose') === choice);
+        c.disabled = race && c.dataset.taInput === 'choose';
+    });
+    const raceToggle = document.getElementById('title-artist-race-toggle');
+    if (raceToggle) raceToggle.disabled = choice;
+    document.getElementById('ta-choose-blocked')?.classList.toggle('hidden', !race);
+    document.getElementById('ta-race-blocked')?.classList.toggle('hidden', !choice);
+}
+
 /**
  * #1180: Title & Artist mode replaces the year round, so the year-only
  * bonuses (artist challenge, movie quiz, intro, closest wins) have nothing to
@@ -678,6 +737,7 @@ export function syncTitleArtistModeUI() {
     }
     var raceToggleEl = document.getElementById('title-artist-race-toggle');
     if (raceToggleEl) raceToggleEl.checked = !!adminState.titleArtistRaceModeEnabled;
+    _syncPlayersEnterUI();
     // #1180: only the truly-incompatible modes are hidden in TA mode. Movie
     // quiz and intro mode are compatible bonuses, so they stay available.
     var ids = ['artist-challenge-toggle', 'closest-wins-toggle'];
@@ -698,12 +758,17 @@ export function syncTitleArtistModeUI() {
     if (taSummary) {
         taSummary.classList.toggle('hidden', !adminState.titleArtistModeEnabled);
         // #3557: a race pays 10 + 10 to the first correct guess, no partials.
-        var raceScoring = adminState.titleArtistRaceModeEnabled;
-        var summaryKey = raceScoring ? 'wizard.step4.taRaceScoring' : 'wizard.step4.taScoring';
-        taSummary.setAttribute('data-i18n', summaryKey);
-        taSummary.textContent = raceScoring
-            ? tr(summaryKey, 'Title 10 · Artist 10 · first correct guess wins')
-            : tr(summaryKey, 'Title 10 · Artist 5 · Partial 5/3');
+        var race = adminState.titleArtistRaceModeEnabled;
+        var choice = adminState.titleArtistChoiceModeEnabled;
+        var scoring = race ? ['wizard.step4.taRaceScoring', 'Title 10 · Artist 10 · first correct guess wins']
+            : choice ? ['wizard.step4.taChoiceScoring', 'Title 10 · Artist 5']
+            : ['wizard.step4.taScoring', 'Title 10 · Artist 5 · Partial 5/3'];
+        if (adminState.titleOnlyModeEnabled) {
+            scoring = (race || choice) ? ['wizard.step4.titleOnlyTileScoring', 'Title 10']
+                : ['wizard.step4.titleOnlyScoring', 'Title 10 · Partial 5'];
+        }
+        taSummary.setAttribute('data-i18n', scoring[0]);
+        taSummary.textContent = tr(scoring[0], scoring[1]);
     }
     // #3557: the race switch only exists under Title & Artist.
     var raceGroup = document.getElementById('title-artist-race-group');

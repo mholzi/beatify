@@ -4,6 +4,9 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+### Added
+- **Tiles and Title only in Title & Artist** (#4325, #4293): players can choose the title and artist from tiles instead of typing, and the artist can be left out. Title only switches itself on when every selected song is by one artist. Thanks to **@Dingosworld** for asking.
+
 ### Fixed
 - **Long names on the TV** (#4345): in a "♪ Song" round at 1280x800, "· thinking" now moves under a long name instead of squeezing it to a few letters, and the "Waiting for" line no longer leaves a gap before the comma.
 

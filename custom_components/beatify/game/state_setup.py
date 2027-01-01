@@ -360,6 +360,8 @@ class GameSetupMixin(GameStateBase):
             movie_quiz_enabled=opts.movie_quiz_enabled,
             title_artist_mode=opts.title_artist_mode,
             title_artist_race_mode=opts.title_artist_race_mode,
+            title_only_mode=opts.title_only_mode,
+            title_artist_choice_mode=opts.title_artist_choice_mode,
         )
 
         # #1725: runtime bookkeeping for the tiebreaker playoff — not an
@@ -880,6 +882,8 @@ class GameSetupMixin(GameStateBase):
             movie_quiz_enabled=options.movie_quiz_enabled,
             title_artist_mode=options.title_artist_mode,
             title_artist_race_mode=options.title_artist_race_mode,
+            title_only_mode=options.title_only_mode,
+            title_artist_choice_mode=options.title_artist_choice_mode,
         )
         self._playlist_manager = manager
         self.total_rounds = manager.get_total_count()

@@ -241,6 +241,11 @@ class GameStateSerializer:
             # Race variant: live buzzer, first-correct-wins (player UI renders the
             # live feed + repeated-guess input instead of the single-shot form).
             "title_artist_race_mode": gs.title_artist_race_mode,
+            # #4293 / #4325: settings, never answers.
+            "title_only_mode": gs.title_artist_mode and gs.title_only_mode,
+            "title_artist_choice_mode": gs.title_artist_mode
+            and gs.title_artist_choice_mode
+            and not gs.title_artist_race_mode,
             "is_intro_round": gs.is_intro_round,
             "intro_stopped": gs.intro_stopped,
             "intro_splash_pending": gs.intro_splash_pending,

@@ -115,6 +115,24 @@ class ChallengeMixin(GameStateBase):
         self._challenge_manager.title_artist_race_mode = value
 
     @property
+    def title_only_mode(self) -> bool:
+        """Whether Title & Artist asks for the title only (#4293)."""
+        return self._challenge_manager.title_only_mode
+
+    @title_only_mode.setter
+    def title_only_mode(self, value: bool) -> None:
+        self._challenge_manager.title_only_mode = value
+
+    @property
+    def title_artist_choice_mode(self) -> bool:
+        """Whether players pick from tiles instead of typing (#4325)."""
+        return self._challenge_manager.title_artist_choice_mode
+
+    @title_artist_choice_mode.setter
+    def title_artist_choice_mode(self, value: bool) -> None:
+        self._challenge_manager.title_artist_choice_mode = value
+
+    @property
     def title_artist_challenge(self) -> Any:
         """Current title/artist challenge state (Issue #1180)."""
         return self._challenge_manager.title_artist_challenge

@@ -273,6 +273,7 @@ describe('the wizard markup and persistence (#3152)', () => {
                 'let chosenLanguage = "en", chosenArtistChallenge = true, chosenMovieQuiz = true;',
                 'let chosenIntroMode = false, chosenClosestWins = false, chosenSuddenDeath = false;',
                 'let chosenTitleArtistMode = false, chosenTitleArtistRaceMode = false;',
+                'let chosenTitleOnly = false, chosenTitleOnlyAuto = false, chosenTitleChoice = false;',
                 'let chosenRampupOrder = false, chosenFinaleDouble = false;',
                 'let chosenFinaleTiebreaker = false, chosenComebackToken = false, chosenBetScaling = false;',
                 'let chosenSabotage = false, chosenSabotageRefill = false, chosenArtistPenalty = false;',

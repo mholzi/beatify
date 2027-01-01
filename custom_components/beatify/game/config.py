@@ -265,6 +265,10 @@ class GameOptions:
     #: #3557: Title & Artist as a live race — unlimited attempts, the first
     #: correct guess of each field wins it. Implies ``title_artist_mode``.
     title_artist_race_mode: bool = False
+    #: #4293: Title & Artist asks for the title only.
+    title_only_mode: bool = False
+    #: #4325: pick title and artist from tiles. A race wins over it.
+    title_artist_choice_mode: bool = False
 
     # --- Round flow (owned by RoundManager) ----------------------------
     #: Issue #23: intro mode (~20% random rounds).

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import random
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -23,7 +24,10 @@ from custom_components.beatify.game.text_match import (
     STATUS_FUZZY,
     STATUS_NEAR_MISS,
     STATUS_SKIPPED,
+    STATUS_WRONG,
     classify_field,
+    display_title,
+    normalize,
 )
 
 # Status stored on a near-miss field once a community vote / host override
@@ -180,6 +184,47 @@ class TitleArtistChallenge:
     overrides: dict[str, bool] = field(default_factory=dict)
     resolved: bool = False
 
+    # #4293: only the title is asked for; the artist takes no input and pays 0.
+    title_only: bool = False
+    # #4325: tiles to pick from instead of typing. None = text input for that
+    # field (typed mode, or fewer than two distinct options this round).
+    title_options: list[str] | None = None
+    artist_options: list[str] | None = None
+    correct_title_option: str | None = None
+
+    def classify(self, field_name: str, guess: str) -> str:
+        """Classify one submitted field (#4293, #4325).
+
+        A tile pick is right or wrong, never a near miss: two offered titles
+        may share a word, and that must not go to the room's vote.
+        """
+        if field_name == "artist" and self.title_only:
+            return STATUS_SKIPPED
+        truth = self.correct_title if field_name == "title" else self.correct_artist
+        options = self.title_options if field_name == "title" else self.artist_options
+        if not options:
+            return classify_field(guess, truth)
+        if not guess or not guess.strip():
+            return STATUS_SKIPPED
+        accepted = [truth]
+        if field_name == "title" and self.correct_title_option:
+            accepted.append(self.correct_title_option)
+        picked = normalize(guess[:MAX_GUESS_LEN])
+        if any(picked == normalize(value) for value in accepted):
+            return STATUS_EXACT
+        return STATUS_WRONG
+
+    def choice_dict(self) -> dict[str, Any]:
+        """The title-only flag and the tiles, only the keys that are set."""
+        payload: dict[str, Any] = {}
+        if self.title_only:
+            payload["title_only"] = True
+        if self.title_options:
+            payload["title_options"] = list(self.title_options)
+        if self.artist_options:
+            payload["artist_options"] = list(self.artist_options)
+        return payload
+
     # --- Race mode (live buzzer variant) -------------------------------------
     # When True this round runs as a first-correct-wins race: unlimited attempts,
     # a live guess feed, and the first player to land each field banks the points
@@ -219,6 +264,8 @@ class TitleArtistChallenge:
         """
         if field_name == "title":
             return self.title_winner is not None or not self.correct_title.strip()
+        if self.title_only:
+            return True
         return self.artist_winner is not None or not self.correct_artist.strip()
 
     def race_complete(self) -> bool:
@@ -410,6 +457,116 @@ def build_artist_options(song: dict[str, Any]) -> list[str] | None:
 
 
 # ------------------------------------------------------------------
+# Title & Artist tiles (#4325)
+# ------------------------------------------------------------------
+
+#: Tiles per field, the right answer included.
+CHOICE_OPTION_COUNT = 4
+#: Wrong titles preferably come from this many years around the song's year.
+CHOICE_YEAR_WINDOW = 5
+
+# Where the primary artist ends: "A feat. B", "A ft. B", "A & B", "A with B".
+_SECOND_ARTIST_RE = re.compile(
+    r"\s+(?:&|with\b|feat\b\.?|ft\b\.?|featuring\b)"
+    r"|\s*[(\[](?:with|feat|ft|featuring)\b",
+    re.IGNORECASE,
+)
+
+
+def primary_artist(artist: Any) -> str:
+    """Return the first-named artist ("" when there is none)."""
+    if not isinstance(artist, str):
+        return ""
+    return _SECOND_ARTIST_RE.split(artist.strip(), maxsplit=1)[0].strip()
+
+
+def _option_key(value: str) -> str:
+    """Two options with the same key look like the same answer."""
+    return normalize(value) or value.casefold()
+
+
+def _pick_options(
+    correct: str, preferred: list[str], fallback: list[str]
+) -> list[str] | None:
+    """Shuffle ``correct`` with up to three distinct wrong answers.
+
+    ``preferred`` is used up before ``fallback``. None when there is no wrong
+    answer at all: a single tile would give the round away.
+    """
+    if not correct:
+        return None
+    options = [correct]
+    seen = {_option_key(correct)}
+    for source in (preferred, fallback):
+        for value in random.sample(source, len(source)):
+            if len(options) >= CHOICE_OPTION_COUNT:
+                break
+            key = _option_key(value)
+            if key not in seen:
+                seen.add(key)
+                options.append(value)
+    if len(options) < 2:
+        return None
+    random.shuffle(options)
+    return options
+
+
+def _other_songs(
+    song: dict[str, Any], pool: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """The other songs of the playlist ``song`` came from."""
+    source = song.get("_playlist_source")
+    return [s for s in pool if s is not song and s.get("_playlist_source") == source]
+
+
+def _text(value: Any) -> str:
+    return value.strip() if isinstance(value, str) else ""
+
+
+def build_title_choices(
+    song: dict[str, Any], pool: list[dict[str, Any]]
+) -> tuple[list[str] | None, str]:
+    """Return ``(title tiles or None, the right tile's text)`` for ``song``."""
+    title = _text(song.get("title"))
+    correct = display_title(title) if title else ""
+    year = song.get("year")
+    near: list[str] = []
+    other: list[str] = []
+    for entry in _other_songs(song, pool):
+        name = _text(entry.get("title"))
+        if not name:
+            continue
+        their_year = entry.get("year")
+        close = (
+            isinstance(year, int)
+            and isinstance(their_year, int)
+            and abs(year - their_year) <= CHOICE_YEAR_WINDOW
+        )
+        (near if close else other).append(display_title(name))
+    return _pick_options(correct, near, other), correct
+
+
+def build_artist_choices(
+    song: dict[str, Any], pool: list[dict[str, Any]]
+) -> list[str] | None:
+    """Artist tiles: ``alt_artists`` first, then the playlist's other artists."""
+    artist = _text(song.get("artist"))
+    own = primary_artist(artist).casefold()
+
+    def _others(values: list[Any]) -> list[str]:
+        return [
+            v for v in map(_text, values) if v and primary_artist(v).casefold() != own
+        ]
+
+    alt = song.get("alt_artists")
+    return _pick_options(
+        artist,
+        _others(alt if isinstance(alt, list) else []),
+        _others([s.get("artist") for s in _other_songs(song, pool)]),
+    )
+
+
+# ------------------------------------------------------------------
 # ChallengeManager
 # ------------------------------------------------------------------
 
@@ -434,6 +591,12 @@ class ChallengeManager:
         # challenge built), so it is never enabled on its own.
         self.title_artist_race_mode: bool = False
         self.title_artist_challenge: TitleArtistChallenge | None = None
+        # #4293 / #4325: Title only, and picking tiles instead of typing. Both
+        # only count while title_artist_mode is on.
+        self.title_only_mode: bool = False
+        self.title_artist_choice_mode: bool = False
+        # The game's songs, for wrong answers. Set before each round.
+        self.song_pool: list[dict[str, Any]] = []
 
     # ------------------------------------------------------------------
     # Configuration
@@ -446,6 +609,8 @@ class ChallengeManager:
         movie_quiz_enabled: bool = True,
         title_artist_mode: bool = False,
         title_artist_race_mode: bool = False,
+        title_only_mode: bool = False,
+        title_artist_choice_mode: bool = False,
     ) -> None:
         """
         Set challenge configuration for a new game.
@@ -456,6 +621,9 @@ class ChallengeManager:
             title_artist_mode: Whether title/artist guessing replaces the year guess
             title_artist_race_mode: Whether the title/artist round runs as a live
                 first-correct-wins race. Implies title_artist_mode.
+            title_only_mode: Ask for the title only (#4293)
+            title_artist_choice_mode: Pick from tiles instead of typing (#4325).
+                A race wins over it.
 
         """
         # Race mode is a variant of title/artist mode — it still needs the
@@ -479,6 +647,8 @@ class ChallengeManager:
 
         self.title_artist_mode = title_artist_mode
         self.title_artist_challenge = None
+        self.title_only_mode = title_only_mode
+        self.title_artist_choice_mode = title_artist_choice_mode
 
     def reset(self) -> None:
         """Reset challenge state (for game reset / end)."""
@@ -492,6 +662,9 @@ class ChallengeManager:
         self.title_artist_challenge = None
         self.title_artist_mode = False
         self.title_artist_race_mode = False
+        self.title_only_mode = False
+        self.title_artist_choice_mode = False
+        self.song_pool = []
 
     # ------------------------------------------------------------------
     # Round initialization
@@ -530,14 +703,23 @@ class ChallengeManager:
         artist = song.get("artist", "")
         artist = artist.strip() if isinstance(artist, str) else ""
 
-        return TitleArtistChallenge(
+        challenge = TitleArtistChallenge(
             correct_title=title,
             correct_artist=artist,
             guesses={},
             votes={},
             overrides={},
             race_mode=self.title_artist_race_mode,
+            title_only=self.title_only_mode,
         )
+        if self.title_artist_choice_mode and not self.title_artist_race_mode:
+            options, correct = build_title_choices(song, self.song_pool)
+            challenge.title_options = options
+            if options:
+                challenge.correct_title_option = correct
+            if not self.title_only_mode:
+                challenge.artist_options = build_artist_choices(song, self.song_pool)
+        return challenge
 
     def _init_artist_challenge(self, song: dict[str, Any]) -> ArtistChallenge | None:
         """
@@ -782,10 +964,10 @@ class ChallengeManager:
         if not self.title_artist_challenge:
             raise ValueError("No title/artist challenge active")
 
-        title_status = classify_field(title, self.title_artist_challenge.correct_title)
-        artist_status = classify_field(
-            artist, self.title_artist_challenge.correct_artist
-        )
+        if self.title_artist_challenge.title_only:
+            artist = ""
+        title_status = self.title_artist_challenge.classify("title", title)
+        artist_status = self.title_artist_challenge.classify("artist", artist)
 
         self.title_artist_challenge.guesses[player_name] = {
             "title": title,
@@ -827,6 +1009,8 @@ class ChallengeManager:
             raise ValueError("No title/artist challenge active")
 
         ch = self.title_artist_challenge
+        if ch.title_only:
+            artist = ""
         result: dict[str, Any] = {
             "title_status": STATUS_SKIPPED,
             "artist_status": STATUS_SKIPPED,
@@ -1134,6 +1318,9 @@ class ChallengeManager:
         title_status = self.title_artist_status(player_name, "title")
         artist_status = self.title_artist_status(player_name, "artist")
         full = (STATUS_EXACT, STATUS_FUZZY)
+        challenge = self.title_artist_challenge
+        if challenge and challenge.title_only:
+            artist_status = title_status
         if title_status == STATUS_EXACT and artist_status == STATUS_EXACT:
             return "exact"
         if title_status in full or artist_status in full:
@@ -1180,6 +1367,8 @@ class ChallengeManager:
             "feed": feed,
             "points": {"title": TITLE_RACE_POINTS, "artist": ARTIST_RACE_POINTS},
         }
+        if ch.title_only:
+            payload["title_only"] = True
         if include_answer:
             payload["correct_title"] = ch.correct_title
             payload["correct_artist"] = ch.correct_artist
@@ -1236,7 +1425,10 @@ class ChallengeManager:
             return None
 
         if not include_answer:
-            payload: dict[str, Any] = {"active": True}
+            payload: dict[str, Any] = {
+                "active": True,
+                **self.title_artist_challenge.choice_dict(),
+            }
             # Race mode broadcasts a live view mid-round: the guess feed and who
             # has solved each field so far — but never the correct answer yet.
             if self.title_artist_challenge.race_mode:
@@ -1247,6 +1439,7 @@ class ChallengeManager:
             # Race mode has no per-player near-miss results / vote cards; the
             # REVEAL just shows the answer and who won each field.
             return {
+                **self.title_artist_challenge.choice_dict(),
                 "correct_title": self.title_artist_challenge.correct_title,
                 "correct_artist": self.title_artist_challenge.correct_artist,
                 "results": [],
@@ -1267,7 +1460,13 @@ class ChallengeManager:
             }
             for name, g in self.title_artist_challenge.guesses.items()
         ]
+        payload = self.title_artist_challenge.choice_dict()
+        if self.title_artist_challenge.correct_title_option:
+            payload["correct_title_option"] = (
+                self.title_artist_challenge.correct_title_option
+            )
         return {
+            **payload,
             "correct_title": self.title_artist_challenge.correct_title,
             "correct_artist": self.title_artist_challenge.correct_artist,
             "results": results,

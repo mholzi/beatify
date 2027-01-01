@@ -560,7 +560,7 @@ class TtsAnnouncerMixin(GameStateBase):
             winner = challenge.title_winner
             if (
                 winner
-                and winner == challenge.artist_winner
+                and (challenge.title_only or winner == challenge.artist_winner)
                 and self._tts_announce_exact_guess
             ):
                 frags.append(tts_phrases.phrase(lang, "exact", names=winner))
@@ -583,6 +583,9 @@ class TtsAnnouncerMixin(GameStateBase):
             guess = guesses.get(p.name) or {}
             title_status = guess.get("title_status")
             artist_status = guess.get("artist_status")
+            # #4293: title only — the title alone is the whole answer.
+            if getattr(challenge, "title_only", False):
+                artist_status = title_status
             if title_status in right and artist_status in right:
                 both.append(p.name)
             if title_status in right or artist_status in right:

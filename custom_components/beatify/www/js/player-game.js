@@ -1216,7 +1216,9 @@ export function initYearSelector() {
                     e.preventDefault();
                     // #3557: in a race Enter sends the guess straight away;
                     // the one-shot mode keeps the hop to the artist field.
-                    if (titleArtistRaceMode) {
+                    // #4293: with no artist field, Enter sends too.
+                    var artistField = document.getElementById('ta-artist-field');
+                    if (titleArtistRaceMode || (artistField && artistField.classList.contains('hidden'))) {
                         handleTitleArtistSubmit();
                     } else if (artistInput) {
                         artistInput.focus();
@@ -1645,6 +1647,8 @@ export function renderTitleArtistInput(data) {
 
     if (!on) { _hideRacePanel(); return; }
 
+    _renderTaFields(data);  // #4293 / #4325
+
     // Relabel the submit button (still id=submit-btn, reused). Only while not
     // already submitted/locked, so we don't stomp the "Waiting for others" copy.
     // A race never locks, so its label is always "Guess".
@@ -1662,6 +1666,68 @@ export function renderTitleArtistInput(data) {
     } else {
         _hideRacePanel();
     }
+}
+
+// #4325: this round's tile pick per field, and which fields show tiles.
+var taPick = { title: '', artist: '' };
+var taTiles = { title: false, artist: false };
+
+/**
+ * #4293 / #4325: per field, text input or tiles, and no artist at all in
+ * Title only. A repeated frame keeps the tiles and the pick.
+ * @param {Object} data - PLAYING state payload
+ */
+function _renderTaFields(data) {
+    var ta = (data && data.title_artist_challenge) || {};
+    var titleOnly = !!(ta.title_only || (data && data.title_only_mode));
+    ['title', 'artist'].forEach(function(field) {
+        var off = field === 'artist' && titleOnly;
+        var options = off ? null : ta[field + '_options'];
+        taTiles[field] = !!(options && options.length);
+        var fieldEl = document.getElementById('ta-' + field + '-field');
+        var tilesEl = document.getElementById('ta-' + field + '-tiles');
+        if (fieldEl) fieldEl.classList.toggle('hidden', off || taTiles[field]);
+        if (!tilesEl) return;
+        tilesEl.classList.toggle('hidden', !taTiles[field]);
+        if (!taTiles[field]) return;
+        var grid = tilesEl.querySelector('.arc-tiles-grid');
+        var key = JSON.stringify(options);
+        if (grid._taKey !== key) {
+            grid._taKey = key;
+            taPick[field] = '';
+            grid.innerHTML = '';
+            options.forEach(function(value) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'artist-option-btn';
+                btn.dataset.taValue = value;
+                btn.textContent = value;
+                btn.setAttribute('aria-pressed', 'false');
+                btn.addEventListener('click', function() { _pickTaTile(field, grid, value); });
+                grid.appendChild(btn);
+            });
+        }
+        if (hasSubmitted) _lockTaTiles(grid);
+    });
+    var titleInput = document.getElementById('ta-title-input');
+    if (titleInput) titleInput.setAttribute('enterkeyhint', titleOnly ? 'send' : 'next');
+}
+
+function _pickTaTile(field, grid, value) {
+    if (hasSubmitted) return;
+    taPick[field] = value;
+    Array.prototype.forEach.call(grid.children, function(btn) {
+        var on = btn.dataset.taValue === value;
+        btn.classList.toggle('is-selected', on);
+        btn.setAttribute('aria-pressed', String(on));
+    });
+}
+
+function _lockTaTiles(grid) {
+    Array.prototype.forEach.call(grid.children, function(btn) {
+        btn.disabled = true;
+        btn.classList.add('is-disabled');
+    });
 }
 
 /** The two "+N" badges on the Title & Artist input labels (title, artist). */
@@ -1748,6 +1814,9 @@ export function handleTitleArtistSubmit() {
     // #3557: a field already won is locked; its leftover text is not a guess.
     var title = titleInput.disabled && titleArtistRaceMode ? '' : (titleInput.value || '').trim();
     var artist = artistInput.disabled && titleArtistRaceMode ? '' : (artistInput.value || '').trim();
+    // #4325: a field with tiles sends the picked tile.
+    if (taTiles.title) title = taPick.title;
+    if (taTiles.artist) artist = taPick.artist;
 
     if (titleArtistRaceMode && !title && !artist) return;  // nothing to send
     if (titleArtistRaceMode && submitBtn.classList.contains('is-loading')) return;  // one in flight
@@ -1789,6 +1858,10 @@ export function handleTitleArtistGuessAck(data) {
     var artistInput = document.getElementById('ta-artist-input');
     if (titleInput) titleInput.disabled = true;
     if (artistInput) artistInput.disabled = true;
+    ['title', 'artist'].forEach(function(field) {
+        var tiles = document.getElementById('ta-' + field + '-tiles');
+        if (tiles) _lockTaTiles(tiles.querySelector('.arc-tiles-grid'));
+    });
 
     var ackEl = document.getElementById('ta-input-ack');
     if (ackEl) {
@@ -1855,6 +1928,17 @@ function resetTitleArtistState() {
         ackEl.classList.add('hidden');
         ackEl.classList.remove('ta-input-ack--miss');
     }
+    // #4325: a new round starts without tiles and without a pick.
+    taPick = { title: '', artist: '' };
+    taTiles = { title: false, artist: false };
+    ['title', 'artist'].forEach(function(field) {
+        var tiles = document.getElementById('ta-' + field + '-tiles');
+        if (!tiles) return;
+        tiles.classList.add('hidden');
+        var grid = tiles.querySelector('.arc-tiles-grid');
+        grid.innerHTML = '';
+        grid._taKey = null;
+    });
     _hideRacePanel();  // #3557
 }
 

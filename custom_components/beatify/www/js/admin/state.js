@@ -68,6 +68,8 @@ export const adminState = {
     closestWinsModeEnabled: false,      // Issue #442
     titleArtistModeEnabled: false,      // #1180
     titleArtistRaceModeEnabled: false,  // #3557: live race variant of Title & Artist
+    titleOnlyModeEnabled: false,        // #4293: ask for the title only
+    titleArtistChoiceModeEnabled: false,  // #4325: pick from tiles
     rampupOrderEnabled: false,          // Issue #1726
     finaleDoubleEnabled: false,         // Issue #1725
     finaleTiebreakerEnabled: false,     // Issue #1725

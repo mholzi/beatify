@@ -2815,7 +2815,7 @@
                 };
                 raceOutcomesEl.innerHTML = '<div class="dashboard-ta-chips">' +
                     winnerChip('🎵', utils.t('titleArtist.raceTitleLabel', 'Title'), ta.race.title_winner) +
-                    winnerChip('🎤', utils.t('titleArtist.raceArtistLabel', 'Artist'), ta.race.artist_winner) +
+                    (ta.title_only ? '' : winnerChip('🎤', utils.t('titleArtist.raceArtistLabel', 'Artist'), ta.race.artist_winner)) +
                     '</div>';
                 raceOutcomesEl.classList.remove('hidden');
             }
