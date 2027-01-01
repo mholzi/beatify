@@ -4,6 +4,18 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.7] - 2027-01-01
+
+Guess at your own pace, and a lobby that follows your choices.
+
+### ♪ A round timer that lets the whole song play
+
+Pick "♪ Song" as the time to guess and nobody watches a countdown: the round ends when everyone has answered or the song is over, even if Music Assistant keeps playing. The TV shows who is still thinking. On TV screen and This phone rounds stay at 30 seconds, and the setup now says why. Thanks to **@olgru** and **@Dingosworld** for asking.
+
+### 🎵 The lobby keeps up with you
+
+Switching an open lobby to My Music plays your library. Alexa speakers show the right cover, the Beatify sensors speak your language, thanks to **@the-cyberspace**, and Latin Night joins the playlists.
+
 ## [5.1.7-rc3] - 2027-01-01
 
 Third candidate for 5.1.7: two fixes from the rc2 live test for the new "♪ Song" round.

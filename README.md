@@ -904,6 +904,10 @@ The neon dark theme is built-in and looks stunning. Custom theming is on the roa
 
 ## What's New
 
+### v5.1.7 — Whole Song ♪
+- **Let the whole song play**: a new "♪ Song" round timer ends the round when everyone has answered or the song is over, the TV shows who is still thinking, and TV screen and This phone explain their 30-second limit (#4299, #4294, #4340, #4341)
+- **A lobby that keeps up**: switching an open lobby to My Music plays your library, lobby changes are checked like a game start, Alexa speakers show the right cover, sensors are named in your language, and Latin Night joins the playlists (#4300, #4313, #4336, #4334, #4329)
+
 ### v5.1.6 — Safe and Sound 🎤
 - **Minus points for wrong artist guesses**: a new Artist Challenge option, off by default, takes 2 points for a wrong guess without ever dropping a score below 0 (#4284, #4295, #4296)
 - **A TV that just works**: any click or key turns the TV sound on, round time keeps your choice after a rematch, the closing chart shows full names, sign-in and connections shrug off bad requests, and the movie quiz shows film titles in five more languages (#4278, #4291, #4287, #4264, #4265, #4270)
