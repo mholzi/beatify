@@ -2068,14 +2068,16 @@
         }
         var wait = document.getElementById('dashboard-song-wait');
         var label = '';
+        var names = [];
         // #3557: a race has no "answered" state, so nobody is waited for.
         if (on && !data.title_artist_race_mode && utils.songWaitingNames && utils.songWaitLabel) {
-            label = utils.songWaitLabel(utils.songWaitingNames(players));
+            names = utils.songWaitingNames(players);
+            label = utils.songWaitLabel(names);
         }
         if (wait) {
             wait.classList.toggle('hidden', !on || !label);
             var namesEl = document.getElementById('dashboard-song-wait-names');
-            if (namesEl) namesEl.textContent = label;
+            if (namesEl) renderSongWaitNames(namesEl, label && names.length <= 3 ? names : [label]);
         }
         if (on) {
             var ringFill = document.getElementById('dashboard-album-ring-fill');
@@ -2084,6 +2086,33 @@
             if (timeStatEl) timeStatEl.textContent = '♪';
         }
         return on;
+    }
+
+    /**
+     * #4341: one box per waiting name, so each long name is ellipsised on its
+     * own instead of the first one pushing the others off the line. The text
+     * content stays "A, B, C".
+     *
+     * @param {Element} el - `#dashboard-song-wait-names`
+     * @param {Array<string>} items - the names, or the single count label
+     */
+    function renderSongWaitNames(el, items) {
+        el.textContent = '';
+        items.forEach(function(item, i) {
+            var box = document.createElement('span');
+            box.className = 'dashboard-song-wait__item';
+            var name = document.createElement('span');
+            name.className = 'dashboard-song-wait__name';
+            name.textContent = item;
+            box.appendChild(name);
+            if (i < items.length - 1) {
+                var sep = document.createElement('span');
+                sep.className = 'dashboard-song-wait__sep';
+                sep.textContent = ', ';
+                box.appendChild(sep);
+            }
+            el.appendChild(box);
+        });
     }
 
     /**
@@ -2289,9 +2318,13 @@
             ? '<span class="entry-thinking">· ' + utils.escapeHtml(utils.t('dashboard.thinking', 'thinking')) + '</span>'
             : '';
 
+        // #4341: on a thinking row only the name is ellipsised, not the suffix.
+        var nameHtml = utils.escapeHtml(entry.name);
+        if (opts.thinking) nameHtml = '<span class="entry-name-text">' + nameHtml + '</span>';
+
         return '<div class="leaderboard-entry ' + rankClass + ' ' + animationClass + ' ' + disconnectedClass + ' ' + eliminatedClass + (thinkingClass ? ' ' + thinkingClass : '') + '">' +
             '<span class="entry-rank">#' + entry.rank + '</span>' +
-            '<span class="entry-name">' + skullPrefix + utils.escapeHtml(entry.name) + thinkingTag + awayBadge + (opts.betBadge || '') + finalistBadge + sabotageBadge + stealBadge + artistBadge + '</span>' +
+            '<span class="entry-name">' + skullPrefix + nameHtml + thinkingTag + awayBadge + (opts.betBadge || '') + finalistBadge + sabotageBadge + stealBadge + artistBadge + '</span>' +
             '<span class="entry-meta">' +
                 streakIndicator +
                 changeIndicator +

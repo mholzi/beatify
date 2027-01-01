@@ -4,6 +4,9 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+### Fixed
+- **Waiting names on the TV in a "♪ Song" round** (#4341): every waiting player's name is shown, each shortened on its own if needed, and "· thinking" in the leaderboard is no longer cut off.
+
 ## [5.1.7-rc2] - 2027-01-01
 
 Second candidate for 5.1.7: play the whole song, clearer speaker limits, and the right cover on Alexa.
