@@ -4,6 +4,9 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+### Fixed
+- **"♪ Song" round with autoplay** (#4340): when Music Assistant goes on with similar tracks ("Don't stop the music"), the round now ends as soon as the speaker leaves the song, and the unrelated track is stopped. The same applies to "advance at song end" on the reveal.
+
 ## [5.1.7-rc2] - 2027-01-01
 
 Second candidate for 5.1.7: play the whole song, clearer speaker limits, and the right cover on Alexa.
