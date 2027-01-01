@@ -2769,11 +2769,11 @@ export function titleArtistVerdict(ta, name) {
     if (!ta) return null;
     if (ta.race) {
         var got = (ta.race.title_winner === name ? 1 : 0) + (ta.race.artist_winner === name ? 1 : 0);
-        return _taVerdictForCount(got);
+        return _taVerdictForCount(ta.title_only && got ? 2 : got);
     }
     var results = ta.results || [];
     for (var i = 0; i < results.length; i++) {
-        if (results[i].player === name) return _taOwnVerdict(results[i], !!ta.voting_open);
+        if (results[i].player === name) return _taOwnVerdict(results[i], !!ta.voting_open, ta.title_only);
     }
     return _taVerdictForCount(0);
 }
@@ -2793,11 +2793,12 @@ function _taVerdictForCount(got) {
  * @param {boolean} votingOpen - whether the community vote is still open
  * @returns {{tier:string,text:string}|null}
  */
-function _taOwnVerdict(own, votingOpen) {
+function _taOwnVerdict(own, votingOpen, titleOnly) {
     if (!own) return null;
     var GOT = { exact: 1, fuzzy: 1, near_miss_accepted: 1 };
     var ts = own.title_status;
-    var as = own.artist_status;
+    // #4293: title only, so the title is the whole answer.
+    var as = titleOnly ? ts : own.artist_status;
     if (votingOpen && (ts === 'near_miss' || as === 'near_miss')) {
         return { tier: 'pending', text: utils.t('titleArtist.verdictPending') || 'Awaiting the room’s verdict…' };
     }
@@ -2846,7 +2847,34 @@ function _renderTitleArtistRaceReveal(ta) {
     ownEl.innerHTML =
         (verdict ? '<div class="ta-verdict ta-verdict--' + verdict.tier + '">' + escapeHtml(verdict.text) + '</div>' : '') +
         row('🎵 ' + (utils.t('titleArtist.raceTitleLabel') || 'Title'), race.title_winner) +
-        row('🎤 ' + (utils.t('titleArtist.raceArtistLabel') || 'Artist'), race.artist_winner);
+        (ta.title_only ? '' : row('🎤 ' + (utils.t('titleArtist.raceArtistLabel') || 'Artist'), race.artist_winner));
+}
+
+/** One typed field of the player's own Title & Artist result. */
+function _taOwnRow(label, guess, status) {
+    return '<div class="ta-own-row">' +
+        '<span class="ta-own-label">' + escapeHtml(label) + '</span>' +
+        '<span class="ta-own-guess">' + escapeHtml(guess || '—') + '</span>' +
+        _taStatusPill(status) +
+    '</div>';
+}
+
+/**
+ * #4325: one field's tiles at reveal, styled like the Artist Challenge: the
+ * right one green, the player's own wrong pick dashed.
+ */
+function _taRevealTiles(icon, label, options, correct, pick) {
+    var tiles = options.map(function(value) {
+        var cls = 'artist-option-btn';
+        if (value === correct) cls += ' is-correct';
+        else if (value === pick) cls += ' is-wrong is-selected';
+        else cls += ' is-disabled';
+        return '<button type="button" class="' + cls + '" disabled>' + escapeHtml(value) + '</button>';
+    }).join('');
+    return '<div class="arc-tiles artist-challenge ta-tiles">' +
+        '<div class="arc-tiles-header"><span><span aria-hidden="true">' + icon + '</span> ' + escapeHtml(label) + '</span></div>' +
+        '<div class="artist-options-grid arc-tiles-grid">' + tiles + '</div>' +
+    '</div>';
 }
 
 /**
@@ -2903,28 +2931,30 @@ export function renderTitleArtistReveal(ta, currentPlayer) {
         if (results[i].player === state.playerName) { own = results[i]; break; }
     }
     if (ownEl) {
-        if (own) {
-            var verdict = _taOwnVerdict(own, !!ta.voting_open);
-            var verdictHtml = verdict
-                ? '<div class="ta-verdict ta-verdict--' + verdict.tier + '">' +
-                    escapeHtml(verdict.text) + '</div>'
-                : '';
-            ownEl.innerHTML =
-                verdictHtml +
-                '<div class="ta-own-row">' +
-                    '<span class="ta-own-label">' + escapeHtml(utils.t('titleArtist.yourTitle') || 'Your title') + '</span>' +
-                    '<span class="ta-own-guess">' + escapeHtml(own.title || '—') + '</span>' +
-                    _taStatusPill(own.title_status) +
-                '</div>' +
-                '<div class="ta-own-row">' +
-                    '<span class="ta-own-label">' + escapeHtml(utils.t('titleArtist.yourArtist') || 'Your artist') + '</span>' +
-                    '<span class="ta-own-guess">' + escapeHtml(own.artist || '—') + '</span>' +
-                    _taStatusPill(own.artist_status) +
-                '</div>';
-        } else {
-            ownEl.innerHTML = '<div class="ta-own-row ta-own-row--none">' +
+        var verdict = own ? _taOwnVerdict(own, !!ta.voting_open, ta.title_only) : null;
+        var html = verdict
+            ? '<div class="ta-verdict ta-verdict--' + verdict.tier + '">' + escapeHtml(verdict.text) + '</div>'
+            : '';
+        if (!own) {
+            html += '<div class="ta-own-row ta-own-row--none">' +
                 escapeHtml(utils.t('titleArtist.noGuess') || 'No guess this round') + '</div>';
         }
+        // #4325: tiles show the right one and the own pick; typed fields keep their row.
+        if (ta.title_options) {
+            html += _taRevealTiles('🎵', utils.t('titleArtist.titleLabel') || 'Song title',
+                ta.title_options, ta.correct_title_option, own && own.title);
+        } else if (own) {
+            html += _taOwnRow(utils.t('titleArtist.yourTitle') || 'Your title', own.title, own.title_status);
+        }
+        if (!ta.title_only) {
+            if (ta.artist_options) {
+                html += _taRevealTiles('🎤', utils.t('titleArtist.artistLabel') || 'Artist',
+                    ta.artist_options, ta.correct_artist, own && own.artist);
+            } else if (own) {
+                html += _taOwnRow(utils.t('titleArtist.yourArtist') || 'Your artist', own.artist, own.artist_status);
+            }
+        }
+        ownEl.innerHTML = html;
     }
 
     // 3) Voting cards (while open) or resolved outcomes (once decided)

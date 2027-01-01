@@ -69,6 +69,19 @@ def _strip_trailing_qualifiers(text: str) -> str:
     return stripped if stripped.strip() else text
 
 
+def display_title(text: str) -> str:
+    """Return ``text`` without version suffixes, keeping case and accents (#4325).
+
+    Same qualifiers ``normalize`` ignores for matching: "- Remastered 2011",
+    "(Live)", "feat. X". Used for the tiles players pick from.
+    """
+    result = _strip_trailing_qualifiers(text.strip())
+    result = _FEAT_RE.sub("", result)
+    result = _DASH_SUFFIX_RE.sub("", result)
+    result = _strip_trailing_qualifiers(result).strip()
+    return result or text.strip()
+
+
 def normalize(text: str) -> str:
     """Normalize a title or artist string for matching.
 

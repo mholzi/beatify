@@ -88,7 +88,9 @@
         "intro": "algunas rondas suenan solo la intro",
         "rampup": "las canciones van de fácil a difícil",
         "titleArtistRace": "competís por el título y el artista, y gana la primera respuesta correcta",
-        "durationSong": "cada canción suena hasta el final y la ronda espera a todos"
+        "durationSong": "cada canción suena hasta el final y la ronda espera a todos",
+        "titleOnly": "adivináis el título de la canción en vez del año",
+        "titleOnlyRace": "competís por el título de la canción y gana el primer acierto"
       }
     },
     "qrLibraryMissing": "Biblioteca de códigos QR no cargada"
@@ -982,7 +984,16 @@
     "timerSong": "Canción",
     "timerSongAria": "Canción entera: la ronda termina cuando todos han respondido",
     "timerSongHint": "Canción: la canción suena hasta el final y la ronda termina cuando todos han respondido.",
-    "timerPreviewCap": "Pantalla de TV y Este móvil reproducen avances de 30 segundos, así que una ronda dura como máximo 30 s."
+    "timerPreviewCap": "Pantalla de TV y Este móvil reproducen avances de 30 segundos, así que una ronda dura como máximo 30 s.",
+    "playersEnter": "¿Qué introducen los jugadores?",
+    "enterBoth": "Título + Artista",
+    "enterTitleOnly": "Solo título",
+    "enterType": "Escribir",
+    "enterChoose": "Elegir",
+    "titleOnlyAutoHint": "Todas las canciones son de un mismo artista, así que solo se pide el título.",
+    "chooseBlockedByRace": "Elegir no funciona con la carrera en directo.",
+    "raceBlockedByChoose": "La carrera en directo no funciona con Elegir.",
+    "titleOnlyRaceHint": "Intentos ilimitados, visibles en directo para todos. Quien diga primero el título gana 10 puntos."
   },
   "analyticsDashboard": {
     "title": "Estadísticas de Beatify",
@@ -1537,7 +1548,10 @@
       "modeLineComeback": "robo para el último tercio",
       "modeLineBetScaling": "las apuestas pagan más en Difícil",
       "modeLineSabotage": "una ficha por jugador",
-      "timerSongHint": "La canción suena hasta el final. La ronda termina cuando todos han respondido."
+      "timerSongHint": "La canción suena hasta el final. La ronda termina cuando todos han respondido.",
+      "taChoiceScoring": "Título 10 · Artista 5",
+      "titleOnlyScoring": "Título 10 · Parcial 5",
+      "titleOnlyTileScoring": "Título 10"
     },
     "done": {
       "badge": "LISTO PARA JUGAR",

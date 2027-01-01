@@ -20,6 +20,7 @@ from custom_components.beatify.const import (
     PROVIDER_DEFAULT,
     PROVIDER_YTMUSIC_FREE,
 )
+from custom_components.beatify.game.challenges import primary_artist
 from custom_components.beatify.providers import (
     PROVIDERS,
     catalogue_uri_fields,
@@ -815,6 +816,16 @@ async def _copy_bundled_playlists(dest_dir: Path) -> None:
         )
 
 
+def single_artist(songs: list[Any]) -> str | None:
+    """The one primary artist of a playlist, or None when there are several."""
+    names = [
+        primary_artist(s.get("artist")) if isinstance(s, dict) else "" for s in songs
+    ]
+    if len({n.casefold() for n in names}) != 1:
+        return None
+    return names[0] or None
+
+
 def validate_playlist(
     data: dict[str, Any],
     *,
@@ -1331,6 +1342,8 @@ def _discover_playlists_sync(
                     "version": data.get("version"),
                     "tags": data.get("tags", []),  # Issue #70: Tag-based filtering
                     "song_count": len(songs),
+                    # #4293: set when every song has this primary artist.
+                    "single_artist": single_artist(songs),
                     **provider_counts,
                     "is_valid": is_valid,
                     "errors": errors,

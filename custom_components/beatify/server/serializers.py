@@ -100,6 +100,8 @@ _PLAYER_VISIBLE_BASE = frozenset(
         "title_artist_mode",
         # #3557: the Race variant of Title & Artist. A setting, not an answer.
         "title_artist_race_mode",
+        "title_only_mode",
+        "title_artist_choice_mode",
         "is_intro_round",
         "intro_stopped",
         "intro_splash_pending",

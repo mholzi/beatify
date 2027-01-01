@@ -88,7 +88,9 @@
         "intro": "manche Runden spielen nur das Intro",
         "rampup": "die Songs laufen von leicht nach schwer",
         "titleArtistRace": "ihr ratet Titel und Interpret um die Wette, der erste richtige Tipp gewinnt",
-        "durationSong": "jeder Song läuft bis zum Ende und die Runde wartet auf alle"
+        "durationSong": "jeder Song läuft bis zum Ende und die Runde wartet auf alle",
+        "titleOnly": "ihr ratet den Songtitel statt des Jahres",
+        "titleOnlyRace": "ihr rennt um den Songtitel, und die erste richtige Antwort gewinnt"
       }
     },
     "qrLibraryMissing": "QR-Code-Bibliothek nicht geladen"
@@ -982,7 +984,16 @@
     "timerSong": "Song",
     "timerSongAria": "Ganzer Song: Die Runde endet, sobald alle geantwortet haben",
     "timerSongHint": "Song: Der Song läuft bis zum Ende, die Runde endet, sobald alle geantwortet haben.",
-    "timerPreviewCap": "TV-Bildschirm und Dieses Handy spielen 30-Sekunden-Vorschauen, eine Runde dauert dort höchstens 30 s."
+    "timerPreviewCap": "TV-Bildschirm und Dieses Handy spielen 30-Sekunden-Vorschauen, eine Runde dauert dort höchstens 30 s.",
+    "playersEnter": "Was geben die Spieler ein?",
+    "enterBoth": "Titel + Interpret",
+    "enterTitleOnly": "Nur Titel",
+    "enterType": "Tippen",
+    "enterChoose": "Auswählen",
+    "titleOnlyAutoHint": "Alle Songs sind von einem Interpreten, deshalb wird nur der Titel gefragt.",
+    "chooseBlockedByRace": "Auswählen geht nicht zusammen mit dem Live-Rennen.",
+    "raceBlockedByChoose": "Das Live-Rennen geht nicht zusammen mit Auswählen.",
+    "titleOnlyRaceHint": "Beliebig viele Versuche, live für alle sichtbar. Wer zuerst den Titel nennt, bekommt 10 Punkte."
   },
   "analyticsDashboard": {
     "title": "Beatify Statistik",
@@ -1537,7 +1548,10 @@
       "modeLineComeback": "Steal für das hintere Drittel",
       "modeLineBetScaling": "Wetten zahlen auf Schwer mehr",
       "modeLineSabotage": "ein Token pro Spieler",
-      "timerSongHint": "Der Song läuft bis zum Ende. Die Runde endet, sobald alle geantwortet haben."
+      "timerSongHint": "Der Song läuft bis zum Ende. Die Runde endet, sobald alle geantwortet haben.",
+      "taChoiceScoring": "Titel 10 · Interpret 5",
+      "titleOnlyScoring": "Titel 10 · Teilweise 5",
+      "titleOnlyTileScoring": "Titel 10"
     },
     "done": {
       "badge": "BEREIT ZUM SPIELEN",

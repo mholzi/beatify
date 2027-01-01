@@ -103,6 +103,7 @@ function gameOptionDefaults() {
  * option a decision rather than an omission.
  */
 const NOT_IN_SENTENCE = {
+    title_artist_choice_mode: 'how a guess is entered, not a rule; the phone shows the tiles itself',
     provider: 'where the music comes from — not a rule of the game',
     platform: 'playback routing, invisible to players',
     max_rounds: 'a cap on the pool; the sentence says the resulting round count',

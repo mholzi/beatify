@@ -88,7 +88,9 @@
         "intro": "certaines manches ne jouent que l'intro",
         "rampup": "les morceaux vont du plus facile au plus difficile",
         "titleArtistRace": "vous faites la course au titre et à l'artiste, la première bonne réponse gagne",
-        "durationSong": "chaque morceau passe jusqu’au bout et la manche attend tout le monde"
+        "durationSong": "chaque morceau passe jusqu’au bout et la manche attend tout le monde",
+        "titleOnly": "vous devinez le titre de la chanson au lieu de l'année",
+        "titleOnlyRace": "c'est la course au titre, et la première bonne réponse gagne"
       }
     },
     "qrLibraryMissing": "Bibliothèque de codes QR non chargée"
@@ -982,7 +984,16 @@
     "timerSong": "Chanson",
     "timerSongAria": "Chanson entière : la manche se termine quand tout le monde a répondu",
     "timerSongHint": "Chanson : le morceau passe jusqu’au bout, la manche se termine quand tout le monde a répondu.",
-    "timerPreviewCap": "Écran TV et Ce téléphone jouent des extraits de 30 secondes, une manche dure donc au plus 30 s."
+    "timerPreviewCap": "Écran TV et Ce téléphone jouent des extraits de 30 secondes, une manche dure donc au plus 30 s.",
+    "playersEnter": "Que saisissent les joueurs ?",
+    "enterBoth": "Titre + Artiste",
+    "enterTitleOnly": "Titre seul",
+    "enterType": "Saisir",
+    "enterChoose": "Choisir",
+    "titleOnlyAutoHint": "Toutes les chansons sont du même artiste, seul le titre est demandé.",
+    "chooseBlockedByRace": "Choisir ne fonctionne pas avec la course en direct.",
+    "raceBlockedByChoose": "La course en direct ne fonctionne pas avec Choisir.",
+    "titleOnlyRaceHint": "Essais illimités, visibles en direct par tous. Le premier qui donne le titre gagne 10 points."
   },
   "analyticsDashboard": {
     "title": "Statistiques Beatify",
@@ -1537,7 +1548,10 @@
       "modeLineComeback": "vol pour le dernier tiers",
       "modeLineBetScaling": "les mises paient plus en Difficile",
       "modeLineSabotage": "un jeton par joueur",
-      "timerSongHint": "Le morceau passe jusqu’au bout. La manche se termine quand tout le monde a répondu."
+      "timerSongHint": "Le morceau passe jusqu’au bout. La manche se termine quand tout le monde a répondu.",
+      "taChoiceScoring": "Titre 10 · Artiste 5",
+      "titleOnlyScoring": "Titre 10 · Partiel 5",
+      "titleOnlyTileScoring": "Titre 10"
     },
     "done": {
       "badge": "PRÊT À JOUER",

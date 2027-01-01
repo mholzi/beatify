@@ -273,6 +273,12 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
         # setup both see the base mode switched on.
         title_artist_race_mode = body.get("title_artist_race_mode", False) is True
         title_artist_mode = bool(title_artist_mode) or title_artist_race_mode
+        title_only_mode = body.get("title_only_mode", False) is True  # #4293
+        # #4325: tiles and the live race exclude each other; the race wins.
+        title_artist_choice_mode = (
+            body.get("title_artist_choice_mode", False) is True
+            and not title_artist_race_mode
+        )
         rampup_order_enabled = bool(
             body.get("rampup_order_enabled", False)
         )  # Issue #1726
@@ -479,6 +485,8 @@ class StartGameView(RateLimitMixin, HomeAssistantView):
             sudden_death_mode=sudden_death_mode,  # Issue #827
             title_artist_mode=title_artist_mode,  # #1180
             title_artist_race_mode=title_artist_race_mode,  # #3557
+            title_only_mode=title_only_mode,  # #4293
+            title_artist_choice_mode=title_artist_choice_mode,  # #4325
             rampup_order_enabled=rampup_order_enabled,  # Issue #1726
             finale_double_enabled=finale_double_enabled,  # Issue #1725
             finale_tiebreaker_enabled=finale_tiebreaker_enabled,  # Issue #1725

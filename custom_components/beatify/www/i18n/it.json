@@ -88,7 +88,9 @@
         "intro": "in alcuni turni si sente solo l'intro",
         "rampup": "i brani vanno dal più facile al più difficile",
         "titleArtistRace": "fate a gara su titolo e artista, vince la prima risposta giusta",
-        "durationSong": "ogni brano suona fino alla fine e il turno aspetta tutti"
+        "durationSong": "ogni brano suona fino alla fine e il turno aspetta tutti",
+        "titleOnly": "indovinate il titolo della canzone invece dell'anno",
+        "titleOnlyRace": "gareggiate per il titolo della canzone e vince la prima risposta giusta"
       }
     },
     "qrLibraryMissing": "Libreria dei codici QR non caricata"
@@ -982,7 +984,16 @@
     "timerSong": "Canzone",
     "timerSongAria": "Canzone intera: il turno finisce quando tutti hanno risposto",
     "timerSongHint": "Canzone: il brano suona fino alla fine, il turno finisce quando tutti hanno risposto.",
-    "timerPreviewCap": "Schermo TV e Questo telefono riproducono anteprime di 30 secondi, quindi un turno dura al massimo 30 s."
+    "timerPreviewCap": "Schermo TV e Questo telefono riproducono anteprime di 30 secondi, quindi un turno dura al massimo 30 s.",
+    "playersEnter": "Cosa inseriscono i giocatori?",
+    "enterBoth": "Titolo + Artista",
+    "enterTitleOnly": "Solo titolo",
+    "enterType": "Scrivi",
+    "enterChoose": "Scegli",
+    "titleOnlyAutoHint": "Tutte le canzoni sono dello stesso artista, quindi si chiede solo il titolo.",
+    "chooseBlockedByRace": "Scegli non funziona con la gara dal vivo.",
+    "raceBlockedByChoose": "La gara dal vivo non funziona con Scegli.",
+    "titleOnlyRaceHint": "Tentativi illimitati, visibili a tutti in diretta. Il primo che dice il titolo vince 10 punti."
   },
   "analyticsDashboard": {
     "title": "Statistiche Beatify",
@@ -1537,7 +1548,10 @@
       "modeLineComeback": "un Ruba per l’ultimo terzo",
       "modeLineBetScaling": "le puntate pagano di più su Difficile",
       "modeLineSabotage": "un gettone per giocatore",
-      "timerSongHint": "Il brano suona fino alla fine. Il turno finisce quando tutti hanno risposto."
+      "timerSongHint": "Il brano suona fino alla fine. Il turno finisce quando tutti hanno risposto.",
+      "taChoiceScoring": "Titolo 10 · Artista 5",
+      "titleOnlyScoring": "Titolo 10 · Parziale 5",
+      "titleOnlyTileScoring": "Titolo 10"
     },
     "done": {
       "badge": "PRONTI A GIOCARE",

@@ -14088,6 +14088,12 @@ body.is-ingame .player-header { display: none; }
     transform: translateY(1px);
     box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
 }
+/* #4325: the picked Title & Artist tile, until the reveal. */
+.arc-tiles-grid .artist-option-btn.is-selected:not(.is-wrong) {
+    border-color: var(--color-accent-secondary);
+    color: var(--color-accent-secondary);
+    background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(0, 245, 255, 0.05));
+}
 .arc-tiles-grid .artist-option-btn.is-loading {
     background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(0, 245, 255, 0.05));
     border-color: var(--color-accent-secondary);
@@ -14119,6 +14125,16 @@ body.is-ingame .player-header { display: none; }
 @media (prefers-reduced-motion: reduce) {
     .arc-tiles-grid .artist-option-btn.is-loading { animation: none; }
 }
+
+/* #4325: long titles wrap inside their tile, and the locked pick stays bright. */
+.ta-tiles.arc-tiles { margin: 0; }
+.ta-tiles .artist-option-btn { min-width: 0; overflow-wrap: anywhere; }
+/* DESIGN.md: a wrong tile is dimmed and dashed; the dashes need to show. */
+.ta-tiles .artist-option-btn.is-wrong.is-selected { background: var(--color-dark-surface); border-color: var(--color-text-neon-muted); }
+.arc-tiles-grid .artist-option-btn.is-selected.is-disabled:not(.is-wrong) { opacity: 1; }
+/* #4293 / #4325: "What do players enter?" */
+.wiz-enter-field { display: flex; flex-direction: column; gap: var(--space-sm); grid-column: 1 / -1; margin-bottom: var(--space-sm); }
+.wiz-enter-field .wiz-chip:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* No-bonus filler */
 .bonus-filler {

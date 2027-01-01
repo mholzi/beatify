@@ -596,7 +596,15 @@
 
                 <!-- Title & Artist Guessing Mode (#1180) — replaces the year slider when title_artist_mode is on -->
                 <section id="title-artist-container" class="ta-input-section hidden">
-                    <div class="ta-input-field">
+                    <!-- #4325: "Choose" shows these tiles in place of a text field. -->
+                    <div id="ta-title-tiles" class="arc-tiles artist-challenge ta-tiles hidden" role="group" aria-labelledby="ta-title-tiles-label">
+                        <div class="arc-tiles-header">
+                            <span><span aria-hidden="true">🎵</span> <span id="ta-title-tiles-label" data-i18n="titleArtist.titleLabel">Song title</span></span>
+                            <span class="arc-tiles-bonus">+10</span>
+                        </div>
+                        <div class="artist-options-grid arc-tiles-grid"></div>
+                    </div>
+                    <div id="ta-title-field" class="ta-input-field">
                         <label class="ta-input-label" for="ta-title-input">
                             <span aria-hidden="true">🎵</span>
                             <span data-i18n="titleArtist.titleLabel">Song title</span>
@@ -614,7 +622,14 @@
                                data-i18n-placeholder="titleArtist.titlePlaceholder"
                                placeholder="Type the song title">
                     </div>
-                    <div class="ta-input-field">
+                    <div id="ta-artist-tiles" class="arc-tiles artist-challenge ta-tiles hidden" role="group" aria-labelledby="ta-artist-tiles-label">
+                        <div class="arc-tiles-header">
+                            <span><span aria-hidden="true">🎤</span> <span id="ta-artist-tiles-label" data-i18n="titleArtist.artistLabel">Artist</span></span>
+                            <span class="arc-tiles-bonus">+5</span>
+                        </div>
+                        <div class="artist-options-grid arc-tiles-grid"></div>
+                    </div>
+                    <div id="ta-artist-field" class="ta-input-field">
                         <label class="ta-input-label" for="ta-artist-input">
                             <span aria-hidden="true">🎤</span>
                             <span data-i18n="titleArtist.artistLabel">Artist</span>

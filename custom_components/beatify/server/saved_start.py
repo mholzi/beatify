@@ -28,6 +28,8 @@ _FLAGS: dict[str, tuple[str, bool]] = {
     "sudden_death_mode": ("suddenDeathMode", False),
     "title_artist_mode": ("titleArtistMode", False),
     "title_artist_race_mode": ("titleArtistRaceMode", False),
+    "title_only_mode": ("titleOnlyMode", False),
+    "title_artist_choice_mode": ("titleArtistChoiceMode", False),
     "rampup_order_enabled": ("rampupOrder", False),
     "finale_double_enabled": ("finaleDouble", False),
     "finale_tiebreaker_enabled": ("finaleTiebreaker", False),
@@ -68,6 +70,10 @@ def start_body_from_setup(
         body["closest_wins_mode"] = False
     else:
         body["title_artist_race_mode"] = False
+        body["title_only_mode"] = False
+        body["title_artist_choice_mode"] = False
+    if body["title_artist_race_mode"]:
+        body["title_artist_choice_mode"] = False
 
     duration = _number(settings.get("duration"))
     # #4299: 0 is the "♪ Song" timer, a valid pick like the seconds.

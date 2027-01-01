@@ -456,6 +456,8 @@ export function applyStoredGameSettings(adminState, s) {
     if (typeof s.closestWinsMode === 'boolean') adminState.closestWinsModeEnabled = s.closestWinsMode;
     if (typeof s.titleArtistMode === 'boolean') adminState.titleArtistModeEnabled = s.titleArtistMode;
     if (typeof s.titleArtistRaceMode === 'boolean') adminState.titleArtistRaceModeEnabled = s.titleArtistRaceMode;  // #3557
+    if (typeof s.titleOnlyMode === 'boolean') adminState.titleOnlyModeEnabled = s.titleOnlyMode;  // #4293
+    if (typeof s.titleArtistChoiceMode === 'boolean') adminState.titleArtistChoiceModeEnabled = s.titleArtistChoiceMode;  // #4325
     // #3591: race is a variant of Title & Artist; a stale pair must not read as race on.
     if (!adminState.titleArtistModeEnabled) adminState.titleArtistRaceModeEnabled = false;
     if (typeof s.rampupOrder === 'boolean') adminState.rampupOrderEnabled = s.rampupOrder;

@@ -19,6 +19,7 @@ import {
 } from './playlist-hub.js';
 import { PROVIDERS } from './providers.generated.js';
 import { tr as _t } from './translate.js';  // #3582
+import { titleOnlyAfterSelection } from './title-only-auto.js';  // #4293
 import { createTvConnectionWatch } from './admin/browser-playback.js';
 import { createModalFocusTrap } from './modal-focus-trap.js';
 import {
@@ -227,8 +228,14 @@ export function applyGameModeTogglePrecedence(flags, key, value) {
  * @param {boolean} titleArtistMode
  * @returns {{ showChips: boolean, summaryKey: string|null }}
  */
-export function difficultyDisplayFor(titleArtistMode, raceMode = false) {
+export function difficultyDisplayFor(titleArtistMode, raceMode = false, titleOnly = false, choice = false) {
     if (!titleArtistMode) return { showChips: true, summaryKey: null };
+    // #4293 / #4325: no artist points in Title only, no partials with tiles.
+    if (titleOnly) {
+        return { showChips: false, summaryKey: raceMode || choice
+            ? 'wizard.step4.titleOnlyTileScoring' : 'wizard.step4.titleOnlyScoring' };
+    }
+    if (choice && !raceMode) return { showChips: false, summaryKey: 'wizard.step4.taChoiceScoring' };
     // #3557: a race pays 10 + 10 to the first correct guess, no partials.
     return raceMode
         ? { showChips: false, summaryKey: 'wizard.step4.taRaceScoring' }
@@ -311,6 +318,11 @@ let chosenTitleArtistMode = false; // #1180
 // trip to Year mode and back keeps the host's choice; it only takes effect
 // (and is only sent) while chosenTitleArtistMode is on.
 let chosenTitleArtistRaceMode = false;
+// #4293 / #4325: Title only and tiles, both only sent under Title & Artist.
+// `chosenTitleOnlyAuto` marks a Title only the playlist selection switched on.
+let chosenTitleOnly = false;
+let chosenTitleOnlyAuto = false;
+let chosenTitleChoice = false;
 // #2692: the six modes that shipped complete and unreachable — their only
 // switches lived in the flat admin panel that CSS hides (admin.html:581-656,
 // styles.css:10181). All six default OFF, which is what every game has been
@@ -1243,6 +1255,22 @@ function _hideProviderExplainer() {
     host.innerHTML = '';
 }
 
+/** Take the hub's selection; a changed one may switch Title only (#4293). */
+function _setChosenPlaylists(paths) {
+    const changed = paths.length !== chosenPlaylists.size
+        || paths.some((p) => !chosenPlaylists.has(p));
+    chosenPlaylists.clear();
+    for (const p of paths) chosenPlaylists.add(p);
+    if (!changed) return;
+    const next = titleOnlyAfterSelection(
+        { titleOnly: chosenTitleOnly, auto: chosenTitleOnlyAuto },
+        Array.from(chosenPlaylists),
+        (cachedStatus && cachedStatus.playlists) || [],
+    );
+    chosenTitleOnly = next.titleOnly;
+    chosenTitleOnlyAuto = next.auto;
+}
+
 function _renderPlaylists() {
     // v3.3: delegate to PlaylistHub module. The legacy flat wiz-row picker
     // is gone; PlaylistHub handles search, filters, shelves, detail sheet,
@@ -1271,16 +1299,14 @@ function _renderPlaylists() {
         // can change it after the hub is mounted.
         getProvider: () => chosenProvider,
         onSelectionChange(paths) {
-            chosenPlaylists.clear();
-            for (const p of paths) chosenPlaylists.add(p);
+            _setChosenPlaylists(paths);
             _updateCta();
         },
         onContinue(paths) {
             // Hub owns the Continue button on step 3. Sync selection, then
             // reuse the wizard's normal advance path so persistence + step
             // transitions stay in one place.
-            chosenPlaylists.clear();
-            for (const p of paths) chosenPlaylists.add(p);
+            _setChosenPlaylists(paths);
             _advance();
         },
         onBack() {
@@ -1972,12 +1998,41 @@ function _renderCoreMode() {
     });
 }
 
+/** #4325: one segmented row of the "What do players enter?" field. */
+function _enterSegmentsHtml(field, choices) {
+    const chips = choices.map((c) =>
+        `<button type="button" class="wiz-chip${c.on ? ' active' : ''}" data-ta-${field}="${c.value}" aria-pressed="${c.on}"${c.disabled ? ' disabled' : ''}>${c.label}</button>`,
+    ).join('');
+    return `<div class="wiz-segs wiz-segs--block" role="group" aria-label="${escapeAttr(_t('admin.playersEnter', 'What do players enter?'))}">${chips}</div>`;
+}
+
+function _playersEnterHtml() {
+    const race = chosenTitleArtistRaceMode;
+    const what = _enterSegmentsHtml('only', [
+        { value: 'both', on: !chosenTitleOnly, label: _t('admin.enterBoth', 'Title + Artist') },
+        { value: 'title', on: chosenTitleOnly, label: _t('admin.enterTitleOnly', 'Title only') },
+    ]);
+    const how = _enterSegmentsHtml('input', [
+        { value: 'type', on: !chosenTitleChoice, label: _t('admin.enterType', 'Type') },
+        { value: 'choose', on: chosenTitleChoice, label: _t('admin.enterChoose', 'Choose'), disabled: race },
+    ]);
+    const auto = chosenTitleOnly && chosenTitleOnlyAuto
+        ? `<div class="wiz-difficulty-hint">${_t('admin.titleOnlyAutoHint', 'All songs are by one artist, so only the title is asked.')}</div>`
+        : '';
+    const blocked = race
+        ? `<div class="wiz-difficulty-hint">${_t('admin.chooseBlockedByRace', 'Choose does not work with Live race.')}</div>`
+        : '';
+    return `<div class="wiz-enter-field">
+            <span class="wiz-field-label">${_t('admin.playersEnter', 'What do players enter?')}</span>
+            ${what}${auto}${how}${blocked}
+        </div>`;
+}
+
 /**
- * #3557: the Race variant of Title & Artist, one switch under the two core-mode
- * cards. It lives in its own full-width container instead of the cards' two-
- * column grid, so at phone width it is not squeezed into one column. Same card
- * and switch as the bonus modes below, so it reads as a setting, not a third
- * core mode.
+ * #3557: the Title & Artist options under the two core-mode cards: what players
+ * enter (#4293, #4325) and the Race switch. They live in their own full-width
+ * container instead of the cards' two-column grid, so at phone width they are
+ * not squeezed into one column.
  */
 function _renderRaceToggle() {
     const el = document.getElementById('wiz-coremode-race');
@@ -1989,22 +2044,43 @@ function _renderRaceToggle() {
     }
     el.classList.remove('hidden');
     const on = chosenTitleArtistRaceMode;
-    el.innerHTML = `<div class="wiz-mode-card wiz-race-card ${on ? 'on' : ''}" data-race-toggle role="switch" tabindex="0" aria-checked="${on}">
+    const blocked = chosenTitleChoice;
+    const hint = chosenTitleOnly
+        ? _t('admin.titleOnlyRaceHint', 'Unlimited guesses, shown live to everyone. The first to name the title wins 10 points.')
+        : _t('admin.titleArtistRaceModeHint', 'Unlimited guesses, shown live to everyone. The first to name the title or the artist wins those 10 points.');
+    el.innerHTML = `${_playersEnterHtml()}<div class="wiz-mode-card wiz-race-card ${on ? 'on' : ''}${blocked ? ' disabled' : ''}" data-race-toggle role="switch" tabindex="0" aria-checked="${on}" aria-disabled="${blocked}">
             <div class="wiz-mode-icon" aria-hidden="true">⚡</div>
             <div class="wiz-mode-body">
                 <div class="wiz-mode-title">${_t('admin.titleArtistRaceMode', 'Live race (buzzer)')}</div>
-                <div class="wiz-mode-hint">${_t('admin.titleArtistRaceModeHint', 'Unlimited guesses, shown live to everyone. The first to name the title or the artist wins those 10 points.')}</div>
+                ${modeHintHtml(blocked, _t('admin.raceBlockedByChoose', 'Live race does not work with Choose.'), hint)}
             </div>
             <div class="wiz-lvl-toggle"></div>
         </div>`;
+    const rerender = (selector) => {
+        _renderRaceToggle();
+        _renderDifficulty();
+        const again = el.querySelector(selector);
+        if (again) again.focus();
+    };
+    el.querySelectorAll('[data-ta-only]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            chosenTitleOnly = btn.dataset.taOnly === 'title';
+            chosenTitleOnlyAuto = false;  // the host's own pick now
+            rerender(`[data-ta-only="${btn.dataset.taOnly}"]`);
+        });
+    });
+    el.querySelectorAll('[data-ta-input]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            chosenTitleChoice = btn.dataset.taInput === 'choose';
+            rerender(`[data-ta-input="${btn.dataset.taInput}"]`);
+        });
+    });
     const card = el.querySelector('[data-race-toggle]');
     if (!card) return;
     const flip = () => {
+        if (chosenTitleChoice) return;
         chosenTitleArtistRaceMode = !chosenTitleArtistRaceMode;
-        _renderRaceToggle();
-        _renderDifficulty();
-        const again = el.querySelector('[data-race-toggle]');
-        if (again) again.focus();
+        rerender('[data-race-toggle]');
     };
     card.addEventListener('click', flip);
     card.addEventListener('keydown', (e) => {
@@ -2279,10 +2355,19 @@ function _renderDifficultyHint() {
     el.textContent = difficultyHint(chosenDifficulty, _t);
 }
 
+const SCORING_FALLBACKS = {
+    'wizard.step4.taScoring': 'Title 10 · Artist 5 · Partial 5/3',
+    'wizard.step4.taRaceScoring': 'Title 10 · Artist 10 · first correct guess wins',
+    'wizard.step4.taChoiceScoring': 'Title 10 · Artist 5',
+    'wizard.step4.titleOnlyScoring': 'Title 10 · Partial 5',
+    'wizard.step4.titleOnlyTileScoring': 'Title 10',
+};
+
 // Difficulty area depends on the core mode. Jahr: year-distance chips + hint.
 // Title & Artist: chips hidden, a fixed scoring summary shown instead.
 function _renderDifficulty() {
-    const display = difficultyDisplayFor(chosenTitleArtistMode, chosenTitleArtistRaceMode);
+    const display = difficultyDisplayFor(
+        chosenTitleArtistMode, chosenTitleArtistRaceMode, chosenTitleOnly, chosenTitleChoice);
     const group = document.getElementById('wiz-difficulty');
     const hintEl = document.getElementById('wiz-difficulty-hint');
     const summaryEl = document.getElementById('wiz-difficulty-summary');
@@ -2291,9 +2376,7 @@ function _renderDifficulty() {
     if (summaryEl) {
         summaryEl.classList.toggle('hidden', display.showChips);
         if (display.summaryKey) {
-            summaryEl.textContent = display.summaryKey === 'wizard.step4.taRaceScoring'
-                ? _t(display.summaryKey, 'Title 10 · Artist 10 · first correct guess wins')
-                : _t(display.summaryKey, 'Title 10 · Artist 5 · Partial 5/3');
+            summaryEl.textContent = _t(display.summaryKey, SCORING_FALLBACKS[display.summaryKey]);
         }
     }
     if (display.showChips) {
@@ -3038,6 +3121,12 @@ function _renderDoneSummary() {
     if (chosenTitleArtistMode && chosenTitleArtistRaceMode) {
         coreModeLabel += ` · ${_t('wizard.step4.raceShort', 'Race')}`;  // #3557
     }
+    if (chosenTitleArtistMode && chosenTitleOnly) {
+        coreModeLabel += ` · ${_t('admin.enterTitleOnly', 'Title only')}`;  // #4293
+    }
+    if (chosenTitleArtistMode && chosenTitleChoice && !chosenTitleArtistRaceMode) {
+        coreModeLabel += ` · ${_t('admin.enterChoose', 'Choose')}`;  // #4325
+    }
     const roundsPart = ` · ${roundsSummaryPart(chosenMaxRounds, _t)}`;
     // #4299: 0 is the "♪ Song" timer.
     const timerPart = chosenDuration === 0 ? `♪ ${_t('admin.timerSong', 'Song')}` : `${chosenDuration}s`;
@@ -3158,6 +3247,9 @@ function _persistGameSettings() {
             suddenDeathMode: chosenSuddenDeath,  // Issue #827
             titleArtistMode: chosenTitleArtistMode,  // #1180
             titleArtistRaceMode: chosenTitleArtistMode && chosenTitleArtistRaceMode,  // #3557, #3603
+            titleOnlyMode: chosenTitleOnly,  // #4293
+            titleOnlyAuto: chosenTitleOnlyAuto,
+            titleArtistChoiceMode: chosenTitleChoice,  // #4325
             // #2692: the six that had no path out of the wizard at all. The key
             // names match what admin/util.js `applySavedSettings` reads, which
             // is the only reason they reach the server.
@@ -3278,6 +3370,9 @@ export async function show(stepOverride) {
             if (typeof s.suddenDeathMode === 'boolean') chosenSuddenDeath = s.suddenDeathMode;  // Issue #827
             if (typeof s.titleArtistMode === 'boolean') chosenTitleArtistMode = s.titleArtistMode;
             chosenTitleArtistRaceMode = raceModeFor(chosenTitleArtistMode, s.titleArtistRaceMode);  // #3557, #3603
+            if (typeof s.titleOnlyMode === 'boolean') chosenTitleOnly = s.titleOnlyMode;  // #4293
+            chosenTitleOnlyAuto = s.titleOnlyAuto === true;
+            chosenTitleChoice = s.titleArtistChoiceMode === true && !chosenTitleArtistRaceMode;  // #4325
             if (Array.isArray(s.selectedPlaylists)) {
                 s.selectedPlaylists.forEach((entry) => {
                     const path = typeof entry === 'string' ? entry : entry && entry.path;

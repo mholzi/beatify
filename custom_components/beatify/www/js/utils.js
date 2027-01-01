@@ -1052,7 +1052,8 @@ window.BeatifyUtils = (function() {
                 '</span>';
         };
         return chip('title', t('titleArtist.raceTitleLabel', 'Title'), !!r.title_solved, r.title_winner) +
-            chip('artist', t('titleArtist.raceArtistLabel', 'Artist'), !!r.artist_solved, r.artist_winner);
+            // #4293: a title-only race has no artist to win.
+            (r.title_only ? '' : chip('artist', t('titleArtist.raceArtistLabel', 'Artist'), !!r.artist_solved, r.artist_winner));
     }
 
     /**
@@ -1185,6 +1186,8 @@ window.BeatifyUtils = (function() {
         // #3557: read inside the title_artist_mode clause, never on its own —
         // a race is a kind of Title & Artist game, not a second deviation.
         title_artist_race_mode: false,
+        // #4293: read inside the title_artist_mode clause, like the race.
+        title_only_mode: false,
         round_duration: 45,
         closest_wins_mode: false,
         difficulty: 'normal',
@@ -1421,7 +1424,13 @@ window.BeatifyUtils = (function() {
             // guesses live, the first correct one wins), so it gets its own
             // clause in place of the plain Title & Artist one.
             if (rule.field === 'title_artist_mode' && data.title_artist_race_mode === true) {
-                found.push({ key: 'lobby.brief.dev.titleArtistRace', params: null });
+                found.push({ key: data.title_only_mode === true
+                    ? 'lobby.brief.dev.titleOnlyRace' : 'lobby.brief.dev.titleArtistRace', params: null });
+                return;
+            }
+            // #4293: title only, so "title and artist" would be wrong.
+            if (rule.field === 'title_artist_mode' && data.title_only_mode === true) {
+                found.push({ key: 'lobby.brief.dev.titleOnly', params: null });
                 return;
             }
             // #3891: with refill on, "once" is wrong, tokens come back every
