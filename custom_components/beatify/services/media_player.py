@@ -180,6 +180,12 @@ METADATA_WAIT_TIMEOUT = 2.0
 # doesn't update it) we fall back to the current state, which is correct.
 ENTITY_PICTURE_WAIT = 1.0
 
+# Text-search platforms (Alexa): ``play_media`` returns before the speaker has
+# found the song, and its state follows several seconds later. Until then
+# entity_picture still shows the previous song, so wait this long for it to
+# change (#4336). Runs in the background and never delays a round.
+TEXT_SEARCH_ART_TIMEOUT = 20.0
+
 # Same-origin placeholder shown when a player reports no artwork. During a
 # track transition entity_picture can briefly clear to None or flip to this
 # placeholder before the real cover loads — Phase 2 must NOT treat that
@@ -276,6 +282,10 @@ class MediaPlayerService:
         # Everything with the GAME's lifetime lives in `_promises` below
         # instead of alongside this flag (#2678).
         self._preflight_verified: bool = False
+
+        # #4336: (uri, entity_picture) as the speaker showed it before the
+        # latest start, i.e. the cover that does not belong to that song.
+        self._art_before_start: tuple[str, str | None] | None = None
 
         # #2636: everything platform-specific now lives behind one interface.
         # The context is the speaker; the strategy is the platform; the
@@ -579,6 +589,13 @@ class MediaPlayerService:
             _LOGGER.error("Unsupported platform: %s", self._platform)
             return False
 
+        if self._strategy.playback_method == "text_search":
+            before = self._hass.states.get(self._entity_id)
+            self._art_before_start = (
+                uri,
+                before.attributes.get("entity_picture") if before else None,
+            )
+
         try:
             async with asyncio.timeout(ROUND_START_HARD_DEADLINE) as guard:
                 return await self._strategy.play(song)
@@ -657,7 +674,13 @@ class MediaPlayerService:
         Returns:
             Dict with artist, title, album_art keys
 
+        Text-search platforms (#4336) take a different path: see
+        :meth:`_wait_for_text_search_art`.
+
         """
+        if getattr(self._strategy, "playback_method", None) == "text_search":
+            return await self._wait_for_text_search_art(uri)
+
         # Build the substring tokens to look for in MA's media_content_id.
         # Issue #1380: for non-Spotify providers the raw Beatify-internal URI
         # (applemusic://track/123, tidal://track/123,
@@ -809,6 +832,60 @@ class MediaPlayerService:
                 )
                 return await self.get_metadata()
 
+        finally:
+            unsub()
+
+    async def _wait_for_text_search_art(self, uri: str) -> dict[str, Any]:
+        """Wait for a cover that differs from the one shown before the start.
+
+        #4336: on Alexa there is no content_id to confirm against, and the
+        start returns long before the speaker's state follows. Reading the
+        state after a short timeout handed out the previous song's cover, round
+        after round. The cover from before the start is never returned here: if
+        nothing new arrives, the placeholder is shown instead.
+
+        Args:
+            uri: The URI that was just played.
+
+        Returns:
+            Dict with artist, title, album_art keys
+
+        """
+        if self._art_before_start and self._art_before_start[0] == uri:
+            previous = self._art_before_start[1]
+        else:
+            state = self._hass.states.get(self._entity_id)
+            previous = state.attributes.get("entity_picture") if state else None
+
+        arrived = asyncio.Event()
+        art_metadata: dict[str, Any] = {}
+
+        @callback
+        def _check(state: Any) -> None:
+            if state is None or arrived.is_set():
+                return
+            picture = state.attributes.get("entity_picture")
+            if picture and picture not in (previous, NO_ARTWORK_PLACEHOLDER):
+                art_metadata.update(self._extract_metadata(state))
+                arrived.set()
+
+        @callback
+        def _state_changed(ev):
+            _check(ev.data.get("new_state"))
+
+        unsub = async_track_state_change_event(
+            self._hass, [self._entity_id], _state_changed
+        )
+        try:
+            _check(self._hass.states.get(self._entity_id))
+            await asyncio.wait_for(arrived.wait(), timeout=TEXT_SEARCH_ART_TIMEOUT)
+            return art_metadata
+        except asyncio.TimeoutError:
+            _LOGGER.debug(
+                "No new album art within %.0fs, showing the placeholder (#4336)",
+                TEXT_SEARCH_ART_TIMEOUT,
+            )
+            return {**await self.get_metadata(), "album_art": NO_ARTWORK_PLACEHOLDER}
         finally:
             unsub()
 
