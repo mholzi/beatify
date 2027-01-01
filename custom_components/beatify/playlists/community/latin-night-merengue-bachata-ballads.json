@@ -1,6 +1,6 @@
 {
   "name": "Latin Night: Merengue, Bachata & Ballads",
-  "version": "0.1",
+  "version": "0.2",
   "tags": [
     "latin",
     "merengue",
@@ -211,7 +211,7 @@
       "fun_fact_it": "«Hasta Que Me Olvides» di Luis Miguel risale al 1993. Soprannominato \"El Sol de México\", Luis Miguel è nato a Porto Rico e canta fin da bambino.",
       "uri_deezer": "deezer://track/3902683",
       "uri_apple_music": "applemusic://track/96187930",
-      "uri_youtube_music": null,
+      "uri_youtube_music": "https://music.youtube.com/watch?v=bhjqRmMaI1g",
       "uri_tidal": null,
       "uri_apple_music_by_region": {
         "us": "applemusic://track/96187930"
@@ -483,7 +483,7 @@
       "fun_fact_it": "«Ley Seca» di Johnny Ventura y su Combo risale al 1985. Johnny Ventura ha modernizzato il merengue ed è poi diventato sindaco di Santo Domingo.",
       "uri_deezer": "deezer://track/12696103",
       "uri_apple_music": null,
-      "uri_youtube_music": null,
+      "uri_youtube_music": "https://music.youtube.com/watch?v=gSxkPNCJ6h0",
       "uri_tidal": null
     },
     {
@@ -2190,7 +2190,7 @@
       "fun_fact_it": "«Te Quiero, Te Quiero» di Ramón Orlando, Ensamble etéreo risale al 2026. Ramón Orlando, figlio di Cuco Valoy, è un celebre arrangiatore e direttore d'orchestra.",
       "uri_deezer": "deezer://track/4286134772",
       "uri_apple_music": null,
-      "uri_youtube_music": null,
+      "uri_youtube_music": "https://music.youtube.com/watch?v=oloflBZINRc",
       "uri_tidal": null
     },
     {
