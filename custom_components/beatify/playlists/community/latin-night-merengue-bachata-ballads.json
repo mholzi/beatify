@@ -1,0 +1,2397 @@
+{
+  "name": "Latin Night: Merengue, Bachata & Ballads",
+  "version": "0.1",
+  "tags": [
+    "latin",
+    "merengue",
+    "bachata",
+    "ballads",
+    "salsa",
+    "urban",
+    "party",
+    "international"
+  ],
+  "language": "es",
+  "description": "A Latin party night: Dominican merengue and bachata, romantic ballads and Latin pop from the 1960s to today.",
+  "added_date": "2027-01-01",
+  "author": "mholzi",
+  "source": "https://open.spotify.com/playlist/6ob1gL6j6hjPyu0EtQdnND",
+  "songs": [
+    {
+      "year": 1996,
+      "uri": "spotify:track:7v2xvireH6Ba3FREa5wsRP",
+      "artist": "Joaquín Sabina",
+      "title": "Y Sin Embargo",
+      "isrc": "ES5029600480",
+      "alt_artists": [
+        "Luis Eduardo Aute",
+        "Joan Manuel Serrat",
+        "Alejandro Sanz"
+      ],
+      "fun_fact": "\"Y Sin Embargo\" by Joaquín Sabina dates from 1996. Sabina, born in Úbeda, is one of Spain's most celebrated singer-songwriters.",
+      "fun_fact_de": "„Y Sin Embargo\" von Joaquín Sabina stammt aus dem Jahr 1996. Sabina aus Úbeda zählt zu Spaniens gefeiertsten Liedermachern.",
+      "fun_fact_es": "«Y Sin Embargo» de Joaquín Sabina es de 1996. Sabina, nacido en Úbeda, es uno de los cantautores más celebrados de España.",
+      "fun_fact_fr": "« Y Sin Embargo » de Joaquín Sabina date de 1996. Sabina, né à Úbeda, est l'un des auteurs-compositeurs les plus célébrés d'Espagne.",
+      "fun_fact_nl": "\"Y Sin Embargo\" van Joaquín Sabina stamt uit 1996. Sabina uit Úbeda is een van de meest gevierde singer-songwriters van Spanje.",
+      "fun_fact_it": "«Y Sin Embargo» di Joaquín Sabina risale al 1996. Sabina, nato a Úbeda, è uno dei cantautori più celebrati di Spagna.",
+      "uri_deezer": "deezer://track/1047096",
+      "uri_apple_music": "applemusic://track/882687848",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=yDoOrkIBJZw",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/882687848"
+      }
+    },
+    {
+      "year": 1988,
+      "uri": "spotify:track:4yK3AVfdhq9SqCzuLJwYOW",
+      "artist": "Franco De Vita",
+      "title": "Louis",
+      "isrc": "VES018800012",
+      "alt_artists": [
+        "Alexandre Pires",
+        "Anthony Rios",
+        "Braulio"
+      ],
+      "fun_fact": "\"Louis\" by Franco De Vita dates from 1988. Franco De Vita is a Venezuelan singer-songwriter of Italian descent.",
+      "fun_fact_de": "„Louis\" von Franco De Vita stammt aus dem Jahr 1988. Franco De Vita ist ein venezolanischer Liedermacher mit italienischen Wurzeln.",
+      "fun_fact_es": "«Louis» de Franco De Vita es de 1988. Franco De Vita es un cantautor venezolano de ascendencia italiana.",
+      "fun_fact_fr": "« Louis » de Franco De Vita date de 1988. Franco De Vita est un auteur-compositeur vénézuélien d'origine italienne.",
+      "fun_fact_nl": "\"Louis\" van Franco De Vita stamt uit 1988. Franco De Vita is een Venezolaanse singer-songwriter van Italiaanse afkomst.",
+      "fun_fact_it": "«Louis» di Franco De Vita risale al 1988. Franco De Vita è un cantautore venezuelano di origini italiane.",
+      "uri_deezer": "deezer://track/71126632",
+      "uri_apple_music": "applemusic://track/292359863",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=kN--yWPHxmo",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/292359863"
+      }
+    },
+    {
+      "year": 1995,
+      "uri": "spotify:track:3GFLbBgMuY2RELNo6tMqOS",
+      "artist": "Alejandro Sanz",
+      "title": "Mi soledad y yo",
+      "isrc": "ES5159506013",
+      "alt_artists": [
+        "Luis Miguel",
+        "Ricardo Arjona",
+        "Franco De Vita"
+      ],
+      "fun_fact": "\"Mi soledad y yo\" by Alejandro Sanz dates from 1995. The Madrid-born singer is among the most awarded Spanish artists at the Latin Grammys.",
+      "fun_fact_de": "„Mi soledad y yo\" von Alejandro Sanz stammt aus dem Jahr 1995. Der Sänger aus Madrid gehört zu den am häufigsten mit Latin Grammys ausgezeichneten Spaniern.",
+      "fun_fact_es": "«Mi soledad y yo» de Alejandro Sanz es de 1995. El cantante madrileño es uno de los artistas españoles más premiados en los Latin Grammy.",
+      "fun_fact_fr": "« Mi soledad y yo » de Alejandro Sanz date de 1995. Le chanteur madrilène est l'un des artistes espagnols les plus primés aux Latin Grammy.",
+      "fun_fact_nl": "\"Mi soledad y yo\" van Alejandro Sanz stamt uit 1995. De zanger uit Madrid is een van de meest bekroonde Spanjaarden bij de Latin Grammy's.",
+      "fun_fact_it": "«Mi soledad y yo» di Alejandro Sanz risale al 1995. Il cantante madrileno è tra gli artisti spagnoli più premiati ai Latin Grammy.",
+      "uri_deezer": "deezer://track/14620223",
+      "uri_apple_music": "applemusic://track/31740430",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=lo3G6GYB9Zs",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/31740430"
+      }
+    },
+    {
+      "year": 2006,
+      "uri": "spotify:track:0HD6wocBhwyjWn9oJrFEpu",
+      "artist": "Jésed",
+      "title": "Sólo Dios",
+      "isrc": "MX3261100328",
+      "alt_artists": [
+        "Cristian Castro",
+        "Juanes",
+        "Ricardo Montaner"
+      ],
+      "fun_fact": "\"Sólo Dios\" by Jésed dates from 2006. Jésed is a Mexican Catholic music ministry from Monterrey.",
+      "fun_fact_de": "„Sólo Dios\" von Jésed stammt aus dem Jahr 2006. Jésed ist ein katholisches Musikprojekt aus Monterrey in Mexiko.",
+      "fun_fact_es": "«Sólo Dios» de Jésed es de 2006. Jésed es un ministerio de música católica de Monterrey, México.",
+      "fun_fact_fr": "« Sólo Dios » de Jésed date de 2006. Jésed est un ministère de musique catholique de Monterrey, au Mexique.",
+      "fun_fact_nl": "\"Sólo Dios\" van Jésed stamt uit 2006. Jésed is een katholiek muziekproject uit Monterrey, Mexico.",
+      "fun_fact_it": "«Sólo Dios» di Jésed risale al 2006. Jésed è un ministero musicale cattolico di Monterrey, in Messico.",
+      "uri_deezer": "deezer://track/119119696",
+      "uri_apple_music": "applemusic://track/593128059",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=Stp25uXzsEo",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/593128059"
+      }
+    },
+    {
+      "year": 1995,
+      "uri": "spotify:track:3UgduSS2bCMmatRox69u3g",
+      "artist": "Gianluca Grignani",
+      "title": "Mi Historia Entre Tus Dedos",
+      "isrc": "ITUM72000030",
+      "alt_artists": [
+        "Ana Belén",
+        "Joaquín Sabina",
+        "Maná"
+      ],
+      "fun_fact": "\"Mi Historia Entre Tus Dedos\" by Gianluca Grignani dates from 1995. The Italian singer re-recorded his debut hit in Spanish for the Latin market.",
+      "fun_fact_de": "„Mi Historia Entre Tus Dedos\" von Gianluca Grignani stammt aus dem Jahr 1995. Der Italiener sang seinen Debüthit für den lateinamerikanischen Markt auf Spanisch ein.",
+      "fun_fact_es": "«Mi Historia Entre Tus Dedos» de Gianluca Grignani es de 1995. El cantante italiano grabó en español su primer éxito para el mercado latino.",
+      "fun_fact_fr": "« Mi Historia Entre Tus Dedos » de Gianluca Grignani date de 1995. Le chanteur italien a réenregistré son premier tube en espagnol pour le marché latin.",
+      "fun_fact_nl": "\"Mi Historia Entre Tus Dedos\" van Gianluca Grignani stamt uit 1995. De Italiaanse zanger nam zijn debuuthit in het Spaans op voor de Latijnse markt.",
+      "fun_fact_it": "«Mi Historia Entre Tus Dedos» di Gianluca Grignani risale al 1995. Il cantante italiano ha reinciso in spagnolo il suo successo d'esordio per il mercato latino.",
+      "uri_deezer": "deezer://track/885586692",
+      "uri_apple_music": "applemusic://track/1443852388",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=aHFAXW840uM",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1443852388"
+      }
+    },
+    {
+      "year": 1992,
+      "uri": "spotify:track:6ZIwZmQ2ph6QK13sItmDEx",
+      "artist": "Cristian Castro",
+      "title": "No Podras",
+      "isrc": "USUL19700138",
+      "alt_artists": [
+        "Emmanuel",
+        "Enrique Iglesias",
+        "Felix D'Oleo"
+      ],
+      "fun_fact": "\"No Podras\" by Cristian Castro dates from 1992. Cristian Castro is the son of Mexican actress and singer Verónica Castro.",
+      "fun_fact_de": "„No Podras\" von Cristian Castro stammt aus dem Jahr 1992. Cristian Castro ist der Sohn der mexikanischen Schauspielerin und Sängerin Verónica Castro.",
+      "fun_fact_es": "«No Podras» de Cristian Castro es de 1992. Cristian Castro es hijo de la actriz y cantante mexicana Verónica Castro.",
+      "fun_fact_fr": "« No Podras » de Cristian Castro date de 1992. Cristian Castro est le fils de l'actrice et chanteuse mexicaine Verónica Castro.",
+      "fun_fact_nl": "\"No Podras\" van Cristian Castro stamt uit 1992. Cristian Castro is de zoon van de Mexicaanse actrice en zangeres Verónica Castro.",
+      "fun_fact_it": "«No Podras» di Cristian Castro risale al 1992. Cristian Castro è il figlio dell'attrice e cantante messicana Verónica Castro.",
+      "uri_deezer": "deezer://track/613982372",
+      "uri_apple_music": "applemusic://track/1443752552",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=yZ8mJgcsbw8",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1443752552"
+      }
+    },
+    {
+      "year": 2002,
+      "uri": "spotify:track:3b1IQflSLrgzYQPGFzI9cl",
+      "artist": "Juanes",
+      "title": "Es Por Ti",
+      "isrc": "USUL10500058",
+      "alt_artists": [
+        "Gianluca Grignani",
+        "Mecano",
+        "Nek"
+      ],
+      "fun_fact": "\"Es Por Ti\" by Juanes dates from 2002. The Colombian played in the metal band Ekhymosis before going solo.",
+      "fun_fact_de": "„Es Por Ti\" von Juanes stammt aus dem Jahr 2002. Der Kolumbianer spielte vor seiner Solokarriere in der Metalband Ekhymosis.",
+      "fun_fact_es": "«Es Por Ti» de Juanes es de 2002. El colombiano tocó en la banda de metal Ekhymosis antes de ser solista.",
+      "fun_fact_fr": "« Es Por Ti » de Juanes date de 2002. Avant sa carrière solo, le Colombien jouait dans le groupe de metal Ekhymosis.",
+      "fun_fact_nl": "\"Es Por Ti\" van Juanes stamt uit 2002. Voor zijn solocarrière speelde de Colombiaan in de metalband Ekhymosis.",
+      "fun_fact_it": "«Es Por Ti» di Juanes risale al 2002. Prima della carriera solista il colombiano suonava nella band metal Ekhymosis.",
+      "uri_deezer": "deezer://track/1098748",
+      "uri_apple_music": "applemusic://track/1479248093",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=-9l5t3MWss8",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1479248093"
+      }
+    },
+    {
+      "year": 1993,
+      "uri": "spotify:track:6vPAmoERUMRoTZaCCSWQ12",
+      "artist": "Luis Miguel",
+      "title": "Hasta Que Me Olvides",
+      "isrc": "USWI19600161",
+      "alt_artists": [
+        "Alejandro Sanz",
+        "Ricky Martin",
+        "Emmanuel"
+      ],
+      "fun_fact": "\"Hasta Que Me Olvides\" by Luis Miguel dates from 1993. Known as \"El Sol de México\", Luis Miguel was born in Puerto Rico and began performing as a child.",
+      "fun_fact_de": "„Hasta Que Me Olvides\" von Luis Miguel stammt aus dem Jahr 1993. Luis Miguel, genannt \"El Sol de México\", wurde in Puerto Rico geboren und trat schon als Kind auf.",
+      "fun_fact_es": "«Hasta Que Me Olvides» de Luis Miguel es de 1993. Conocido como \"El Sol de México\", Luis Miguel nació en Puerto Rico y empezó a cantar de niño.",
+      "fun_fact_fr": "« Hasta Que Me Olvides » de Luis Miguel date de 1993. Surnommé \"El Sol de México\", Luis Miguel est né à Porto Rico et chante depuis l'enfance.",
+      "fun_fact_nl": "\"Hasta Que Me Olvides\" van Luis Miguel stamt uit 1993. Luis Miguel, bijgenaamd \"El Sol de México\", werd geboren in Puerto Rico en trad als kind al op.",
+      "fun_fact_it": "«Hasta Que Me Olvides» di Luis Miguel risale al 1993. Soprannominato \"El Sol de México\", Luis Miguel è nato a Porto Rico e canta fin da bambino.",
+      "uri_deezer": "deezer://track/3902683",
+      "uri_apple_music": "applemusic://track/96187930",
+      "uri_youtube_music": null,
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/96187930"
+      }
+    },
+    {
+      "year": 1989,
+      "uri": "spotify:track:0GZ8UVlhn2tjHPpngzoLJk",
+      "artist": "Emmanuel",
+      "title": "La Chica de Humo",
+      "isrc": "QZGLM2067259",
+      "alt_artists": [
+        "José José",
+        "Luis Miguel",
+        "Cristian Castro"
+      ],
+      "fun_fact": "\"La Chica de Humo\" by Emmanuel dates from 1989. Emmanuel is a Mexican pop star who trained as a bullfighter before singing.",
+      "fun_fact_de": "„La Chica de Humo\" von Emmanuel stammt aus dem Jahr 1989. Der mexikanische Popstar Emmanuel versuchte sich vor dem Singen als Stierkämpfer.",
+      "fun_fact_es": "«La Chica de Humo» de Emmanuel es de 1989. El mexicano Emmanuel probó suerte como torero antes de dedicarse a cantar.",
+      "fun_fact_fr": "« La Chica de Humo » de Emmanuel date de 1989. Le Mexicain Emmanuel s'est essayé à la tauromachie avant de chanter.",
+      "fun_fact_nl": "\"La Chica de Humo\" van Emmanuel stamt uit 1989. De Mexicaan Emmanuel probeerde het als stierenvechter voordat hij ging zingen.",
+      "fun_fact_it": "«La Chica de Humo» di Emmanuel risale al 1989. Il messicano Emmanuel provò a fare il torero prima di dedicarsi al canto.",
+      "uri_deezer": "deezer://track/904558372",
+      "uri_apple_music": "applemusic://track/1502726893",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=3ksRXBAiVpA",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1502726893"
+      }
+    },
+    {
+      "year": 1990,
+      "uri": "spotify:track:5fj3zNkXfOlrJGVcZBId6D",
+      "artist": "Luis Miguel",
+      "title": "Entrégate",
+      "isrc": "USWI19600182",
+      "alt_artists": [
+        "Alejandro Sanz",
+        "Ricky Martin",
+        "Emmanuel"
+      ],
+      "fun_fact": "\"Entrégate\" by Luis Miguel dates from 1990. Known as \"El Sol de México\", Luis Miguel was born in Puerto Rico and began performing as a child.",
+      "fun_fact_de": "„Entrégate\" von Luis Miguel stammt aus dem Jahr 1990. Luis Miguel, genannt \"El Sol de México\", wurde in Puerto Rico geboren und trat schon als Kind auf.",
+      "fun_fact_es": "«Entrégate» de Luis Miguel es de 1990. Conocido como \"El Sol de México\", Luis Miguel nació en Puerto Rico y empezó a cantar de niño.",
+      "fun_fact_fr": "« Entrégate » de Luis Miguel date de 1990. Surnommé \"El Sol de México\", Luis Miguel est né à Porto Rico et chante depuis l'enfance.",
+      "fun_fact_nl": "\"Entrégate\" van Luis Miguel stamt uit 1990. Luis Miguel, bijgenaamd \"El Sol de México\", werd geboren in Puerto Rico en trad als kind al op.",
+      "fun_fact_it": "«Entrégate» di Luis Miguel risale al 1990. Soprannominato \"El Sol de México\", Luis Miguel è nato a Porto Rico e canta fin da bambino.",
+      "uri_deezer": "deezer://track/533306512",
+      "uri_apple_music": "applemusic://track/96186818",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=dY8MG-Qf7tk",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/96186818"
+      }
+    },
+    {
+      "year": 1997,
+      "uri": "spotify:track:10tzk7ZRjwnLKd3gjKLtTA",
+      "artist": "Nek",
+      "title": "Laura no està",
+      "isrc": "ITJ039700014",
+      "alt_artists": [
+        "Alex Britti",
+        "Ligabue",
+        "Laura Pausini"
+      ],
+      "fun_fact": "\"Laura no està\" by Nek dates from 1997. It is the Spanish version of \"Laura non c'è\", first performed at the 1997 Sanremo Festival.",
+      "fun_fact_de": "„Laura no està\" von Nek stammt aus dem Jahr 1997. Es ist die spanische Fassung von \"Laura non c'è\", vorgestellt beim Sanremo-Festival 1997.",
+      "fun_fact_es": "«Laura no està» de Nek es de 1997. Es la versión en español de \"Laura non c'è\", presentada en el Festival de Sanremo de 1997.",
+      "fun_fact_fr": "« Laura no està » de Nek date de 1997. C'est la version espagnole de \"Laura non c'è\", présentée au festival de Sanremo 1997.",
+      "fun_fact_nl": "\"Laura no està\" van Nek stamt uit 1997. Het is de Spaanse versie van \"Laura non c'è\", gebracht op het Sanremo-festival van 1997.",
+      "fun_fact_it": "«Laura no està» di Nek risale al 1997. È la versione spagnola di \"Laura non c'è\", presentata al Festival di Sanremo 1997.",
+      "uri_deezer": "deezer://track/3893483",
+      "uri_apple_music": "applemusic://track/79360602",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=DAIxrSvq6bo",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/79360602"
+      }
+    },
+    {
+      "year": 1995,
+      "uri": "spotify:track:0tgjnOlps2Hc798rOYGpvi",
+      "artist": "Enrique Iglesias",
+      "title": "Experiencia Religiosa",
+      "isrc": "USUL10200202",
+      "alt_artists": [
+        "Ricky Martin",
+        "Marc Anthony",
+        "Alexandre Pires"
+      ],
+      "fun_fact": "\"Experiencia Religiosa\" by Enrique Iglesias dates from 1995. It comes from the early career of Enrique Iglesias, son of Julio Iglesias.",
+      "fun_fact_de": "„Experiencia Religiosa\" von Enrique Iglesias stammt aus dem Jahr 1995. Der Song stammt aus der Anfangszeit von Enrique Iglesias, dem Sohn von Julio Iglesias.",
+      "fun_fact_es": "«Experiencia Religiosa» de Enrique Iglesias es de 1995. Es de los comienzos de Enrique Iglesias, hijo de Julio Iglesias.",
+      "fun_fact_fr": "« Experiencia Religiosa » de Enrique Iglesias date de 1995. Il date des débuts d'Enrique Iglesias, fils de Julio Iglesias.",
+      "fun_fact_nl": "\"Experiencia Religiosa\" van Enrique Iglesias stamt uit 1995. Het stamt uit het begin van de carrière van Enrique Iglesias, zoon van Julio Iglesias.",
+      "fun_fact_it": "«Experiencia Religiosa» di Enrique Iglesias risale al 1995. Risale agli esordi di Enrique Iglesias, figlio di Julio Iglesias.",
+      "uri_deezer": "deezer://track/1008985382",
+      "uri_apple_music": "applemusic://track/1521763447",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=y-n935vlTpA",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1521763447"
+      }
+    },
+    {
+      "year": 2003,
+      "uri": "spotify:track:0svWUjefj6RBlIQxA3VCvx",
+      "artist": "Luis Miguel",
+      "title": "Te necesito",
+      "isrc": "USWL10300106",
+      "alt_artists": [
+        "Alejandro Sanz",
+        "Ricky Martin",
+        "Emmanuel"
+      ],
+      "fun_fact": "\"Te necesito\" by Luis Miguel dates from 2003. Known as \"El Sol de México\", Luis Miguel was born in Puerto Rico and began performing as a child.",
+      "fun_fact_de": "„Te necesito\" von Luis Miguel stammt aus dem Jahr 2003. Luis Miguel, genannt \"El Sol de México\", wurde in Puerto Rico geboren und trat schon als Kind auf.",
+      "fun_fact_es": "«Te necesito» de Luis Miguel es de 2003. Conocido como \"El Sol de México\", Luis Miguel nació en Puerto Rico y empezó a cantar de niño.",
+      "fun_fact_fr": "« Te necesito » de Luis Miguel date de 2003. Surnommé \"El Sol de México\", Luis Miguel est né à Porto Rico et chante depuis l'enfance.",
+      "fun_fact_nl": "\"Te necesito\" van Luis Miguel stamt uit 2003. Luis Miguel, bijgenaamd \"El Sol de México\", werd geboren in Puerto Rico en trad als kind al op.",
+      "fun_fact_it": "«Te necesito» di Luis Miguel risale al 2003. Soprannominato \"El Sol de México\", Luis Miguel è nato a Porto Rico e canta fin da bambino.",
+      "uri_deezer": "deezer://track/3867982",
+      "uri_apple_music": "applemusic://track/42234832",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=J0qbS8HeAIQ",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/42234832"
+      }
+    },
+    {
+      "year": 2026,
+      "uri": "spotify:track:6CXcbp6VRSATjxFG8AYEpf",
+      "artist": "Dalvin La Melodia",
+      "title": "Amnesia",
+      "isrc": "GBRKQ2614148",
+      "alt_artists": [
+        "Aventura",
+        "El Blachy",
+        "Frank Reyes"
+      ],
+      "fun_fact": "\"Amnesia\" by Dalvin La Melodia dates from 2026. Dalvin La Melodia is part of the new generation of bachata singers.",
+      "fun_fact_de": "„Amnesia\" von Dalvin La Melodia stammt aus dem Jahr 2026. Dalvin La Melodia gehört zur neuen Generation der Bachata-Sänger.",
+      "fun_fact_es": "«Amnesia» de Dalvin La Melodia es de 2026. Dalvin La Melodia forma parte de la nueva generación de bachateros.",
+      "fun_fact_fr": "« Amnesia » de Dalvin La Melodia date de 2026. Dalvin La Melodia fait partie de la nouvelle génération de la bachata.",
+      "fun_fact_nl": "\"Amnesia\" van Dalvin La Melodia stamt uit 2026. Dalvin La Melodia hoort bij de nieuwe generatie bachatazangers.",
+      "fun_fact_it": "«Amnesia» di Dalvin La Melodia risale al 2026. Dalvin La Melodia fa parte della nuova generazione della bachata.",
+      "uri_deezer": "deezer://track/3947242891",
+      "uri_apple_music": "applemusic://track/1891416939",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=GdaK8B9_bvE",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1891416939"
+      }
+    },
+    {
+      "year": 2026,
+      "uri": "spotify:track:6tfgDJh1Ia5RrpE24nwlR8",
+      "artist": "Dalvin La Melodia",
+      "title": "Que Fue Lo Que Me Hiciste",
+      "isrc": "QZTV32609949",
+      "alt_artists": [
+        "Héctor Acosta",
+        "Juan Luis Guerra",
+        "Los Toros Band"
+      ],
+      "fun_fact": "\"Que Fue Lo Que Me Hiciste\" by Dalvin La Melodia dates from 2026. Dalvin La Melodia is part of the new generation of bachata singers.",
+      "fun_fact_de": "„Que Fue Lo Que Me Hiciste\" von Dalvin La Melodia stammt aus dem Jahr 2026. Dalvin La Melodia gehört zur neuen Generation der Bachata-Sänger.",
+      "fun_fact_es": "«Que Fue Lo Que Me Hiciste» de Dalvin La Melodia es de 2026. Dalvin La Melodia forma parte de la nueva generación de bachateros.",
+      "fun_fact_fr": "« Que Fue Lo Que Me Hiciste » de Dalvin La Melodia date de 2026. Dalvin La Melodia fait partie de la nouvelle génération de la bachata.",
+      "fun_fact_nl": "\"Que Fue Lo Que Me Hiciste\" van Dalvin La Melodia stamt uit 2026. Dalvin La Melodia hoort bij de nieuwe generatie bachatazangers.",
+      "fun_fact_it": "«Que Fue Lo Que Me Hiciste» di Dalvin La Melodia risale al 2026. Dalvin La Melodia fa parte della nuova generazione della bachata.",
+      "uri_deezer": "deezer://track/4201662292",
+      "uri_apple_music": "applemusic://track/6797924420",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=3IfcGEm_x3A",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/6797924420"
+      }
+    },
+    {
+      "year": 1997,
+      "uri": "spotify:track:6tuIZOqcIDMqEWfwkzof7R",
+      "artist": "Milly Quezada, Los Vecinos",
+      "title": "Lo Tengo Todo",
+      "isrc": "USSD19700312",
+      "alt_artists": [
+        "Bonny Cepeda",
+        "Diomedes y El Grupo Mio",
+        "Eddy Herrera"
+      ],
+      "fun_fact": "\"Lo Tengo Todo\" by Milly Quezada, Los Vecinos dates from 1997. Milly Quezada from the Dominican Republic is widely called the \"Queen of Merengue\".",
+      "fun_fact_de": "„Lo Tengo Todo\" von Milly Quezada, Los Vecinos stammt aus dem Jahr 1997. Milly Quezada aus der Dominikanischen Republik gilt als \"Königin des Merengue\".",
+      "fun_fact_es": "«Lo Tengo Todo» de Milly Quezada, Los Vecinos es de 1997. La dominicana Milly Quezada es conocida como la \"Reina del Merengue\".",
+      "fun_fact_fr": "« Lo Tengo Todo » de Milly Quezada, Los Vecinos date de 1997. La Dominicaine Milly Quezada est surnommée la \"reine du merengue\".",
+      "fun_fact_nl": "\"Lo Tengo Todo\" van Milly Quezada, Los Vecinos stamt uit 1997. De Dominicaanse Milly Quezada staat bekend als de \"koningin van de merengue\".",
+      "fun_fact_it": "«Lo Tengo Todo» di Milly Quezada, Los Vecinos risale al 1997. La dominicana Milly Quezada è chiamata la \"regina del merengue\".",
+      "uri_deezer": "deezer://track/13333324",
+      "uri_apple_music": "applemusic://track/251551892",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=1lbqxysqF0I",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/251551892"
+      }
+    },
+    {
+      "year": 2011,
+      "uri": "spotify:track:7rhFiaPWePhNUpf4q7KNnC",
+      "artist": "Milly Quezada, Juan Luis Guerra 4.40",
+      "title": "Toma Mi Vida",
+      "isrc": "USBMS1600207",
+      "alt_artists": [
+        "El Prodigio",
+        "Elvis Crespo",
+        "Fernando Villalona"
+      ],
+      "fun_fact": "\"Toma Mi Vida\" by Milly Quezada, Juan Luis Guerra 4.40 dates from 2011. Milly Quezada from the Dominican Republic is widely called the \"Queen of Merengue\".",
+      "fun_fact_de": "„Toma Mi Vida\" von Milly Quezada, Juan Luis Guerra 4.40 stammt aus dem Jahr 2011. Milly Quezada aus der Dominikanischen Republik gilt als \"Königin des Merengue\".",
+      "fun_fact_es": "«Toma Mi Vida» de Milly Quezada, Juan Luis Guerra 4.40 es de 2011. La dominicana Milly Quezada es conocida como la \"Reina del Merengue\".",
+      "fun_fact_fr": "« Toma Mi Vida » de Milly Quezada, Juan Luis Guerra 4.40 date de 2011. La Dominicaine Milly Quezada est surnommée la \"reine du merengue\".",
+      "fun_fact_nl": "\"Toma Mi Vida\" van Milly Quezada, Juan Luis Guerra 4.40 stamt uit 2011. De Dominicaanse Milly Quezada staat bekend als de \"koningin van de merengue\".",
+      "fun_fact_it": "«Toma Mi Vida» di Milly Quezada, Juan Luis Guerra 4.40 risale al 2011. La dominicana Milly Quezada è chiamata la \"regina del merengue\".",
+      "uri_deezer": "deezer://track/845471392",
+      "uri_apple_music": "applemusic://track/1493475654",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=vqEdCsOgy9E",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1493475654"
+      }
+    },
+    {
+      "year": 1985,
+      "uri": "spotify:track:4lVWP8e3PclcO0PIHlgpK4",
+      "artist": "Johnny Ventura y su Combo",
+      "title": "El Vecino",
+      "isrc": "USMRE0838004",
+      "alt_artists": [
+        "Las Chicas Del Can",
+        "Milly Quezada",
+        "Miriam y Las Chicas"
+      ],
+      "fun_fact": "\"El Vecino\" by Johnny Ventura y su Combo dates from 1985. Johnny Ventura modernised merengue and later served as mayor of Santo Domingo.",
+      "fun_fact_de": "„El Vecino\" von Johnny Ventura y su Combo stammt aus dem Jahr 1985. Johnny Ventura modernisierte den Merengue und war später Bürgermeister von Santo Domingo.",
+      "fun_fact_es": "«El Vecino» de Johnny Ventura y su Combo es de 1985. Johnny Ventura modernizó el merengue y más tarde fue alcalde de Santo Domingo.",
+      "fun_fact_fr": "« El Vecino » de Johnny Ventura y su Combo date de 1985. Johnny Ventura a modernisé le merengue puis a été maire de Saint-Domingue.",
+      "fun_fact_nl": "\"El Vecino\" van Johnny Ventura y su Combo stamt uit 1985. Johnny Ventura moderniseerde de merengue en werd later burgemeester van Santo Domingo.",
+      "fun_fact_it": "«El Vecino» di Johnny Ventura y su Combo risale al 1985. Johnny Ventura ha modernizzato il merengue ed è poi diventato sindaco di Santo Domingo.",
+      "uri_deezer": "deezer://track/12696099",
+      "uri_apple_music": null,
+      "uri_youtube_music": "https://music.youtube.com/watch?v=R6RWLpReA2w",
+      "uri_tidal": null
+    },
+    {
+      "year": 1985,
+      "uri": "spotify:track:35nvuq2SYtBcpfzvMFuMfq",
+      "artist": "Johnny Ventura y su Combo",
+      "title": "Ley Seca",
+      "isrc": "USMRE0838008",
+      "alt_artists": [
+        "Pochy Y Su Cocoband",
+        "Ramón Orlando",
+        "Sergio Vargas"
+      ],
+      "fun_fact": "\"Ley Seca\" by Johnny Ventura y su Combo dates from 1985. Johnny Ventura modernised merengue and later served as mayor of Santo Domingo.",
+      "fun_fact_de": "„Ley Seca\" von Johnny Ventura y su Combo stammt aus dem Jahr 1985. Johnny Ventura modernisierte den Merengue und war später Bürgermeister von Santo Domingo.",
+      "fun_fact_es": "«Ley Seca» de Johnny Ventura y su Combo es de 1985. Johnny Ventura modernizó el merengue y más tarde fue alcalde de Santo Domingo.",
+      "fun_fact_fr": "« Ley Seca » de Johnny Ventura y su Combo date de 1985. Johnny Ventura a modernisé le merengue puis a été maire de Saint-Domingue.",
+      "fun_fact_nl": "\"Ley Seca\" van Johnny Ventura y su Combo stamt uit 1985. Johnny Ventura moderniseerde de merengue en werd later burgemeester van Santo Domingo.",
+      "fun_fact_it": "«Ley Seca» di Johnny Ventura y su Combo risale al 1985. Johnny Ventura ha modernizzato il merengue ed è poi diventato sindaco di Santo Domingo.",
+      "uri_deezer": "deezer://track/12696103",
+      "uri_apple_music": null,
+      "uri_youtube_music": null,
+      "uri_tidal": null
+    },
+    {
+      "year": 1986,
+      "uri": "spotify:track:2bzg8wB7kCT9LJTunJ5kHm",
+      "artist": "Bonny Cepeda, Grupo Mania, Sergio Vargas",
+      "title": "Una Fotografia",
+      "isrc": "USMRE0800554",
+      "alt_artists": [
+        "Johnny Ventura",
+        "Diomedes y El Grupo Mio",
+        "Eddy Herrera"
+      ],
+      "fun_fact": "\"Una Fotografia\" by Bonny Cepeda, Grupo Mania, Sergio Vargas dates from 1986. Here Bonny Cepeda revisits the song together with Grupo Mania and Sergio Vargas.",
+      "fun_fact_de": "„Una Fotografia\" von Bonny Cepeda, Grupo Mania, Sergio Vargas stammt aus dem Jahr 1986. Hier greift Bonny Cepeda das Lied gemeinsam mit Grupo Mania und Sergio Vargas neu auf.",
+      "fun_fact_es": "«Una Fotografia» de Bonny Cepeda, Grupo Mania, Sergio Vargas es de 1986. Aquí Bonny Cepeda retoma el tema junto a Grupo Mania y Sergio Vargas.",
+      "fun_fact_fr": "« Una Fotografia » de Bonny Cepeda, Grupo Mania, Sergio Vargas date de 1986. Bonny Cepeda reprend ici le titre avec Grupo Mania et Sergio Vargas.",
+      "fun_fact_nl": "\"Una Fotografia\" van Bonny Cepeda, Grupo Mania, Sergio Vargas stamt uit 1986. Bonny Cepeda pakt het nummer hier opnieuw op met Grupo Mania en Sergio Vargas.",
+      "fun_fact_it": "«Una Fotografia» di Bonny Cepeda, Grupo Mania, Sergio Vargas risale al 1986. Qui Bonny Cepeda riprende il brano insieme a Grupo Mania e Sergio Vargas.",
+      "uri_deezer": "deezer://track/60521871",
+      "uri_apple_music": "applemusic://track/1624844803",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=1crMUfqH6i0",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1624844803"
+      }
+    },
+    {
+      "year": 1994,
+      "uri": "spotify:track:6GJd6DkNEIsZf2tbRRkpbk",
+      "artist": "Juan Luis Guerra 4.40",
+      "title": "El Farolito",
+      "isrc": "USJ3V1861891",
+      "alt_artists": [
+        "ChiChi Peralta",
+        "Oscar D'León",
+        "Rubén Blades"
+      ],
+      "fun_fact": "\"El Farolito\" by Juan Luis Guerra 4.40 dates from 1994. Juan Luis Guerra studied at Berklee College of Music and named his group 4.40 after the tuning pitch of the note A.",
+      "fun_fact_de": "„El Farolito\" von Juan Luis Guerra 4.40 stammt aus dem Jahr 1994. Juan Luis Guerra studierte am Berklee College of Music und benannte 4.40 nach der Stimmfrequenz des Kammertons A.",
+      "fun_fact_es": "«El Farolito» de Juan Luis Guerra 4.40 es de 1994. Juan Luis Guerra estudió en Berklee y llamó a su grupo 4.40 por la frecuencia de la nota la.",
+      "fun_fact_fr": "« El Farolito » de Juan Luis Guerra 4.40 date de 1994. Juan Luis Guerra a étudié à Berklee et a nommé son groupe 4.40 d'après la fréquence du la.",
+      "fun_fact_nl": "\"El Farolito\" van Juan Luis Guerra 4.40 stamt uit 1994. Juan Luis Guerra studeerde aan Berklee en noemde zijn groep 4.40 naar de stemtoon A.",
+      "fun_fact_it": "«El Farolito» di Juan Luis Guerra 4.40 risale al 1994. Juan Luis Guerra ha studiato a Berklee e ha chiamato il gruppo 4.40 dalla frequenza della nota la.",
+      "uri_deezer": "deezer://track/1857097857",
+      "uri_apple_music": "applemusic://track/1526554927",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=o2r7h-DtZPM",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1526554927"
+      }
+    },
+    {
+      "year": 1993,
+      "uri": "spotify:track:4KpZmCIyiBfmlepHrzOYCN",
+      "artist": "Ramón Torres",
+      "title": "Tus Cartas Llegan",
+      "isrc": "DOA471800102",
+      "alt_artists": [
+        "Dalvin La Melodia",
+        "Prince Royce",
+        "Romeo Santos"
+      ],
+      "fun_fact": "\"Tus Cartas Llegan\" by Ramón Torres dates from 1993. Ramón Torres is a Dominican singer associated with the bachata tradition.",
+      "fun_fact_de": "„Tus Cartas Llegan\" von Ramón Torres stammt aus dem Jahr 1993. Ramón Torres ist ein dominikanischer Sänger aus der Bachata-Tradition.",
+      "fun_fact_es": "«Tus Cartas Llegan» de Ramón Torres es de 1993. Ramón Torres es un cantante dominicano ligado a la tradición de la bachata.",
+      "fun_fact_fr": "« Tus Cartas Llegan » de Ramón Torres date de 1993. Ramón Torres est un chanteur dominicain de la tradition bachata.",
+      "fun_fact_nl": "\"Tus Cartas Llegan\" van Ramón Torres stamt uit 1993. Ramón Torres is een Dominicaanse zanger uit de bachatatraditie.",
+      "fun_fact_it": "«Tus Cartas Llegan» di Ramón Torres risale al 1993. Ramón Torres è un cantante dominicano legato alla tradizione della bachata.",
+      "uri_deezer": "deezer://track/2654671462",
+      "uri_apple_music": "applemusic://track/1729902411",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=886EXG0svOY",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1729902411"
+      }
+    },
+    {
+      "year": 2024,
+      "uri": "spotify:track:23z7S6AC0ZGysT7jYeSZxB",
+      "artist": "El Blachy",
+      "title": "Hola Perdida",
+      "isrc": "QZWV32464167",
+      "alt_artists": [
+        "Ramón Torres",
+        "Aventura",
+        "Dalvin La Melodia"
+      ],
+      "fun_fact": "\"Hola Perdida\" by El Blachy dates from 2024. El Blachy is a contemporary Dominican performer.",
+      "fun_fact_de": "„Hola Perdida\" von El Blachy stammt aus dem Jahr 2024. El Blachy ist ein zeitgenössischer dominikanischer Interpret.",
+      "fun_fact_es": "«Hola Perdida» de El Blachy es de 2024. El Blachy es un intérprete dominicano actual.",
+      "fun_fact_fr": "« Hola Perdida » de El Blachy date de 2024. El Blachy est un interprète dominicain actuel.",
+      "fun_fact_nl": "\"Hola Perdida\" van El Blachy stamt uit 2024. El Blachy is een hedendaagse Dominicaanse artiest.",
+      "fun_fact_it": "«Hola Perdida» di El Blachy risale al 2024. El Blachy è un interprete dominicano contemporaneo.",
+      "uri_deezer": "deezer://track/2961150001",
+      "uri_apple_music": "applemusic://track/1799150298",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=fnhxnWDkJ9Y",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1799150298"
+      }
+    },
+    {
+      "year": 1990,
+      "uri": "spotify:track:5Bwhfe4IxT0galIMg5H1tr",
+      "artist": "Pochy Y Su Cocoband",
+      "title": "La Faldita",
+      "isrc": "USDBB0680001",
+      "alt_artists": [
+        "Bonny Cepeda",
+        "El Prodigio",
+        "Elvis Crespo"
+      ],
+      "fun_fact": "\"La Faldita\" by Pochy Y Su Cocoband dates from 1990. Pochy Familia's Cocoband is known for humorous, high-speed merengue.",
+      "fun_fact_de": "„La Faldita\" von Pochy Y Su Cocoband stammt aus dem Jahr 1990. Die Cocoband von Pochy Familia ist für humorvollen, rasanten Merengue bekannt.",
+      "fun_fact_es": "«La Faldita» de Pochy Y Su Cocoband es de 1990. La Cocoband de Pochy Familia es famosa por su merengue rápido y humorístico.",
+      "fun_fact_fr": "« La Faldita » de Pochy Y Su Cocoband date de 1990. La Cocoband de Pochy Familia est connue pour son merengue rapide et plein d'humour.",
+      "fun_fact_nl": "\"La Faldita\" van Pochy Y Su Cocoband stamt uit 1990. De Cocoband van Pochy Familia staat bekend om snelle, humoristische merengue.",
+      "fun_fact_it": "«La Faldita» di Pochy Y Su Cocoband risale al 1990. La Cocoband di Pochy Familia è nota per il suo merengue veloce e ironico.",
+      "uri_deezer": "deezer://track/686163882",
+      "uri_apple_music": "applemusic://track/1464965657",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=wO512YLbgWM",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1464965657"
+      }
+    },
+    {
+      "year": 1991,
+      "uri": "spotify:track:0ANBrKI2wP1xeXSHCvskbJ",
+      "artist": "Pochy Y Su Cocoband",
+      "title": "El Boche",
+      "isrc": "USDBB0680388",
+      "alt_artists": [
+        "Fernando Villalona",
+        "Johnny Ventura",
+        "Juan Luis Guerra"
+      ],
+      "fun_fact": "\"El Boche\" by Pochy Y Su Cocoband dates from 1991. Pochy Familia's Cocoband is known for humorous, high-speed merengue.",
+      "fun_fact_de": "„El Boche\" von Pochy Y Su Cocoband stammt aus dem Jahr 1991. Die Cocoband von Pochy Familia ist für humorvollen, rasanten Merengue bekannt.",
+      "fun_fact_es": "«El Boche» de Pochy Y Su Cocoband es de 1991. La Cocoband de Pochy Familia es famosa por su merengue rápido y humorístico.",
+      "fun_fact_fr": "« El Boche » de Pochy Y Su Cocoband date de 1991. La Cocoband de Pochy Familia est connue pour son merengue rapide et plein d'humour.",
+      "fun_fact_nl": "\"El Boche\" van Pochy Y Su Cocoband stamt uit 1991. De Cocoband van Pochy Familia staat bekend om snelle, humoristische merengue.",
+      "fun_fact_it": "«El Boche» di Pochy Y Su Cocoband risale al 1991. La Cocoband di Pochy Familia è nota per il suo merengue veloce e ironico.",
+      "uri_deezer": "deezer://track/686142422",
+      "uri_apple_music": "applemusic://track/1464962041",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=mkg_zYO2Rj8",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1464962041"
+      }
+    },
+    {
+      "year": 2025,
+      "uri": "spotify:track:5SudOD9R1Of6CsJVWZy6CQ",
+      "artist": "Romeo Santos, Prince Royce",
+      "title": "Dardos",
+      "isrc": "USSD12500703",
+      "alt_artists": [
+        "El Blachy",
+        "Frank Reyes",
+        "Héctor Acosta"
+      ],
+      "fun_fact": "\"Dardos\" by Romeo Santos, Prince Royce dates from 2025. It pairs two of the biggest bachata voices from New York: Romeo Santos and Prince Royce.",
+      "fun_fact_de": "„Dardos\" von Romeo Santos, Prince Royce stammt aus dem Jahr 2025. Hier treffen zwei der größten Bachata-Stimmen aus New York aufeinander: Romeo Santos und Prince Royce.",
+      "fun_fact_es": "«Dardos» de Romeo Santos, Prince Royce es de 2025. Une a dos de las grandes voces de la bachata de Nueva York: Romeo Santos y Prince Royce.",
+      "fun_fact_fr": "« Dardos » de Romeo Santos, Prince Royce date de 2025. Il réunit deux grandes voix new-yorkaises de la bachata : Romeo Santos et Prince Royce.",
+      "fun_fact_nl": "\"Dardos\" van Romeo Santos, Prince Royce stamt uit 2025. Twee grote bachatastemmen uit New York komen samen: Romeo Santos en Prince Royce.",
+      "fun_fact_it": "«Dardos» di Romeo Santos, Prince Royce risale al 2025. Unisce due grandi voci newyorkesi della bachata: Romeo Santos e Prince Royce.",
+      "uri_deezer": "deezer://track/3677908682",
+      "uri_apple_music": "applemusic://track/1848960624",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=7KrNh9YaeDg",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1848960624"
+      }
+    },
+    {
+      "year": 2009,
+      "uri": "spotify:track:6EErUzFfx0ZoxjXoq8ud8J",
+      "artist": "Aventura",
+      "title": "Peligro",
+      "isrc": "US83W0970007",
+      "alt_artists": [
+        "Los Toros Band",
+        "Prince Royce",
+        "Ramón Torres"
+      ],
+      "fun_fact": "\"Peligro\" by Aventura dates from 2009. Aventura, formed in the Bronx, took bachata to a worldwide audience.",
+      "fun_fact_de": "„Peligro\" von Aventura stammt aus dem Jahr 2009. Aventura aus der Bronx machte Bachata weltweit bekannt.",
+      "fun_fact_es": "«Peligro» de Aventura es de 2009. Aventura, formada en el Bronx, llevó la bachata a todo el mundo.",
+      "fun_fact_fr": "« Peligro » de Aventura date de 2009. Aventura, formé dans le Bronx, a fait connaître la bachata au monde entier.",
+      "fun_fact_nl": "\"Peligro\" van Aventura stamt uit 2009. Aventura uit de Bronx bracht bachata bij een wereldpubliek.",
+      "fun_fact_it": "«Peligro» di Aventura risale al 2009. Gli Aventura, nati nel Bronx, hanno portato la bachata in tutto il mondo.",
+      "uri_deezer": "deezer://track/73786729",
+      "uri_apple_music": "applemusic://track/314891191",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=2ZXowllVLEw",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/314891191"
+      }
+    },
+    {
+      "year": 2005,
+      "uri": "spotify:track:18C2ThadMI2M476zx00PFi",
+      "artist": "Aventura, Don Omar",
+      "title": "Ella y Yo (feat. Don Omar)",
+      "isrc": "US83W0500033",
+      "alt_artists": [
+        "Romeo Santos",
+        "Dalvin La Melodia",
+        "El Blachy"
+      ],
+      "fun_fact": "\"Ella y Yo (feat. Don Omar)\" by Aventura, Don Omar dates from 2005. Aventura, formed in the Bronx, took bachata to a worldwide audience.",
+      "fun_fact_de": "„Ella y Yo (feat. Don Omar)\" von Aventura, Don Omar stammt aus dem Jahr 2005. Aventura aus der Bronx machte Bachata weltweit bekannt.",
+      "fun_fact_es": "«Ella y Yo (feat. Don Omar)» de Aventura, Don Omar es de 2005. Aventura, formada en el Bronx, llevó la bachata a todo el mundo.",
+      "fun_fact_fr": "« Ella y Yo (feat. Don Omar) » de Aventura, Don Omar date de 2005. Aventura, formé dans le Bronx, a fait connaître la bachata au monde entier.",
+      "fun_fact_nl": "\"Ella y Yo (feat. Don Omar)\" van Aventura, Don Omar stamt uit 2005. Aventura uit de Bronx bracht bachata bij een wereldpubliek.",
+      "fun_fact_it": "«Ella y Yo (feat. Don Omar)» di Aventura, Don Omar risale al 2005. Gli Aventura, nati nel Bronx, hanno portato la bachata in tutto il mondo.",
+      "uri_deezer": "deezer://track/117046764",
+      "uri_apple_music": "applemusic://track/160405914",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=Lg_Pn45gyMs",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/160405914"
+      }
+    },
+    {
+      "year": 2003,
+      "uri": "spotify:track:69Ej1xrGjOcHvIMtMKxK0G",
+      "artist": "Don Omar",
+      "title": "Dile",
+      "isrc": "USUL10401651",
+      "alt_artists": [
+        "Baby Rasta",
+        "Bulin 47",
+        "Chimbala"
+      ],
+      "fun_fact": "\"Dile\" by Don Omar dates from 2003. Don Omar is one of the Puerto Rican pioneers of reggaeton's global boom.",
+      "fun_fact_de": "„Dile\" von Don Omar stammt aus dem Jahr 2003. Don Omar gehört zu den puertoricanischen Wegbereitern des weltweiten Reggaeton-Booms.",
+      "fun_fact_es": "«Dile» de Don Omar es de 2003. Don Omar es uno de los pioneros puertorriqueños del auge mundial del reguetón.",
+      "fun_fact_fr": "« Dile » de Don Omar date de 2003. Don Omar est l'un des pionniers portoricains de l'essor mondial du reggaeton.",
+      "fun_fact_nl": "\"Dile\" van Don Omar stamt uit 2003. Don Omar is een van de Puerto Ricaanse pioniers van de wereldwijde reggaetongolf.",
+      "fun_fact_it": "«Dile» di Don Omar risale al 2003. Don Omar è uno dei pionieri portoricani del successo mondiale del reggaeton.",
+      "uri_deezer": "deezer://track/15515244",
+      "uri_apple_music": "applemusic://track/1443570403",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=ja240-bp8eQ",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1443570403"
+      }
+    },
+    {
+      "year": 2001,
+      "uri": "spotify:track:0tZ1btsbTewcmYUICQ2RmH",
+      "artist": "Adolescent's Orquesta",
+      "title": "Recuerdos",
+      "isrc": "TCABM1380112",
+      "alt_artists": [
+        "David Pabon",
+        "Grupo Niche",
+        "Jerry Rivera"
+      ],
+      "fun_fact": "\"Recuerdos\" by Adolescent's Orquesta dates from 2001. Adolescent's Orquesta is a Venezuelan salsa band that started out with very young musicians.",
+      "fun_fact_de": "„Recuerdos\" von Adolescent's Orquesta stammt aus dem Jahr 2001. Adolescent's Orquesta ist eine venezolanische Salsaband, die mit sehr jungen Musikern begann.",
+      "fun_fact_es": "«Recuerdos» de Adolescent's Orquesta es de 2001. Adolescent's Orquesta es una orquesta venezolana de salsa que empezó con músicos muy jóvenes.",
+      "fun_fact_fr": "« Recuerdos » de Adolescent's Orquesta date de 2001. Adolescent's Orquesta est un orchestre de salsa vénézuélien né avec de très jeunes musiciens.",
+      "fun_fact_nl": "\"Recuerdos\" van Adolescent's Orquesta stamt uit 2001. Adolescent's Orquesta is een Venezolaanse salsaband die met heel jonge muzikanten begon.",
+      "fun_fact_it": "«Recuerdos» di Adolescent's Orquesta risale al 2001. Adolescent's Orquesta è un'orchestra venezuelana di salsa nata con musicisti giovanissimi.",
+      "uri_deezer": "deezer://track/1448139902",
+      "uri_apple_music": "applemusic://track/1582492713",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=b93WU7LpXlk",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1582492713"
+      }
+    },
+    {
+      "year": 2026,
+      "uri": "spotify:track:0dTEqnyUMdExMdbVP4LpaP",
+      "artist": "Jey One, Los Simpaticos Típicos",
+      "title": "Ay Mami",
+      "isrc": "QZNJZ2692289",
+      "alt_artists": [
+        "Don Miguelo",
+        "Don Omar",
+        "Lapiz Conciente"
+      ],
+      "fun_fact": "\"Ay Mami\" by Jey One, Los Simpaticos Típicos dates from 2026. It belongs to the current wave of Dominican party music.",
+      "fun_fact_de": "„Ay Mami\" von Jey One, Los Simpaticos Típicos stammt aus dem Jahr 2026. Der Song gehört zur aktuellen Welle dominikanischer Partymusik.",
+      "fun_fact_es": "«Ay Mami» de Jey One, Los Simpaticos Típicos es de 2026. Pertenece a la ola actual de música de fiesta dominicana.",
+      "fun_fact_fr": "« Ay Mami » de Jey One, Los Simpaticos Típicos date de 2026. Il appartient à la vague actuelle de musique de fête dominicaine.",
+      "fun_fact_nl": "\"Ay Mami\" van Jey One, Los Simpaticos Típicos stamt uit 2026. Het hoort bij de huidige golf Dominicaanse feestmuziek.",
+      "fun_fact_it": "«Ay Mami» di Jey One, Los Simpaticos Típicos risale al 2026. Fa parte dell'attuale ondata di musica da festa dominicana.",
+      "uri_deezer": "deezer://track/4444255201",
+      "uri_apple_music": "applemusic://track/6840205031",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=ZKKNxM8OAdw",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/6840205031"
+      }
+    },
+    {
+      "year": 2026,
+      "uri": "spotify:track:2ApiC0pn6lx6dmrgUbD7hS",
+      "artist": "El Rubio Acordeón, Ensamble etéreo",
+      "title": "Siento Que Te Quiero",
+      "isrc": "QZZEB2567876",
+      "alt_artists": [
+        "Las Chicas Del Can",
+        "Milly Quezada",
+        "Miriam y Las Chicas"
+      ],
+      "fun_fact": "\"Siento Que Te Quiero\" by El Rubio Acordeón, Ensamble etéreo dates from 2026. The accordion is the lead instrument of merengue típico.",
+      "fun_fact_de": "„Siento Que Te Quiero\" von El Rubio Acordeón, Ensamble etéreo stammt aus dem Jahr 2026. Das Akkordeon ist das Hauptinstrument des Merengue típico.",
+      "fun_fact_es": "«Siento Que Te Quiero» de El Rubio Acordeón, Ensamble etéreo es de 2026. El acordeón es el instrumento protagonista del merengue típico.",
+      "fun_fact_fr": "« Siento Que Te Quiero » de El Rubio Acordeón, Ensamble etéreo date de 2026. L'accordéon est l'instrument roi du merengue típico.",
+      "fun_fact_nl": "\"Siento Que Te Quiero\" van El Rubio Acordeón, Ensamble etéreo stamt uit 2026. De accordeon is het belangrijkste instrument van de merengue típico.",
+      "fun_fact_it": "«Siento Que Te Quiero» di El Rubio Acordeón, Ensamble etéreo risale al 2026. La fisarmonica è lo strumento principale del merengue típico.",
+      "uri_deezer": "deezer://track/3772387212",
+      "uri_apple_music": "applemusic://track/6763652661",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=dZL11Zi8Jis",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/6763652661"
+      }
+    },
+    {
+      "year": 2022,
+      "uri": "spotify:track:6EXpiqmoGdMgsCb6MUdeDI",
+      "artist": "El Prodigio",
+      "title": "Ella Me Vivia",
+      "isrc": "QM6MZ2269110",
+      "alt_artists": [
+        "Pochy Y Su Cocoband",
+        "Ramón Orlando",
+        "Sergio Vargas"
+      ],
+      "fun_fact": "\"Ella Me Vivia\" by El Prodigio dates from 2022. El Prodigio is a virtuoso accordionist of merengue típico.",
+      "fun_fact_de": "„Ella Me Vivia\" von El Prodigio stammt aus dem Jahr 2022. El Prodigio ist ein Akkordeonvirtuose des Merengue típico.",
+      "fun_fact_es": "«Ella Me Vivia» de El Prodigio es de 2022. El Prodigio es un virtuoso del acordeón en el merengue típico.",
+      "fun_fact_fr": "« Ella Me Vivia » de El Prodigio date de 2022. El Prodigio est un virtuose de l'accordéon du merengue típico.",
+      "fun_fact_nl": "\"Ella Me Vivia\" van El Prodigio stamt uit 2022. El Prodigio is een accordeonvirtuoos van de merengue típico.",
+      "fun_fact_it": "«Ella Me Vivia» di El Prodigio risale al 2022. El Prodigio è un virtuoso della fisarmonica nel merengue típico.",
+      "uri_deezer": "deezer://track/1757894947",
+      "uri_apple_music": "applemusic://track/1625138919",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=Tlm7MxVfAks",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1625138919"
+      }
+    },
+    {
+      "year": 1996,
+      "uri": "spotify:track:57q6SIyHmCWLMwDsNiwjbd",
+      "artist": "Fernando Villalona",
+      "title": "Déjate Querer",
+      "isrc": "ITF251400466",
+      "alt_artists": [
+        "Bonny Cepeda",
+        "Diomedes y El Grupo Mio",
+        "Eddy Herrera"
+      ],
+      "fun_fact": "\"Déjate Querer\" by Fernando Villalona dates from 1996. Fernando Villalona, nicknamed \"El Mayimbe\", is one of merengue's most popular voices.",
+      "fun_fact_de": "„Déjate Querer\" von Fernando Villalona stammt aus dem Jahr 1996. Fernando Villalona, genannt \"El Mayimbe\", ist eine der beliebtesten Merengue-Stimmen.",
+      "fun_fact_es": "«Déjate Querer» de Fernando Villalona es de 1996. Fernando Villalona, apodado \"El Mayimbe\", es una de las voces más queridas del merengue.",
+      "fun_fact_fr": "« Déjate Querer » de Fernando Villalona date de 1996. Fernando Villalona, surnommé \"El Mayimbe\", est l'une des voix les plus populaires du merengue.",
+      "fun_fact_nl": "\"Déjate Querer\" van Fernando Villalona stamt uit 1996. Fernando Villalona, bijgenaamd \"El Mayimbe\", is een van de populairste merenguestemmen.",
+      "fun_fact_it": "«Déjate Querer» di Fernando Villalona risale al 1996. Fernando Villalona, detto \"El Mayimbe\", è una delle voci più amate del merengue.",
+      "uri_deezer": "deezer://track/2021361857",
+      "uri_apple_music": "applemusic://track/1655199370",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=seAcRSvgELY",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1655199370"
+      }
+    },
+    {
+      "year": 1993,
+      "uri": "spotify:track:2d215nVG9HvwNCYeSj9gfD",
+      "artist": "Fernando Villalona",
+      "title": "No Podrás",
+      "isrc": "ITF251400475",
+      "alt_artists": [
+        "El Prodigio",
+        "Elvis Crespo",
+        "Johnny Ventura"
+      ],
+      "fun_fact": "\"No Podrás\" by Fernando Villalona dates from 1993. Fernando Villalona, nicknamed \"El Mayimbe\", is one of merengue's most popular voices.",
+      "fun_fact_de": "„No Podrás\" von Fernando Villalona stammt aus dem Jahr 1993. Fernando Villalona, genannt \"El Mayimbe\", ist eine der beliebtesten Merengue-Stimmen.",
+      "fun_fact_es": "«No Podrás» de Fernando Villalona es de 1993. Fernando Villalona, apodado \"El Mayimbe\", es una de las voces más queridas del merengue.",
+      "fun_fact_fr": "« No Podrás » de Fernando Villalona date de 1993. Fernando Villalona, surnommé \"El Mayimbe\", est l'une des voix les plus populaires du merengue.",
+      "fun_fact_nl": "\"No Podrás\" van Fernando Villalona stamt uit 1993. Fernando Villalona, bijgenaamd \"El Mayimbe\", is een van de populairste merenguestemmen.",
+      "fun_fact_it": "«No Podrás» di Fernando Villalona risale al 1993. Fernando Villalona, detto \"El Mayimbe\", è una delle voci più amate del merengue.",
+      "uri_deezer": "deezer://track/2023428557",
+      "uri_apple_music": "applemusic://track/1655434672",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=oxyUTYDH2xk",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1655434672"
+      }
+    },
+    {
+      "year": 1982,
+      "uri": "spotify:track:2Iq4mrFafAL99VjAnytVR0",
+      "artist": "Fernando Villalona",
+      "title": "Cama Y Mesa",
+      "isrc": "USDBB0680011",
+      "alt_artists": [
+        "Juan Luis Guerra",
+        "Las Chicas Del Can",
+        "Milly Quezada"
+      ],
+      "fun_fact": "\"Cama Y Mesa\" by Fernando Villalona dates from 1982. Fernando Villalona, nicknamed \"El Mayimbe\", is one of merengue's most popular voices.",
+      "fun_fact_de": "„Cama Y Mesa\" von Fernando Villalona stammt aus dem Jahr 1982. Fernando Villalona, genannt \"El Mayimbe\", ist eine der beliebtesten Merengue-Stimmen.",
+      "fun_fact_es": "«Cama Y Mesa» de Fernando Villalona es de 1982. Fernando Villalona, apodado \"El Mayimbe\", es una de las voces más queridas del merengue.",
+      "fun_fact_fr": "« Cama Y Mesa » de Fernando Villalona date de 1982. Fernando Villalona, surnommé \"El Mayimbe\", est l'une des voix les plus populaires du merengue.",
+      "fun_fact_nl": "\"Cama Y Mesa\" van Fernando Villalona stamt uit 1982. Fernando Villalona, bijgenaamd \"El Mayimbe\", is een van de populairste merenguestemmen.",
+      "fun_fact_it": "«Cama Y Mesa» di Fernando Villalona risale al 1982. Fernando Villalona, detto \"El Mayimbe\", è una delle voci più amate del merengue.",
+      "uri_deezer": "deezer://track/687819922",
+      "uri_apple_music": null,
+      "uri_youtube_music": "https://music.youtube.com/watch?v=QFWZvI9AmIg",
+      "uri_tidal": null
+    },
+    {
+      "year": 1982,
+      "uri": "spotify:track:1CvYdv3AwrsTt90owD32VB",
+      "artist": "Fernando Villalona",
+      "title": "Feliz Cumbé",
+      "isrc": "USDBB0680201",
+      "alt_artists": [
+        "Miriam y Las Chicas",
+        "Pochy Y Su Cocoband",
+        "Ramón Orlando"
+      ],
+      "fun_fact": "\"Feliz Cumbé\" by Fernando Villalona dates from 1982. Fernando Villalona, nicknamed \"El Mayimbe\", is one of merengue's most popular voices.",
+      "fun_fact_de": "„Feliz Cumbé\" von Fernando Villalona stammt aus dem Jahr 1982. Fernando Villalona, genannt \"El Mayimbe\", ist eine der beliebtesten Merengue-Stimmen.",
+      "fun_fact_es": "«Feliz Cumbé» de Fernando Villalona es de 1982. Fernando Villalona, apodado \"El Mayimbe\", es una de las voces más queridas del merengue.",
+      "fun_fact_fr": "« Feliz Cumbé » de Fernando Villalona date de 1982. Fernando Villalona, surnommé \"El Mayimbe\", est l'une des voix les plus populaires du merengue.",
+      "fun_fact_nl": "\"Feliz Cumbé\" van Fernando Villalona stamt uit 1982. Fernando Villalona, bijgenaamd \"El Mayimbe\", is een van de populairste merenguestemmen.",
+      "fun_fact_it": "«Feliz Cumbé» di Fernando Villalona risale al 1982. Fernando Villalona, detto \"El Mayimbe\", è una delle voci più amate del merengue.",
+      "uri_deezer": "deezer://track/763695642",
+      "uri_apple_music": "applemusic://track/1465815988",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=U93UE-FUbok",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1465815988"
+      }
+    },
+    {
+      "year": 2002,
+      "uri": "spotify:track:0xJFWROBNTBL4sKEuA5pm6",
+      "artist": "Plan B",
+      "title": "Guatauba",
+      "isrc": "QM4TX2056793",
+      "alt_artists": [
+        "Jey One",
+        "Monkey Black",
+        "Vico C"
+      ],
+      "fun_fact": "\"Guatauba\" by Plan B dates from 2002. Plan B was the Puerto Rican reggaeton duo Chencho and Maldy.",
+      "fun_fact_de": "„Guatauba\" von Plan B stammt aus dem Jahr 2002. Plan B war das puertoricanische Reggaeton-Duo Chencho und Maldy.",
+      "fun_fact_es": "«Guatauba» de Plan B es de 2002. Plan B fue el dúo puertorriqueño de reguetón de Chencho y Maldy.",
+      "fun_fact_fr": "« Guatauba » de Plan B date de 2002. Plan B était le duo portoricain de reggaeton formé par Chencho et Maldy.",
+      "fun_fact_nl": "\"Guatauba\" van Plan B stamt uit 2002. Plan B was het Puerto Ricaanse reggaetonduo Chencho en Maldy.",
+      "fun_fact_it": "«Guatauba» di Plan B risale al 2002. I Plan B erano il duo reggaeton portoricano formato da Chencho e Maldy.",
+      "uri_deezer": "deezer://track/1408595312",
+      "uri_apple_music": null,
+      "uri_youtube_music": "https://music.youtube.com/watch?v=lY1eF-jlGJ4",
+      "uri_tidal": null
+    },
+    {
+      "year": 1996,
+      "uri": "spotify:track:5zsatbvXqrPSx6vid6c8Sf",
+      "artist": "Baby Rasta, Gringo",
+      "title": "Tengo una Punto 40",
+      "isrc": "USDHM1100319",
+      "alt_artists": [
+        "Plan B",
+        "Bulin 47",
+        "Chimbala"
+      ],
+      "fun_fact": "\"Tengo una Punto 40\" by Baby Rasta, Gringo dates from 1996. Baby Rasta & Gringo are among the early duos of Puerto Rican underground reggaeton.",
+      "fun_fact_de": "„Tengo una Punto 40\" von Baby Rasta, Gringo stammt aus dem Jahr 1996. Baby Rasta & Gringo zählen zu den frühen Duos des puertoricanischen Underground-Reggaeton.",
+      "fun_fact_es": "«Tengo una Punto 40» de Baby Rasta, Gringo es de 1996. Baby Rasta y Gringo son de los primeros dúos del reguetón underground puertorriqueño.",
+      "fun_fact_fr": "« Tengo una Punto 40 » de Baby Rasta, Gringo date de 1996. Baby Rasta & Gringo comptent parmi les premiers duos du reggaeton underground portoricain.",
+      "fun_fact_nl": "\"Tengo una Punto 40\" van Baby Rasta, Gringo stamt uit 1996. Baby Rasta & Gringo horen bij de eerste duo's van de Puerto Ricaanse underground-reggaeton.",
+      "fun_fact_it": "«Tengo una Punto 40» di Baby Rasta, Gringo risale al 1996. Baby Rasta & Gringo sono tra i primi duo del reggaeton underground portoricano.",
+      "uri_deezer": "deezer://track/1694681227",
+      "uri_apple_music": "applemusic://track/1618732166",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=Ym71nQ61C5o",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1618732166"
+      }
+    },
+    {
+      "year": 2014,
+      "uri": "spotify:track:5PRLCrWpieo2cKURNGW0JV",
+      "artist": "Monkey Black, Lapiz Conciente",
+      "title": "Entro Con la U",
+      "isrc": "US6R21457262",
+      "alt_artists": [
+        "Baby Rasta",
+        "Don Miguelo",
+        "Don Omar"
+      ],
+      "fun_fact": "\"Entro Con la U\" by Monkey Black, Lapiz Conciente dates from 2014. Monkey Black and Lápiz Conciente are key names of Dominican urban music.",
+      "fun_fact_de": "„Entro Con la U\" von Monkey Black, Lapiz Conciente stammt aus dem Jahr 2014. Monkey Black und Lápiz Conciente sind wichtige Namen der dominikanischen Urban-Musik.",
+      "fun_fact_es": "«Entro Con la U» de Monkey Black, Lapiz Conciente es de 2014. Monkey Black y Lápiz Conciente son nombres clave de la música urbana dominicana.",
+      "fun_fact_fr": "« Entro Con la U » de Monkey Black, Lapiz Conciente date de 2014. Monkey Black et Lápiz Conciente sont des noms clés de la musique urbaine dominicaine.",
+      "fun_fact_nl": "\"Entro Con la U\" van Monkey Black, Lapiz Conciente stamt uit 2014. Monkey Black en Lápiz Conciente zijn belangrijke namen in de Dominicaanse urban muziek.",
+      "fun_fact_it": "«Entro Con la U» di Monkey Black, Lapiz Conciente risale al 2014. Monkey Black e Lápiz Conciente sono nomi chiave della musica urbana dominicana.",
+      "uri_deezer": "deezer://track/2811202962",
+      "uri_apple_music": "applemusic://track/1774418212",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=3fLkNj-lH90",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1774418212"
+      }
+    },
+    {
+      "year": 1990,
+      "uri": "spotify:track:5P67DwLI2wtCIIXD80o5zk",
+      "artist": "Vico C",
+      "title": "Me Acuerdo",
+      "isrc": "USJE61000151",
+      "alt_artists": [
+        "Jey One",
+        "Lapiz Conciente",
+        "Monkey Black"
+      ],
+      "fun_fact": "\"Me Acuerdo\" by Vico C dates from 1990. Vico C is often called the father of Spanish-language rap in Puerto Rico.",
+      "fun_fact_de": "„Me Acuerdo\" von Vico C stammt aus dem Jahr 1990. Vico C gilt als Vater des spanischsprachigen Rap in Puerto Rico.",
+      "fun_fact_es": "«Me Acuerdo» de Vico C es de 1990. A Vico C se le considera el padre del rap en español en Puerto Rico.",
+      "fun_fact_fr": "« Me Acuerdo » de Vico C date de 1990. Vico C est souvent considéré comme le père du rap en espagnol à Porto Rico.",
+      "fun_fact_nl": "\"Me Acuerdo\" van Vico C stamt uit 1990. Vico C geldt als de vader van de Spaanstalige rap in Puerto Rico.",
+      "fun_fact_it": "«Me Acuerdo» di Vico C risale al 1990. Vico C è spesso considerato il padre del rap in spagnolo a Porto Rico.",
+      "uri_deezer": "deezer://track/11693919",
+      "uri_apple_music": "applemusic://track/354826655",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=XAyrteX601k",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/354826655"
+      }
+    },
+    {
+      "year": 1990,
+      "uri": "spotify:track:4SniNmilT42weqjKB6GJmQ",
+      "artist": "Vico C",
+      "title": "Viernes 13",
+      "isrc": "USJE61000167",
+      "alt_artists": [
+        "Plan B",
+        "Baby Rasta",
+        "Bulin 47"
+      ],
+      "fun_fact": "\"Viernes 13\" by Vico C dates from 1990. Vico C is often called the father of Spanish-language rap in Puerto Rico.",
+      "fun_fact_de": "„Viernes 13\" von Vico C stammt aus dem Jahr 1990. Vico C gilt als Vater des spanischsprachigen Rap in Puerto Rico.",
+      "fun_fact_es": "«Viernes 13» de Vico C es de 1990. A Vico C se le considera el padre del rap en español en Puerto Rico.",
+      "fun_fact_fr": "« Viernes 13 » de Vico C date de 1990. Vico C est souvent considéré comme le père du rap en espagnol à Porto Rico.",
+      "fun_fact_nl": "\"Viernes 13\" van Vico C stamt uit 1990. Vico C geldt als de vader van de Spaanstalige rap in Puerto Rico.",
+      "fun_fact_it": "«Viernes 13» di Vico C risale al 1990. Vico C è spesso considerato il padre del rap in spagnolo a Porto Rico.",
+      "uri_deezer": "deezer://track/11693935",
+      "uri_apple_music": null,
+      "uri_youtube_music": "https://music.youtube.com/watch?v=hw5p0X1FWu4",
+      "uri_tidal": null
+    },
+    {
+      "year": 1985,
+      "uri": "spotify:track:1EjA719WEDrpVezZ8KmxEx",
+      "artist": "Las Chicas Del Can",
+      "title": "Juana la Cubana",
+      "isrc": "QM4TW1641864",
+      "alt_artists": [
+        "Fernando Villalona",
+        "Sergio Vargas",
+        "Bonny Cepeda"
+      ],
+      "fun_fact": "\"Juana la Cubana\" by Las Chicas Del Can dates from 1985. Las Chicas del Can was a pioneering all-female merengue orchestra.",
+      "fun_fact_de": "„Juana la Cubana\" von Las Chicas Del Can stammt aus dem Jahr 1985. Las Chicas del Can waren ein wegweisendes, rein weiblich besetztes Merengue-Orchester.",
+      "fun_fact_es": "«Juana la Cubana» de Las Chicas Del Can es de 1985. Las Chicas del Can fue una orquesta femenina pionera del merengue.",
+      "fun_fact_fr": "« Juana la Cubana » de Las Chicas Del Can date de 1985. Las Chicas del Can fut un orchestre de merengue entièrement féminin et pionnier.",
+      "fun_fact_nl": "\"Juana la Cubana\" van Las Chicas Del Can stamt uit 1985. Las Chicas del Can was een baanbrekend merengueorkest van alleen vrouwen.",
+      "fun_fact_it": "«Juana la Cubana» di Las Chicas Del Can risale al 1985. Las Chicas del Can fu un'orchestra di merengue pionieristica e tutta al femminile.",
+      "uri_deezer": "deezer://track/599804642",
+      "uri_apple_music": "applemusic://track/1445564041",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=cErzzMY--z0",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1445564041"
+      }
+    },
+    {
+      "year": 1985,
+      "uri": "spotify:track:4mJcnwzcMwaM1k9Bpf1LGb",
+      "artist": "Las Chicas Del Can",
+      "title": "Las Pequeñas Cosas",
+      "isrc": "USJ3V1874520",
+      "alt_artists": [
+        "Diomedes y El Grupo Mio",
+        "Eddy Herrera",
+        "El Prodigio"
+      ],
+      "fun_fact": "\"Las Pequeñas Cosas\" by Las Chicas Del Can dates from 1985. Las Chicas del Can was a pioneering all-female merengue orchestra.",
+      "fun_fact_de": "„Las Pequeñas Cosas\" von Las Chicas Del Can stammt aus dem Jahr 1985. Las Chicas del Can waren ein wegweisendes, rein weiblich besetztes Merengue-Orchester.",
+      "fun_fact_es": "«Las Pequeñas Cosas» de Las Chicas Del Can es de 1985. Las Chicas del Can fue una orquesta femenina pionera del merengue.",
+      "fun_fact_fr": "« Las Pequeñas Cosas » de Las Chicas Del Can date de 1985. Las Chicas del Can fut un orchestre de merengue entièrement féminin et pionnier.",
+      "fun_fact_nl": "\"Las Pequeñas Cosas\" van Las Chicas Del Can stamt uit 1985. Las Chicas del Can was een baanbrekend merengueorkest van alleen vrouwen.",
+      "fun_fact_it": "«Las Pequeñas Cosas» di Las Chicas Del Can risale al 1985. Las Chicas del Can fu un'orchestra di merengue pionieristica e tutta al femminile.",
+      "uri_deezer": "deezer://track/1857097967",
+      "uri_apple_music": "applemusic://track/1526605010",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=vrXTkBLBfPA",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1526605010"
+      }
+    },
+    {
+      "year": 1992,
+      "uri": "spotify:track:0T0UiFcWu7Up3jjtcZwQ5p",
+      "artist": "Miriam y Las Chicas",
+      "title": "La Loba",
+      "isrc": "USJ3V1498287",
+      "alt_artists": [
+        "Elvis Crespo",
+        "Fernando Villalona",
+        "Johnny Ventura"
+      ],
+      "fun_fact": "\"La Loba\" by Miriam y Las Chicas dates from 1992. Miriam Cruz led this group after singing with Las Chicas del Can.",
+      "fun_fact_de": "„La Loba\" von Miriam y Las Chicas stammt aus dem Jahr 1992. Miriam Cruz führte diese Gruppe nach ihrer Zeit bei Las Chicas del Can an.",
+      "fun_fact_es": "«La Loba» de Miriam y Las Chicas es de 1992. Miriam Cruz lideró este grupo tras cantar en Las Chicas del Can.",
+      "fun_fact_fr": "« La Loba » de Miriam y Las Chicas date de 1992. Miriam Cruz a dirigé ce groupe après avoir chanté avec Las Chicas del Can.",
+      "fun_fact_nl": "\"La Loba\" van Miriam y Las Chicas stamt uit 1992. Miriam Cruz leidde deze groep na haar tijd bij Las Chicas del Can.",
+      "fun_fact_it": "«La Loba» di Miriam y Las Chicas risale al 1992. Miriam Cruz guidò questo gruppo dopo aver cantato con Las Chicas del Can.",
+      "uri_deezer": "deezer://track/1856939237",
+      "uri_apple_music": "applemusic://track/86403692",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=AZHO_jIsKiw",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/86403692"
+      }
+    },
+    {
+      "year": 2006,
+      "uri": "spotify:track:4C2zOFgrXxfNGNpYQWIcaH",
+      "artist": "Maná",
+      "title": "Labios Compartidos",
+      "isrc": "MXF150600448",
+      "alt_artists": [
+        "Caifanes",
+        "Café Tacvba",
+        "Soda Stereo"
+      ],
+      "fun_fact": "\"Labios Compartidos\" by Maná dates from 2006. Maná, from Guadalajara, is one of the most successful rock bands in Spanish.",
+      "fun_fact_de": "„Labios Compartidos\" von Maná stammt aus dem Jahr 2006. Maná aus Guadalajara gehört zu den erfolgreichsten spanischsprachigen Rockbands.",
+      "fun_fact_es": "«Labios Compartidos» de Maná es de 2006. Maná, de Guadalajara, es una de las bandas de rock en español más exitosas.",
+      "fun_fact_fr": "« Labios Compartidos » de Maná date de 2006. Maná, de Guadalajara, est l'un des groupes de rock en espagnol les plus populaires.",
+      "fun_fact_nl": "\"Labios Compartidos\" van Maná stamt uit 2006. Maná uit Guadalajara is een van de succesvolste Spaanstalige rockbands.",
+      "fun_fact_it": "«Labios Compartidos» di Maná risale al 2006. I Maná, di Guadalajara, sono tra le rock band in spagnolo di maggior successo.",
+      "uri_deezer": "deezer://track/4114024",
+      "uri_apple_music": "applemusic://track/179573237",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=BSRKbUnCX-w",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/179573237"
+      }
+    },
+    {
+      "year": 1986,
+      "uri": "spotify:track:5laT2a6iEq4IxgEDV9dSCr",
+      "artist": "Mecano",
+      "title": "Cruz de Navajas",
+      "isrc": "ES5028600056",
+      "alt_artists": [
+        "Ana Torroja",
+        "Sarah Brightman",
+        "Montserrat Caballé"
+      ],
+      "fun_fact": "\"Cruz de Navajas\" by Mecano dates from 1986. The song tells the story of a marriage that ends in tragedy at a street brawl with knives.",
+      "fun_fact_de": "„Cruz de Navajas\" von Mecano stammt aus dem Jahr 1986. Der Song erzählt von einer Ehe, die tragisch in einer Messerstecherei endet.",
+      "fun_fact_es": "«Cruz de Navajas» de Mecano es de 1986. La canción narra un matrimonio que termina en tragedia entre navajas.",
+      "fun_fact_fr": "« Cruz de Navajas » de Mecano date de 1986. La chanson raconte un mariage qui finit en drame au couteau.",
+      "fun_fact_nl": "\"Cruz de Navajas\" van Mecano stamt uit 1986. Het lied vertelt over een huwelijk dat tragisch eindigt in een messengevecht.",
+      "fun_fact_it": "«Cruz de Navajas» di Mecano risale al 1986. La canzone racconta un matrimonio che finisce in tragedia a colpi di coltello.",
+      "uri_deezer": "deezer://track/3786028812",
+      "uri_apple_music": "applemusic://track/1559520594",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=2-HWcpiA8t0",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1559520594"
+      }
+    },
+    {
+      "year": 1983,
+      "uri": "spotify:track:1nbte2bCwsxqioAhzo68aE",
+      "artist": "José José",
+      "title": "Quiero Perderme Contigo",
+      "isrc": "MXF018300420",
+      "alt_artists": [
+        "Anthony Rios",
+        "Braulio",
+        "Enrique Iglesias"
+      ],
+      "fun_fact": "\"Quiero Perderme Contigo\" by José José dates from 1983. Mexico's José José was known as \"El Príncipe de la Canción\".",
+      "fun_fact_de": "„Quiero Perderme Contigo\" von José José stammt aus dem Jahr 1983. Der Mexikaner José José war als \"El Príncipe de la Canción\" bekannt.",
+      "fun_fact_es": "«Quiero Perderme Contigo» de José José es de 1983. El mexicano José José era conocido como \"El Príncipe de la Canción\".",
+      "fun_fact_fr": "« Quiero Perderme Contigo » de José José date de 1983. Le Mexicain José José était surnommé \"El Príncipe de la Canción\".",
+      "fun_fact_nl": "\"Quiero Perderme Contigo\" van José José stamt uit 1983. De Mexicaan José José stond bekend als \"El Príncipe de la Canción\".",
+      "fun_fact_it": "«Quiero Perderme Contigo» di José José risale al 1983. Il messicano José José era noto come \"El Príncipe de la Canción\".",
+      "uri_deezer": "deezer://track/71176675",
+      "uri_apple_music": "applemusic://track/304472394",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=FE8KsAq8EME",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/304472394"
+      }
+    },
+    {
+      "year": 1981,
+      "uri": "spotify:track:6HlIwEASZhw0cO2YtzxQ8f",
+      "artist": "José José",
+      "title": "Preso",
+      "isrc": "MXF019901557",
+      "alt_artists": [
+        "Felix D'Oleo",
+        "Franco De Vita",
+        "Ricardo Montaner"
+      ],
+      "fun_fact": "\"Preso\" by José José dates from 1981. Mexico's José José was known as \"El Príncipe de la Canción\".",
+      "fun_fact_de": "„Preso\" von José José stammt aus dem Jahr 1981. Der Mexikaner José José war als \"El Príncipe de la Canción\" bekannt.",
+      "fun_fact_es": "«Preso» de José José es de 1981. El mexicano José José era conocido como \"El Príncipe de la Canción\".",
+      "fun_fact_fr": "« Preso » de José José date de 1981. Le Mexicain José José était surnommé \"El Príncipe de la Canción\".",
+      "fun_fact_nl": "\"Preso\" van José José stamt uit 1981. De Mexicaan José José stond bekend als \"El Príncipe de la Canción\".",
+      "fun_fact_it": "«Preso» di José José risale al 1981. Il messicano José José era noto come \"El Príncipe de la Canción\".",
+      "uri_deezer": "deezer://track/13308214",
+      "uri_apple_music": "applemusic://track/322225539",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=Q7IVjcgfYRg",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/322225539"
+      }
+    },
+    {
+      "year": 1990,
+      "uri": "spotify:track:4OYyJwXmLF6AaDHy7R39aR",
+      "artist": "José José",
+      "title": "Amnesia",
+      "isrc": "MXF019901567",
+      "alt_artists": [
+        "Alexandre Pires",
+        "Anthony Rios",
+        "Braulio"
+      ],
+      "fun_fact": "\"Amnesia\" by José José dates from 1990. Mexico's José José was known as \"El Príncipe de la Canción\".",
+      "fun_fact_de": "„Amnesia\" von José José stammt aus dem Jahr 1990. Der Mexikaner José José war als \"El Príncipe de la Canción\" bekannt.",
+      "fun_fact_es": "«Amnesia» de José José es de 1990. El mexicano José José era conocido como \"El Príncipe de la Canción\".",
+      "fun_fact_fr": "« Amnesia » de José José date de 1990. Le Mexicain José José était surnommé \"El Príncipe de la Canción\".",
+      "fun_fact_nl": "\"Amnesia\" van José José stamt uit 1990. De Mexicaan José José stond bekend als \"El Príncipe de la Canción\".",
+      "fun_fact_it": "«Amnesia» di José José risale al 1990. Il messicano José José era noto come \"El Príncipe de la Canción\".",
+      "uri_deezer": "deezer://track/71187675",
+      "uri_apple_music": "applemusic://track/477001207",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=fmi0bdJi2vs",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/477001207"
+      }
+    },
+    {
+      "year": 1978,
+      "uri": "spotify:track:69cgiu9Ifd9Sh0FMWZsASJ",
+      "artist": "José José",
+      "title": "Almohada",
+      "isrc": "MXF018200139",
+      "alt_artists": [
+        "Cristian Castro",
+        "Enrique Iglesias",
+        "Felix D'Oleo"
+      ],
+      "fun_fact": "\"Almohada\" by José José dates from 1978. Mexico's José José was known as \"El Príncipe de la Canción\".",
+      "fun_fact_de": "„Almohada\" von José José stammt aus dem Jahr 1978. Der Mexikaner José José war als \"El Príncipe de la Canción\" bekannt.",
+      "fun_fact_es": "«Almohada» de José José es de 1978. El mexicano José José era conocido como \"El Príncipe de la Canción\".",
+      "fun_fact_fr": "« Almohada » de José José date de 1978. Le Mexicain José José était surnommé \"El Príncipe de la Canción\".",
+      "fun_fact_nl": "\"Almohada\" van José José stamt uit 1978. De Mexicaan José José stond bekend als \"El Príncipe de la Canción\".",
+      "fun_fact_it": "«Almohada» di José José risale al 1978. Il messicano José José era noto come \"El Príncipe de la Canción\".",
+      "uri_deezer": "deezer://track/15409507",
+      "uri_apple_music": "applemusic://track/503054690",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=CAneHUXYTfY",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/503054690"
+      }
+    },
+    {
+      "year": 1970,
+      "uri": "spotify:track:2pOyQcM91HM3tZEiwZCraG",
+      "artist": "José José",
+      "title": "La Nave del Olvido",
+      "isrc": "MXF019201201",
+      "alt_artists": [
+        "Franco De Vita",
+        "Luis Miguel",
+        "Ricardo Montaner"
+      ],
+      "fun_fact": "\"La Nave del Olvido\" by José José dates from 1970. Mexico's José José was known as \"El Príncipe de la Canción\".",
+      "fun_fact_de": "„La Nave del Olvido\" von José José stammt aus dem Jahr 1970. Der Mexikaner José José war als \"El Príncipe de la Canción\" bekannt.",
+      "fun_fact_es": "«La Nave del Olvido» de José José es de 1970. El mexicano José José era conocido como \"El Príncipe de la Canción\".",
+      "fun_fact_fr": "« La Nave del Olvido » de José José date de 1970. Le Mexicain José José était surnommé \"El Príncipe de la Canción\".",
+      "fun_fact_nl": "\"La Nave del Olvido\" van José José stamt uit 1970. De Mexicaan José José stond bekend als \"El Príncipe de la Canción\".",
+      "fun_fact_it": "«La Nave del Olvido» di José José risale al 1970. Il messicano José José era noto come \"El Príncipe de la Canción\".",
+      "uri_deezer": "deezer://track/15409447",
+      "uri_apple_music": "applemusic://track/1208672389",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=BprZX_bGhhg",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1208672389"
+      }
+    },
+    {
+      "year": 1978,
+      "uri": "spotify:track:0N0MCLSnB3318RzJLVLtXt",
+      "artist": "José José",
+      "title": "Lo Pasado, Pasado",
+      "isrc": "MXF010000431",
+      "alt_artists": [
+        "Alexandre Pires",
+        "Anthony Rios",
+        "Braulio"
+      ],
+      "fun_fact": "\"Lo Pasado, Pasado\" by José José dates from 1978. The title song was written by Juan Gabriel.",
+      "fun_fact_de": "„Lo Pasado, Pasado\" von José José stammt aus dem Jahr 1978. Der Titel stammt aus der Feder von Juan Gabriel.",
+      "fun_fact_es": "«Lo Pasado, Pasado» de José José es de 1978. El tema fue compuesto por Juan Gabriel.",
+      "fun_fact_fr": "« Lo Pasado, Pasado » de José José date de 1978. Le titre a été écrit par Juan Gabriel.",
+      "fun_fact_nl": "\"Lo Pasado, Pasado\" van José José stamt uit 1978. Het nummer is geschreven door Juan Gabriel.",
+      "fun_fact_it": "«Lo Pasado, Pasado» di José José risale al 1978. Il brano che dà il titolo all'album è firmato da Juan Gabriel.",
+      "uri_deezer": "deezer://track/15409504",
+      "uri_apple_music": "applemusic://track/475787976",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=486vIyoz138",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/475787976"
+      }
+    },
+    {
+      "year": 1992,
+      "uri": "spotify:track:4Vb5YCg2XtUIM7PxE0KqY6",
+      "artist": "José José",
+      "title": "40 y 20",
+      "isrc": "MXF019201103",
+      "alt_artists": [
+        "Cristian Castro",
+        "Enrique Iglesias",
+        "Felix D'Oleo"
+      ],
+      "fun_fact": "\"40 y 20\" by José José dates from 1992. Mexico's José José was known as \"El Príncipe de la Canción\".",
+      "fun_fact_de": "„40 y 20\" von José José stammt aus dem Jahr 1992. Der Mexikaner José José war als \"El Príncipe de la Canción\" bekannt.",
+      "fun_fact_es": "«40 y 20» de José José es de 1992. El mexicano José José era conocido como \"El Príncipe de la Canción\".",
+      "fun_fact_fr": "« 40 y 20 » de José José date de 1992. Le Mexicain José José était surnommé \"El Príncipe de la Canción\".",
+      "fun_fact_nl": "\"40 y 20\" van José José stamt uit 1992. De Mexicaan José José stond bekend als \"El Príncipe de la Canción\".",
+      "fun_fact_it": "«40 y 20» di José José risale al 1992. Il messicano José José era noto come \"El Príncipe de la Canción\".",
+      "uri_deezer": "deezer://track/13302483",
+      "uri_apple_music": "applemusic://track/761235639",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=86FCW0GRRcc",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/761235639"
+      }
+    },
+    {
+      "year": 1978,
+      "uri": "spotify:track:3nlBG0lCutyuRX3jDRALw0",
+      "artist": "José José",
+      "title": "Lo Que No Fue No Será",
+      "isrc": "MXF019000715",
+      "alt_artists": [
+        "Franco De Vita",
+        "Luis Miguel",
+        "Ricardo Montaner"
+      ],
+      "fun_fact": "\"Lo Que No Fue No Será\" by José José dates from 1978. Mexico's José José was known as \"El Príncipe de la Canción\".",
+      "fun_fact_de": "„Lo Que No Fue No Será\" von José José stammt aus dem Jahr 1978. Der Mexikaner José José war als \"El Príncipe de la Canción\" bekannt.",
+      "fun_fact_es": "«Lo Que No Fue No Será» de José José es de 1978. El mexicano José José era conocido como \"El Príncipe de la Canción\".",
+      "fun_fact_fr": "« Lo Que No Fue No Será » de José José date de 1978. Le Mexicain José José était surnommé \"El Príncipe de la Canción\".",
+      "fun_fact_nl": "\"Lo Que No Fue No Será\" van José José stamt uit 1978. De Mexicaan José José stond bekend als \"El Príncipe de la Canción\".",
+      "fun_fact_it": "«Lo Que No Fue No Será» di José José risale al 1978. Il messicano José José era noto come \"El Príncipe de la Canción\".",
+      "uri_deezer": "deezer://track/15409499",
+      "uri_apple_music": "applemusic://track/190746878",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=lCUnsPvJMWg",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/190746878"
+      }
+    },
+    {
+      "year": 1983,
+      "uri": "spotify:track:65vU70CBDU0sQDfOWkwUEH",
+      "artist": "José José",
+      "title": "Lo Dudo",
+      "isrc": "MXF018300417",
+      "alt_artists": [
+        "Alexandre Pires",
+        "Anthony Rios",
+        "Braulio"
+      ],
+      "fun_fact": "\"Lo Dudo\" by José José dates from 1983. Mexico's José José was known as \"El Príncipe de la Canción\".",
+      "fun_fact_de": "„Lo Dudo\" von José José stammt aus dem Jahr 1983. Der Mexikaner José José war als \"El Príncipe de la Canción\" bekannt.",
+      "fun_fact_es": "«Lo Dudo» de José José es de 1983. El mexicano José José era conocido como \"El Príncipe de la Canción\".",
+      "fun_fact_fr": "« Lo Dudo » de José José date de 1983. Le Mexicain José José était surnommé \"El Príncipe de la Canción\".",
+      "fun_fact_nl": "\"Lo Dudo\" van José José stamt uit 1983. De Mexicaan José José stond bekend als \"El Príncipe de la Canción\".",
+      "fun_fact_it": "«Lo Dudo» di José José risale al 1983. Il messicano José José era noto come \"El Príncipe de la Canción\".",
+      "uri_deezer": "deezer://track/71176668",
+      "uri_apple_music": "applemusic://track/304472403",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=RooEIrsZsOM",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/304472403"
+      }
+    },
+    {
+      "year": 1992,
+      "uri": "spotify:track:7BazWPHyfgGYGx0KefiBUn",
+      "artist": "Braulio",
+      "title": "Crónica de un Viejo Amor",
+      "isrc": "QZES52223316",
+      "alt_artists": [
+        "José José",
+        "Cristian Castro",
+        "Emmanuel"
+      ],
+      "fun_fact": "\"Crónica de un Viejo Amor\" by Braulio dates from 1992. Braulio is a singer-songwriter from the Canary Islands.",
+      "fun_fact_de": "„Crónica de un Viejo Amor\" von Braulio stammt aus dem Jahr 1992. Braulio ist ein Liedermacher von den Kanarischen Inseln.",
+      "fun_fact_es": "«Crónica de un Viejo Amor» de Braulio es de 1992. Braulio es un cantautor de las Islas Canarias.",
+      "fun_fact_fr": "« Crónica de un Viejo Amor » de Braulio date de 1992. Braulio est un auteur-compositeur des îles Canaries.",
+      "fun_fact_nl": "\"Crónica de un Viejo Amor\" van Braulio stamt uit 1992. Braulio is een singer-songwriter van de Canarische Eilanden.",
+      "fun_fact_it": "«Crónica de un Viejo Amor» di Braulio risale al 1992. Braulio è un cantautore delle Isole Canarie.",
+      "uri_deezer": "deezer://track/1681637177",
+      "uri_apple_music": "applemusic://track/1613547002",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=OzT0D2mH0QI",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1613547002"
+      }
+    },
+    {
+      "year": 1992,
+      "uri": "spotify:track:2PrFW7G8nS4CUUS88Cz1gk",
+      "artist": "Braulio",
+      "title": "Que Tentación",
+      "isrc": "QZES52223317",
+      "alt_artists": [
+        "José José",
+        "Enrique Iglesias",
+        "Felix D'Oleo"
+      ],
+      "fun_fact": "\"Que Tentación\" by Braulio dates from 1992. Braulio is a singer-songwriter from the Canary Islands.",
+      "fun_fact_de": "„Que Tentación\" von Braulio stammt aus dem Jahr 1992. Braulio ist ein Liedermacher von den Kanarischen Inseln.",
+      "fun_fact_es": "«Que Tentación» de Braulio es de 1992. Braulio es un cantautor de las Islas Canarias.",
+      "fun_fact_fr": "« Que Tentación » de Braulio date de 1992. Braulio est un auteur-compositeur des îles Canaries.",
+      "fun_fact_nl": "\"Que Tentación\" van Braulio stamt uit 1992. Braulio is een singer-songwriter van de Canarische Eilanden.",
+      "fun_fact_it": "«Que Tentación» di Braulio risale al 1992. Braulio è un cantautore delle Isole Canarie.",
+      "uri_deezer": "deezer://track/1681637187",
+      "uri_apple_music": "applemusic://track/1613547003",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=y2VLnb9_YZI",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1613547003"
+      }
+    },
+    {
+      "year": 2008,
+      "uri": "spotify:track:7jkIwEJXP3nmTO3fsCJmnS",
+      "artist": "Héctor Acosta \"El Torito\"",
+      "title": "Perdóname la Vida",
+      "isrc": "QM5EM1500121",
+      "alt_artists": [
+        "Aventura",
+        "Frank Reyes",
+        "Los Toros Band"
+      ],
+      "fun_fact": "\"Perdóname la Vida\" by Héctor Acosta \"El Torito\" dates from 2008. Héctor Acosta sang with Los Toros Band before going solo and later became a Dominican senator.",
+      "fun_fact_de": "„Perdóname la Vida\" von Héctor Acosta \"El Torito\" stammt aus dem Jahr 2008. Héctor Acosta sang bei Los Toros Band, startete dann solo und wurde später Senator in der Dominikanischen Republik.",
+      "fun_fact_es": "«Perdóname la Vida» de Héctor Acosta \"El Torito\" es de 2008. Héctor Acosta cantó en Los Toros Band antes de ser solista y luego fue senador dominicano.",
+      "fun_fact_fr": "« Perdóname la Vida » de Héctor Acosta \"El Torito\" date de 2008. Héctor Acosta a chanté avec Los Toros Band avant sa carrière solo, puis est devenu sénateur dominicain.",
+      "fun_fact_nl": "\"Perdóname la Vida\" van Héctor Acosta \"El Torito\" stamt uit 2008. Héctor Acosta zong bij Los Toros Band, ging solo en werd later senator in de Dominicaanse Republiek.",
+      "fun_fact_it": "«Perdóname la Vida» di Héctor Acosta \"El Torito\" risale al 2008. Héctor Acosta ha cantato con Los Toros Band prima di diventare solista e poi senatore dominicano.",
+      "uri_deezer": "deezer://track/105759384",
+      "uri_apple_music": "applemusic://track/1365182289",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=O9-98z8rf40",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1365182289"
+      }
+    },
+    {
+      "year": 1997,
+      "uri": "spotify:track:7lGsArfR0P3F3nsovWlXwl",
+      "artist": "Los Toros Band",
+      "title": "Quizás Si, Quizás No",
+      "isrc": "USPR39800099",
+      "alt_artists": [
+        "Héctor Acosta",
+        "Prince Royce",
+        "Ramón Torres"
+      ],
+      "fun_fact": "\"Quizás Si, Quizás No\" by Los Toros Band dates from 1997. Los Toros Band is the Dominican group where Héctor \"El Torito\" Acosta made his name.",
+      "fun_fact_de": "„Quizás Si, Quizás No\" von Los Toros Band stammt aus dem Jahr 1997. Los Toros Band ist die dominikanische Gruppe, in der Héctor \"El Torito\" Acosta bekannt wurde.",
+      "fun_fact_es": "«Quizás Si, Quizás No» de Los Toros Band es de 1997. Los Toros Band es el grupo dominicano donde se dio a conocer Héctor \"El Torito\" Acosta.",
+      "fun_fact_fr": "« Quizás Si, Quizás No » de Los Toros Band date de 1997. Los Toros Band est le groupe dominicain qui a révélé Héctor \"El Torito\" Acosta.",
+      "fun_fact_nl": "\"Quizás Si, Quizás No\" van Los Toros Band stamt uit 1997. Los Toros Band is de Dominicaanse groep waarmee Héctor \"El Torito\" Acosta doorbrak.",
+      "fun_fact_it": "«Quizás Si, Quizás No» di Los Toros Band risale al 1997. Los Toros Band è il gruppo dominicano che ha fatto conoscere Héctor \"El Torito\" Acosta.",
+      "uri_deezer": "deezer://track/1355498392",
+      "uri_apple_music": "applemusic://track/1019276322",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=fmkEvvLftSg",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1019276322"
+      }
+    },
+    {
+      "year": 2006,
+      "uri": "spotify:track:3icyq85xgCVpavwlz6WWYq",
+      "artist": "Héctor Acosta \"El Torito\"",
+      "title": "Me Voy",
+      "isrc": "QM5EM1500019",
+      "alt_artists": [
+        "Romeo Santos",
+        "Aventura",
+        "Dalvin La Melodia"
+      ],
+      "fun_fact": "\"Me Voy\" by Héctor Acosta \"El Torito\" dates from 2006. Héctor Acosta sang with Los Toros Band before going solo and later became a Dominican senator.",
+      "fun_fact_de": "„Me Voy\" von Héctor Acosta \"El Torito\" stammt aus dem Jahr 2006. Héctor Acosta sang bei Los Toros Band, startete dann solo und wurde später Senator in der Dominikanischen Republik.",
+      "fun_fact_es": "«Me Voy» de Héctor Acosta \"El Torito\" es de 2006. Héctor Acosta cantó en Los Toros Band antes de ser solista y luego fue senador dominicano.",
+      "fun_fact_fr": "« Me Voy » de Héctor Acosta \"El Torito\" date de 2006. Héctor Acosta a chanté avec Los Toros Band avant sa carrière solo, puis est devenu sénateur dominicain.",
+      "fun_fact_nl": "\"Me Voy\" van Héctor Acosta \"El Torito\" stamt uit 2006. Héctor Acosta zong bij Los Toros Band, ging solo en werd later senator in de Dominicaanse Republiek.",
+      "fun_fact_it": "«Me Voy» di Héctor Acosta \"El Torito\" risale al 2006. Héctor Acosta ha cantato con Los Toros Band prima di diventare solista e poi senatore dominicano.",
+      "uri_deezer": "deezer://track/479663132",
+      "uri_apple_music": "applemusic://track/1365182804",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=5S7X-ozsN5M",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1365182804"
+      }
+    },
+    {
+      "year": 2006,
+      "uri": "spotify:track:3xvbq7WZU7Yker0P0fH1G6",
+      "artist": "Ramón Orlando",
+      "title": "Mira Mis Ojos",
+      "isrc": "USDBB0681920",
+      "alt_artists": [
+        "Juan Luis Guerra",
+        "Las Chicas Del Can",
+        "Milly Quezada"
+      ],
+      "fun_fact": "\"Mira Mis Ojos\" by Ramón Orlando dates from 2006. Ramón Orlando, son of merengue singer Cuco Valoy, is a celebrated arranger and bandleader.",
+      "fun_fact_de": "„Mira Mis Ojos\" von Ramón Orlando stammt aus dem Jahr 2006. Ramón Orlando, Sohn des Merengue-Sängers Cuco Valoy, ist ein gefeierter Arrangeur und Bandleader.",
+      "fun_fact_es": "«Mira Mis Ojos» de Ramón Orlando es de 2006. Ramón Orlando, hijo de Cuco Valoy, es un reconocido arreglista y director de orquesta.",
+      "fun_fact_fr": "« Mira Mis Ojos » de Ramón Orlando date de 2006. Ramón Orlando, fils de Cuco Valoy, est un arrangeur et chef d'orchestre reconnu.",
+      "fun_fact_nl": "\"Mira Mis Ojos\" van Ramón Orlando stamt uit 2006. Ramón Orlando, zoon van Cuco Valoy, is een gevierd arrangeur en bandleider.",
+      "fun_fact_it": "«Mira Mis Ojos» di Ramón Orlando risale al 2006. Ramón Orlando, figlio di Cuco Valoy, è un celebre arrangiatore e direttore d'orchestra.",
+      "uri_deezer": "deezer://track/686103112",
+      "uri_apple_music": "applemusic://track/1464961880",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=r9diOzhZX_w",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1464961880"
+      }
+    },
+    {
+      "year": 1995,
+      "uri": "spotify:track:7FXV6F9eSb1qCdEWmobX2q",
+      "artist": "Ramón Orlando",
+      "title": "Mil Maneras",
+      "isrc": "DOA111500037",
+      "alt_artists": [
+        "Miriam y Las Chicas",
+        "Pochy Y Su Cocoband",
+        "Sergio Vargas"
+      ],
+      "fun_fact": "\"Mil Maneras\" by Ramón Orlando dates from 1995. Ramón Orlando, son of merengue singer Cuco Valoy, is a celebrated arranger and bandleader.",
+      "fun_fact_de": "„Mil Maneras\" von Ramón Orlando stammt aus dem Jahr 1995. Ramón Orlando, Sohn des Merengue-Sängers Cuco Valoy, ist ein gefeierter Arrangeur und Bandleader.",
+      "fun_fact_es": "«Mil Maneras» de Ramón Orlando es de 1995. Ramón Orlando, hijo de Cuco Valoy, es un reconocido arreglista y director de orquesta.",
+      "fun_fact_fr": "« Mil Maneras » de Ramón Orlando date de 1995. Ramón Orlando, fils de Cuco Valoy, est un arrangeur et chef d'orchestre reconnu.",
+      "fun_fact_nl": "\"Mil Maneras\" van Ramón Orlando stamt uit 1995. Ramón Orlando, zoon van Cuco Valoy, is een gevierd arrangeur en bandleider.",
+      "fun_fact_it": "«Mil Maneras» di Ramón Orlando risale al 1995. Ramón Orlando, figlio di Cuco Valoy, è un celebre arrangiatore e direttore d'orchestra.",
+      "uri_deezer": "deezer://track/2787808222",
+      "uri_apple_music": "applemusic://track/1745155391",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=-Ukr_FCATL8",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1745155391"
+      }
+    },
+    {
+      "year": 1997,
+      "uri": "spotify:track:5c1ddgQ4HpodOhP1KDL7GF",
+      "artist": "Ramón Orlando",
+      "title": "Bailando",
+      "isrc": "DGA092398237",
+      "alt_artists": [
+        "Bonny Cepeda",
+        "Diomedes y El Grupo Mio",
+        "Eddy Herrera"
+      ],
+      "fun_fact": "\"Bailando\" by Ramón Orlando dates from 1997. Ramón Orlando, son of merengue singer Cuco Valoy, is a celebrated arranger and bandleader.",
+      "fun_fact_de": "„Bailando\" von Ramón Orlando stammt aus dem Jahr 1997. Ramón Orlando, Sohn des Merengue-Sängers Cuco Valoy, ist ein gefeierter Arrangeur und Bandleader.",
+      "fun_fact_es": "«Bailando» de Ramón Orlando es de 1997. Ramón Orlando, hijo de Cuco Valoy, es un reconocido arreglista y director de orquesta.",
+      "fun_fact_fr": "« Bailando » de Ramón Orlando date de 1997. Ramón Orlando, fils de Cuco Valoy, est un arrangeur et chef d'orchestre reconnu.",
+      "fun_fact_nl": "\"Bailando\" van Ramón Orlando stamt uit 1997. Ramón Orlando, zoon van Cuco Valoy, is een gevierd arrangeur en bandleider.",
+      "fun_fact_it": "«Bailando» di Ramón Orlando risale al 1997. Ramón Orlando, figlio di Cuco Valoy, è un celebre arrangiatore e direttore d'orchestra.",
+      "uri_deezer": "deezer://track/2465696185",
+      "uri_apple_music": "applemusic://track/1786325629",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=KwbjUaV1lAU",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1786325629"
+      }
+    },
+    {
+      "year": 1993,
+      "uri": "spotify:track:4fX97H13d3RfPMSXvflgTN",
+      "artist": "Ramón Orlando",
+      "title": "No Hay Nadie Más",
+      "isrc": "US3Z40411034",
+      "alt_artists": [
+        "El Prodigio",
+        "Elvis Crespo",
+        "Fernando Villalona"
+      ],
+      "fun_fact": "\"No Hay Nadie Más\" by Ramón Orlando dates from 1993. Ramón Orlando, son of merengue singer Cuco Valoy, is a celebrated arranger and bandleader.",
+      "fun_fact_de": "„No Hay Nadie Más\" von Ramón Orlando stammt aus dem Jahr 1993. Ramón Orlando, Sohn des Merengue-Sängers Cuco Valoy, ist ein gefeierter Arrangeur und Bandleader.",
+      "fun_fact_es": "«No Hay Nadie Más» de Ramón Orlando es de 1993. Ramón Orlando, hijo de Cuco Valoy, es un reconocido arreglista y director de orquesta.",
+      "fun_fact_fr": "« No Hay Nadie Más » de Ramón Orlando date de 1993. Ramón Orlando, fils de Cuco Valoy, est un arrangeur et chef d'orchestre reconnu.",
+      "fun_fact_nl": "\"No Hay Nadie Más\" van Ramón Orlando stamt uit 1993. Ramón Orlando, zoon van Cuco Valoy, is een gevierd arrangeur en bandleider.",
+      "fun_fact_it": "«No Hay Nadie Más» di Ramón Orlando risale al 1993. Ramón Orlando, figlio di Cuco Valoy, è un celebre arrangiatore e direttore d'orchestra.",
+      "uri_deezer": "deezer://track/11139573",
+      "uri_apple_music": "applemusic://track/525085015",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=lhytk5utcmo",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/525085015"
+      }
+    },
+    {
+      "year": 2016,
+      "uri": "spotify:track:2HTcwN3oJm9lqFBnGIJ0pN",
+      "artist": "Yiyo Sarante",
+      "title": "Corazón de Acero",
+      "isrc": "USCGJ1646989",
+      "alt_artists": [
+        "Adolescent's Orquesta",
+        "Los Hijos De Puerto Rico",
+        "Tito Nieves"
+      ],
+      "fun_fact": "\"Corazón de Acero\" by Yiyo Sarante dates from 2016. Yiyo Sarante is a Dominican salsa singer.",
+      "fun_fact_de": "„Corazón de Acero\" von Yiyo Sarante stammt aus dem Jahr 2016. Yiyo Sarante ist ein dominikanischer Salsasänger.",
+      "fun_fact_es": "«Corazón de Acero» de Yiyo Sarante es de 2016. Yiyo Sarante es un salsero dominicano.",
+      "fun_fact_fr": "« Corazón de Acero » de Yiyo Sarante date de 2016. Yiyo Sarante est un chanteur de salsa dominicain.",
+      "fun_fact_nl": "\"Corazón de Acero\" van Yiyo Sarante stamt uit 2016. Yiyo Sarante is een Dominicaanse salsazanger.",
+      "fun_fact_it": "«Corazón de Acero» di Yiyo Sarante risale al 2016. Yiyo Sarante è un cantante di salsa dominicano.",
+      "uri_deezer": "deezer://track/4299395052",
+      "uri_apple_music": "applemusic://track/6815547394",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=kw3yr8I0xho",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/6815547394"
+      }
+    },
+    {
+      "year": 1994,
+      "uri": "spotify:track:1chkHVbHvQO2kQegAWUABB",
+      "artist": "Los Hijos De Puerto Rico",
+      "title": "Separados",
+      "isrc": "USUL10110189",
+      "alt_artists": [
+        "Tito Rojas",
+        "Willie Colón",
+        "Yiyo Sarante"
+      ],
+      "fun_fact": "\"Separados\" by Los Hijos De Puerto Rico dates from 1994. The group's name, \"The Sons of Puerto Rico\", wears its island roots openly.",
+      "fun_fact_de": "„Separados\" von Los Hijos De Puerto Rico stammt aus dem Jahr 1994. Der Gruppenname \"Die Söhne Puerto Ricos\" zeigt stolz die Herkunft.",
+      "fun_fact_es": "«Separados» de Los Hijos De Puerto Rico es de 1994. El nombre del grupo presume con orgullo de sus raíces isleñas.",
+      "fun_fact_fr": "« Separados » de Los Hijos De Puerto Rico date de 1994. Le nom du groupe, \"Les fils de Porto Rico\", affiche fièrement ses racines.",
+      "fun_fact_nl": "\"Separados\" van Los Hijos De Puerto Rico stamt uit 1994. De groepsnaam, \"De zonen van Puerto Rico\", laat de afkomst trots zien.",
+      "fun_fact_it": "«Separados» di Los Hijos De Puerto Rico risale al 1994. Il nome del gruppo, \"I figli di Porto Rico\", ne esibisce con orgoglio le radici.",
+      "uri_deezer": "deezer://track/1762890947",
+      "uri_apple_music": "applemusic://track/1452857369",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=SATSG4hm4OI",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1452857369"
+      }
+    },
+    {
+      "year": 1994,
+      "uri": "spotify:track:005Dlt8Xaz3DkaXiRJgdiS",
+      "artist": "Ricardo Arjona",
+      "title": "Historia de Taxi",
+      "isrc": "MXF149400057",
+      "alt_artists": [
+        "Alejandro Sanz",
+        "Franco De Vita",
+        "Carlos Vives"
+      ],
+      "fun_fact": "\"Historia de Taxi\" by Ricardo Arjona dates from 1994. The Guatemalan Ricardo Arjona worked as a teacher and played basketball before music took over.",
+      "fun_fact_de": "„Historia de Taxi\" von Ricardo Arjona stammt aus dem Jahr 1994. Der Guatemalteke Ricardo Arjona war Lehrer und Basketballer, bevor die Musik übernahm.",
+      "fun_fact_es": "«Historia de Taxi» de Ricardo Arjona es de 1994. El guatemalteco Ricardo Arjona fue maestro y jugó baloncesto antes de dedicarse a la música.",
+      "fun_fact_fr": "« Historia de Taxi » de Ricardo Arjona date de 1994. Le Guatémaltèque Ricardo Arjona a été instituteur et basketteur avant la musique.",
+      "fun_fact_nl": "\"Historia de Taxi\" van Ricardo Arjona stamt uit 1994. De Guatemalteek Ricardo Arjona was onderwijzer en basketballer voor de muziek het overnam.",
+      "fun_fact_it": "«Historia de Taxi» di Ricardo Arjona risale al 1994. Il guatemalteco Ricardo Arjona è stato maestro e cestista prima della musica.",
+      "uri_deezer": "deezer://track/68742802",
+      "uri_apple_music": "applemusic://track/322117341",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=-apU2sviHCM",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/322117341"
+      }
+    },
+    {
+      "year": 2001,
+      "uri": "spotify:track:1wx6JALNy9KXwndVziEUKw",
+      "artist": "Alexandre Pires",
+      "title": "Usted Se Me Llevo la Vida",
+      "isrc": "BRBMG0100214",
+      "alt_artists": [
+        "José José",
+        "Luis Miguel",
+        "Ricardo Montaner"
+      ],
+      "fun_fact": "\"Usted Se Me Llevo la Vida\" by Alexandre Pires dates from 2001. The Brazilian Alexandre Pires first became famous with the group Só Pra Contrariar.",
+      "fun_fact_de": "„Usted Se Me Llevo la Vida\" von Alexandre Pires stammt aus dem Jahr 2001. Der Brasilianer Alexandre Pires wurde zuerst mit der Gruppe Só Pra Contrariar berühmt.",
+      "fun_fact_es": "«Usted Se Me Llevo la Vida» de Alexandre Pires es de 2001. El brasileño Alexandre Pires se hizo famoso con el grupo Só Pra Contrariar.",
+      "fun_fact_fr": "« Usted Se Me Llevo la Vida » de Alexandre Pires date de 2001. Le Brésilien Alexandre Pires s'est d'abord fait connaître avec le groupe Só Pra Contrariar.",
+      "fun_fact_nl": "\"Usted Se Me Llevo la Vida\" van Alexandre Pires stamt uit 2001. De Braziliaan Alexandre Pires werd eerst beroemd met de groep Só Pra Contrariar.",
+      "fun_fact_it": "«Usted Se Me Llevo la Vida» di Alexandre Pires risale al 2001. Il brasiliano Alexandre Pires è diventato famoso con il gruppo Só Pra Contrariar.",
+      "uri_deezer": "deezer://track/13237991",
+      "uri_apple_music": "applemusic://track/321818597",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=SriK8SBb-aY",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/321818597"
+      }
+    },
+    {
+      "year": 1998,
+      "uri": "spotify:track:5oQExZtfc5mXkOYfrMoxHm",
+      "artist": "Felix D'Oleo",
+      "title": "En un Cuarto Dos Amantes - Tanta Voglia Di-Lei",
+      "isrc": "QM4TX2065877",
+      "alt_artists": [
+        "José José",
+        "Alexandre Pires",
+        "Anthony Rios"
+      ],
+      "fun_fact": "\"En un Cuarto Dos Amantes - Tanta Voglia Di-Lei\" by Felix D'Oleo dates from 1998. It is a Spanish take on the Italian song \"Tanta voglia di lei\" by Pooh.",
+      "fun_fact_de": "„En un Cuarto Dos Amantes - Tanta Voglia Di-Lei\" von Felix D'Oleo stammt aus dem Jahr 1998. Es ist eine spanische Version des italienischen Songs \"Tanta voglia di lei\" von Pooh.",
+      "fun_fact_es": "«En un Cuarto Dos Amantes - Tanta Voglia Di-Lei» de Felix D'Oleo es de 1998. Es una versión en español de la canción italiana \"Tanta voglia di lei\" de Pooh.",
+      "fun_fact_fr": "« En un Cuarto Dos Amantes - Tanta Voglia Di-Lei » de Felix D'Oleo date de 1998. C'est une version espagnole de la chanson italienne \"Tanta voglia di lei\" de Pooh.",
+      "fun_fact_nl": "\"En un Cuarto Dos Amantes - Tanta Voglia Di-Lei\" van Felix D'Oleo stamt uit 1998. Het is een Spaanse versie van het Italiaanse nummer \"Tanta voglia di lei\" van Pooh.",
+      "fun_fact_it": "«En un Cuarto Dos Amantes - Tanta Voglia Di-Lei» di Felix D'Oleo risale al 1998. È una versione spagnola della canzone italiana \"Tanta voglia di lei\" dei Pooh.",
+      "uri_deezer": "deezer://track/2856838152",
+      "uri_apple_music": "applemusic://track/1753091293",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=sbdv_EE61Hg",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1753091293"
+      }
+    },
+    {
+      "year": 1998,
+      "uri": "spotify:track:7uC9TpGGHrAssX8NUKBqed",
+      "artist": "Juan Luis Guerra 4.40",
+      "title": "Vale la Pena",
+      "isrc": "USJ3V1861919",
+      "alt_artists": [
+        "ChiChi Peralta",
+        "Oscar D'León",
+        "Rubén Blades"
+      ],
+      "fun_fact": "\"Vale la Pena\" by Juan Luis Guerra 4.40 dates from 1998. Juan Luis Guerra studied at Berklee College of Music and named his group 4.40 after the tuning pitch of the note A.",
+      "fun_fact_de": "„Vale la Pena\" von Juan Luis Guerra 4.40 stammt aus dem Jahr 1998. Juan Luis Guerra studierte am Berklee College of Music und benannte 4.40 nach der Stimmfrequenz des Kammertons A.",
+      "fun_fact_es": "«Vale la Pena» de Juan Luis Guerra 4.40 es de 1998. Juan Luis Guerra estudió en Berklee y llamó a su grupo 4.40 por la frecuencia de la nota la.",
+      "fun_fact_fr": "« Vale la Pena » de Juan Luis Guerra 4.40 date de 1998. Juan Luis Guerra a étudié à Berklee et a nommé son groupe 4.40 d'après la fréquence du la.",
+      "fun_fact_nl": "\"Vale la Pena\" van Juan Luis Guerra 4.40 stamt uit 1998. Juan Luis Guerra studeerde aan Berklee en noemde zijn groep 4.40 naar de stemtoon A.",
+      "fun_fact_it": "«Vale la Pena» di Juan Luis Guerra 4.40 risale al 1998. Juan Luis Guerra ha studiato a Berklee e ha chiamato il gruppo 4.40 dalla frequenza della nota la.",
+      "uri_deezer": "deezer://track/1857077897",
+      "uri_apple_music": "applemusic://track/19469216",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=47vqFq6ZA24",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/19469216"
+      }
+    },
+    {
+      "year": 2010,
+      "uri": "spotify:track:5fF0fb0VFihGDHFshDLi2Z",
+      "artist": "Juan Luis Guerra 4.40",
+      "title": "Mi Bendición",
+      "isrc": "USEL11000041",
+      "alt_artists": [
+        "ChiChi Peralta",
+        "Oscar D'León",
+        "Rubén Blades"
+      ],
+      "fun_fact": "\"Mi Bendición\" by Juan Luis Guerra 4.40 dates from 2010. Juan Luis Guerra studied at Berklee College of Music and named his group 4.40 after the tuning pitch of the note A.",
+      "fun_fact_de": "„Mi Bendición\" von Juan Luis Guerra 4.40 stammt aus dem Jahr 2010. Juan Luis Guerra studierte am Berklee College of Music und benannte 4.40 nach der Stimmfrequenz des Kammertons A.",
+      "fun_fact_es": "«Mi Bendición» de Juan Luis Guerra 4.40 es de 2010. Juan Luis Guerra estudió en Berklee y llamó a su grupo 4.40 por la frecuencia de la nota la.",
+      "fun_fact_fr": "« Mi Bendición » de Juan Luis Guerra 4.40 date de 2010. Juan Luis Guerra a étudié à Berklee et a nommé son groupe 4.40 d'après la fréquence du la.",
+      "fun_fact_nl": "\"Mi Bendición\" van Juan Luis Guerra 4.40 stamt uit 2010. Juan Luis Guerra studeerde aan Berklee en noemde zijn groep 4.40 naar de stemtoon A.",
+      "fun_fact_it": "«Mi Bendición» di Juan Luis Guerra 4.40 risale al 2010. Juan Luis Guerra ha studiato a Berklee e ha chiamato il gruppo 4.40 dalla frequenza della nota la.",
+      "uri_deezer": "deezer://track/13470760",
+      "uri_apple_music": "applemusic://track/714418816",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=LakJahiBl2Y",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/714418816"
+      }
+    },
+    {
+      "year": 2007,
+      "uri": "spotify:track:6gXGdQp8Zr2UR7sj1QoEj1",
+      "artist": "Juan Luis Guerra 4.40",
+      "title": "La Llave De Mi Corazon",
+      "isrc": "USEL10700007",
+      "alt_artists": [
+        "ChiChi Peralta",
+        "Oscar D'León",
+        "Rubén Blades"
+      ],
+      "fun_fact": "\"La Llave De Mi Corazon\" by Juan Luis Guerra 4.40 dates from 2007. Juan Luis Guerra studied at Berklee College of Music and named his group 4.40 after the tuning pitch of the note A.",
+      "fun_fact_de": "„La Llave De Mi Corazon\" von Juan Luis Guerra 4.40 stammt aus dem Jahr 2007. Juan Luis Guerra studierte am Berklee College of Music und benannte 4.40 nach der Stimmfrequenz des Kammertons A.",
+      "fun_fact_es": "«La Llave De Mi Corazon» de Juan Luis Guerra 4.40 es de 2007. Juan Luis Guerra estudió en Berklee y llamó a su grupo 4.40 por la frecuencia de la nota la.",
+      "fun_fact_fr": "« La Llave De Mi Corazon » de Juan Luis Guerra 4.40 date de 2007. Juan Luis Guerra a étudié à Berklee et a nommé son groupe 4.40 d'après la fréquence du la.",
+      "fun_fact_nl": "\"La Llave De Mi Corazon\" van Juan Luis Guerra 4.40 stamt uit 2007. Juan Luis Guerra studeerde aan Berklee en noemde zijn groep 4.40 naar de stemtoon A.",
+      "fun_fact_it": "«La Llave De Mi Corazon» di Juan Luis Guerra 4.40 risale al 2007. Juan Luis Guerra ha studiato a Berklee e ha chiamato il gruppo 4.40 dalla frequenza della nota la.",
+      "uri_deezer": "deezer://track/3355957",
+      "uri_apple_music": "applemusic://track/714622940",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=gxWexyncaTs",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/714622940"
+      }
+    },
+    {
+      "year": 1985,
+      "uri": "spotify:track:2lc5ySwC26sqIqU12kFLZO",
+      "artist": "Juan Luis Guerra 4.40",
+      "title": "Ella Dice",
+      "isrc": "USJ3V1861911",
+      "alt_artists": [
+        "ChiChi Peralta",
+        "Oscar D'León",
+        "Rubén Blades"
+      ],
+      "fun_fact": "\"Ella Dice\" by Juan Luis Guerra 4.40 dates from 1985. Juan Luis Guerra studied at Berklee College of Music and named his group 4.40 after the tuning pitch of the note A.",
+      "fun_fact_de": "„Ella Dice\" von Juan Luis Guerra 4.40 stammt aus dem Jahr 1985. Juan Luis Guerra studierte am Berklee College of Music und benannte 4.40 nach der Stimmfrequenz des Kammertons A.",
+      "fun_fact_es": "«Ella Dice» de Juan Luis Guerra 4.40 es de 1985. Juan Luis Guerra estudió en Berklee y llamó a su grupo 4.40 por la frecuencia de la nota la.",
+      "fun_fact_fr": "« Ella Dice » de Juan Luis Guerra 4.40 date de 1985. Juan Luis Guerra a étudié à Berklee et a nommé son groupe 4.40 d'après la fréquence du la.",
+      "fun_fact_nl": "\"Ella Dice\" van Juan Luis Guerra 4.40 stamt uit 1985. Juan Luis Guerra studeerde aan Berklee en noemde zijn groep 4.40 naar de stemtoon A.",
+      "fun_fact_it": "«Ella Dice» di Juan Luis Guerra 4.40 risale al 1985. Juan Luis Guerra ha studiato a Berklee e ha chiamato il gruppo 4.40 dalla frequenza della nota la.",
+      "uri_deezer": "deezer://track/2715967662",
+      "uri_apple_music": "applemusic://track/1737301162",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=Njr_tFpBqy4",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1737301162"
+      }
+    },
+    {
+      "year": 1990,
+      "uri": "spotify:track:0H6hDn1jaralA0JtSsW5DU",
+      "artist": "Juan Luis Guerra 4.40",
+      "title": "Estrellitas y Duendes",
+      "isrc": "USJ3V1861773",
+      "alt_artists": [
+        "ChiChi Peralta",
+        "Oscar D'León",
+        "Rubén Blades"
+      ],
+      "fun_fact": "\"Estrellitas y Duendes\" by Juan Luis Guerra 4.40 dates from 1990. Juan Luis Guerra studied at Berklee College of Music and named his group 4.40 after the tuning pitch of the note A.",
+      "fun_fact_de": "„Estrellitas y Duendes\" von Juan Luis Guerra 4.40 stammt aus dem Jahr 1990. Juan Luis Guerra studierte am Berklee College of Music und benannte 4.40 nach der Stimmfrequenz des Kammertons A.",
+      "fun_fact_es": "«Estrellitas y Duendes» de Juan Luis Guerra 4.40 es de 1990. Juan Luis Guerra estudió en Berklee y llamó a su grupo 4.40 por la frecuencia de la nota la.",
+      "fun_fact_fr": "« Estrellitas y Duendes » de Juan Luis Guerra 4.40 date de 1990. Juan Luis Guerra a étudié à Berklee et a nommé son groupe 4.40 d'après la fréquence du la.",
+      "fun_fact_nl": "\"Estrellitas y Duendes\" van Juan Luis Guerra 4.40 stamt uit 1990. Juan Luis Guerra studeerde aan Berklee en noemde zijn groep 4.40 naar de stemtoon A.",
+      "fun_fact_it": "«Estrellitas y Duendes» di Juan Luis Guerra 4.40 risale al 1990. Juan Luis Guerra ha studiato a Berklee e ha chiamato il gruppo 4.40 dalla frequenza della nota la.",
+      "uri_deezer": "deezer://track/2023888757",
+      "uri_apple_music": "applemusic://track/1561849419",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=SvXwb9mlzZI",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1561849419"
+      }
+    },
+    {
+      "year": 1987,
+      "uri": "spotify:track:5gyMGd7D21XQSyNur45dgR",
+      "artist": "Juan Luis Guerra 4.40",
+      "title": "Guavaberry",
+      "isrc": "USJ3V1861902",
+      "alt_artists": [
+        "ChiChi Peralta",
+        "Oscar D'León",
+        "Rubén Blades"
+      ],
+      "fun_fact": "\"Guavaberry\" by Juan Luis Guerra 4.40 dates from 1987. Juan Luis Guerra studied at Berklee College of Music and named his group 4.40 after the tuning pitch of the note A.",
+      "fun_fact_de": "„Guavaberry\" von Juan Luis Guerra 4.40 stammt aus dem Jahr 1987. Juan Luis Guerra studierte am Berklee College of Music und benannte 4.40 nach der Stimmfrequenz des Kammertons A.",
+      "fun_fact_es": "«Guavaberry» de Juan Luis Guerra 4.40 es de 1987. Juan Luis Guerra estudió en Berklee y llamó a su grupo 4.40 por la frecuencia de la nota la.",
+      "fun_fact_fr": "« Guavaberry » de Juan Luis Guerra 4.40 date de 1987. Juan Luis Guerra a étudié à Berklee et a nommé son groupe 4.40 d'après la fréquence du la.",
+      "fun_fact_nl": "\"Guavaberry\" van Juan Luis Guerra 4.40 stamt uit 1987. Juan Luis Guerra studeerde aan Berklee en noemde zijn groep 4.40 naar de stemtoon A.",
+      "fun_fact_it": "«Guavaberry» di Juan Luis Guerra 4.40 risale al 1987. Juan Luis Guerra ha studiato a Berklee e ha chiamato il gruppo 4.40 dalla frequenza della nota la.",
+      "uri_deezer": "deezer://track/2698668532",
+      "uri_apple_music": "applemusic://track/1836277679",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=Ql912BYTvdY",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1836277679"
+      }
+    },
+    {
+      "year": 2019,
+      "uri": "spotify:track:04elniHFWwwFHxi3SZlGI6",
+      "artist": "Juan Luis Guerra 4.40",
+      "title": "Kitipun",
+      "isrc": "QM8961900048",
+      "alt_artists": [
+        "ChiChi Peralta",
+        "Oscar D'León",
+        "Rubén Blades"
+      ],
+      "fun_fact": "\"Kitipun\" by Juan Luis Guerra 4.40 dates from 2019. Juan Luis Guerra studied at Berklee College of Music and named his group 4.40 after the tuning pitch of the note A.",
+      "fun_fact_de": "„Kitipun\" von Juan Luis Guerra 4.40 stammt aus dem Jahr 2019. Juan Luis Guerra studierte am Berklee College of Music und benannte 4.40 nach der Stimmfrequenz des Kammertons A.",
+      "fun_fact_es": "«Kitipun» de Juan Luis Guerra 4.40 es de 2019. Juan Luis Guerra estudió en Berklee y llamó a su grupo 4.40 por la frecuencia de la nota la.",
+      "fun_fact_fr": "« Kitipun » de Juan Luis Guerra 4.40 date de 2019. Juan Luis Guerra a étudié à Berklee et a nommé son groupe 4.40 d'après la fréquence du la.",
+      "fun_fact_nl": "\"Kitipun\" van Juan Luis Guerra 4.40 stamt uit 2019. Juan Luis Guerra studeerde aan Berklee en noemde zijn groep 4.40 naar de stemtoon A.",
+      "fun_fact_it": "«Kitipun» di Juan Luis Guerra 4.40 risale al 2019. Juan Luis Guerra ha studiato a Berklee e ha chiamato il gruppo 4.40 dalla frequenza della nota la.",
+      "uri_deezer": "deezer://track/657790492",
+      "uri_apple_music": "applemusic://track/1494406877",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=hpkaifThmOs",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1494406877"
+      }
+    },
+    {
+      "year": 1971,
+      "uri": "spotify:track:7Bewui7KtaMzROeteRitRz",
+      "artist": "Joan Manuel Serrat",
+      "title": "Mediterraneo",
+      "isrc": "ES5020000300",
+      "alt_artists": [
+        "Ana Belén",
+        "Gianluca Grignani",
+        "Joaquín Sabina"
+      ],
+      "fun_fact": "\"Mediterraneo\" by Joan Manuel Serrat dates from 1971. The title track of the album \"Mediterráneo\" is often voted one of the best songs in Spanish pop.",
+      "fun_fact_de": "„Mediterraneo\" von Joan Manuel Serrat stammt aus dem Jahr 1971. Das Titelstück des Albums \"Mediterráneo\" wird oft zu den besten spanischen Popsongs gewählt.",
+      "fun_fact_es": "«Mediterraneo» de Joan Manuel Serrat es de 1971. El tema que da título a \"Mediterráneo\" suele figurar entre las mejores canciones del pop español.",
+      "fun_fact_fr": "« Mediterraneo » de Joan Manuel Serrat date de 1971. La chanson-titre de \"Mediterráneo\" est souvent citée parmi les meilleures de la pop espagnole.",
+      "fun_fact_nl": "\"Mediterraneo\" van Joan Manuel Serrat stamt uit 1971. Het titelnummer van \"Mediterráneo\" wordt vaak tot de beste Spaanse popsongs gerekend.",
+      "fun_fact_it": "«Mediterraneo» di Joan Manuel Serrat risale al 1971. La title track di \"Mediterráneo\" è spesso citata tra le migliori canzoni del pop spagnolo.",
+      "uri_deezer": "deezer://track/970057",
+      "uri_apple_music": "applemusic://track/266293403",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=Cx5ENAFTLZg",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/266293403"
+      }
+    },
+    {
+      "year": 1969,
+      "uri": "spotify:track:3sjv1TBUwUjXeyUrsH3DwJ",
+      "artist": "Joan Manuel Serrat",
+      "title": "Cantares",
+      "isrc": "ES5020000250",
+      "alt_artists": [
+        "Juanes",
+        "Maná",
+        "Mecano"
+      ],
+      "fun_fact": "\"Cantares\" by Joan Manuel Serrat dates from 1969. \"Cantares\" builds on poetry by Antonio Machado, including \"Caminante, no hay camino\".",
+      "fun_fact_de": "„Cantares\" von Joan Manuel Serrat stammt aus dem Jahr 1969. \"Cantares\" greift Verse von Antonio Machado auf, darunter \"Caminante, no hay camino\".",
+      "fun_fact_es": "«Cantares» de Joan Manuel Serrat es de 1969. \"Cantares\" parte de versos de Antonio Machado como \"Caminante, no hay camino\".",
+      "fun_fact_fr": "« Cantares » de Joan Manuel Serrat date de 1969. \"Cantares\" s'inspire de vers d'Antonio Machado, dont \"Caminante, no hay camino\".",
+      "fun_fact_nl": "\"Cantares\" van Joan Manuel Serrat stamt uit 1969. \"Cantares\" bouwt voort op verzen van Antonio Machado, zoals \"Caminante, no hay camino\".",
+      "fun_fact_it": "«Cantares» di Joan Manuel Serrat risale al 1969. \"Cantares\" riprende versi di Antonio Machado, tra cui \"Caminante, no hay camino\".",
+      "uri_deezer": "deezer://track/970021",
+      "uri_apple_music": "applemusic://track/266185623",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=Y127blDLDo0",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/266185623"
+      }
+    },
+    {
+      "year": 1986,
+      "uri": "spotify:track:6M7dGTUF47RRGGPqHBTn6P",
+      "artist": "Ana Belén, Víctor Manuel, Juan Echanove, Antonio Flores, Pablo Milanés, Manolo Tena, Joaquín Sabina, Miguel Ríos, Joan Manuel Serrat",
+      "title": "La Puerta De Alcalá",
+      "isrc": "ES5029400312",
+      "alt_artists": [
+        "Luz Casal",
+        "Rocío Dúrcal",
+        "Mocedades"
+      ],
+      "fun_fact": "\"La Puerta de Alcalá\" was first released in 1986. This live version gathers a whole circle of Spanish singer-songwriters around a song made famous by Ana Belén and Víctor Manuel.",
+      "fun_fact_de": "„La Puerta de Alcalá\" erschien erstmals 1986. Diese Liveversion versammelt viele spanische Künstler um ein Lied, das Ana Belén und Víctor Manuel berühmt machten.",
+      "fun_fact_es": "«La Puerta de Alcalá» se publicó por primera vez en 1986. Esta versión en directo reúne a muchos artistas españoles en torno a un tema que popularizaron Ana Belén y Víctor Manuel.",
+      "fun_fact_fr": "« La Puerta de Alcalá » est sortie pour la première fois en 1986. Cette version live réunit de nombreux artistes espagnols autour d'un titre popularisé par Ana Belén et Víctor Manuel.",
+      "fun_fact_nl": "\"La Puerta de Alcalá\" verscheen voor het eerst in 1986. Deze liveversie brengt veel Spaanse artiesten samen rond een lied dat Ana Belén en Víctor Manuel bekend maakten.",
+      "fun_fact_it": "«La Puerta de Alcalá» è uscita per la prima volta nel 1986. Questa versione dal vivo riunisce molti artisti spagnoli attorno a un brano reso celebre da Ana Belén e Víctor Manuel.",
+      "uri_deezer": "deezer://track/987542",
+      "uri_apple_music": null,
+      "uri_youtube_music": "https://music.youtube.com/watch?v=VuPD9r0H3aU",
+      "uri_tidal": null
+    },
+    {
+      "year": 1988,
+      "uri": "spotify:track:4MAAqkjHMGF7qTjDBWoTgj",
+      "artist": "Joan Manuel Serrat, Joaquín Sabina",
+      "title": "Quien Me Ha Robado El Mes De Abril",
+      "isrc": "ES5020700438",
+      "alt_artists": [
+        "Nek",
+        "Ricardo Arjona",
+        "Ana Belén"
+      ],
+      "fun_fact": "\"Quien Me Ha Robado El Mes De Abril\" by Joan Manuel Serrat, Joaquín Sabina dates from 1988. Sabina first released the song on his own; here he shares it live with Joan Manuel Serrat.",
+      "fun_fact_de": "„Quien Me Ha Robado El Mes De Abril\" von Joan Manuel Serrat, Joaquín Sabina stammt aus dem Jahr 1988. Sabina veröffentlichte das Lied zuerst solo; hier singt er es live mit Joan Manuel Serrat.",
+      "fun_fact_es": "«Quien Me Ha Robado El Mes De Abril» de Joan Manuel Serrat, Joaquín Sabina es de 1988. Sabina la publicó primero en solitario; aquí la comparte en directo con Serrat.",
+      "fun_fact_fr": "« Quien Me Ha Robado El Mes De Abril » de Joan Manuel Serrat, Joaquín Sabina date de 1988. Sabina l'a d'abord publiée seul ; il la partage ici sur scène avec Serrat.",
+      "fun_fact_nl": "\"Quien Me Ha Robado El Mes De Abril\" van Joan Manuel Serrat, Joaquín Sabina stamt uit 1988. Sabina bracht het eerst solo uit; hier deelt hij het live met Serrat.",
+      "fun_fact_it": "«Quien Me Ha Robado El Mes De Abril» di Joan Manuel Serrat, Joaquín Sabina risale al 1988. Sabina l'aveva pubblicata da solo; qui la condivide dal vivo con Joan Manuel Serrat.",
+      "uri_deezer": "deezer://track/972942",
+      "uri_apple_music": "applemusic://track/272972776",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=tcqjExNQDWk",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/272972776"
+      }
+    },
+    {
+      "year": 2026,
+      "uri": "spotify:track:1FXksRH3lFxHPlBauolc3C",
+      "artist": "Bulin 47, Kevin Wai, Breyco En Producidera",
+      "title": "Dame Hombro",
+      "isrc": "QZWDD2692615",
+      "alt_artists": [
+        "Vico C",
+        "Chimbala",
+        "Don Miguelo"
+      ],
+      "fun_fact": "\"Dame Hombro\" by Bulin 47, Kevin Wai, Breyco En Producidera dates from 2026. Bulin 47 is a Dominican dembow performer.",
+      "fun_fact_de": "„Dame Hombro\" von Bulin 47, Kevin Wai, Breyco En Producidera stammt aus dem Jahr 2026. Bulin 47 ist ein dominikanischer Dembow-Künstler.",
+      "fun_fact_es": "«Dame Hombro» de Bulin 47, Kevin Wai, Breyco En Producidera es de 2026. Bulin 47 es un exponente del dembow dominicano.",
+      "fun_fact_fr": "« Dame Hombro » de Bulin 47, Kevin Wai, Breyco En Producidera date de 2026. Bulin 47 est un artiste dominicain de dembow.",
+      "fun_fact_nl": "\"Dame Hombro\" van Bulin 47, Kevin Wai, Breyco En Producidera stamt uit 2026. Bulin 47 is een Dominicaanse dembowartiest.",
+      "fun_fact_it": "«Dame Hombro» di Bulin 47, Kevin Wai, Breyco En Producidera risale al 2026. Bulin 47 è un artista dominicano di dembow.",
+      "uri_deezer": "deezer://track/4336396762",
+      "uri_apple_music": "applemusic://track/6820600198",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=PPrPi9wDgtk",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/6820600198"
+      }
+    },
+    {
+      "year": 2020,
+      "uri": "spotify:track:5UcVIU1tsbN7ZsOSpR8AFD",
+      "artist": "Don Miguelo",
+      "title": "Y Que Fue?",
+      "isrc": "QZHZ62041239",
+      "alt_artists": [
+        "Don Omar",
+        "Jey One",
+        "Lapiz Conciente"
+      ],
+      "fun_fact": "\"Y Que Fue?\" by Don Miguelo dates from 2020. Don Miguelo is a Dominican urban music artist from San Francisco de Macorís.",
+      "fun_fact_de": "„Y Que Fue?\" von Don Miguelo stammt aus dem Jahr 2020. Don Miguelo ist ein dominikanischer Urban-Künstler aus San Francisco de Macorís.",
+      "fun_fact_es": "«Y Que Fue?» de Don Miguelo es de 2020. Don Miguelo es un artista urbano dominicano de San Francisco de Macorís.",
+      "fun_fact_fr": "« Y Que Fue? » de Don Miguelo date de 2020. Don Miguelo est un artiste urbain dominicain de San Francisco de Macorís.",
+      "fun_fact_nl": "\"Y Que Fue?\" van Don Miguelo stamt uit 2020. Don Miguelo is een Dominicaanse urban artiest uit San Francisco de Macorís.",
+      "fun_fact_it": "«Y Que Fue?» di Don Miguelo risale al 2020. Don Miguelo è un artista urbano dominicano di San Francisco de Macorís.",
+      "uri_deezer": "deezer://track/2463676415",
+      "uri_apple_music": "applemusic://track/1708289078",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=16nZ6K7sim4",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1708289078"
+      }
+    },
+    {
+      "year": 2026,
+      "uri": "spotify:track:3wjeZCnzlcl2rwAJ9bzFGG",
+      "artist": "Chimbala, Jey One, Danidrvms",
+      "title": "El Heladero",
+      "isrc": "QZNJZ2642674",
+      "alt_artists": [
+        "Monkey Black",
+        "Plan B",
+        "Vico C"
+      ],
+      "fun_fact": "\"El Heladero\" by Chimbala, Jey One, Danidrvms dates from 2026. Chimbala is one of the best-known voices of Dominican dembow.",
+      "fun_fact_de": "„El Heladero\" von Chimbala, Jey One, Danidrvms stammt aus dem Jahr 2026. Chimbala ist eine der bekanntesten Stimmen des dominikanischen Dembow.",
+      "fun_fact_es": "«El Heladero» de Chimbala, Jey One, Danidrvms es de 2026. Chimbala es una de las voces más conocidas del dembow dominicano.",
+      "fun_fact_fr": "« El Heladero » de Chimbala, Jey One, Danidrvms date de 2026. Chimbala est l'une des voix les plus connues du dembow dominicain.",
+      "fun_fact_nl": "\"El Heladero\" van Chimbala, Jey One, Danidrvms stamt uit 2026. Chimbala is een van de bekendste stemmen van de Dominicaanse dembow.",
+      "fun_fact_it": "«El Heladero» di Chimbala, Jey One, Danidrvms risale al 2026. Chimbala è una delle voci più note del dembow dominicano.",
+      "uri_deezer": "deezer://track/4407970941",
+      "uri_apple_music": null,
+      "uri_youtube_music": "https://music.youtube.com/watch?v=ciqR8eQDr2w",
+      "uri_tidal": null
+    },
+    {
+      "year": 2021,
+      "uri": "spotify:track:75QDxza3YsGW0Aihq1lIdj",
+      "artist": "Bulin 47",
+      "title": "Bajo Mundo",
+      "isrc": "QM6N22114282",
+      "alt_artists": [
+        "Baby Rasta",
+        "Chimbala",
+        "Don Miguelo"
+      ],
+      "fun_fact": "\"Bajo Mundo\" by Bulin 47 dates from 2021. Bulin 47 is a Dominican dembow performer.",
+      "fun_fact_de": "„Bajo Mundo\" von Bulin 47 stammt aus dem Jahr 2021. Bulin 47 ist ein dominikanischer Dembow-Künstler.",
+      "fun_fact_es": "«Bajo Mundo» de Bulin 47 es de 2021. Bulin 47 es un exponente del dembow dominicano.",
+      "fun_fact_fr": "« Bajo Mundo » de Bulin 47 date de 2021. Bulin 47 est un artiste dominicain de dembow.",
+      "fun_fact_nl": "\"Bajo Mundo\" van Bulin 47 stamt uit 2021. Bulin 47 is een Dominicaanse dembowartiest.",
+      "fun_fact_it": "«Bajo Mundo» di Bulin 47 risale al 2021. Bulin 47 è un artista dominicano di dembow.",
+      "uri_deezer": "deezer://track/1348594702",
+      "uri_apple_music": "applemusic://track/1563860875",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=wJWB-hw-ucc",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1563860875"
+      }
+    },
+    {
+      "year": 1983,
+      "uri": "spotify:track:5ckNlvW9UHnNM8QWPN7Z3x",
+      "artist": "Anthony Rios",
+      "title": "Si un Dia Te Sientes Sola",
+      "isrc": "USCGJ1396342",
+      "alt_artists": [
+        "Braulio",
+        "Cristian Castro",
+        "Emmanuel"
+      ],
+      "fun_fact": "\"Si un Dia Te Sientes Sola\" by Anthony Rios dates from 1983. Anthony Ríos was a Dominican singer-songwriter known for romantic ballads.",
+      "fun_fact_de": "„Si un Dia Te Sientes Sola\" von Anthony Rios stammt aus dem Jahr 1983. Anthony Ríos war ein dominikanischer Liedermacher, bekannt für romantische Balladen.",
+      "fun_fact_es": "«Si un Dia Te Sientes Sola» de Anthony Rios es de 1983. Anthony Ríos fue un cantautor dominicano conocido por sus baladas románticas.",
+      "fun_fact_fr": "« Si un Dia Te Sientes Sola » de Anthony Rios date de 1983. Anthony Ríos était un auteur-compositeur dominicain connu pour ses ballades romantiques.",
+      "fun_fact_nl": "\"Si un Dia Te Sientes Sola\" van Anthony Rios stamt uit 1983. Anthony Ríos was een Dominicaanse singer-songwriter van romantische ballades.",
+      "fun_fact_it": "«Si un Dia Te Sientes Sola» di Anthony Rios risale al 1983. Anthony Ríos è stato un cantautore dominicano noto per le ballate romantiche.",
+      "uri_deezer": "deezer://track/76711812",
+      "uri_apple_music": "applemusic://track/646847330",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=eb2wbX6a34g",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/646847330"
+      }
+    },
+    {
+      "year": 1993,
+      "uri": "spotify:track:4fMM8jYv9UkvRvbtT6eQ2Z",
+      "artist": "Ramón Orlando",
+      "title": "Sisi y Ricardo",
+      "isrc": "USDBB0681235",
+      "alt_artists": [
+        "Johnny Ventura",
+        "Juan Luis Guerra",
+        "Las Chicas Del Can"
+      ],
+      "fun_fact": "\"Sisi y Ricardo\" by Ramón Orlando dates from 1993. Ramón Orlando, son of merengue singer Cuco Valoy, is a celebrated arranger and bandleader.",
+      "fun_fact_de": "„Sisi y Ricardo\" von Ramón Orlando stammt aus dem Jahr 1993. Ramón Orlando, Sohn des Merengue-Sängers Cuco Valoy, ist ein gefeierter Arrangeur und Bandleader.",
+      "fun_fact_es": "«Sisi y Ricardo» de Ramón Orlando es de 1993. Ramón Orlando, hijo de Cuco Valoy, es un reconocido arreglista y director de orquesta.",
+      "fun_fact_fr": "« Sisi y Ricardo » de Ramón Orlando date de 1993. Ramón Orlando, fils de Cuco Valoy, est un arrangeur et chef d'orchestre reconnu.",
+      "fun_fact_nl": "\"Sisi y Ricardo\" van Ramón Orlando stamt uit 1993. Ramón Orlando, zoon van Cuco Valoy, is een gevierd arrangeur en bandleider.",
+      "fun_fact_it": "«Sisi y Ricardo» di Ramón Orlando risale al 1993. Ramón Orlando, figlio di Cuco Valoy, è un celebre arrangiatore e direttore d'orchestra.",
+      "uri_deezer": "deezer://track/686103032",
+      "uri_apple_music": "applemusic://track/1464961813",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=GqvT1sxY5IY",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1464961813"
+      }
+    },
+    {
+      "year": 2026,
+      "uri": "spotify:track:7hFrledxjWWBnywB5lE6KM",
+      "artist": "Ramón Orlando, Ensamble etéreo",
+      "title": "Te Quiero, Te Quiero",
+      "isrc": "QZWDD2609223",
+      "alt_artists": [
+        "Milly Quezada",
+        "Miriam y Las Chicas",
+        "Pochy Y Su Cocoband"
+      ],
+      "fun_fact": "\"Te Quiero, Te Quiero\" by Ramón Orlando, Ensamble etéreo dates from 2026. Ramón Orlando, son of merengue singer Cuco Valoy, is a celebrated arranger and bandleader.",
+      "fun_fact_de": "„Te Quiero, Te Quiero\" von Ramón Orlando, Ensamble etéreo stammt aus dem Jahr 2026. Ramón Orlando, Sohn des Merengue-Sängers Cuco Valoy, ist ein gefeierter Arrangeur und Bandleader.",
+      "fun_fact_es": "«Te Quiero, Te Quiero» de Ramón Orlando, Ensamble etéreo es de 2026. Ramón Orlando, hijo de Cuco Valoy, es un reconocido arreglista y director de orquesta.",
+      "fun_fact_fr": "« Te Quiero, Te Quiero » de Ramón Orlando, Ensamble etéreo date de 2026. Ramón Orlando, fils de Cuco Valoy, est un arrangeur et chef d'orchestre reconnu.",
+      "fun_fact_nl": "\"Te Quiero, Te Quiero\" van Ramón Orlando, Ensamble etéreo stamt uit 2026. Ramón Orlando, zoon van Cuco Valoy, is een gevierd arrangeur en bandleider.",
+      "fun_fact_it": "«Te Quiero, Te Quiero» di Ramón Orlando, Ensamble etéreo risale al 2026. Ramón Orlando, figlio di Cuco Valoy, è un celebre arrangiatore e direttore d'orchestra.",
+      "uri_deezer": "deezer://track/4286134772",
+      "uri_apple_music": null,
+      "uri_youtube_music": null,
+      "uri_tidal": null
+    },
+    {
+      "year": 2021,
+      "uri": "spotify:track:34k8xuIVYTTIQqcyVs6ni2",
+      "artist": "Diomedes y El Grupo Mio",
+      "title": "Todo Me Gusta De Ti",
+      "isrc": "QM6MZ2199513",
+      "alt_artists": [
+        "Ramón Orlando",
+        "Sergio Vargas",
+        "Bonny Cepeda"
+      ],
+      "fun_fact": "\"Todo Me Gusta De Ti\" by Diomedes y El Grupo Mio dates from 2021. Diomedes Núñez has fronted his Grupo Mío through decades of Dominican merengue.",
+      "fun_fact_de": "„Todo Me Gusta De Ti\" von Diomedes y El Grupo Mio stammt aus dem Jahr 2021. Diomedes Núñez führt sein Grupo Mío seit Jahrzehnten durch den dominikanischen Merengue.",
+      "fun_fact_es": "«Todo Me Gusta De Ti» de Diomedes y El Grupo Mio es de 2021. Diomedes Núñez lleva décadas al frente de su Grupo Mío en el merengue dominicano.",
+      "fun_fact_fr": "« Todo Me Gusta De Ti » de Diomedes y El Grupo Mio date de 2021. Diomedes Núñez mène son Grupo Mío depuis des décennies dans le merengue dominicain.",
+      "fun_fact_nl": "\"Todo Me Gusta De Ti\" van Diomedes y El Grupo Mio stamt uit 2021. Diomedes Núñez leidt zijn Grupo Mío al tientallen jaren in de Dominicaanse merengue.",
+      "fun_fact_it": "«Todo Me Gusta De Ti» di Diomedes y El Grupo Mio risale al 2021. Diomedes Núñez guida da decenni il suo Grupo Mío nel merengue dominicano.",
+      "uri_deezer": "deezer://track/3328792241",
+      "uri_apple_music": "applemusic://track/1809186022",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=kCjUNqPB8sA",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1809186022"
+      }
+    },
+    {
+      "year": 1989,
+      "uri": "spotify:track:4Jk2iyv9FJcp3E5e50EfD6",
+      "artist": "Ricardo Montaner",
+      "title": "Me Va A Extrañar",
+      "isrc": "QT3TE2500165",
+      "alt_artists": [
+        "Enrique Iglesias",
+        "Felix D'Oleo",
+        "Franco De Vita"
+      ],
+      "fun_fact": "\"Me Va A Extrañar\" by Ricardo Montaner dates from 1989. Ricardo Montaner was born in Argentina and built his career in Venezuela.",
+      "fun_fact_de": "„Me Va A Extrañar\" von Ricardo Montaner stammt aus dem Jahr 1989. Ricardo Montaner wurde in Argentinien geboren und machte in Venezuela Karriere.",
+      "fun_fact_es": "«Me Va A Extrañar» de Ricardo Montaner es de 1989. Ricardo Montaner nació en Argentina e hizo su carrera en Venezuela.",
+      "fun_fact_fr": "« Me Va A Extrañar » de Ricardo Montaner date de 1989. Ricardo Montaner est né en Argentine et a fait carrière au Venezuela.",
+      "fun_fact_nl": "\"Me Va A Extrañar\" van Ricardo Montaner stamt uit 1989. Ricardo Montaner werd geboren in Argentinië en maakte carrière in Venezuela.",
+      "fun_fact_it": "«Me Va A Extrañar» di Ricardo Montaner risale al 1989. Ricardo Montaner è nato in Argentina e ha fatto carriera in Venezuela.",
+      "uri_deezer": "deezer://track/3369316131",
+      "uri_apple_music": "applemusic://track/1814705095",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=sQ4-RZiccM0",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1814705095"
+      }
+    },
+    {
+      "year": 1991,
+      "uri": "spotify:track:24iUcMubvaj88s4qWFS6Mn",
+      "artist": "Ricardo Montaner",
+      "title": "Será",
+      "isrc": "QT3TE2500171",
+      "alt_artists": [
+        "José José",
+        "Luis Miguel",
+        "Alexandre Pires"
+      ],
+      "fun_fact": "\"Será\" by Ricardo Montaner dates from 1991. Ricardo Montaner was born in Argentina and built his career in Venezuela.",
+      "fun_fact_de": "„Será\" von Ricardo Montaner stammt aus dem Jahr 1991. Ricardo Montaner wurde in Argentinien geboren und machte in Venezuela Karriere.",
+      "fun_fact_es": "«Será» de Ricardo Montaner es de 1991. Ricardo Montaner nació en Argentina e hizo su carrera en Venezuela.",
+      "fun_fact_fr": "« Será » de Ricardo Montaner date de 1991. Ricardo Montaner est né en Argentine et a fait carrière au Venezuela.",
+      "fun_fact_nl": "\"Será\" van Ricardo Montaner stamt uit 1991. Ricardo Montaner werd geboren in Argentinië en maakte carrière in Venezuela.",
+      "fun_fact_it": "«Será» di Ricardo Montaner risale al 1991. Ricardo Montaner è nato in Argentina e ha fatto carriera in Venezuela.",
+      "uri_deezer": "deezer://track/3369316801",
+      "uri_apple_music": "applemusic://track/1814706248",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=EZqyHvxYMLs",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1814706248"
+      }
+    },
+    {
+      "year": 2002,
+      "uri": "spotify:track:4xOH4JowajfqHegIJ07EJV",
+      "artist": "Ricardo Arjona",
+      "title": "El Problema",
+      "isrc": "QMA2T1400028",
+      "alt_artists": [
+        "Alejandro Sanz",
+        "Franco De Vita",
+        "Carlos Vives"
+      ],
+      "fun_fact": "\"El Problema\" by Ricardo Arjona dates from 2002. The Guatemalan Ricardo Arjona worked as a teacher and played basketball before music took over.",
+      "fun_fact_de": "„El Problema\" von Ricardo Arjona stammt aus dem Jahr 2002. Der Guatemalteke Ricardo Arjona war Lehrer und Basketballer, bevor die Musik übernahm.",
+      "fun_fact_es": "«El Problema» de Ricardo Arjona es de 2002. El guatemalteco Ricardo Arjona fue maestro y jugó baloncesto antes de dedicarse a la música.",
+      "fun_fact_fr": "« El Problema » de Ricardo Arjona date de 2002. Le Guatémaltèque Ricardo Arjona a été instituteur et basketteur avant la musique.",
+      "fun_fact_nl": "\"El Problema\" van Ricardo Arjona stamt uit 2002. De Guatemalteek Ricardo Arjona was onderwijzer en basketballer voor de muziek het overnam.",
+      "fun_fact_it": "«El Problema» di Ricardo Arjona risale al 2002. Il guatemalteco Ricardo Arjona è stato maestro e cestista prima della musica.",
+      "uri_deezer": "deezer://track/3175295821",
+      "uri_apple_music": "applemusic://track/1789202051",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=zkg9RkC2jhs",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1789202051"
+      }
+    },
+    {
+      "year": 2005,
+      "uri": "spotify:track:73X4fA2RX6ycvEsFvDIUs4",
+      "artist": "Ricardo Arjona",
+      "title": "Pingüinos en la Cama",
+      "isrc": "QMA2T1400015",
+      "alt_artists": [
+        "Alejandro Sanz",
+        "Franco De Vita",
+        "Carlos Vives"
+      ],
+      "fun_fact": "\"Pingüinos en la Cama\" by Ricardo Arjona dates from 2005. The Guatemalan Ricardo Arjona worked as a teacher and played basketball before music took over.",
+      "fun_fact_de": "„Pingüinos en la Cama\" von Ricardo Arjona stammt aus dem Jahr 2005. Der Guatemalteke Ricardo Arjona war Lehrer und Basketballer, bevor die Musik übernahm.",
+      "fun_fact_es": "«Pingüinos en la Cama» de Ricardo Arjona es de 2005. El guatemalteco Ricardo Arjona fue maestro y jugó baloncesto antes de dedicarse a la música.",
+      "fun_fact_fr": "« Pingüinos en la Cama » de Ricardo Arjona date de 2005. Le Guatémaltèque Ricardo Arjona a été instituteur et basketteur avant la musique.",
+      "fun_fact_nl": "\"Pingüinos en la Cama\" van Ricardo Arjona stamt uit 2005. De Guatemalteek Ricardo Arjona was onderwijzer en basketballer voor de muziek het overnam.",
+      "fun_fact_it": "«Pingüinos en la Cama» di Ricardo Arjona risale al 2005. Il guatemalteco Ricardo Arjona è stato maestro e cestista prima della musica.",
+      "uri_deezer": "deezer://track/3175295611",
+      "uri_apple_music": "applemusic://track/1789203811",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=F9NezifDe5I",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1789203811"
+      }
+    },
+    {
+      "year": 2011,
+      "uri": "spotify:track:1nICJCQ3iOoT0ieUES2nD8",
+      "artist": "Ricardo Arjona",
+      "title": "El Amor",
+      "isrc": "GB87Q1100001",
+      "alt_artists": [
+        "Alejandro Sanz",
+        "Franco De Vita",
+        "Carlos Vives"
+      ],
+      "fun_fact": "\"El Amor\" by Ricardo Arjona dates from 2011. The Guatemalan Ricardo Arjona worked as a teacher and played basketball before music took over.",
+      "fun_fact_de": "„El Amor\" von Ricardo Arjona stammt aus dem Jahr 2011. Der Guatemalteke Ricardo Arjona war Lehrer und Basketballer, bevor die Musik übernahm.",
+      "fun_fact_es": "«El Amor» de Ricardo Arjona es de 2011. El guatemalteco Ricardo Arjona fue maestro y jugó baloncesto antes de dedicarse a la música.",
+      "fun_fact_fr": "« El Amor » de Ricardo Arjona date de 2011. Le Guatémaltèque Ricardo Arjona a été instituteur et basketteur avant la musique.",
+      "fun_fact_nl": "\"El Amor\" van Ricardo Arjona stamt uit 2011. De Guatemalteek Ricardo Arjona was onderwijzer en basketballer voor de muziek het overnam.",
+      "fun_fact_it": "«El Amor» di Ricardo Arjona risale al 2011. Il guatemalteco Ricardo Arjona è stato maestro e cestista prima della musica.",
+      "uri_deezer": "deezer://track/3175294081",
+      "uri_apple_music": "applemusic://track/1789236215",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=p89VKg4JMgo",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1789236215"
+      }
+    },
+    {
+      "year": 2008,
+      "uri": "spotify:track:0KndOi3h1wZHcWqIuFmkaF",
+      "artist": "Ricardo Arjona",
+      "title": "Cómo Duele",
+      "isrc": "QMA2T1500187",
+      "alt_artists": [
+        "Alejandro Sanz",
+        "Franco De Vita",
+        "Carlos Vives"
+      ],
+      "fun_fact": "\"Cómo Duele\" by Ricardo Arjona dates from 2008. The Guatemalan Ricardo Arjona worked as a teacher and played basketball before music took over.",
+      "fun_fact_de": "„Cómo Duele\" von Ricardo Arjona stammt aus dem Jahr 2008. Der Guatemalteke Ricardo Arjona war Lehrer und Basketballer, bevor die Musik übernahm.",
+      "fun_fact_es": "«Cómo Duele» de Ricardo Arjona es de 2008. El guatemalteco Ricardo Arjona fue maestro y jugó baloncesto antes de dedicarse a la música.",
+      "fun_fact_fr": "« Cómo Duele » de Ricardo Arjona date de 2008. Le Guatémaltèque Ricardo Arjona a été instituteur et basketteur avant la musique.",
+      "fun_fact_nl": "\"Cómo Duele\" van Ricardo Arjona stamt uit 2008. De Guatemalteek Ricardo Arjona was onderwijzer en basketballer voor de muziek het overnam.",
+      "fun_fact_it": "«Cómo Duele» di Ricardo Arjona risale al 2008. Il guatemalteco Ricardo Arjona è stato maestro e cestista prima della musica.",
+      "uri_deezer": "deezer://track/3175296451",
+      "uri_apple_music": "applemusic://track/1789204605",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=z64CDwgAPd0",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1789204605"
+      }
+    },
+    {
+      "year": 2008,
+      "uri": "spotify:track:1rL2oPNNRRBBJYVwienTgD",
+      "artist": "Inés de Jesús",
+      "title": "Amar Como Tú",
+      "isrc": "USX9P1366488",
+      "alt_artists": [
+        "Juanes",
+        "Ricardo Montaner",
+        "Cristian Castro"
+      ],
+      "fun_fact": "\"Amar Como Tú\" by Inés de Jesús dates from 2008. It is a Christian song asking to love the way Jesus did.",
+      "fun_fact_de": "„Amar Como Tú\" von Inés de Jesús stammt aus dem Jahr 2008. Ein christliches Lied mit der Bitte, so zu lieben wie Jesus.",
+      "fun_fact_es": "«Amar Como Tú» de Inés de Jesús es de 2008. Es una canción cristiana que pide amar como amó Jesús.",
+      "fun_fact_fr": "« Amar Como Tú » de Inés de Jesús date de 2008. C'est un chant chrétien qui demande d'aimer comme Jésus.",
+      "fun_fact_nl": "\"Amar Como Tú\" van Inés de Jesús stamt uit 2008. Een christelijk lied dat vraagt lief te hebben zoals Jezus.",
+      "fun_fact_it": "«Amar Como Tú» di Inés de Jesús risale al 2008. È un canto cristiano che chiede di amare come amò Gesù.",
+      "uri_deezer": "deezer://track/2925526521",
+      "uri_apple_music": "applemusic://track/1760202673",
+      "uri_youtube_music": "https://music.youtube.com/watch?v=5_6CcbtdpSM",
+      "uri_tidal": null,
+      "uri_apple_music_by_region": {
+        "us": "applemusic://track/1760202673"
+      }
+    }
+  ]
+}

@@ -4,6 +4,8 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+- Added 96 tracks to the new playlist Latin Night: Merengue, Bachata & Ballads (#4329).
+
 ## [5.1.7-rc1] - 2026-12-31
 
 First candidate for 5.1.7: a lobby that follows your choices and tidier screens after a rematch.
