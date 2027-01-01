@@ -3278,7 +3278,12 @@ function showAdminPlayingView(data) {
     // Countdown timer (big centered, player style)
     // #3199: a pending intro splash holds it, as on the TV (#3027) — the
     // deadline in the frame is only a placeholder until the host confirms.
-    if (data.intro_splash_pending) {
+    if (data.song_timer === true) {
+        // #4299: the "♪ Song" timer has no countdown to show.
+        holdAdminCountdown(null);
+        var songTimerEl = document.getElementById('admin-timer');
+        if (songTimerEl) songTimerEl.textContent = '♪';
+    } else if (data.intro_splash_pending) {
         holdAdminCountdown(data.round_duration);
     } else {
         startAdminCountdown(data.deadline, data.server_now_ms);

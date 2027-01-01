@@ -182,6 +182,11 @@ class GameStateSerializer:
             # took log archaeology to spot. Emitted in all phases: the lobby
             # needs it before the first round exists.
             "round_duration": gs.round_duration,
+            # #4299: the "♪ Song" timer is in force. ``round_duration`` then
+            # carries its stall guard, not a countdown, so the screens show ♪
+            # and who is still answering instead of seconds. False on a browser
+            # target, which runs the pick as its 30-second round (#4294).
+            "song_timer": gs.song_timer,
             # #2647: how many rounds this game has. Known from create_game on
             # (it is the size of the filtered playable pool), but it used to be
             # emitted only in PLAYING — so the lobby, the one screen whose whole

@@ -87,7 +87,8 @@
         "betScaling": "die Wette zahlt je nach Schwierigkeit aus",
         "intro": "manche Runden spielen nur das Intro",
         "rampup": "die Songs laufen von leicht nach schwer",
-        "titleArtistRace": "ihr ratet Titel und Interpret um die Wette, der erste richtige Tipp gewinnt"
+        "titleArtistRace": "ihr ratet Titel und Interpret um die Wette, der erste richtige Tipp gewinnt",
+        "durationSong": "jeder Song läuft bis zum Ende und die Runde wartet auf alle"
       }
     },
     "qrLibraryMissing": "QR-Code-Bibliothek nicht geladen"
@@ -176,7 +177,9 @@
     "pausedHintHost": "Es geht gleich weiter",
     "pausedGuessesSaved": "Eure Tipps sind gespeichert",
     "satOut": "sitzt aus",
-    "returnedLine": "{name} ist wieder dabei"
+    "returnedLine": "{name} ist wieder dabei",
+    "noRushChip": "Keine Eile · die Runde wartet auf dich",
+    "timerSongAria": "Kein Timer: Der Song läuft bis zum Ende"
   },
   "steal": {
     "button": "Tipp klauen",
@@ -975,7 +978,11 @@
     },
     "titleArtistRaceMode": "Live-Buzzer (Race)",
     "titleArtistRaceModeHint": "Unbegrenzt raten, alle sehen die Tipps live. Wer Titel oder Interpret zuerst nennt, holt die 10 Punkte. Die Runde endet, wenn beides gefunden ist oder die Zeit abläuft.",
-    "statusLoadFailed": "Status konnte nicht geladen werden"
+    "statusLoadFailed": "Status konnte nicht geladen werden",
+    "timerSong": "Song",
+    "timerSongAria": "Ganzer Song: Die Runde endet, sobald alle geantwortet haben",
+    "timerSongHint": "Song: Der Song läuft bis zum Ende, die Runde endet, sobald alle geantwortet haben.",
+    "timerPreviewCap": "TV-Bildschirm und Dieses Handy spielen 30-Sekunden-Vorschauen, eine Runde dauert dort höchstens 30 s."
   },
   "analyticsDashboard": {
     "title": "Beatify Statistik",
@@ -1065,7 +1072,11 @@
       "mutedPillHint": "OK drücken, um hier abzuspielen"
     },
     "lastGameWon": "Letztes Mal: {name} mit {score} Punkten",
-    "lastGameTied": "Letztes Mal: {names} gleichauf mit {score} Punkten"
+    "lastGameTied": "Letztes Mal: {names} gleichauf mit {score} Punkten",
+    "wholeSong": "Ganzer Song",
+    "waitingFor": "Wir warten auf",
+    "songWaitingCount": "{count} Spieler",
+    "thinking": "überlegt"
   },
   "launcher": {
     "openEmbedded": "In Home Assistant öffnen",
@@ -1525,7 +1536,8 @@
       "modeLineTiebreaker": "bei Gleichstand ein Song mehr",
       "modeLineComeback": "Steal für das hintere Drittel",
       "modeLineBetScaling": "Wetten zahlen auf Schwer mehr",
-      "modeLineSabotage": "ein Token pro Spieler"
+      "modeLineSabotage": "ein Token pro Spieler",
+      "timerSongHint": "Der Song läuft bis zum Ende. Die Runde endet, sobald alle geantwortet haben."
     },
     "done": {
       "badge": "BEREIT ZUM SPIELEN",

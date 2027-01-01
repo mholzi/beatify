@@ -87,7 +87,8 @@
         "betScaling": "la apuesta paga según la dificultad",
         "intro": "algunas rondas suenan solo la intro",
         "rampup": "las canciones van de fácil a difícil",
-        "titleArtistRace": "competís por el título y el artista, y gana la primera respuesta correcta"
+        "titleArtistRace": "competís por el título y el artista, y gana la primera respuesta correcta",
+        "durationSong": "cada canción suena hasta el final y la ronda espera a todos"
       }
     },
     "qrLibraryMissing": "Biblioteca de códigos QR no cargada"
@@ -176,7 +177,9 @@
     "pausedHintHost": "El anfitrión continúa en un momento",
     "pausedGuessesSaved": "Vuestras respuestas están guardadas",
     "satOut": "fuera",
-    "returnedLine": "{name} ha vuelto"
+    "returnedLine": "{name} ha vuelto",
+    "noRushChip": "Sin prisa · la ronda te espera",
+    "timerSongAria": "Sin temporizador: la canción suena hasta el final"
   },
   "steal": {
     "button": "Robar respuesta",
@@ -975,7 +978,11 @@
     },
     "titleArtistRaceMode": "Carrera en directo",
     "titleArtistRaceModeHint": "Intentos ilimitados y todos ven las respuestas en directo. Quien acierte primero el título o el intérprete se lleva esos 10 puntos. La ronda termina cuando se aciertan los dos o se acaba el tiempo.",
-    "statusLoadFailed": "No se pudo cargar el estado"
+    "statusLoadFailed": "No se pudo cargar el estado",
+    "timerSong": "Canción",
+    "timerSongAria": "Canción entera: la ronda termina cuando todos han respondido",
+    "timerSongHint": "Canción: la canción suena hasta el final y la ronda termina cuando todos han respondido.",
+    "timerPreviewCap": "Pantalla de TV y Este móvil reproducen avances de 30 segundos, así que una ronda dura como máximo 30 s."
   },
   "analyticsDashboard": {
     "title": "Estadísticas de Beatify",
@@ -1065,7 +1072,11 @@
       "mutedPillHint": "Pulsa OK para oírlo aquí"
     },
     "lastGameWon": "La última vez: ganó {name} con {score} puntos",
-    "lastGameTied": "La última vez: {names} empataron con {score} puntos"
+    "lastGameTied": "La última vez: {names} empataron con {score} puntos",
+    "wholeSong": "Canción entera",
+    "waitingFor": "Esperando a",
+    "songWaitingCount": "{count} jugadores",
+    "thinking": "pensando"
   },
   "launcher": {
     "openEmbedded": "Abrir en Home Assistant",
@@ -1525,7 +1536,8 @@
       "modeLineTiebreaker": "un empate juega otra canción",
       "modeLineComeback": "robo para el último tercio",
       "modeLineBetScaling": "las apuestas pagan más en Difícil",
-      "modeLineSabotage": "una ficha por jugador"
+      "modeLineSabotage": "una ficha por jugador",
+      "timerSongHint": "La canción suena hasta el final. La ronda termina cuando todos han respondido."
     },
     "done": {
       "badge": "LISTO PARA JUGAR",

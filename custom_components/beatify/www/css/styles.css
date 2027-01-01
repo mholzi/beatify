@@ -3727,6 +3727,21 @@ body.theme-dark .setting-hint {
     color: var(--color-accent-secondary);
 }
 
+/* #4294: a timer a preview speaker cannot run stays visible, greyed out. */
+.chip:disabled,
+.chip:disabled:hover {
+    opacity: 0.35;
+    cursor: not-allowed;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--color-text-neon-muted);
+}
+
+/* #4294: the reason those chips are greyed out. */
+.setting-hint.setting-hint--warn {
+    color: var(--color-warning-alt);
+    opacity: 1;
+}
+
 /* #3262: the six game-language chips sit beside the label as a compact 3x2
    grid. In one flex row they ran past the card padding at 390 px, and every
    new language made it worse. Fixed 44 px cells keep the tap target. */
@@ -10933,6 +10948,11 @@ body.wizard-active .modal { z-index: calc(var(--z-overlay) + 10); }
     line-height: 1.5;
     min-height: 1.5em;
 }
+/* #4294: why some timer chips are out of reach on a preview speaker. */
+.wiz-difficulty-hint.wiz-difficulty-hint--warn {
+    background: rgba(255, 102, 0, 0.07);
+    border-left-color: var(--color-warning-alt);
+}
 
 /* #1475 — number field revealed by the "Custom" round-count chip */
 .wiz-rounds-custom {
@@ -13748,6 +13768,12 @@ body.is-ingame .player-header { display: none; }
     color: var(--color-warning-alt);
     background: rgba(255, 102, 0, 0.12);
     border: 1px solid rgba(255, 102, 0, 0.5);
+}
+/* #4299: the "♪ Song" timer — calm cyan, nobody is in a hurry. */
+.arc-chip--song {
+    color: var(--color-accent-secondary);
+    background: rgba(0, 245, 255, 0.08);
+    border: 1px solid rgba(0, 245, 255, 0.4);
 }
 .arc-chip--final {
     color: var(--color-accent-primary);
@@ -18505,6 +18531,8 @@ body.theme-dark .your-result-stats .stat-value {
     stroke: var(--color-error-neon);
     filter: drop-shadow(0 0 7px rgba(255, 0, 64, 0.8));
 }
+/* #4299: the "♪ Song" timer — no countdown, so nothing drains. */
+.timer-neon--song .timer-neon-ring-fg { opacity: 0; }
 /* #2974 — the collection row on the player reveal.
    These rules sat further down, after the reduced-motion query below. That
    query is never closed (its "}" is missing), so everything after it only

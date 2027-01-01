@@ -45,6 +45,36 @@ var activeDeadline = null;
 // derives its fraction from the server's duration.
 var roundTotalSeconds = null;
 
+// #4299: the round runs on the "♪ Song" timer. The ring shows ♪ instead of
+// seconds, never drains and never turns red; the deadline behind it is only
+// the server's stall guard, still used for the round_timeout watchdog.
+var songMode = false;
+// The ring's own "Time remaining" label, put back when the ♪ face goes.
+var _ariaSeconds = null;
+var SONG_GLYPH = '♪';
+
+// #4299: paint the ♪ face. Returns false when the timer node is gone.
+function _paintSong() {
+    var timerElement = document.getElementById('timer');
+    if (!timerElement) return false;
+    var timerNeon = document.getElementById('timer-neon');
+    var timerFloat = document.getElementById('timer-float');
+    var timerFloatNum = document.getElementById('timer-float-num');
+    timerElement.textContent = SONG_GLYPH;
+    if (timerFloatNum) timerFloatNum.textContent = SONG_GLYPH;
+    timerElement.classList.remove('timer--warning', 'timer--critical');
+    if (timerNeon) {
+        timerNeon.classList.remove('timer-neon--warn', 'timer-neon-ring--warn', 'timer-neon-ring--critical');
+        timerNeon.classList.add('timer-neon--song');
+        if (_ariaSeconds === null) _ariaSeconds = timerNeon.getAttribute('aria-label') || '';
+        var label = utils.t ? utils.t('game.timerSongAria') : '';
+        timerNeon.setAttribute('aria-label', label && label !== 'game.timerSongAria'
+            ? label : 'No timer: the song plays to the end');
+    }
+    if (timerFloat) timerFloat.classList.remove('timer-float--warn');
+    return true;
+}
+
 // SVG ring geometry: circle r=33 in the 72×72 viewBox → circumference 2·π·33.
 var RING_CIRCUMFERENCE = 2 * Math.PI * 33;
 
@@ -97,7 +127,11 @@ function _easeOutCubic(t) {
  *   `Date.now()`. Mirrors the TA-vote timer (player-reveal.js). Absent → fall
  *   back to the raw server `deadline` (older server / unit tests).
  */
-export function startCountdown(deadline, secondsRemaining) {
+export function startCountdown(deadline, secondsRemaining, options) {
+    // #4299: the "♪ Song" timer. A switch between the two faces is a clean
+    // restart, never a smooth-correct ease.
+    var song = !!(options && options.song);
+    if (countdownInterval !== null && song !== songMode) stopCountdown();
     // #1662: derive a CLIENT-LOCAL deadline from the server's relative remaining
     // seconds so a wrong client clock can't skew the countdown. Everything below
     // (drift-compare, smooth-correct ease, watchdog) then operates on a deadline
@@ -127,6 +161,7 @@ export function startCountdown(deadline, secondsRemaining) {
     }
 
     stopCountdown();
+    songMode = song;
 
     var timerElement = document.getElementById('timer');
     if (!timerElement) return;
@@ -163,6 +198,12 @@ export function startCountdown(deadline, secondsRemaining) {
     function updateCountdown() {
         var now = Date.now();
         var remaining = Math.max(0, Math.ceil((activeDeadline - now) / 1000));
+
+        if (songMode) {
+            _paintSong();
+            _timeoutWatchdog(remaining);
+            return;
+        }
 
         timerElement.textContent = remaining;
         if (timerFloatNum) timerFloatNum.textContent = remaining;
@@ -209,6 +250,11 @@ export function startCountdown(deadline, secondsRemaining) {
             }
         }
 
+        _timeoutWatchdog(remaining);
+    }
+
+    // The round_timeout nudge below, shared by both faces (#4299).
+    function _timeoutWatchdog(remaining) {
         if (remaining <= 0) {
             // #3945: the server's round timer is the only authority that ends
             // the round. Once our countdown passes zero we only ask the server
@@ -237,6 +283,7 @@ export function startCountdown(deadline, secondsRemaining) {
 // smooth-correct ease can repaint intermediate frames with the exact same
 // rules the 1 s interval uses. Returns false if the timer node is gone.
 function _paintRemaining(remaining) {
+    if (songMode) return _paintSong();  // #4299
     var timerElement = document.getElementById('timer');
     if (!timerElement) return false;
     var timerNeon = document.getElementById('timer-neon');
@@ -374,8 +421,14 @@ export function stopCountdown() {
     // #1663 item 4: reset the depleting-ring state so the next round starts full.
     roundTotalSeconds = null;
     var timerNeonStop = document.getElementById('timer-neon');
+    // #4299: back to the seconds face; the next start picks its own.
+    songMode = false;
     if (timerNeonStop) {
-        timerNeonStop.classList.remove('timer-neon--catchup', 'timer-neon-ring--warn', 'timer-neon-ring--critical');
+        timerNeonStop.classList.remove('timer-neon--catchup', 'timer-neon-ring--warn', 'timer-neon-ring--critical', 'timer-neon--song');
+        if (_ariaSeconds !== null) {
+            timerNeonStop.setAttribute('aria-label', _ariaSeconds);
+            _ariaSeconds = null;
+        }
         var fgStop = timerNeonStop.querySelector('.timer-neon-ring-fg');
         if (fgStop) fgStop.style.strokeDashoffset = '0';
     }

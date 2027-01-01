@@ -18,7 +18,7 @@ const DASHBOARD = readSource('dashboard.js');
 const SNIPPETS = [
     'var lastCountdownDeadline = null;',
     'var countdownInterval = null;',
-    ...['renderPlayingView', 'renderRoundStats', 'startCountdown', 'stopCountdown', 'showRestingTimer'].map(
+    ...['renderPlayingView', 'renderRoundStats', 'startCountdown', 'stopCountdown', 'showRestingTimer', 'renderSongTimer'].map(
         (name) => declaration(DASHBOARD, name, 'dashboard.js'),
     ),
 ];

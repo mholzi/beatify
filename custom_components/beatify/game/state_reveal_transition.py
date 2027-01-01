@@ -97,6 +97,10 @@ from .state_contract import GameStateBase
 
 _LOGGER = logging.getLogger(__name__)
 
+# #4299: how often a "♪ Song" round asks the speaker whether the song ended.
+# The same two seconds the reveal's song-end poll uses.
+_SONG_ROUND_POLL_SECONDS = 2.0
+
 
 class RevealTransitionMixin(GameStateBase):
     """Round-timer & REVEAL/terminal-transition behavior for :class:`GameState`.
@@ -238,7 +242,10 @@ class RevealTransitionMixin(GameStateBase):
         from .state import GamePhase  # noqa: PLC0415 — avoid circular import
 
         try:
-            await self._round_manager._timer_countdown(delay_seconds)
+            if self._round_manager.song_timer:
+                await self._song_round_countdown(delay_seconds)
+            else:
+                await self._round_manager._timer_countdown(delay_seconds)
             # #1029: release the timer-task handle BEFORE invoking end_round.
             # end_round → _end_round_unlocked calls self.cancel_timer(), which
             # would cancel `_timer_task` — and `_timer_task` IS the currently
@@ -254,7 +261,9 @@ class RevealTransitionMixin(GameStateBase):
                 # #471 Phase 1: announce time-up only when timer ran to zero
                 # (not on early-reveal). Done before end_round so the audio
                 # leads the REVEAL transition.
-                await self.announce_time_up()
+                # #4299: a "♪ Song" round has no clock to run out.
+                if not self._round_manager.song_timer:
+                    await self.announce_time_up()
                 await self.end_round()
             else:
                 _LOGGER.debug(
@@ -263,6 +272,46 @@ class RevealTransitionMixin(GameStateBase):
         except asyncio.CancelledError:
             _LOGGER.debug("Timer task cancelled")
             raise
+
+    def _song_round_song_ended(self) -> bool:
+        """True once the song of a "♪ Song" round has played out (#4299).
+
+        Reuses the reveal's song-end poll (``_song_finished``), with the same
+        guards: a speaker never seen playing this round says nothing (#3850),
+        and the host's "stop song" is not a song end (#2690). An intro round
+        is a normal 15-second countdown round, so ``song_timer`` is False there
+        and this poll never runs.
+        """
+        rm = self._round_manager
+        if not rm.song_timer or rm.sample_stopped or rm.is_intro_round:
+            return False
+        if not self._note_audio_seen():
+            return False
+        return self._song_finished()
+
+    async def _song_round_countdown(self, delay_seconds: float) -> None:
+        """Wait out a "♪ Song" round: until the song ends or the cap (#4299).
+
+        There is no countdown. All answers in ends the round through the
+        early reveal, which cancels this task; the host can end it with
+        "Next". Otherwise it ends when the song ends, and after
+        ``delay_seconds`` (the ``SONG_ROUND_CAP_SECONDS`` deadline) when the
+        song end cannot be detected.
+        """
+        elapsed = 0.0
+        while elapsed < delay_seconds:
+            step = min(_SONG_ROUND_POLL_SECONDS, delay_seconds - elapsed)
+            await asyncio.sleep(step)
+            elapsed += step
+            if self._song_round_song_ended():
+                self._round_manager.song_ended_in_round = True
+                _LOGGER.info(
+                    "Song round %s: the song ended after %.0fs — ending the "
+                    "round (#4299)",
+                    self._round_manager.round,
+                    elapsed,
+                )
+                return
 
     async def force_end_round_if_overdue(self) -> bool:
         """End a round the round-timer task failed to end (#1865).

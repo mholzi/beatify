@@ -494,6 +494,10 @@ export function handleMediaPlayerSelect(radio, skipSave = false, opts = {}) {
         platform,
         supports: supportsFromDataset(radio.dataset),
     };
+    // #4294: the Timer chips follow the speaker (game-settings.js listens).
+    if (typeof document.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+        document.dispatchEvent(new CustomEvent('beatify:speaker-changed'));
+    }
 
     // Apply the device to an EXISTING lobby immediately (server no-ops when
     // no lobby-phase game exists). Without this, rooms keep the device they

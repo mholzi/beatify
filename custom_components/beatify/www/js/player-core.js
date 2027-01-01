@@ -1238,7 +1238,8 @@ function handleServerMessage(data) {
             if (data.deadline) {
                 // #1662: pass the server's relative seconds_remaining so the
                 // countdown anchors to the client's own clock (skew-immune).
-                startCountdown(data.deadline, data.seconds_remaining);
+                // #4299: the "♪ Song" timer shows ♪ instead of seconds.
+                startCountdown(data.deadline, data.seconds_remaining, { song: data.song_timer === true });
             }
             initYearSelector();
             // #3367: once per round this phone saw begin, never on a repeat frame.

@@ -210,6 +210,7 @@
                             <span class="wiz-set-label" id="wiz-timer-label" data-i18n="wizard.step4.timeToGuess">Time to guess</span>
                             <div id="wiz-timer" class="wiz-chip-group wiz-segs" role="group" aria-labelledby="wiz-timer-label"></div>
                         </div>
+                        <div id="wiz-timer-hint" class="wiz-difficulty-hint hidden"></div>
                         <div class="wiz-set-row">
                             <span class="wiz-set-label" id="wiz-sample-label" data-i18n="wizard.step4.songPlays">Song plays</span>
                             <div id="wiz-sample" class="wiz-chip-group wiz-segs" role="group" aria-labelledby="wiz-sample-label"></div>
@@ -524,9 +525,13 @@
                             <button type="button" id="timer-quick" class="chip" aria-pressed="false" data-duration="30">30s</button>
                             <button type="button" id="timer-normal" class="chip chip--active" aria-pressed="true" data-duration="45">45s</button>
                             <button type="button" id="timer-relaxed" class="chip" aria-pressed="false" data-duration="60">60s</button>
+                            <!-- #4299: the "♪ Song" timer. -->
+                            <button type="button" id="timer-song" class="chip" aria-pressed="false" data-duration="0">♪ <span data-i18n="admin.timerSong">Song</span></button>
                         </div>
                     </div>
-                    <p class="setting-hint" data-i18n="admin.timerHint">How many seconds players have to submit their guess each round.</p>
+                    <p id="timer-hint" class="setting-hint" data-i18n="admin.timerHint">How many seconds players have to submit their guess each round.</p>
+                    <p id="timer-song-hint" class="setting-hint hidden" data-i18n="admin.timerSongHint">Song: the song plays to the end, the round ends once everyone has answered.</p>
+                    <p id="timer-preview-hint" class="setting-hint setting-hint--warn hidden" data-i18n="admin.timerPreviewCap">TV screen and This phone play 30-second previews, so a round lasts at most 30 s.</p>
                 </div>
 
                 <!-- Reveal auto-advance - Compact chips (#1012) -->
@@ -1751,6 +1756,8 @@
             <div>
                 <div class="round-settings-label" data-i18n="admin.roundSettingsTime">Time per round</div>
                 <div id="round-settings-timer" class="round-settings-chips"></div>
+                <!-- #4299 / #4294: what "♪ Song" does, or why chips are greyed out. -->
+                <p id="round-settings-timer-hint" class="round-settings-hint hidden"></p>
             </div>
             <div id="round-settings-difficulty-block">
                 <div class="round-settings-label" data-i18n="admin.difficulty">Difficulty</div>

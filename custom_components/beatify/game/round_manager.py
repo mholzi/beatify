@@ -18,6 +18,9 @@ from typing import TYPE_CHECKING, Any
 from custom_components.beatify.const import (
     DEFAULT_ROUND_DURATION,
     INTRO_DURATION_SECONDS,
+    ROUND_DURATION_SONG,
+    SONG_ROUND_CAP_SECONDS,
+    SONG_ROUND_SPEED_REFERENCE_SECONDS,
 )
 
 if TYPE_CHECKING:
@@ -95,6 +98,10 @@ class RoundManager:
         # stopped the song on purpose and keeps the reveal silent.
         self.sample_duration: int = 0
         self.sample_stopped: bool = False
+        # #4299: a "♪ Song" round ended because its song played out. The
+        # reveal's "advance at song end" must not read that same silence as
+        # its own song end and skip the reveal two seconds in.
+        self.song_ended_in_round: bool = False
 
         # #2646: the host dropped this round instead of scoring it. Per-round,
         # so `initialize_round` clears it; `voided_rounds` is game-level and is
@@ -145,14 +152,72 @@ class RoundManager:
         preview clip is 30 seconds long, and a 45-second round would leave the
         room in silence for the last 15. The host's choice is kept as it was,
         so switching back to a real speaker restores it.
+
+        #4299: the "♪ Song" timer has no countdown. Its deadline is the stall
+        guard ``SONG_ROUND_CAP_SECONDS``; the round normally ends earlier, when
+        everyone has answered or the song ends (``song_timer``). A browser
+        target runs it as its capped 30-second round instead. An intro round
+        stays a normal ``INTRO_DURATION_SECONDS`` countdown round on it.
         """
+        chosen = self._round_duration
+        if chosen == ROUND_DURATION_SONG:
+            if self.is_intro_round:
+                intro = float(INTRO_DURATION_SECONDS)
+                if self.round_duration_cap is not None:
+                    return min(intro, self.round_duration_cap)
+                return intro
+            if self.round_duration_cap is not None:
+                return self.round_duration_cap
+            return float(SONG_ROUND_CAP_SECONDS)
         if self.round_duration_cap is not None:
-            return min(self._round_duration, self.round_duration_cap)
-        return self._round_duration
+            return min(chosen, self.round_duration_cap)
+        return chosen
 
     @round_duration.setter
     def round_duration(self, value: float) -> None:
         self._round_duration = value
+
+    @property
+    def song_timer(self) -> bool:
+        """True when the round runs on the "♪ Song" timer (#4299).
+
+        False on a browser target: its 30-second preview cannot play a whole
+        song, so the round falls back to the capped 30-second countdown
+        (#4294), exactly as a 45- or 60-second pick does there. False in an
+        intro round too: that one stays a normal 15-second countdown round.
+        """
+        return (
+            self._round_duration == ROUND_DURATION_SONG
+            and self.round_duration_cap is None
+            and not self.is_intro_round
+        )
+
+    @property
+    def visible_round_duration(self) -> int:
+        """The host's timer as the setting chips show it (#4299).
+
+        Seconds (capped by a browser target), or 0 for "♪ Song". An intro
+        round's 15 seconds are not a setting, so they never show here.
+        """
+        chosen = self._round_duration
+        if chosen == ROUND_DURATION_SONG:
+            if self.round_duration_cap is None:
+                return ROUND_DURATION_SONG
+            return int(self.round_duration_cap)
+        if self.round_duration_cap is not None:
+            return int(min(chosen, self.round_duration_cap))
+        return int(chosen)
+
+    @property
+    def scoring_round_duration(self) -> float:
+        """The round length the speed bonus is measured against (#4299).
+
+        A "♪ Song" round has no fixed length, so the bonus is computed as if
+        it lasted ``SONG_ROUND_SPEED_REFERENCE_SECONDS``.
+        """
+        if self.song_timer:
+            return float(SONG_ROUND_SPEED_REFERENCE_SECONDS)
+        return self.round_duration
 
     @property
     def chosen_round_duration(self) -> float:
@@ -195,6 +260,7 @@ class RoundManager:
         self.song_stopped = False
         self.sample_duration = 0  # #3152
         self.sample_stopped = False  # #3152
+        self.song_ended_in_round = False  # #4299
         self.round_analytics = None
         self.round_voided = False  # #2646
         self.void_reason = None  # #2646
@@ -384,7 +450,9 @@ class RoundManager:
         A limit that is not shorter than the round is no limit at all.
         """
         limits: list[float] = []
-        if self.sample_duration:
+        # #4299: "♪ Song" plays the whole song. An intro round is a normal
+        # 15-second round there (round_duration), so its clip needs no stop.
+        if self.sample_duration and self._round_duration != ROUND_DURATION_SONG:
             limits.append(float(self.sample_duration))
         if self.is_intro_round:
             limits.append(float(INTRO_DURATION_SECONDS))
@@ -577,6 +645,7 @@ class RoundManager:
         # #3152: a new round starts with its song audible.
         self._cancel_sample_timer()
         self.sample_stopped = False
+        self.song_ended_in_round = False  # #4299
         # #2646: a new round is never born voided. The flag drives the "this
         # round does not count" card, and a stale True would put it on the
         # reveal of a perfectly good round.

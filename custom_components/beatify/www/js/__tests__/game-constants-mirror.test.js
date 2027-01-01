@@ -24,6 +24,8 @@ import {
     REVEAL_AUTO_ADVANCE_OPTIONS,
     SAMPLE_DURATION_OPTIONS,
     ROUND_TIMER_OPTIONS,
+    ROUND_DURATION_SONG,
+    BROWSER_PREVIEW_SECONDS,
     POINTS_EXACT,
     POINTS_WRONG,
     DIFFICULTY_DEFAULT,
@@ -129,6 +131,14 @@ describe('game-constants.js mirrors const.py', () => {
 
     it('mirrors ROUND_TIMER_OPTIONS (#2586)', () => {
         expect(ROUND_TIMER_OPTIONS).toEqual(pyIntSeq('ROUND_TIMER_OPTIONS'));
+    });
+
+    it('mirrors ROUND_DURATION_SONG (#4299)', () => {
+        expect(ROUND_DURATION_SONG).toBe(pyInt('ROUND_DURATION_SONG'));
+    });
+
+    it('mirrors BROWSER_PREVIEW_SECONDS (#4294)', () => {
+        expect(BROWSER_PREVIEW_SECONDS).toBe(pyInt('BROWSER_PREVIEW_SECONDS'));
     });
 
     it('mirrors VOID_ROUND_REASONS (#2646)', () => {

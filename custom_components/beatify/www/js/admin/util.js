@@ -22,6 +22,8 @@ import {
     MAX_NAME_LENGTH,
     normalizeRevealAutoAdvance,
     normalizeSampleDuration,
+    ROUND_DURATION_SONG,
+    isSongTimer,
 } from '../game-constants.js';
 import { tr, interpolate } from '../translate.js';
 
@@ -319,8 +321,20 @@ export function normalizeRoundDuration(value) {
     const n = typeof value === 'string' && value.trim() !== '' ? Number(value) : value;
     if (typeof n !== 'number' || !Number.isFinite(n)) return null;
     const seconds = Math.round(n);
+    // #4299: 0 is the "♪ Song" timer, a valid pick like the seconds.
+    if (seconds === ROUND_DURATION_SONG) return seconds;
     if (seconds < ROUND_DURATION_MIN || seconds > ROUND_DURATION_MAX) return null;
     return seconds;
+}
+
+/**
+ * A round timer as the admin shows it: "45s", or "♪ Song" (#4299).
+ *
+ * @param {number} seconds - seconds, 0 = "♪ Song"
+ * @returns {string}
+ */
+export function roundTimerLabel(seconds) {
+    return isSongTimer(seconds) ? `♪ ${tr('admin.timerSong', 'Song')}` : `${seconds}s`;
 }
 
 /**
@@ -343,11 +357,12 @@ export function roundDurationLabel(adminState) {
     const local = adminState && adminState.selectedDuration;
     const game = adminState && adminState.currentGame;
     const raw = game && typeof game === 'object' ? game.round_duration : undefined;
-    if (typeof raw !== 'number' || !Number.isFinite(raw)) return `${local}s`;
+    if (typeof raw !== 'number' || !Number.isFinite(raw)) return roundTimerLabel(local);
     // The server types round_duration as a float, so 45 can arrive as 45.0.
-    const server = Math.round(raw);
-    if (typeof local !== 'number' || server === local) return `${server}s`;
-    return `${server}s → ${local}s next`;
+    // #4299: on the "♪ Song" timer round_duration is only its stall guard.
+    const server = game.song_timer === true ? ROUND_DURATION_SONG : Math.round(raw);
+    if (typeof local !== 'number' || server === local) return roundTimerLabel(server);
+    return `${roundTimerLabel(server)} → ${roundTimerLabel(local)} next`;
 }
 
 /**
@@ -365,7 +380,9 @@ export function roundDurationLabel(adminState) {
 export function activeSampleDuration(adminState, storedSample) {
     const game = adminState && adminState.currentGame;
     if (game && typeof game === 'object' && typeof game.sample_duration === 'number') {
-        return normalizeSampleDuration(game.sample_duration, game.round_duration);
+        // #4299: on the "♪ Song" timer the song always plays to the end.
+        const round = game.song_timer === true ? ROUND_DURATION_SONG : game.round_duration;
+        return normalizeSampleDuration(game.sample_duration, round);
     }
     return normalizeSampleDuration(storedSample, adminState && adminState.selectedDuration);
 }

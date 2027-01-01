@@ -47,8 +47,13 @@ describe('normalizeRoundDuration', () => {
     it('returns null outside the range the server accepts', () => {
         expect(normalizeRoundDuration(ROUND_DURATION_MIN - 1)).toBeNull();
         expect(normalizeRoundDuration(ROUND_DURATION_MAX + 1)).toBeNull();
-        expect(normalizeRoundDuration(0)).toBeNull();
+        expect(normalizeRoundDuration(1)).toBeNull();
         expect(normalizeRoundDuration(-45)).toBeNull();
+    });
+
+    it('accepts 0, the "♪ Song" timer (#4299)', () => {
+        expect(normalizeRoundDuration(0)).toBe(0);
+        expect(normalizeRoundDuration('0')).toBe(0);
     });
 });
 
@@ -64,6 +69,11 @@ describe('applyStoredGameSettings — duration hydration (#1867)', () => {
         expect(adminState.selectedDuration).toBe(30);
     });
 
+    it('hydrates the stored "♪ Song" timer (#4299)', () => {
+        applyStoredGameSettings(adminState, { duration: 0 });
+        expect(adminState.selectedDuration).toBe(0);
+    });
+
     it('hydrates a stored duration that was saved as a string', () => {
         applyStoredGameSettings(adminState, { duration: '30' });
         expect(adminState.selectedDuration).toBe(30);
@@ -71,7 +81,7 @@ describe('applyStoredGameSettings — duration hydration (#1867)', () => {
     });
 
     it('keeps the current value when the stored one is unusable', () => {
-        for (const bad of [{ duration: 'abc' }, { duration: 999 }, { duration: 0 }, {}]) {
+        for (const bad of [{ duration: 'abc' }, { duration: 999 }, { duration: 1 }, {}]) {
             adminState.selectedDuration = 45;
             applyStoredGameSettings(adminState, bad);
             expect(adminState.selectedDuration).toBe(45);

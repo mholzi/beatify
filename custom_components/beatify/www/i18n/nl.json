@@ -87,7 +87,8 @@
         "betScaling": "de inzet betaalt uit naar moeilijkheid",
         "intro": "sommige rondes spelen alleen de intro",
         "rampup": "de nummers gaan van makkelijk naar moeilijk",
-        "titleArtistRace": "jullie racen om titel en artiest, de eerste goede gok wint"
+        "titleArtistRace": "jullie racen om titel en artiest, de eerste goede gok wint",
+        "durationSong": "elk nummer speelt tot het einde en de ronde wacht op iedereen"
       }
     },
     "qrLibraryMissing": "QR-codebibliotheek niet geladen"
@@ -176,7 +177,9 @@
     "pausedHintHost": "De host gaat zo verder",
     "pausedGuessesSaved": "Jullie antwoorden zijn opgeslagen",
     "satOut": "zit erbuiten",
-    "returnedLine": "{name} is terug"
+    "returnedLine": "{name} is terug",
+    "noRushChip": "Geen haast · de ronde wacht op je",
+    "timerSongAria": "Geen timer: het nummer speelt tot het einde"
   },
   "steal": {
     "button": "Antwoord stelen",
@@ -975,7 +978,11 @@
     },
     "titleArtistRaceMode": "Live-race (buzzer)",
     "titleArtistRaceModeHint": "Onbeperkt raden, iedereen ziet de gokken live. Wie als eerste de titel of de artiest noemt, pakt die 10 punten. De ronde eindigt als beide geraden zijn of de tijd om is.",
-    "statusLoadFailed": "Status laden mislukt"
+    "statusLoadFailed": "Status laden mislukt",
+    "timerSong": "Nummer",
+    "timerSongAria": "Heel nummer: de ronde eindigt zodra iedereen heeft geantwoord",
+    "timerSongHint": "Nummer: het nummer speelt tot het einde, de ronde eindigt zodra iedereen heeft geantwoord.",
+    "timerPreviewCap": "Tv-scherm en Deze telefoon spelen fragmenten van 30 seconden, dus een ronde duurt daar hooguit 30 s."
   },
   "analyticsDashboard": {
     "title": "Beatify Analytics",
@@ -1065,7 +1072,11 @@
       "mutedPillHint": "Druk op OK om het hier te horen"
     },
     "lastGameWon": "Vorige keer: {name} won met {score} punten",
-    "lastGameTied": "Vorige keer: {names} gelijk met {score} punten"
+    "lastGameTied": "Vorige keer: {names} gelijk met {score} punten",
+    "wholeSong": "Heel nummer",
+    "waitingFor": "We wachten op",
+    "songWaitingCount": "{count} spelers",
+    "thinking": "denkt na"
   },
   "launcher": {
     "openEmbedded": "Openen in Home Assistant",
@@ -1525,7 +1536,8 @@
       "modeLineTiebreaker": "gelijkspel speelt nog één nummer",
       "modeLineComeback": "steal voor het achterste derde",
       "modeLineBetScaling": "inzetten betalen meer op Moeilijk",
-      "modeLineSabotage": "één token per speler"
+      "modeLineSabotage": "één token per speler",
+      "timerSongHint": "Het nummer speelt tot het einde. De ronde eindigt zodra iedereen heeft geantwoord."
     },
     "done": {
       "badge": "KLAAR OM TE SPELEN",

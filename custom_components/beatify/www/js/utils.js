@@ -1231,7 +1231,10 @@ window.BeatifyUtils = (function() {
     function roundSettingsNoticeText(notice, long) {
         if (!notice) return '';
         var parts = [];
-        if (notice.round_duration) {
+        if (notice.round_duration === 0) {
+            // #4299: the "♪ Song" timer.
+            parts.push('♪ ' + t('admin.timerSong', 'Song'));
+        } else if (notice.round_duration) {
             parts.push(long
                 ? t('admin.roundSettingsNoticeSeconds', { seconds: notice.round_duration })
                 : notice.round_duration + 's');
@@ -1249,6 +1252,38 @@ window.BeatifyUtils = (function() {
         }
         if (!parts.length) return '';
         return t('admin.roundSettingsNotice', { value: parts.join(' · ') });
+    }
+
+    /**
+     * Who a "♪ Song" round is still waiting for (#4299), in player order.
+     *
+     * The same "still in the round" rule as the phone's submission strip:
+     * eliminated players, playoff spectators and guests the host sat out do
+     * not answer and are never waited for.
+     *
+     * @param {Array} players - `players` from the state payload
+     * @returns {Array<string>} names of the players who have not answered yet
+     */
+    function songWaitingNames(players) {
+        return (players || []).filter(function(p) {
+            return p && !p.submitted && !p.eliminated && !p.playoff_spectator && !p.sat_out_by_host;
+        }).map(function(p) { return p.name; });
+    }
+
+    /**
+     * The TV's "Waiting for" line on the "♪ Song" timer (#4299): one name,
+     * two or three names ("Oliver, Lena"), from four on a count ("4 players").
+     *
+     * @param {Array<string>} names - from `songWaitingNames`
+     * @param {Function} [translate] - injectable `t` (tests)
+     * @returns {string} '' when nobody is left
+     */
+    function songWaitLabel(names, translate) {
+        var tr = translate || t;
+        var list = names || [];
+        if (!list.length) return '';
+        if (list.length <= 3) return list.join(', ');
+        return tr('dashboard.songWaitingCount', { count: list.length });
     }
 
     /** How many deviations the sentence may name before it stops being one glance. */
@@ -1350,6 +1385,12 @@ window.BeatifyUtils = (function() {
             if (value === undefined || value === null) return;
 
             if (rule.field === 'round_duration') {
+                // #4299: the "♪ Song" timer. round_duration then carries the
+                // server's stall guard, never a round length worth naming.
+                if (data.song_timer === true) {
+                    found.push({ key: 'lobby.brief.dev.durationSong', params: null });
+                    return;
+                }
                 var seconds = Math.round(Number(value));
                 if (!isFinite(seconds) || seconds < 1) return;
                 // #3222: a song sample is said even at the default 45 s —
@@ -1796,6 +1837,8 @@ window.BeatifyUtils = (function() {
 
         // Round settings room notice (#2586)
         roundSettingsNoticeText: roundSettingsNoticeText,
+        songWaitingNames: songWaitingNames,  // #4299
+        songWaitLabel: songWaitLabel,  // #4299
 
         // Reveal auto-advance deadline (#3904)
         revealDeadline: revealDeadline,

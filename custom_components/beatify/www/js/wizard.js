@@ -48,6 +48,10 @@ import {
     difficultyHint,
     normalizeRevealAutoAdvance,
     normalizeSampleDuration,
+    ROUND_DURATION_SONG,
+    effectiveRoundTimer,
+    isSongTimer,
+    timerUnavailable,
 } from './game-constants.js';
 
 const LS_WIZARD_STATE = 'beatify_wizard_state';   // 'step1'|'step2'|'step3'|'step4'|'done'|'dismissed'
@@ -1364,6 +1368,88 @@ function _secondsAria(seconds, t) {
         .replace('{n}', String(seconds)));
 }
 
+/**
+ * The "Time to guess" chips on step 4: 15/30/45/60 seconds and "♪ Song"
+ * (#4299). On a preview speaker ("TV screen", "This phone") a round lasts at
+ * most 30 s, so 45, 60 and "♪ Song" stay visible but disabled (#4294), and a
+ * longer pick shows as the 30 the game will run.
+ *
+ * @param {number} chosen - selected timer, 0 = "♪ Song"
+ * @param {boolean} previewSpeaker - a browser target plays the music
+ * @param {Function} t - translate(key, fallback)
+ * @returns {string} button HTML
+ */
+export function timerChipsHtml(chosen, previewSpeaker, t) {
+    const active = effectiveRoundTimer(chosen, previewSpeaker);
+    const chips = DURATIONS.map((seconds) => ({
+        id: seconds,
+        label: String(seconds),
+        aria: _secondsAria(seconds, t),
+    })).concat([{
+        id: ROUND_DURATION_SONG,
+        label: `♪ ${escapeText(t('admin.timerSong', 'Song'))}`,
+        aria: escapeAttr(t('admin.timerSongAria', 'Whole song: the round ends once everyone has answered')),
+    }]);
+    return chips
+        .map((chip) => {
+            const off = timerUnavailable(chip.id, previewSpeaker) ? ' disabled aria-disabled="true"' : '';
+            const on = chip.id === active;
+            return `<button type="button" class="wiz-chip ${on ? 'active' : ''}" data-value="${chip.id}" aria-pressed="${on}" aria-label="${chip.aria}"${off}>${chip.label}</button>`;
+        })
+        .join('');
+}
+
+/**
+ * The line under the "Time to guess" chips (#4299, #4294): why 45, 60 and
+ * "♪ Song" are greyed out on a preview speaker, or what "♪ Song" does.
+ *
+ * @param {number} chosen - selected timer, 0 = "♪ Song"
+ * @param {boolean} previewSpeaker - a browser target plays the music
+ * @param {Function} t - translate(key, fallback)
+ * @returns {{text: string, warn: boolean}} text '' when there is nothing to say
+ */
+export function timerHintText(chosen, previewSpeaker, t) {
+    if (previewSpeaker) {
+        return {
+            text: t('admin.timerPreviewCap', 'TV screen and This phone play 30-second previews, so a round lasts at most 30 s.'),
+            warn: true,
+        };
+    }
+    if (isSongTimer(chosen)) {
+        return {
+            text: t('wizard.step4.timerSongHint', 'The song plays to the end. The round ends once everyone has answered.'),
+            warn: false,
+        };
+    }
+    return { text: '', warn: false };
+}
+
+function _renderTimer() {
+    const preview = isBrowserTargetId(chosenSpeaker);
+    // #4294: what a preview speaker cannot run falls back to its 30 s, the
+    // same cap the server applies.
+    chosenDuration = effectiveRoundTimer(chosenDuration, preview);
+    const el = document.getElementById('wiz-timer');
+    if (el) {
+        el.innerHTML = timerChipsHtml(chosenDuration, preview, _t);
+        el.querySelectorAll('.wiz-chip:not([disabled])').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const before = chosenDuration;
+                chosenDuration = parseInt(btn.dataset.value, 10);
+                _renderGameMode();
+                _chipPicked('wiz-timer', btn.dataset.value, before === chosenDuration);
+            });
+        });
+    }
+    const hint = document.getElementById('wiz-timer-hint');
+    if (hint) {
+        const { text, warn } = timerHintText(chosenDuration, preview, _t);
+        hint.textContent = text;
+        hint.classList.toggle('hidden', !text);
+        hint.classList.toggle('wiz-difficulty-hint--warn', warn);
+    }
+}
+
 function _renderChipGroup(elId, items, active, onPick) {
     const el = document.getElementById(elId);
     if (!el) return;
@@ -2389,12 +2475,23 @@ function _renderHowLong() {
  *
  * @returns {string} segments joined by ' · ', for summarySegmentsHtml
  */
+/**
+ * The round timer in a summary line: "45s", or "♪ Song" (#4299).
+ *
+ * @param {number} duration - seconds, 0 = "♪ Song"
+ * @param {Function} t - translate(key, fallback)
+ * @returns {string}
+ */
+export function timerSummaryLabel(duration, t) {
+    return isSongTimer(duration) ? `♪ ${t('admin.timerSong', 'Song')}` : `${duration}s`;
+}
+
 export function step4SummaryText({
     titleArtist, difficulty, duration, sample, autoAdvance, language, maxRounds, roundsShown,
 }, t) {
     const parts = [];
     if (!titleArtist) parts.push(t(`wizard.step4.${difficulty}`, difficulty));
-    parts.push(`${duration}s${sampleSummaryPart(sample, duration, t)}`);
+    parts.push(`${timerSummaryLabel(duration, t)}${sampleSummaryPart(sample, duration, t)}`);
     if (!roundsShown) parts.push(roundsSummaryPart(maxRounds, t));
     const adv = autoAdvanceChipLabel(normalizeRevealAutoAdvance(autoAdvance));
     parts.push(t('wizard.step4.summaryAutoAdvance', 'Auto-advance {value}', {
@@ -2490,10 +2587,7 @@ function _renderGameMode() {
     _renderCoreMode();
     _renderRaceToggle();  // #3557
     _renderDifficulty();
-    _renderChipGroup('wiz-timer', DURATIONS, chosenDuration, (val) => {
-        chosenDuration = val;
-        _renderGameMode();
-    });
+    _renderTimer();  // #4299, #4294
     _renderSampleDuration();  // #3152
     _renderRounds();
     _renderChipGroup('wiz-autoadvance', NEXT_ROUND_SEGMENTS, chosenRevealAutoAdvance, (val) => {
@@ -2945,7 +3039,9 @@ function _renderDoneSummary() {
         coreModeLabel += ` · ${_t('wizard.step4.raceShort', 'Race')}`;  // #3557
     }
     const roundsPart = ` · ${roundsSummaryPart(chosenMaxRounds, _t)}`;
-    const durationPart = `${chosenDuration}s${sampleSummaryPart(chosenSampleDuration, chosenDuration, _t)}`;
+    // #4299: 0 is the "♪ Song" timer.
+    const timerPart = chosenDuration === 0 ? `♪ ${_t('admin.timerSong', 'Song')}` : `${chosenDuration}s`;
+    const durationPart = `${timerPart}${sampleSummaryPart(chosenSampleDuration, chosenDuration, _t)}`;
     // #3004: the same label as the difficulty chip on step 4, not the raw id.
     const difficultyLabel = _t(`wizard.step4.${chosenDifficulty}`, chosenDifficulty);
     const modeSummary = chosenTitleArtistMode
@@ -3158,7 +3254,8 @@ export async function show(stepOverride) {
             const s = savedSettings;
             if (s.provider) chosenProvider = s.provider;
             if (s.difficulty) chosenDifficulty = s.difficulty;
-            if (s.duration) chosenDuration = s.duration;
+            // #4299: 0 is the "♪ Song" timer, a pick like the seconds.
+            if (s.duration || s.duration === 0) chosenDuration = s.duration;
             // #3152: a blob written before this setting has no key and stays
             // on "whole round"; a stored step the round no longer allows does
             // too.

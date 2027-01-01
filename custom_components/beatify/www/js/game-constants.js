@@ -94,6 +94,69 @@ export function normalizeSampleDuration(sample, roundDuration) {
 export const ROUND_TIMER_OPTIONS = [30, 45, 60];
 
 /**
+ * Mirror of `ROUND_DURATION_SONG` in const.py: the "♪ Song" round timer
+ * (#4299). It travels in `round_duration` like a number of seconds: no
+ * countdown, the round ends once everyone has answered or the song ends.
+ */
+export const ROUND_DURATION_SONG = 0;
+
+/**
+ * Mirror of `BROWSER_PREVIEW_SECONDS` in const.py: "TV screen" and "This phone"
+ * play a 30-second preview, so a round there lasts at most this long (#4294).
+ */
+export const BROWSER_PREVIEW_SECONDS = 30;
+
+/**
+ * True when "TV screen" or "This phone" plays the music (#4294). Mirrors
+ * `BROWSER_TARGET_TV` / `BROWSER_TARGET_PHONE` in const.py.
+ *
+ * @param {*} entityId - the selected speaker
+ * @returns {boolean}
+ */
+export function isPreviewSpeaker(entityId) {
+    return entityId === 'beatify_browser.tv' || entityId === 'beatify_browser.phone';
+}
+
+/**
+ * True for the "♪ Song" timer (#4299). Strict on purpose: a missing or
+ * malformed timer is not the song timer, it is "no choice yet".
+ *
+ * @param {*} seconds - a round timer as stored or sent
+ * @returns {boolean}
+ */
+export function isSongTimer(seconds) {
+    return seconds === ROUND_DURATION_SONG;
+}
+
+/**
+ * Whether a timer choice is out of reach on a preview speaker (#4294).
+ *
+ * The server caps every round on "TV screen" / "This phone" at
+ * BROWSER_PREVIEW_SECONDS, so longer steps and "♪ Song" are shown greyed out.
+ *
+ * @param {number} seconds - a timer choice (0 = "♪ Song")
+ * @param {boolean} previewSpeaker - a browser target plays the music
+ * @returns {boolean}
+ */
+export function timerUnavailable(seconds, previewSpeaker) {
+    if (!previewSpeaker) return false;
+    return isSongTimer(seconds) || seconds > BROWSER_PREVIEW_SECONDS;
+}
+
+/**
+ * The timer a game with this speaker actually runs (#4294): a choice a preview
+ * speaker cannot play falls back to BROWSER_PREVIEW_SECONDS, the same cap the
+ * server applies.
+ *
+ * @param {number} seconds - the host's timer choice (0 = "♪ Song")
+ * @param {boolean} previewSpeaker - a browser target plays the music
+ * @returns {number}
+ */
+export function effectiveRoundTimer(seconds, previewSpeaker) {
+    return timerUnavailable(seconds, previewSpeaker) ? BROWSER_PREVIEW_SECONDS : seconds;
+}
+
+/**
  * Mirror of `VOID_ROUND_REASONS` in const.py: the optional reason chips under
  * "Do not score it" on the host's end-round card (#2646). Order is display
  * order. The server drops a reason it does not recognise, so a chip written out

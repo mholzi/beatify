@@ -76,7 +76,9 @@ async def _update_lobby(
 
 class TestGameOptionsValidation:
     @pytest.mark.parametrize(
-        "duration", [ROUND_DURATION_MIN - 1, ROUND_DURATION_MAX + 1, 0, -5]
+        # #4299: 0 is the "♪ Song" timer now, so it is no longer out of range.
+        "duration",
+        [ROUND_DURATION_MIN - 1, ROUND_DURATION_MAX + 1, 1, -5],
     )
     def test_round_duration_out_of_range_rejected(self, duration: int):
         errors = GameOptions(round_duration=duration).validate()

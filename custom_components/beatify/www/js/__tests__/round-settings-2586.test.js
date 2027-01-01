@@ -95,10 +95,10 @@ describe('#2586 row and sheet', () => {
         expect(doc.byId['round-settings-row-text'].textContent).toBe('⏱ 45s · Normal');
     });
 
-    it('offers 30/45/60 and Easy/Normal/Hard, marked with aria-pressed', () => {
+    it('offers 30/45/60/♪ Song and Easy/Normal/Hard, marked with aria-pressed', () => {
         renderRoundSettings(REVEAL, true);
         expect(doc.byId['round-settings-timer'].kids.map((k) => k.textContent))
-            .toEqual(['30s', '45s', '60s']);
+            .toEqual(['30s', '45s', '60s', '♪ Song']);
         expect(doc.byId['round-settings-difficulty'].kids.map((k) => k.textContent))
             .toEqual(['Easy', 'Normal', 'Hard']);
         expect(chip('timer', '45').attrs['aria-pressed']).toBe('true');

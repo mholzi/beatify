@@ -187,6 +187,8 @@ class PlayerLifecycleMixin(GameStateBase):
             # #3713: Title & Artist has no bet, so a forced bet would be a
             # silently wasted token.
             forced_bet_allowed=not self.title_artist_mode,
+            # #4299: a "♪ Song" round has no clock to cut.
+            timer_cut_allowed=not self.song_timer,
         )
 
     def remove_player(self, name: str) -> None:

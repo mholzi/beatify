@@ -302,6 +302,7 @@ class PowerUpManager:
         now: float,
         effect_roll: Callable[[Sequence[str]], str] = random.choice,
         forced_bet_allowed: bool = True,
+        timer_cut_allowed: bool = True,
     ) -> dict[str, Any]:
         """Execute sabotage: roll an effect and apply it to the target (#1665).
 
@@ -318,6 +319,8 @@ class PowerUpManager:
             forced_bet_allowed: False in Title & Artist, which has no bet (#3713);
                 the forced-bet effect is then not in the pool, so the token
                 always lands a freeze or a timer-cut
+            timer_cut_allowed: False on the "♪ Song" timer (#4299), which has
+                no countdown to cut; the roll then lands a freeze or a bet
 
         Returns:
             dict with success + rolled effect, or error code on failure
@@ -365,10 +368,11 @@ class PowerUpManager:
         if target.sabotaged_by is not None:
             return {"success": False, "error": ERR_TARGET_ALREADY_SABOTAGED}
 
-        pool = (
-            SABOTAGE_EFFECTS
-            if forced_bet_allowed
-            else tuple(e for e in SABOTAGE_EFFECTS if e != SABOTAGE_FORCED_BET)
+        pool = tuple(
+            e
+            for e in SABOTAGE_EFFECTS
+            if (forced_bet_allowed or e != SABOTAGE_FORCED_BET)
+            and (timer_cut_allowed or e != SABOTAGE_TIMER_CUT)
         )
         effect = effect_roll(pool)
 

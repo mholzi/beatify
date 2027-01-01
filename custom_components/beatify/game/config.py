@@ -30,6 +30,7 @@ from custom_components.beatify.const import (
     REVEAL_AUTO_ADVANCE_OPTIONS,
     ROUND_DURATION_MAX,
     ROUND_DURATION_MIN,
+    ROUND_DURATION_SONG,
     SAMPLE_DURATION_OPTIONS,
 )
 from custom_components.beatify.providers import PROVIDERS_BY_ID
@@ -84,6 +85,20 @@ def validate_provider(provider: str) -> str:
     #2713): derived directly from the provider registry.
     """
     return provider if provider in PROVIDERS_BY_ID else PROVIDER_DEFAULT
+
+
+def is_valid_round_duration(value: Any) -> bool:
+    """Whether ``value`` is a round timer the server accepts (#4299).
+
+    Seconds in ``ROUND_DURATION_MIN..ROUND_DURATION_MAX``, or
+    ``ROUND_DURATION_SONG`` (the "♪ Song" timer). Bools are rejected:
+    ``True`` is an ``int`` in Python but never a timer a client sends.
+    """
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        return False
+    if value == ROUND_DURATION_SONG:
+        return True
+    return ROUND_DURATION_MIN <= value <= ROUND_DURATION_MAX
 
 
 def _normalize_option_value(name: str, value: Any) -> Any:
@@ -365,12 +380,12 @@ class GameOptions:
         can report consistently (#4313).
         """
         errors: list[OptionValidationError] = []
-        if not (ROUND_DURATION_MIN <= self.round_duration <= ROUND_DURATION_MAX):
+        if not is_valid_round_duration(self.round_duration):
             errors.append(
                 OptionValidationError(
                     message=(
                         f"Round duration must be between {ROUND_DURATION_MIN} "
-                        f"and {ROUND_DURATION_MAX} seconds"
+                        f"and {ROUND_DURATION_MAX} seconds, or the whole song"
                     ),
                     message_key="ROUND_DURATION_RANGE",
                     details={

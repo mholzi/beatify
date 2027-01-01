@@ -373,6 +373,11 @@
         <div id="dashboard-playing" class="dashboard-view hidden">
             <!-- Top chip strip: intro badge (or closest-wins) / round / submissions meter -->
             <div class="dashboard-chip-strip">
+                <!-- #4299: the "♪ Song" timer — where the countdown context sits. -->
+                <span id="dashboard-song-badge" class="chip-badge chip-badge--song hidden">
+                    <span class="chip-badge-icon" aria-hidden="true">♪</span>
+                    <span data-i18n="dashboard.wholeSong">Whole song</span>
+                </span>
                 <span id="dashboard-intro-badge" class="chip-badge chip-badge--intro hidden">
                     <span class="chip-badge-icon" aria-hidden="true">⚡</span>
                     <span data-i18n="game.introRound">INTRO ROUND</span>
@@ -433,6 +438,12 @@
                              class="dashboard-album-art dashboard-album-art--playing">
                     </div>
                     <div id="dashboard-timer" class="dashboard-timer" role="timer" aria-live="polite">30</div>
+                    <!-- #4299: on the "♪ Song" timer the big number gives way to who
+                         the round is still waiting for. -->
+                    <div id="dashboard-song-wait" class="dashboard-song-wait hidden">
+                        <div class="dashboard-song-wait__eyebrow" data-i18n="dashboard.waitingFor">Waiting for</div>
+                        <div id="dashboard-song-wait-names" class="dashboard-song-wait__names"></div>
+                    </div>
                     <div class="playing-caption" data-i18n="dashboard.nowPlaying">Now Playing</div>
                 </div>
 

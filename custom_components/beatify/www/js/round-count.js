@@ -106,12 +106,16 @@ export function availableSongs(selectedPaths, playlists) {
  * like a duration rather than a number.
  *
  * @param {number} rounds - 0 means "all", so pass the pool size instead
- * @param {number} duration - seconds per round
+ * #4299: the "♪ Song" timer (0) has no fixed length either; it is estimated
+ * like a 60-second round, the length its speed bonus is measured against.
+ *
+ * @param {number} rounds - 0 means "all", so pass the pool size instead
+ * @param {number} duration - seconds per round, 0 = "♪ Song"
  * @returns {number} minutes, minimum 1
  */
 export function estimateGameMinutes(rounds, duration) {
     const r = Number.isFinite(rounds) && rounds > 0 ? Math.floor(rounds) : 0;
-    const d = Number.isFinite(duration) && duration > 0 ? duration : 30;
+    const d = duration === 0 ? 60 : (Number.isFinite(duration) && duration > 0 ? duration : 30);
     if (r === 0) return 0;
     return Math.max(1, Math.round((r * (d + 20)) / 60));
 }
