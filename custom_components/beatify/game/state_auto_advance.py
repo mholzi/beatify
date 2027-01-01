@@ -189,7 +189,7 @@ class RevealAutoAdvanceMixin(GameStateBase):
 
     async def _stop_unrelated_track(self) -> None:
         """Silence a speaker that has moved on to another track (#4340)."""
-        if not self._speaker_left_round_track():
+        if self._media_player_service is None or not self._speaker_left_round_track():
             return
         _LOGGER.info("The speaker moved on to another track — stopping it (#4340)")
         try:
