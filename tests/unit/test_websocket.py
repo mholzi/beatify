@@ -26,9 +26,9 @@ from custom_components.beatify.const import (
     ERR_ROUND_EXPIRED,
     ERR_SESSION_NOT_FOUND,
     ERR_UNAUTHORIZED,
-    YEAR_MAX,
     YEAR_MIN,
 )
+from custom_components.beatify.game.serializers import year_range
 from custom_components.beatify.game.state import (
     ArtistChallenge,
     GamePhase,
@@ -416,7 +416,8 @@ class TestSubmit:
         game_state.phase = GamePhase.PLAYING
         game_state.deadline = int(game_state._now() * 1000) + 60_000
 
-        await handler._handle_message(ws, {"type": "submit", "year": YEAR_MAX + 1})
+        too_high = year_range(game_state)["max"] + 1
+        await handler._handle_message(ws, {"type": "submit", "year": too_high})
 
         msg = ws.send_json.call_args[0][0]
         assert msg["type"] == "error"
