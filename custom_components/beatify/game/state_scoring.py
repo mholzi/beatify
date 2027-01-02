@@ -377,21 +377,22 @@ class RoundScoringMixin(GameStateBase):
                     fastest_player.name, fastest_time, self.round
                 )
 
-        # Photo finish (tied round totals among top players) — #414, #4177
-        scores = [p.round_total for p in self.players.values()]
-        if len(scores) >= 2:
-            from collections import Counter
+        self._record_photo_finish_highlight()
 
-            score_counts = Counter(scores)
-            for score, count in score_counts.items():
-                if count >= 2 and score > 0:
-                    tied_names = [
-                        p.name for p in self.players.values() if p.round_total == score
-                    ]
-                    # Only record if it's among the top scores
-                    top_score = max(scores)
-                    if score >= top_score * 0.8:
-                        self.highlights_tracker.record_photo_finish(
-                            tied_names, self.round
-                        )
-                        break  # Only one photo finish per round
+    def _record_photo_finish_highlight(self) -> None:
+        """Record a photo finish: leaders level on the running total (#4356).
+
+        "Level" means an equal ``player.score`` after this round. A tie on the
+        points of one round says nothing about how close the game is. Only the
+        last third of the game counts as a finish.
+        """
+        late = self.last_round or self.round * 3 > self.total_rounds * 2
+        # Deferred title/artist scoring: this round is not in the totals yet.
+        if not late or self._title_artist_scoring_deferred():
+            return
+
+        contenders = [p for p in self.players.values() if not p.out_of_play]
+        top_score = max((p.score for p in contenders), default=0)
+        leaders = [p.name for p in contenders if p.score == top_score]
+        if top_score > 0 and len(leaders) >= 2:
+            self.highlights_tracker.record_photo_finish(leaders, self.round)

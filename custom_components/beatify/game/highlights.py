@@ -185,7 +185,7 @@ class HighlightsTracker:
         )
 
     def record_photo_finish(self, player_names: list[str], round_num: int) -> None:
-        """Record tied scores between players."""
+        """Record leaders level on the running total late in the game."""
         self.record_event(
             GameHighlight(
                 type="photo_finish",
