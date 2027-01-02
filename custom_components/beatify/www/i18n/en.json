@@ -1658,6 +1658,9 @@
     "startAnywayPlural": "{count} players are still learning the rules. Start anyway?",
     "titleArtistTitle": "Name that tune",
     "titleArtistCaption": "Some games: type the title & artist",
+    "titleArtistCaptionChoose": "Some games: pick the title & artist from tiles",
+    "titleOnlyCaption": "Some games: type the title",
+    "titleOnlyCaptionChoose": "Some games: pick the title from tiles",
     "titleArtistHint": "Close? The room votes 👍/👎.",
     "startAnywayTitle": "Start anyway?",
     "startAnywayConfirm": "Start anyway"

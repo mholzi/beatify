@@ -1658,6 +1658,9 @@
     "startAnywayPlural": "{count} spelers leren nog de regels. Toch beginnen?",
     "titleArtistTitle": "Raad het nummer",
     "titleArtistCaption": "Soms: typ de titel & artiest",
+    "titleArtistCaptionChoose": "Soms: kies de titel & artiest uit de tegels",
+    "titleOnlyCaption": "Soms: typ de titel",
+    "titleOnlyCaptionChoose": "Soms: kies de titel uit de tegels",
     "titleArtistHint": "Bijna? De zaal stemt 👍/👎.",
     "startAnywayTitle": "Toch starten?",
     "startAnywayConfirm": "Toch starten"

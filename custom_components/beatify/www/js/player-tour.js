@@ -140,6 +140,30 @@ export function tourYearMax(sliderMax, now) {
 }
 
 /**
+ * #4355: card 5 has to describe the game's Title & Artist input mode. Choose
+ * picks from tiles and never reaches the room vote; Title only asks no artist.
+ * Every element is written on each call, so a later game can switch back.
+ * data-i18n is set too, so a language change keeps the right variant.
+ */
+export function applyTourInputMode(data) {
+    var titleOnly = !!(data && data.title_only_mode);
+    var choose = !!(data && data.title_artist_choice_mode);
+    var caption = document.getElementById('tour-ta-caption');
+    if (caption) {
+        var key = titleOnly
+            ? (choose ? 'onboarding.titleOnlyCaptionChoose' : 'onboarding.titleOnlyCaption')
+            : (choose ? 'onboarding.titleArtistCaptionChoose' : 'onboarding.titleArtistCaption');
+        caption.setAttribute('data-i18n', key);
+        var label = utils.t ? utils.t(key) : key;
+        if (label !== key) caption.textContent = label;
+    }
+    var artist = document.getElementById('tour-ta-artist');
+    if (artist) artist.classList.toggle('hidden', titleOnly);
+    var hint = document.getElementById('tour-ta-hint');
+    if (hint) hint.classList.toggle('hidden', choose);
+}
+
+/**
  * Show the card at the given index; hide others.
  */
 function renderCard(idx) {

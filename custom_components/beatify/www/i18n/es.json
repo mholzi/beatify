@@ -1658,6 +1658,9 @@
     "startAnywayPlural": "{count} jugadores aún aprenden las reglas. ¿Empezar igualmente?",
     "titleArtistTitle": "Adivina la canción",
     "titleArtistCaption": "A veces: escribe título y artista",
+    "titleArtistCaptionChoose": "A veces: elige título y artista en las casillas",
+    "titleOnlyCaption": "A veces: escribe el título",
+    "titleOnlyCaptionChoose": "A veces: elige el título en las casillas",
     "titleArtistHint": "¿Cerca? La sala vota 👍/👎.",
     "startAnywayTitle": "¿Empezar de todos modos?",
     "startAnywayConfirm": "Empezar de todos modos"
