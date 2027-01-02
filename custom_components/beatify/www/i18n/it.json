@@ -1658,6 +1658,9 @@
     "startAnywayPlural": "{count} giocatori stanno ancora imparando le regole. Iniziare lo stesso?",
     "titleArtistTitle": "Indovina la canzone",
     "titleArtistCaption": "In alcune partite: scrivi titolo e artista",
+    "titleArtistCaptionChoose": "In alcune partite: scegli titolo e artista tra i riquadri",
+    "titleOnlyCaption": "In alcune partite: scrivi il titolo",
+    "titleOnlyCaptionChoose": "In alcune partite: scegli il titolo tra i riquadri",
     "titleArtistHint": "Ci sei quasi? Vota la sala 👍/👎.",
     "startAnywayTitle": "Iniziare lo stesso?",
     "startAnywayConfirm": "Inizia lo stesso"

@@ -1658,6 +1658,9 @@
     "startAnywayPlural": "{count} Spieler lernen noch die Regeln. Trotzdem starten?",
     "titleArtistTitle": "Song erraten",
     "titleArtistCaption": "Manche Spiele: Titel & Künstler tippen",
+    "titleArtistCaptionChoose": "Manche Spiele: Titel & Künstler aus Kacheln wählen",
+    "titleOnlyCaption": "Manche Spiele: Titel tippen",
+    "titleOnlyCaptionChoose": "Manche Spiele: Titel aus Kacheln wählen",
     "titleArtistHint": "Knapp? Das Publikum stimmt 👍/👎 ab.",
     "startAnywayTitle": "Trotzdem starten?",
     "startAnywayConfirm": "Trotzdem starten"

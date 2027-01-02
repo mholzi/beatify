@@ -300,19 +300,19 @@
                 <!-- Card 5: Name that tune (Title & Artist mode) -->
                 <section class="tour-card hidden" data-tour-card="4">
                     <h2 class="tour-title" data-i18n="onboarding.titleArtistTitle">Name that tune</h2>
-                    <p class="tour-caption" data-i18n="onboarding.titleArtistCaption">Some games: type the title &amp; artist</p>
+                    <p id="tour-ta-caption" class="tour-caption" data-i18n="onboarding.titleArtistCaption">Some games: type the title &amp; artist</p>
                     <div class="tour-preview">
                         <div class="tour-ta-fields" aria-hidden="true">
                             <div class="tour-ta-field">
                                 <span class="tour-ta-field-label" data-i18n="titleArtist.titleLabel">Song title</span>
                                 <span class="tour-ta-field-val">Bohemian Rhapsody</span>
                             </div>
-                            <div class="tour-ta-field">
+                            <div id="tour-ta-artist" class="tour-ta-field">
                                 <span class="tour-ta-field-label" data-i18n="titleArtist.artistLabel">Artist</span>
                                 <span class="tour-ta-field-val">Queen</span>
                             </div>
                         </div>
-                        <p class="tour-hint" data-i18n="onboarding.titleArtistHint">Close? The room votes 👍/👎.</p>
+                        <p id="tour-ta-hint" class="tour-hint" data-i18n="onboarding.titleArtistHint">Close? The room votes 👍/👎.</p>
                     </div>
                 </section>
 

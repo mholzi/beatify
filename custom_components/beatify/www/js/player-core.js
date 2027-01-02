@@ -73,7 +73,7 @@ import {
 import { createRenderCoalescer } from './admin/util.js';
 
 import {
-    shouldShowTour, startTour, replayTour, forceExit as exitTour,
+    shouldShowTour, startTour, replayTour, forceExit as exitTour, applyTourInputMode,
     setupTour, isActive as isTourActive, updateReadyCount
 } from './player-tour.js';
 
@@ -1177,6 +1177,8 @@ function handleServerMessage(data) {
             state.lastDifficulty = data.difficulty
                 ? (utils.t ? utils.t('game.difficulty' + data.difficulty.charAt(0).toUpperCase() + data.difficulty.slice(1)) : data.difficulty)
                 : '';
+
+            applyTourInputMode(data);  // #4355: also covers a later replay
 
             // Onboarding v2 gate: first-time players land on the tour, not the lobby.
             // Returning players (localStorage flag) and onboarded server-side players

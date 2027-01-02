@@ -8,6 +8,7 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 - **Waiting names on the TV** (#4352): with two players still guessing in a "♪ Song" round, each name is only shortened as far as needed and a short one stays whole.
 - **Title only on the admin page** (#4353): a correct title now reads "Nailed it!" in "All Guesses", as on the player's phone, instead of "Got one!".
+- **Tour in Choose and Title only games** (#4355): the "Name that tune" card now says to pick from tiles and drops the room-vote line in Choose games, and leaves out the artist in Title only games.
 
 ## [5.1.8-rc1] - 2027-01-02
 
