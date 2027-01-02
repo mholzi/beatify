@@ -206,6 +206,41 @@ describe('renderAdminResultCards: Title & Artist verdict (#3589)', () => {
     });
 });
 
+describe('Title only verdict on the admin (#4353)', () => {
+    const me = { name: 'Ben', years_off: null };
+    const oneShot = (title_status, extra) => ({
+        title_only: true,
+        results: [{ player: 'Ben', title_status, artist_status: 'skipped' }],
+        ...extra,
+    });
+
+    it.each(['exact', 'fuzzy', 'near_miss_accepted'])('typed/Choose: a %s title is "Nailed it!"', (status) => {
+        expect(adminMyAccuracyText(me, oneShot(status))).toBe('Nailed it!');
+        renderAdminResultCards([{ name: 'Ben', round_score: 10, missed_round: false }], false, 1999, oneShot(status));
+        expect(els['admin-reveal-guesses'].innerHTML).toContain('Nailed it!');
+        expect(els['admin-reveal-guesses'].innerHTML).not.toContain('Got one!');
+    });
+
+    it.each(['wrong', 'near_miss', 'skipped'])('typed/Choose: a %s title is "Not this time"', (status) => {
+        expect(adminMyAccuracyText(me, oneShot(status))).toBe('Not this time');
+    });
+
+    it('a near miss under vote is pending', () => {
+        expect(adminMyAccuracyText(me, oneShot('near_miss', { voting_open: true }))).toContain('verdict');
+    });
+
+    it('race: the title winner is "Nailed it!", anyone else "Not this time"', () => {
+        const ta = { title_only: true, race: { title_winner: 'Ben', artist_winner: null } };
+        expect(adminMyAccuracyText(me, ta)).toBe('Nailed it!');
+        expect(adminMyAccuracyText({ name: 'Anna' }, ta)).toBe('Not this time');
+    });
+
+    it('Title + Artist: one correct field is still "Got one!"', () => {
+        const ta = { results: [{ player: 'Ben', title_status: 'exact', artist_status: 'skipped' }] };
+        expect(adminMyAccuracyText(me, ta)).toBe('Got one!');
+    });
+});
+
 describe('Title & Artist guess display (#3605)', () => {
     const ta = { results: [{ player: 'Ben', title: 'Sweet Dreams', artist: 'Eurythmics', title_status: 'exact', artist_status: 'exact' }] };
 

@@ -33,6 +33,7 @@ import { PROVIDERS_BY_ID } from '../../providers.generated.js';
 // is the corrected form — key-aware and interpolating — so the newer helpers
 // take it rather than repeat the broken idiom.
 import { tr } from '../util.js';
+import { taVerdictTier } from '../../title-artist-verdict.js';
 
 // Resolve escapeHtml the way admin.js's `utils` alias does (window.BeatifyUtils),
 // with an identity fallback so render never throws if the util is missing.
@@ -169,25 +170,15 @@ export function renderAdminLeaderboard(leaderboard, containerId, withHostControl
 
 /**
  * #3589: the Title & Artist verdict line for one player — the same words and
- * the same counting as the phone's titleArtistVerdict (player-reveal.js, #3557):
- * a race counts the fields this player won first, the one-shot mode reads the
- * player's own result and waits while the room still votes on a near miss.
+ * the same rule as the phone's titleArtistVerdict (title-artist-verdict.js),
+ * including Title only (#4353).
  * Title & Artist has no year distance, so years_off must never decide this.
  */
 function taVerdictText(ta, name) {
-    var got;
-    if (ta.race) {
-        got = (ta.race.title_winner === name ? 1 : 0) + (ta.race.artist_winner === name ? 1 : 0);
-    } else {
-        var GOT = { exact: 1, fuzzy: 1, near_miss_accepted: 1 };
-        var own = (ta.results || []).filter(function(r) { return r.player === name; })[0];
-        if (own && ta.voting_open && (own.title_status === 'near_miss' || own.artist_status === 'near_miss')) {
-            return tr('titleArtist.verdictPending', 'Awaiting the room\u2019s verdict\u2026');
-        }
-        got = own ? (GOT[own.title_status] ? 1 : 0) + (GOT[own.artist_status] ? 1 : 0) : 0;
-    }
-    if (got === 2) return tr('titleArtist.verdictWin', 'Nailed it!');
-    if (got === 1) return tr('titleArtist.verdictPartial', 'Got one!');
+    var tier = taVerdictTier(ta, name);
+    if (tier === 'pending') return tr('titleArtist.verdictPending', 'Awaiting the room\u2019s verdict\u2026');
+    if (tier === 'win') return tr('titleArtist.verdictWin', 'Nailed it!');
+    if (tier === 'partial') return tr('titleArtist.verdictPartial', 'Got one!');
     return tr('titleArtist.verdictMiss', 'Not this time');
 }
 

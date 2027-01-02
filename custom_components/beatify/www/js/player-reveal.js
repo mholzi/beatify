@@ -15,6 +15,7 @@ import {
 import { renderArtistReveal, renderMovieReveal } from './player-game.js';
 // #2646: "this round does not count" banner, shared with admin.js.
 import { renderVoidedBanner } from './round-end-choice.js';
+import { taOwnTier, taVerdictTier } from './title-artist-verdict.js';
 // #2586: the row and sheet for timer and difficulty, shared with admin.js.
 import { setupRoundSettings, renderRoundSettings } from './round-settings.js';
 // #3947: the Crowd Court cards and their countdown, shared with the admin page.
@@ -2767,20 +2768,13 @@ function _taStatusPill(status) {
  */
 export function titleArtistVerdict(ta, name) {
     if (!ta) return null;
-    if (ta.race) {
-        var got = (ta.race.title_winner === name ? 1 : 0) + (ta.race.artist_winner === name ? 1 : 0);
-        return _taVerdictForCount(ta.title_only && got ? 2 : got);
-    }
-    var results = ta.results || [];
-    for (var i = 0; i < results.length; i++) {
-        if (results[i].player === name) return _taOwnVerdict(results[i], !!ta.voting_open, ta.title_only);
-    }
-    return _taVerdictForCount(0);
+    return _taVerdictForTier(taVerdictTier(ta, name));
 }
 
-function _taVerdictForCount(got) {
-    if (got === 2) return { tier: 'win', text: utils.t('titleArtist.verdictWin') || 'Nailed it!' };
-    if (got === 1) return { tier: 'partial', text: utils.t('titleArtist.verdictPartial') || 'Got one!' };
+function _taVerdictForTier(tier) {
+    if (tier === 'pending') return { tier: 'pending', text: utils.t('titleArtist.verdictPending') || 'Awaiting the room’s verdict…' };
+    if (tier === 'win') return { tier: 'win', text: utils.t('titleArtist.verdictWin') || 'Nailed it!' };
+    if (tier === 'partial') return { tier: 'partial', text: utils.t('titleArtist.verdictPartial') || 'Got one!' };
     return { tier: 'miss', text: utils.t('titleArtist.verdictMiss') || 'Not this time' };
 }
 
@@ -2795,14 +2789,7 @@ function _taVerdictForCount(got) {
  */
 function _taOwnVerdict(own, votingOpen, titleOnly) {
     if (!own) return null;
-    var GOT = { exact: 1, fuzzy: 1, near_miss_accepted: 1 };
-    var ts = own.title_status;
-    // #4293: title only, so the title is the whole answer.
-    var as = titleOnly ? ts : own.artist_status;
-    if (votingOpen && (ts === 'near_miss' || as === 'near_miss')) {
-        return { tier: 'pending', text: utils.t('titleArtist.verdictPending') || 'Awaiting the room’s verdict…' };
-    }
-    return _taVerdictForCount((GOT[ts] ? 1 : 0) + (GOT[as] ? 1 : 0));
+    return _taVerdictForTier(taOwnTier(own, votingOpen, titleOnly));
 }
 
 /** #3379: the decided verdicts land like a stamp, one card after the other. */
