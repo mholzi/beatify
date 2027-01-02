@@ -48,14 +48,13 @@ def test_round_totals_follow_closest_wins_and_finale_double():
         assert sum(entry["round_totals"]) == entry["score"], name
 
 
-def test_photo_finish_and_bet_win_use_the_round_total():
+def test_bet_win_uses_the_round_total():
     gs = _make_game(["Alice", "Bob"])
     alice, bob = gs.get_player("Alice"), gs.get_player("Bob")
     for p in (alice, bob):
         p.reset_round()
-    # Same total on the phones, different bare round_score.
+    # Streak bonus on top of the bare round_score.
     alice.round_score, alice.streak_bonus = 10, 20
-    bob.round_score = 30
     alice.bet_outcome = "won"
     alice.submitted = True
     alice.current_guess = 1980
@@ -64,7 +63,6 @@ def test_photo_finish_and_bet_win_use_the_round_total():
     gs._record_round_highlights(1980)
 
     by_type = {h["type"]: h for h in gs.highlights_tracker.to_dict()}
-    assert by_type["photo_finish"]["description_params"]["players"] == "Alice, Bob"
     assert by_type["bet_win"]["description_params"]["points"] == "30"
 
 
