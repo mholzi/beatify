@@ -4,6 +4,9 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+### Fixed
+- **Waiting names on the TV** (#4352): with two players still guessing in a "♪ Song" round, each name is only shortened as far as needed and a short one stays whole.
+
 ## [5.1.8-rc1] - 2027-01-02
 
 First candidate for 5.1.8: pick answers from tiles in Title & Artist, and long names that stay readable on the TV.

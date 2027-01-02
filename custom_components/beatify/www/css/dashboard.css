@@ -4678,6 +4678,10 @@ body.join-corner-open #dashboard-reveal {
     align-items: center;
     gap: var(--space-sm);
     max-width: 100%;
+    /* #4352: the column's width, not the names' own - otherwise cutting one
+       name narrows the line and squeezes the next. */
+    align-self: stretch;
+    min-width: 0;
 }
 .dashboard-song-wait__eyebrow {
     font-family: var(--font-display);

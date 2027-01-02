@@ -201,7 +201,7 @@ describe('#4341: long names on the TV', () => {
         get textContent() { return this.own + this.children.map((c) => c.textContent).join(''); },
     });
     const { renderSongWaitNames } = evaluate(
-        declaration(src, 'renderSongWaitNames'),
+        [declaration(src, 'sizeSongWaitBoxes'), declaration(src, 'renderSongWaitNames')],
         '{ renderSongWaitNames }',
         { document: { createElement: element } },
     );
@@ -223,7 +223,7 @@ describe('#4341: long names on the TV', () => {
             return node;
         };
         const { renderSongWaitNames: render } = evaluate(
-            declaration(src, 'renderSongWaitNames'),
+            [declaration(src, 'sizeSongWaitBoxes'), declaration(src, 'renderSongWaitNames')],
             '{ renderSongWaitNames }',
             { document: { createElement: clipped } },
         );
@@ -244,5 +244,64 @@ describe('#4341: long names on the TV', () => {
         expect(css).toMatch(/\.entry-name > \* \{\s*flex: none;/);
         expect(css).toMatch(/\.entry-name > \.entry-name-text \{[^}]*text-overflow: ellipsis;/);
         expect(css).toMatch(/\.dashboard-song-wait__name \{[^}]*text-overflow: ellipsis;/);
+    });
+});
+
+describe('#4352: two waiting names share the line', () => {
+    const src = readSource('dashboard.js');
+    const LINE = 30;
+
+    // One unit per letter. A box is as wide as its text, up to its max-width
+    // (or the whole line); the separator takes 2 units out of that.
+    const node = () => {
+        const self = {
+            children: [],
+            className: '',
+            own: '',
+            style: {},
+            parent: null,
+            appendChild(c) { c.parent = this; this.children.push(c); },
+            set textContent(v) { this.own = v; this.children = []; },
+            get textContent() { return this.own + this.children.map((c) => c.textContent).join(''); },
+            getBoundingClientRect() {
+                const max = parseFloat(this.style.maxWidth) || LINE;
+                return { width: Math.min(this.textContent.length, max) };
+            },
+            get scrollWidth() { return this.textContent.length; },
+            get clientWidth() {
+                const sep = this.parent.children[1] ? this.parent.children[1].textContent.length : 0;
+                return Math.min(this.textContent.length, this.parent.getBoundingClientRect().width - sep);
+            },
+        };
+        return self;
+    };
+
+    const shown = (names) => {
+        const { renderSongWaitNames } = evaluate(
+            declaration(src, 'sizeSongWaitBoxes') + '\n' + declaration(src, 'renderSongWaitNames'),
+            '{ renderSongWaitNames }',
+            { document: { createElement: node } },
+        );
+        const el = node();
+        el.getBoundingClientRect = () => ({ width: LINE });
+        renderSongWaitNames(el, names);
+        return el.children.map((box) => box.children[0].textContent);
+    };
+
+    it('cuts two long names to half the line each', () => {
+        // 15 each: the first box also holds ", "
+        expect(shown(['Bartholomew-Maximilian', 'Annegret-Friederike']))
+            .toEqual(['Bartholomew-\u2026', 'Annegret-Fried\u2026']);
+    });
+
+    it('keeps a short name whole and gives the long one the rest', () => {
+        expect(shown(['Bartholomew-Maximilian-Ferdinand', 'QA-Two']))
+            .toEqual(['Bartholomew-Maximilian-Ferdinand'.slice(0, 21) + '\u2026', 'QA-Two']);
+        expect(shown(['QA-Two', 'Bartholomew-Maximilian'])).toEqual(['QA-Two', 'Bartholomew-Maximilian']);
+    });
+
+    it('stretches the block to the column so the line does not shrink with the text', () => {
+        const css = readFileSync(new URL('../../css/dashboard.css', import.meta.url), 'utf8');
+        expect(css).toMatch(/\.dashboard-song-wait \{[^}]*align-self: stretch;/);
     });
 });

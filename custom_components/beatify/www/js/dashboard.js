@@ -2089,6 +2089,35 @@
     }
 
     /**
+     * #4352: two names share a line. A name that fits in its half stays whole
+     * and leaves the rest of the line to its neighbour; only two long names are
+     * cut to half each. An odd third name has its own line.
+     *
+     * @param {Element} el - `#dashboard-song-wait-names`, boxes already appended
+     */
+    function sizeSongWaitBoxes(el) {
+        // 0 while the view is hidden (and without a layout): keep the CSS cap.
+        var line = el.getBoundingClientRect ? el.getBoundingClientRect().width : 0;
+        if (!line) return;
+        var boxes = Array.from(el.children);
+        boxes.forEach(function(box) { box.style.maxWidth = 'none'; });
+        var widths = boxes.map(function(box) { return box.getBoundingClientRect().width; });
+        var half = line / 2;
+        for (var i = 0; i + 1 < boxes.length; i += 2) {
+            var a = widths[i];
+            var b = widths[i + 1];
+            if (a + b <= line) continue;
+            if (a <= half) {
+                boxes[i + 1].style.maxWidth = Math.floor(line - a) + 'px';
+            } else if (b <= half) {
+                boxes[i].style.maxWidth = Math.floor(line - b) + 'px';
+            } else {
+                boxes[i].style.maxWidth = boxes[i + 1].style.maxWidth = Math.floor(half) + 'px';
+            }
+        }
+    }
+
+    /**
      * #4341: one box per waiting name, so each long name is ellipsised on its
      * own instead of the first one pushing the others off the line. The text
      * content stays "A, B, C".
@@ -2113,6 +2142,8 @@
             }
             el.appendChild(box);
         });
+        // #4352: settle every box's width before any text is cut.
+        if (items.length > 1) sizeSongWaitBoxes(el);
         // #4345: a CSS ellipsis cuts at a whole letter but keeps the box at
         // full width, which left a hole before the comma. Shorten the text
         // itself so the box closes up around it.
