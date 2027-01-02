@@ -14381,6 +14381,9 @@ body:has(#game-view:not(.hidden)) .arc-tiles {
     padding: 10px 12px;
     margin: 0 var(--space-md) var(--space-sm);
 }
+/* #4354: the Title & Artist tiles sit inside their own card, so the Artist
+   Challenge side margins above would push them off-centre. */
+body:has(#game-view:not(.hidden)) .ta-tiles.arc-tiles { margin: 0; }
 body:has(#game-view:not(.hidden)) .arc-tiles-header {
     margin-bottom: 6px;
 }
