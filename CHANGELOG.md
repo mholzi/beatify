@@ -4,6 +4,10 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
+## [5.1.8-rc1] - 2027-01-02
+
+First candidate for 5.1.8: pick answers from tiles in Title & Artist, and long names that stay readable on the TV.
+
 ### Added
 - **Tiles and Title only in Title & Artist** (#4325, #4293): players can choose the title and artist from tiles instead of typing, and the artist can be left out. Title only switches itself on when every selected song is by one artist. Thanks to **@Dingosworld** for asking.
 
