@@ -5,7 +5,9 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 ## [Unreleased]
 
 ### Fixed
+
 - **Waiting names on the TV** (#4352): with two players still guessing in a "♪ Song" round, each name is only shortened as far as needed and a short one stays whole.
+- **Title only on the admin page** (#4353): a correct title now reads "Nailed it!" in "All Guesses", as on the player's phone, instead of "Got one!".
 
 ## [5.1.8-rc1] - 2027-01-02
 

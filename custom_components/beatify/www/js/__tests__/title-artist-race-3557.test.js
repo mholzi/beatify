@@ -14,6 +14,7 @@
 import { describe, it, expect } from 'vitest';
 import { declaration, evaluate, locale, readSource } from './helpers/js-source.js';
 import { translator } from './helpers/mini-dom.js';
+import { taVerdictTier } from '../title-artist-verdict.js';
 
 global.window = global.window || {};
 await import('../utils.js');
@@ -117,12 +118,11 @@ describe('reveal verdict (titleArtistVerdict)', () => {
     function verdictFor(ta, name) {
         return evaluate(
             [
-                declaration(src, '_taVerdictForCount', 'player-reveal.js'),
-                declaration(src, '_taOwnVerdict', 'player-reveal.js'),
+                declaration(src, '_taVerdictForTier', 'player-reveal.js'),
                 declaration(src, 'titleArtistVerdict', 'player-reveal.js'),
             ],
             'titleArtistVerdict',
-            { utils: { t: EN } },
+            { utils: { t: EN }, taVerdictTier },
         )(ta, name);
     }
 
