@@ -111,3 +111,19 @@ describe('phone tiles', () => {
         expect(p.hidden('ta-artist-tiles')).toBe(true);
     });
 });
+
+describe('#4354: tiles centred in the Title & Artist card', () => {
+    const css = readFileSync(resolve(WWW, 'css/styles.css'), 'utf8');
+
+    it('drops the Artist Challenge side margins at the same specificity in game view', () => {
+        const shared = css.indexOf('body:has(#game-view:not(.hidden)) .arc-tiles {');
+        const ta = css.indexOf('body:has(#game-view:not(.hidden)) .ta-tiles.arc-tiles { margin: 0; }');
+        expect(shared).toBeGreaterThan(-1);
+        expect(ta).toBeGreaterThan(shared);
+    });
+
+    it('leaves the Artist Challenge margins alone', () => {
+        const rule = css.slice(css.indexOf('body:has(#game-view:not(.hidden)) .arc-tiles {'));
+        expect(rule.slice(0, rule.indexOf('}'))).toContain('margin: 0 var(--space-md) var(--space-sm);');
+    });
+});
