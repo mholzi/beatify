@@ -4,11 +4,16 @@ All notable changes to Beatify are documented here. For detailed release notes, 
 
 ## [Unreleased]
 
-### Fixed
+## [5.1.8-rc2] - 2027-01-02
 
+Second candidate for 5.1.8: five fixes from the rc1 live test.
+
+### Fixed
 - **Waiting names on the TV** (#4352): with two players still guessing in a "♪ Song" round, each name is only shortened as far as needed and a short one stays whole.
 - **Title only on the admin page** (#4353): a correct title now reads "Nailed it!" in "All Guesses", as on the player's phone, instead of "Got one!".
+- **Choose tiles on the phone** (#4354): the title and artist tiles in Title & Artist sit centred, with the same margin on both sides.
 - **Tour in Choose and Title only games** (#4355): the "Name that tune" card now says to pick from tiles and drops the room-vote line in Choose games, and leaves out the artist in Title only games.
+- **Photo finish highlight** (#4356): the end-of-game "Photo finish" line now compares the running totals, so it only appears when the scores really are close.
 
 ## [5.1.8-rc1] - 2027-01-02
 
